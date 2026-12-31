@@ -109,9 +109,9 @@ class LessonFlowTest {
     @Test
     fun `skip at last step completes the lesson`() {
         var state = initialFlowState(lesson)
-        repeat(3) { state = reduceLessonFlow(state, FlowEvent.Skip) }
+        repeat(lesson.steps.size) { state = reduceLessonFlow(state, FlowEvent.Skip) }
         assertEquals(FlowPhase.SUMMARY, state.phase)
-        assertEquals(3, state.skipCount)
+        assertEquals(lesson.steps.size, state.skipCount)
     }
 
     @Test
