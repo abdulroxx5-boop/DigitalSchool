@@ -29,7 +29,12 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Unit tests, lint, debug APK
-        run: ./gradlew --no-daemon --stacktrace testDebugUnitTest lintDebug assembleDebug
+        run: set -o pipefail && ./gradlew --no-daemon --stacktrace testDebugUnitTest lintDebug assembleDebug 2>&1 | tee /tmp/gradle.log
+
+      - name: Surface compiler/lint errors as annotations
+        if: failure()
+        run: |
+          grep -E "^e: |error:|FAILURE: Build|Execution failed for task|Lint found|Caused by" /tmp/gradle.log | head -10 | while read -r line; do echo "::error::$line"; done
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
