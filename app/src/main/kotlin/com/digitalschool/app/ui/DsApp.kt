@@ -29,6 +29,7 @@ fun DsApp() {
         }
         composable("picker") {
             ChildPickerScreen(
+                children = AppStore.children.toList(),
                 onAddChild = { navController.navigate("create") },
                 onEnterHome = { navController.navigate("home") { popUpTo("picker") { inclusive = true } } },
             )
@@ -40,6 +41,7 @@ fun DsApp() {
         }
         composable("home") {
             ChildHomeScreen(
+                child = AppStore.currentChild,
                 onOpenLessons = { navController.navigate("lessons") },
                 onOpenRewards = { navController.navigate("rewards") },
                 onContinuePlan = { navController.navigate("classroom/english/${LessonCatalog.planLesson.id}") },

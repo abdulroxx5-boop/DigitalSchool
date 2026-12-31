@@ -172,6 +172,29 @@ fun SubjectLessonsScreen(subjectId: String, onOpenLesson: (String) -> Unit, onBa
     }
 }
 
+@Composable
+fun LessonMissingScreen(onBack: () -> Unit) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(DsSpacing.l),
+        verticalArrangement = Arrangement.spacedBy(DsSpacing.l),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
+            CircleIconButton(
+                icon = Icons.AutoMirrored.Filled.ArrowBack,
+                contentDescription = stringResource(R.string.cd_back),
+                onClick = onBack,
+            )
+            SectionHeader(text = stringResource(R.string.lesson_missing_title))
+        }
+        EmptyState(
+            title = stringResource(R.string.lesson_missing_title),
+            body = stringResource(R.string.lesson_missing_body),
+        )
+    }
+}
+
 @Preview(showBackground = true, name = "Lessons hub", widthDp = 412)
 @Composable
 private fun HubPreview() {
