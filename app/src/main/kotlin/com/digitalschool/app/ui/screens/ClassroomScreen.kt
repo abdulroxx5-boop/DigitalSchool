@@ -1,0 +1,323 @@
+package com.digitalschool.app.ui.screens
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Lightbulb
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.Saver
+import androidx.compose.runtime.saveable.listSaver
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import com.digitalschool.app.R
+import com.digitalschool.app.engine.AttemptKind
+import com.digitalschool.app.engine.AttemptRecord
+import com.digitalschool.app.engine.FlowEvent
+import com.digitalschool.app.engine.FlowPhase
+import com.digitalschool.app.engine.FlowState
+import com.digitalschool.app.engine.initialFlowState
+import com.digitalschool.app.engine.reduceLessonFlow
+import com.digitalschool.app.model.Lesson
+import com.digitalschool.app.model.LessonCatalog
+import com.digitalschool.app.model.Step
+import com.digitalschool.app.ui.components.BannerKind
+import com.digitalschool.app.ui.components.CaptionBubble
+import com.digitalschool.app.ui.components.ChildActionButton
+import com.digitalschool.app.ui.components.CircleIconButton
+import com.digitalschool.app.ui.components.DsCard
+import com.digitalschool.app.ui.components.MomoFigure
+import com.digitalschool.app.ui.components.MomoPose
+import com.digitalschool.app.ui.components.ProgressDots
+import com.digitalschool.app.ui.components.QuietButton
+import com.digitalschool.app.ui.components.StatCard
+import com.digitalschool.app.ui.components.StateBanner
+import com.digitalschool.app.ui.theme.DsColor
+import com.digitalschool.app.ui.theme.DsSpacing
+import com.digitalschool.app.ui.theme.DsTheme
+import com.digitalschool.app.util.localizeNumber
+
+/**
+ * Durable checkpoint saver: survives process death mid-lesson. Attempts come from the pure
+ * reducer; the UI only renders and forwards events.
+ */
+private fun flowSaver(lesson: Lesson): Saver<FlowState, Any> = listSaver(
+    save = { state ->
+        listOf(
+            state.stepIndex,
+            state.phase.name,
+            state.hintVisible,
+            state.attempts.map { it.stepId + "|" + it.kind.name },
+        )
+    },
+    restore = { raw ->
+        val attempts = (raw[3] as List<*>).map { entry ->
+            val parts = (entry as String).split("|")
+            AttemptRecord(parts[0], AttemptKind.valueOf(parts[1]))
+        }
+        FlowState(
+            lesson = lesson,
+            stepIndex = raw[0] as Int,
+            phase = FlowPhase.valueOf(raw[1] as String),
+            hintVisible = raw[2] as Boolean,
+            attempts = attempts,
+        )
+    },
+)
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun ClassroomScreen(
+    lesson: Lesson,
+    lessonLanguage: String,
+    onExit: () -> Unit,
+    initialState: FlowState? = null,
+) {
+    var state by rememberSaveable(lesson.id, stateSaver = flowSaver(lesson)) {
+        mutableStateOf(initialState ?: initialFlowState(lesson))
+    }
+    val view = LocalView.current
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(DsSpacing.l),
+        verticalArrangement = Arrangement.spacedBy(DsSpacing.l),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
+            CircleIconButton(
+                icon = Icons.AutoMirrored.Filled.ArrowBack,
+                contentDescription = stringResource(R.string.cd_back),
+                onClick = onExit,
+            )
+            Text(
+                text = lesson.title.forLanguage(lessonLanguage),
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.weight(1f),
+            )
+        }
+
+        ProgressDots(
+            total = lesson.steps.size,
+            current = if (state.phase == FlowPhase.SUMMARY) lesson.steps.size else state.stepIndex + 1,
+            progressDescription = stringResource(R.string.cd_step_progress),
+        )
+
+        when (state.phase) {
+            FlowPhase.TEACHING -> {
+                val step = state.currentStep as Step.Teach
+                Text(
+                    text = stringResource(R.string.learn_label),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = DsColor.Secondary,
+                )
+                Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
+                    MomoFigure(pose = MomoPose.TALK, size = 88.dp, description = stringResource(R.string.cd_momo))
+                    CaptionBubble(
+                        speaker = stringResource(R.string.caption_speaker),
+                        text = step.caption.forLanguage(lessonLanguage),
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+                StateBanner(kind = BannerKind.INFO, text = stringResource(R.string.audio_note))
+                Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
+                    QuietButton(
+                        text = stringResource(R.string.replay),
+                        onClick = {
+                            // Real function: re-reads the caption for screen readers; audio arrives later.
+                            view.announceForAccessibility(step.caption.forLanguage(lessonLanguage))
+                        },
+                        modifier = Modifier.weight(1f),
+                    )
+                    QuietButton(
+                        text = stringResource(R.string.skip),
+                        onClick = { state = reduceLessonFlow(state, FlowEvent.Skip) },
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+                ChildActionButton(
+                    text = stringResource(R.string.next),
+                    onClick = { state = reduceLessonFlow(state, FlowEvent.Next) },
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+
+            FlowPhase.AWAITING_ANSWER -> {
+                val step = state.currentStep as Step.Pick
+                Text(
+                    text = stringResource(R.string.practice_label),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = DsColor.Secondary,
+                )
+                Text(text = step.prompt.forLanguage(lessonLanguage), style = MaterialTheme.typography.titleMedium)
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(DsSpacing.m),
+                    verticalArrangement = Arrangement.spacedBy(DsSpacing.m),
+                ) {
+                    step.options.forEachIndexed { index, option ->
+                        AnswerCard(
+                            label = option.label.forLanguage(lessonLanguage),
+                            onClick = { state = reduceLessonFlow(state, FlowEvent.Answer(index)) },
+                            modifier = Modifier.widthIn(min = 96.dp),
+                        )
+                    }
+                }
+                if (state.hintVisible) {
+                    HintCard(hint = step.hint.forLanguage(lessonLanguage))
+                }
+                QuietButton(
+                    text = stringResource(R.string.skip),
+                    onClick = { state = reduceLessonFlow(state, FlowEvent.Skip) },
+                )
+            }
+
+            FlowPhase.FEEDBACK_CORRECT -> {
+                StateBanner(kind = BannerKind.SUCCESS, text = stringResource(R.string.correct_title))
+                MomoFigure(pose = MomoPose.CELEBRATE, size = 110.dp)
+                ChildActionButton(
+                    text = stringResource(R.string.next),
+                    onClick = { state = reduceLessonFlow(state, FlowEvent.Next) },
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+
+            FlowPhase.FEEDBACK_WRONG -> {
+                val step = state.currentStep as Step.Pick
+                StateBanner(kind = BannerKind.WARNING, text = stringResource(R.string.wrong_title))
+                if (state.hintVisible) {
+                    HintCard(hint = step.hint.forLanguage(lessonLanguage))
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
+                    QuietButton(
+                        text = stringResource(R.string.try_again),
+                        onClick = { state = reduceLessonFlow(state, FlowEvent.Retry) },
+                        modifier = Modifier.weight(1f),
+                    )
+                    QuietButton(
+                        text = stringResource(R.string.skip),
+                        onClick = { state = reduceLessonFlow(state, FlowEvent.Skip) },
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+            }
+
+            FlowPhase.SUMMARY -> {
+                MomoFigure(pose = MomoPose.CELEBRATE, size = 120.dp)
+                Text(
+                    text = stringResource(R.string.summary_title),
+                    style = MaterialTheme.typography.titleLarge,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.l)) {
+                    StatCard(
+                        label = stringResource(R.string.summary_attempts, ""),
+                        value = localizeNumber(state.attempts.size, lessonLanguage),
+                        modifier = Modifier.weight(1f),
+                    )
+                    StatCard(
+                        label = stringResource(R.string.summary_skipped, ""),
+                        value = localizeNumber(state.skipCount, lessonLanguage),
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+                Text(
+                    text = stringResource(R.string.summary_note),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                ChildActionButton(
+                    text = stringResource(R.string.summary_done),
+                    onClick = onExit,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+        }
+        Spacer(Modifier.height(DsSpacing.s))
+    }
+}
+
+@Composable
+private fun HintCard(hint: String) {
+    DsCard(onClick = null, modifier = Modifier.fillMaxWidth()) {
+        Row(
+            modifier = Modifier.padding(DsSpacing.m),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(DsSpacing.m),
+        ) {
+            Icon(Icons.Filled.Lightbulb, contentDescription = null, tint = DsColor.Warning)
+            Column {
+                Text(text = stringResource(R.string.hint_label), style = MaterialTheme.typography.labelLarge, color = DsColor.Warning)
+                Text(text = hint, style = MaterialTheme.typography.bodyMedium)
+            }
+        }
+    }
+}
+
+@Composable
+private fun AnswerCard(label: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    Surface(
+        onClick = onClick,
+        modifier = modifier,
+        shape = MaterialTheme.shapes.large,
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 120.dp)
+                .padding(DsSpacing.l),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(text = label, style = MaterialTheme.typography.titleLarge)
+        }
+    }
+}
+
+@Preview(showBackground = true, name = "Classroom teaching", widthDp = 412, heightDp = 900)
+@Composable
+private fun ClassroomTeachPreview() {
+    DsTheme { ClassroomScreen(lesson = LessonCatalog.planLesson, lessonLanguage = "en", onExit = {}) }
+}
+
+@Preview(showBackground = true, name = "Classroom summary", widthDp = 412, heightDp = 900)
+@Composable
+private fun ClassroomSummaryPreview() {
+    val lesson = LessonCatalog.planLesson
+    val summary = FlowState(
+        lesson = lesson,
+        stepIndex = lesson.steps.lastIndex,
+        phase = FlowPhase.SUMMARY,
+        hintVisible = false,
+        attempts = lesson.steps.take(3).map { AttemptRecord(it.id, AttemptKind.CORRECT) } +
+            AttemptRecord(lesson.steps[1].id, AttemptKind.RETRY),
+    )
+    DsTheme { ClassroomScreen(lesson = lesson, lessonLanguage = "en", onExit = {}, initialState = summary) }
+}

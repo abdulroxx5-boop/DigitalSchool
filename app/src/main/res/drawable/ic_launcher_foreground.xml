@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Original launcher glyph: open book on teal, drawn for Digital School -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,34c-8,-6 -20,-8 -30,-6v44c10,-2 22,0 30,6c8,-6 20,-8 30,-6V28c-10,-2 -22,0 -30,6z" />
+    <path
+        android:fillColor="#005C55"
+        android:pathData="M52,36h4v42h-4z" />
+</vector>

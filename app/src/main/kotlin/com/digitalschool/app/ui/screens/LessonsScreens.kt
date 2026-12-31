@@ -1,0 +1,185 @@
+package com.digitalschool.app.ui.screens
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.filled.MenuBook
+import androidx.compose.material.icons.filled.Calculate
+import androidx.compose.material.icons.filled.Chat
+import androidx.compose.material.icons.filled.Science
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import com.digitalschool.app.R
+import com.digitalschool.app.data.AppStore
+import com.digitalschool.app.model.LessonCatalog
+import com.digitalschool.app.model.Subject
+import com.digitalschool.app.ui.components.CircleIconButton
+import com.digitalschool.app.ui.components.DsCard
+import com.digitalschool.app.ui.components.EmptyState
+import com.digitalschool.app.ui.components.SectionHeader
+import com.digitalschool.app.ui.theme.DsColor
+import com.digitalschool.app.ui.theme.DsSpacing
+import com.digitalschool.app.ui.theme.DsTheme
+import com.digitalschool.app.util.localizeNumber
+
+private fun subjectNameRes(id: String) = when (id) {
+    "english" -> R.string.subject_english
+    "urdu" -> R.string.subject_urdu
+    "maths" -> R.string.subject_maths
+    else -> R.string.subject_science
+}
+
+private fun subjectIcon(id: String): ImageVector = when (id) {
+    "english" -> Icons.AutoMirrored.Filled.MenuBook
+    "urdu" -> Icons.Filled.Chat
+    "maths" -> Icons.Filled.Calculate
+    else -> Icons.Filled.Science
+}
+
+private fun subjectBg(id: String) = when (id) {
+    "english" -> DsColor.PrimaryContainer
+    "urdu" -> DsColor.ErrorContainer
+    "maths" -> DsColor.MangoLight
+    else -> DsColor.Sky
+}
+
+@Composable
+fun LessonsHubScreen(onOpenSubject: (String) -> Unit, onBack: () -> Unit) {
+    val lang = AppStore.currentChild?.lessonLanguage ?: "en"
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(DsSpacing.l),
+        verticalArrangement = Arrangement.spacedBy(DsSpacing.l),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
+            CircleIconButton(
+                icon = Icons.AutoMirrored.Filled.ArrowBack,
+                contentDescription = stringResource(R.string.cd_back),
+                onClick = onBack,
+            )
+            SectionHeader(text = stringResource(R.string.lessons_title))
+        }
+        LessonCatalog.subjects.forEach { subject ->
+            DsCard(onClick = { onOpenSubject(subject.id) }, modifier = Modifier.fillMaxWidth()) {
+                Row(
+                    modifier = Modifier.padding(DsSpacing.m),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(DsSpacing.m),
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(44.dp)
+                            .background(subjectBg(subject.id), CircleShape),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(subjectIcon(subject.id), contentDescription = null, tint = DsColor.Ink, modifier = Modifier.size(22.dp))
+                    }
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(text = stringResource(subjectNameRes(subject.id)), style = MaterialTheme.typography.titleMedium)
+                        Text(
+                            text = stringResource(R.string.lessons_count, localizeNumber(LessonCatalog.lessonsIn(subject), lang)),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Icon(
+                        Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun SubjectLessonsScreen(subjectId: String, onOpenLesson: (String) -> Unit, onBack: () -> Unit) {
+    val lang = AppStore.currentChild?.lessonLanguage ?: "en"
+    val subject: Subject? = LessonCatalog.subjectById(subjectId)
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(DsSpacing.l),
+        verticalArrangement = Arrangement.spacedBy(DsSpacing.l),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
+            CircleIconButton(
+                icon = Icons.AutoMirrored.Filled.ArrowBack,
+                contentDescription = stringResource(R.string.cd_back),
+                onClick = onBack,
+            )
+            if (subject != null) {
+                SectionHeader(text = stringResource(subjectNameRes(subject.id)))
+            }
+        }
+        if (subject == null) {
+            EmptyState(
+                title = stringResource(R.string.lesson_missing_title),
+                body = stringResource(R.string.lesson_missing_body),
+            )
+            return@Column
+        }
+        subject.chapters.forEach { chapter ->
+            SectionHeader(text = chapter.title.forLanguage(lang), modifier = Modifier.padding(top = DsSpacing.s))
+            chapter.lessons.forEach { lesson ->
+                DsCard(onClick = { onOpenLesson(lesson.id) }, modifier = Modifier.fillMaxWidth()) {
+                    Row(
+                        modifier = Modifier.padding(DsSpacing.m),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(DsSpacing.m),
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(text = lesson.title.forLanguage(lang), style = MaterialTheme.typography.titleMedium)
+                            Text(
+                                text = stringResource(R.string.steps_count, localizeNumber(lesson.steps.size, lang)),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        Icon(
+                            Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Preview(showBackground = true, name = "Lessons hub", widthDp = 412)
+@Composable
+private fun HubPreview() {
+    DsTheme { LessonsHubScreen(onOpenSubject = {}, onBack = {}) }
+}
+
+@Preview(showBackground = true, name = "Subject lessons", widthDp = 412)
+@Composable
+private fun SubjectPreview() {
+    DsTheme { SubjectLessonsScreen(subjectId = "english", onOpenLesson = {}, onBack = {}) }
+}
