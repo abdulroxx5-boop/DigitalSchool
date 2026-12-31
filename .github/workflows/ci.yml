@@ -20,8 +20,10 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      # ubuntu-latest ships a preinstalled Android SDK with accepted licenses;
+      # AGP auto-installs any missing platform/build-tools components itself.
+      - name: Show Android SDK
+        run: echo "ANDROID_HOME=$ANDROID_HOME" && sdkmanager --version || true
 
       - name: Set up Gradle (caching)
         uses: gradle/actions/setup-gradle@v4
