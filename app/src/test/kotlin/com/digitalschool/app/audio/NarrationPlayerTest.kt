@@ -26,7 +26,7 @@ class NarrationPlayerTest {
 
     @Test
     fun `unregistered text reports missing`() {
-        NarrationRegistry.seedRegistry()
+        seedRegistry()
         val result = NarrationPlayer.play(
             context = context,
             key = "player-test-1",
@@ -40,7 +40,7 @@ class NarrationPlayerTest {
 
     @Test
     fun `registered text with no bundled asset reports missing`() {
-        NarrationRegistry.seedRegistry()
+        seedRegistry()
         NarrationRegistry.register(
             NarrationRegistry.Entry(
                 text = "A line whose clip is missing.",
@@ -63,7 +63,7 @@ class NarrationPlayerTest {
 
     @Test
     fun `registered text with a bundled asset starts playback`() {
-        NarrationRegistry.seedRegistry()
+        seedRegistry()
         val result = NarrationPlayer.play(
             context = context,
             key = "player-test-3",
@@ -79,7 +79,7 @@ class NarrationPlayerTest {
 
     @Test
     fun `stop ends playback for a key`() {
-        NarrationRegistry.seedRegistry()
+        seedRegistry()
         NarrationPlayer.play(
             context = context,
             key = "player-test-4",
@@ -92,7 +92,7 @@ class NarrationPlayerTest {
 
     @Test
     fun `narration off means nothing plays`() {
-        NarrationRegistry.seedRegistry()
+        seedRegistry()
         NarrationPlayer.setEnabled(false)
         try {
             val result = NarrationPlayer.play(
