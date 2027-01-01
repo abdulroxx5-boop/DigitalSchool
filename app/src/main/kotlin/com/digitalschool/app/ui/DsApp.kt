@@ -14,6 +14,7 @@ import com.digitalschool.app.ui.screens.CountTapGameScreen
 import com.digitalschool.app.ui.screens.DrawScreen
 import com.digitalschool.app.ui.screens.GalleryScreen
 import com.digitalschool.app.ui.screens.GamesHubScreen
+import com.digitalschool.app.ui.screens.Momo3DPocScreen
 import com.digitalschool.app.ui.screens.ReadingScreen
 import com.digitalschool.app.ui.screens.SpeakScreen
 import com.digitalschool.app.ui.screens.WritingScreen
@@ -164,7 +165,13 @@ fun DsApp() {
             )
         }
         composable("parent-settings") {
-            ParentSettingsScreen(onBack = { navController.popBackStack() })
+            ParentSettingsScreen(
+                onBack = { navController.popBackStack() },
+                onOpenMomo3d = { navController.navigate("momo-3d") },
+            )
+        }
+        composable("momo-3d") {
+            Momo3DPocScreen(onBack = { navController.popBackStack() })
         }
     }
 }

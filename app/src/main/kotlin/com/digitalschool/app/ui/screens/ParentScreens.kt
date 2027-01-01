@@ -301,7 +301,7 @@ fun ParentDashboardScreen(onBack: () -> Unit, onOpenSettings: () -> Unit) {
 
 /** Parent settings: interface language switch, per-child management, content health and backup/restore. */
 @Composable
-fun ParentSettingsScreen(onBack: () -> Unit) {
+fun ParentSettingsScreen(onBack: () -> Unit, onOpenMomo3d: () -> Unit = {}) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var banner by remember { mutableStateOf<Pair<BannerKind, String>?>(null) }
@@ -448,6 +448,10 @@ fun ParentSettingsScreen(onBack: () -> Unit) {
             VoiceLanguageRow(stringResource(R.string.voice_ur_label), urVoice)
         }
         StateBanner(kind = BannerKind.INFO, text = stringResource(R.string.voice_note))
+
+        // 3D pilot entry point: kept out of the child flow until the pilot passes review.
+        SectionHeader(text = stringResource(R.string.momo3d_parent_section), modifier = Modifier.padding(top = DsSpacing.s))
+        QuietButton(text = stringResource(R.string.momo3d_parent_row), onClick = onOpenMomo3d)
 
         SectionHeader(text = stringResource(R.string.parent_children_title), modifier = Modifier.padding(top = DsSpacing.s))
         val children = AppStore.children.toList()

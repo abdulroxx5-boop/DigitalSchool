@@ -287,4 +287,18 @@
     <string name="voice_checking">جانچ جاری ہے…</string>
     <string name="voice_character_note">مومو اسباق پڑھتا ہے؛ قصہ گو کہانیاں سنانے ہیں۔ آواز ہو یا نہ ہو، کیپشن ہمیشہ دکھائی دیں گے۔</string>
     <string name="voice_note">آوازیں اسی ڈیوائس پر نصب اسپیچ انجن سے آتی ہیں۔ ڈیجیٹل اسکول کہیں کچھ نہیں بھیجتا اور بولنے کے دوران کچھ ریکارڈ نہیں کرتا۔</string>
+
+    <string name="momo3d_title">مومو 3D پائلٹ</string>
+    <string name="momo3d_parent_section">3D پائلٹ</string>
+    <string name="momo3d_parent_row">مومو 3D پائلٹ کھولیں</string>
+    <string name="momo3d_note">حقیقی 3D کا معیار پرکھنے کے لیے پائلٹ: لائٹنگ اور ڈیتھ کے ساتھ OpenGL ES رینڈرنگ، کوئی باہر کا انجن نہیں۔ اگر یہ کارآمد ثابت ہو تو کردار کا 3D آگے سوچا جائے گا — تب تک بچوں کی اسکرینوں پر 2D مومو ہے۔</string>
+    <string name="momo3d_gles_unavailable">اس ڈیوائس پر OpenGL ES 2 نہیں — اس کے بجائے 2D مومو دکھایا جا رہا ہے۔</string>
+    <string name="momo3d_fps">~%1$s FPS (نپا گیا)</string>
+    <string name="momo3d_drag_hint">مومو کو گھمانے کے لیے کھینچیں۔ زوم بٹن فاصلہ بدلتے ہیں۔</string>
+    <string name="momo3d_reset">پہلی حالت</string>
+    <string name="momo3d_zoom_in">زوم اِن</string>
+    <string name="momo3d_zoom_out">زوم آؤٹ</string>
+    <string name="momo3d_fallback_2d">2D مومو</string>
+    <string name="momo3d_try_3d">3D آزمائیں</string>
+    <string name="momo3d_fallback_label">2D مومو — وہی شکل جو بچوں کی اسکرینوں پر ہے۔</string>
 </resources>

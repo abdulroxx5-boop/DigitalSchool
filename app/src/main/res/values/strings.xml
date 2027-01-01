@@ -287,4 +287,18 @@
     <string name="voice_checking">checking&#8230;</string>
     <string name="voice_character_note">Momo speaks the lessons; the storyteller reads the stories. Captions are always shown with or without voice.</string>
     <string name="voice_note">Voices come from the speech engine installed on this device. Digital School sends nothing anywhere and records nothing while speaking.</string>
+
+    <string name="momo3d_title">Momo 3D pilot</string>
+    <string name="momo3d_parent_section">3D pilot</string>
+    <string name="momo3d_parent_row">Open the Momo 3D pilot</string>
+    <string name="momo3d_note">A pilot to judge real 3D quality: OpenGL ES rendering with lighting and depth, no external renderer engine. If it proves worthwhile, character 3D is considered further &#8212; until then the child screens keep the 2D Momo.</string>
+    <string name="momo3d_gles_unavailable">This device does not support OpenGL ES 2 &#8212; the 2D Momo is shown instead.</string>
+    <string name="momo3d_fps">~%1$s FPS (measured)</string>
+    <string name="momo3d_drag_hint">Drag to turn Momo. Zoom buttons change the distance.</string>
+    <string name="momo3d_reset">Reset</string>
+    <string name="momo3d_zoom_in">Zoom in</string>
+    <string name="momo3d_zoom_out">Zoom out</string>
+    <string name="momo3d_fallback_2d">2D Momo</string>
+    <string name="momo3d_try_3d">Try 3D</string>
+    <string name="momo3d_fallback_label">2D Momo &#8212; the same figure the child screens use.</string>
 </resources>
