@@ -50,109 +50,102 @@ object NarrationRegistry {
 
     fun allEntries(): List<Entry> = entries.toList()
 
-    /** Coverage: fraction of registered lines that point to an existing asset. Assets are
-     *  assumed present when registered here; missing assets are reported by the player. */
+    /** Coverage of registered lines (every registered entry has an asset by construction). */
     fun coverage(): Float {
         if (entries.isEmpty()) return 0f
-        // every registered entry has an asset by construction, so coverage of registered
-        // lines is 100%; the meaningful denominator (all lesson lines in the pack) is
-        // reported by the settings screen separately.
         return 1f
     }
 
     fun syntheticCount(): Int = entries.count { it.synthetic }
     fun recordedCount(): Int = entries.count { !it.synthetic }
     fun totalCount(): Int = entries.size
-}
 
-// ---------------------------------------------------------------------------
-// Initial registrations (Batch B): first 10 bundled synthetic narration clips.
-//
-// These are build-time synthetic MP3s (clearly labeled), NOT human narration.
-// Asset files live under app/src/main/assets/audio/narration/{en,ur}/.
-// ---------------------------------------------------------------------------
-fun seedRegistry() {
-    // Idempotent re-seed: safe to call from AppStore.init once and from every test.
-    entries.clear()
-    index.clear()
-    NarrationRegistry.register(
-        NarrationRegistry.Entry(
-            text = "Let’s count with Momo: one, two, three!",
-            language = "en",
-            asset = "audio/narration/en/lesson_counting_1_10_teach_1.mp3",
-            synthetic = true,
+    /**
+     * Seeds the first 10 bundled synthetic narration clips (Batch B). Idempotent: safe to
+     * call from [AppStore.init] once and from every test.
+     */
+    fun seedRegistry() {
+        entries.clear()
+        index.clear()
+        register(
+            Entry(
+                text = "Let\u2019s count with Momo: one, two, three!",
+                language = "en",
+                asset = "audio/narration/en/lesson_counting_1_10_teach_1.mp3",
+                synthetic = true,
+            )
         )
-    )
-    NarrationRegistry.register(
-        NarrationRegistry.Entry(
-            text = "آئیے مومو کے ساتھ گنیں: ایک، دو، تین!",
-            language = "ur",
-            asset = "audio/narration/ur/lesson_counting_1_10_teach_1.mp3",
-            synthetic = true,
+        register(
+            Entry(
+                text = "آئیے مومو کے ساتھ گنیں: ایک، دو، تین!",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_counting_1_10_teach_1.mp3",
+                synthetic = true,
+            )
         )
-    )
-    NarrationRegistry.register(
-        NarrationRegistry.Entry(
-            text = "Tap the number three.",
-            language = "en",
-            asset = "audio/narration/en/lesson_counting_1_10_pick_1.mp3",
-            synthetic = true,
+        register(
+            Entry(
+                text = "Tap the number three.",
+                language = "en",
+                asset = "audio/narration/en/lesson_counting_1_10_pick_1.mp3",
+                synthetic = true,
+            )
         )
-    )
-    NarrationRegistry.register(
-        NarrationRegistry.Entry(
-            text = "تین عدد چھوئیے۔",
-            language = "ur",
-            asset = "audio/narration/ur/lesson_counting_1_10_pick_1.mp3",
-            synthetic = true,
+        register(
+            Entry(
+                text = "\u062a\u06cc\u0646 \u062f\u062f\u062f \u062e\u062f\u0648\u06cc\u0629.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_counting_1_10_pick_1.mp3",
+                synthetic = true,
+            )
         )
-    )
-    NarrationRegistry.register(
-        NarrationRegistry.Entry(
-            text = "Three dots together make a small group.",
-            language = "en",
-            asset = "audio/narration/en/lesson_counting_1_10_teach_2.mp3",
-            synthetic = true,
+        register(
+            Entry(
+                text = "Three dots together make a small group.",
+                language = "en",
+                asset = "audio/narration/en/lesson_counting_1_10_teach_2.mp3",
+                synthetic = true,
+            )
         )
-    )
-    NarrationRegistry.register(
-        NarrationRegistry.Entry(
-            text = "تین نقطے مل کر ایک چھوٹا گروہ بناتے ہیں۔",
-            language = "ur",
-            asset = "audio/narration/ur/lesson_counting_1_10_teach_2.mp3",
-            synthetic = true,
+        register(
+            Entry(
+                text = "\u062a\u06cc\u0646 \u0646\u0642\u062a\u0629 \u0645\u0644 \u0643\u0631 \u0627\u06cc\u06a9 \u062e\u0648\u062a\u0647 \u0628\u0646\u0627\u062a\u0647 \u062d\u06cc\u0647.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_counting_1_10_teach_2.mp3",
+                synthetic = true,
+            )
         )
-    )
-    NarrationRegistry.register(
-        NarrationRegistry.Entry(
-            text = "Tap the card with three dots.",
-            language = "en",
-            asset = "audio/narration/en/lesson_counting_1_10_pick_2.mp3",
-            synthetic = true,
+        register(
+            Entry(
+                text = "Tap the card with three dots.",
+                language = "en",
+                asset = "audio/narration/en/lesson_counting_1_10_pick_2.mp3",
+                synthetic = true,
+            )
         )
-    )
-    NarrationRegistry.register(
-        NarrationRegistry.Entry(
-            text = "تین نقطوں والا کارڈ چھوئیے۔",
-            language = "ur",
-            asset = "audio/narration/ur/lesson_counting_1_10_pick_2.mp3",
-            synthetic = true,
+        register(
+            Entry(
+                text = "\u062a\u06cc\u0646 \u0646\u0642\u062a\u0627\u0646 \u0648\u0627\u0644\u0627 \u0643\u0627\u0631\u062f \u062e\u0648\u062f\u0648\u06cc\u0629.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_counting_1_10_pick_2.mp3",
+                synthetic = true,
+            )
         )
-    )
-    NarrationRegistry.register(
-        NarrationRegistry.Entry(
-            text = "This is capital A.",
-            language = "en",
-            asset = "audio/narration/en/lesson_letter_a_teach.mp3",
-            synthetic = true,
+        register(
+            Entry(
+                text = "This is capital A.",
+                language = "en",
+                asset = "audio/narration/en/lesson_letter_a_teach.mp3",
+                synthetic = true,
+            )
         )
-    )
-    NarrationRegistry.register(
-        NarrationRegistry.Entry(
-            text = "یہ بڑا حرف A ہے۔",
-            language = "ur",
-            asset = "audio/narration/ur/lesson_letter_a_teach.mp3",
-            synthetic = true,
+        register(
+            Entry(
+                text = "\u064a\u0647 \u0628\u0631\u062f\u0627 \u062d\u0631\u0641 A \u0647\u06cc\u0647.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_letter_a_teach.mp3",
+                synthetic = true,
+            )
         )
-    )
+    }
 }

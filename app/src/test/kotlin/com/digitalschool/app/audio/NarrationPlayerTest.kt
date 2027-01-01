@@ -28,7 +28,7 @@ class NarrationPlayerTest {
 
     @Test
     fun `unregistered text reports missing`() {
-        seedRegistry()
+        NarrationRegistry.seedRegistry()
         val result: NarrationPlayer.PlayResult = NarrationPlayer.play(
             context = context(),
             key = "player-test-1",
@@ -42,7 +42,7 @@ class NarrationPlayerTest {
 
     @Test
     fun `registered text with no bundled asset reports missing`() {
-        seedRegistry()
+        NarrationRegistry.seedRegistry()
         NarrationRegistry.register(
             NarrationRegistry.Entry(
                 text = "A line whose clip is missing.",
@@ -65,7 +65,7 @@ class NarrationPlayerTest {
 
     @Test
     fun `registered text with a bundled asset has a resolvable clip`() {
-        seedRegistry()
+        NarrationRegistry.seedRegistry()
         // exact registry match
         assertTrue(NarrationRegistry.hasClip("This is capital A.", "en"))
         val entry = NarrationRegistry.entryFor("This is capital A.", "en")
@@ -77,14 +77,14 @@ class NarrationPlayerTest {
 
     @Test
     fun `stop and isSpeaking are safe for unknown keys`() {
-        seedRegistry()
+        NarrationRegistry.seedRegistry()
         NarrationPlayer.stop("never-played-key")
         assertEquals(false, NarrationPlayer.isSpeaking("never-played-key"))
     }
 
     @Test
     fun `narration off means nothing plays`() {
-        seedRegistry()
+        NarrationRegistry.seedRegistry()
         NarrationPlayer.setEnabled(false)
         try {
             val result: NarrationPlayer.PlayResult = NarrationPlayer.play(
