@@ -55,7 +55,7 @@ class StudiosTest {
     @Test
     fun `perfect trace covers the whole guide`() {
         val g = guide(Pair(0.1f, 0.5f), Pair(0.9f, 0.5f))
-        val result = TraceScorer.score(listOf(g), traceAlong(Pair(0.1f, 0.5f), Pair(0.9f, 0.5f)))
+        val result = TraceScorer.score(g, traceAlong(Pair(0.1f, 0.5f), Pair(0.9f, 0.5f)))
         assertTrue("coverage=${result.coverage}", result.coverage >= 0.99f)
         assertTrue(result.passes)
     }
@@ -63,7 +63,7 @@ class StudiosTest {
     @Test
     fun `empty trace scores zero and fails`() {
         val g = guide(Pair(0.1f, 0.5f), Pair(0.9f, 0.5f))
-        val result = TraceScorer.score(listOf(g), emptyList())
+        val result = TraceScorer.score(g, emptyList())
         assertEquals(0f, result.coverage)
         assertFalse(result.passes)
     }
@@ -71,7 +71,7 @@ class StudiosTest {
     @Test
     fun `partial trace fails the threshold`() {
         val g = guide(Pair(0.1f, 0.5f), Pair(0.9f, 0.5f))
-        val result = TraceScorer.score(listOf(g), traceAlong(Pair(0.1f, 0.5f), Pair(0.3f, 0.5f)))
+        val result = TraceScorer.score(g, traceAlong(Pair(0.1f, 0.5f), Pair(0.3f, 0.5f)))
         assertTrue("coverage=${result.coverage}", result.coverage < 0.7f)
         assertFalse(result.passes)
     }
@@ -80,7 +80,7 @@ class StudiosTest {
     fun `pen far from the guide counts as outside`() {
         val g = guide(Pair(0.1f, 0.5f), Pair(0.9f, 0.5f))
         val farAway = traceAlong(Pair(0.1f, 0.95f), Pair(0.9f, 0.95f))
-        val result = TraceScorer.score(listOf(g), farAway)
+        val result = TraceScorer.score(g, farAway)
         assertTrue("outside=${result.outside}", result.outside > 0.4f)
         assertTrue("coverage=${result.coverage}", result.coverage < 0.1f)
         assertFalse(result.passes)
