@@ -136,6 +136,11 @@ fun ParentDashboardScreen(onBack: () -> Unit, onOpenSettings: () -> Unit) {
             StatCard(label = stringResource(R.string.parent_stats_games), value = games.toString(), modifier = Modifier.weight(1f))
         }
         Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.l)) {
+            StatCard(
+                label = stringResource(R.string.parent_stats_screen_time),
+                value = screenTimeMinutes(AppStore.screenTimeMillis),
+                modifier = Modifier.weight(1f),
+            )
             StatCard(label = stringResource(R.string.parent_stats_drawings), value = drawings.toString(), modifier = Modifier.weight(1f))
             StatCard(label = stringResource(R.string.parent_stats_stories), value = stories.toString(), modifier = Modifier.weight(1f))
         }
@@ -622,6 +627,12 @@ private fun lessonTitle(lessonId: String): String =
     com.digitalschool.app.model.LessonCatalog.subjectOfLesson(lessonId)
         ?.let { subject -> com.digitalschool.app.model.LessonCatalog.lessonById(subject.id, lessonId) }
         ?.title?.en ?: lessonId
+
+/** Formats accumulated screen-time millis as whole minutes. Honest: never rounds up to impress. */
+private fun screenTimeMinutes(millis: Long): String {
+    val minutes = millis / 60000
+    return if (minutes == 0L) "0 min" else "$minutes min"
+}
 
 /** Certificate chosen for PDF export, with display strings resolved ahead of the SAF launch. */
 private data class CertExport(val childName: String, val title: String, val subtitle: String, val earnedOn: java.time.LocalDate)

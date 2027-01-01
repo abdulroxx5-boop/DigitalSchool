@@ -42,6 +42,15 @@ object AppStore {
     val completedForCurrentChild: Set<String>
         get() = currentChildId?.let { completedLessons[it] } ?: emptySet()
 
+    /** Accumulated screen time (milliseconds) for the current child, including the live session. */
+    var screenTimeMillis by mutableStateOf(0L)
+        private set
+
+    /** Wall-clock millis when the current child's session started, or null if no session is active. */
+    private var sessionStartMillis: Long? = null
+
+    private var screenTimeStore: ScreenTimeStore? = null
+
     fun completionHistoryForChild(childId: String?): Map<String, List<com.digitalschool.app.engine.CompletionRecord>> {
         val records = childId?.let { completionHistory[it] } ?: emptyList()
         return records.groupBy { it.lessonId }
@@ -49,6 +58,7 @@ object AppStore {
 
     fun init(context: android.content.Context) {
         val repo = Repository.init(context)
+        screenTimeStore = ScreenTimeStore(context)
         kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO + kotlinx.coroutines.SupervisorJob()).launch {
             repo.loadCatalog()
         }
@@ -114,10 +124,56 @@ object AppStore {
         return child
     }
 
+    /** Switches the active child. Finalizes the previous child's screen-time session and starts a new one. */
     fun setCurrentChild(id: String) {
+        finalizeCurrentSession()
         currentChildId = id
         Repository.get()?.setCurrentChild(id)
         sessionLog.clear()
+        startSession()
+        // Load this child's accumulated screen time from persistent storage.
+        screenTimeStore?.let { store ->
+            kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO + kotlinx.coroutines.SupervisorJob()).launch {
+                val total = store.current(id)
+                withContext(kotlinx.coroutines.Dispatchers.Main) {
+                    screenTimeMillis = total
+                }
+            }
+        }
+    }
+
+    /** Call when the app comes to the foreground — starts/stretches the current child's session. */
+    fun resumeSession() {
+        startSession()
+    }
+
+    /** Call when the app goes to the background — finalizes the current child's screen-time session. */
+    fun pauseSession() {
+        finalizeCurrentSession()
+    }
+
+    private fun startSession() {
+        sessionStartMillis = System.currentTimeMillis()
+    }
+
+    /** Adds the elapsed time since sessionStartMillis to the current child's accumulated screen time. */
+    private fun finalizeCurrentSession() {
+        val childId = currentChildId ?: return
+        val start = sessionStartMillis ?: return
+        val now = System.currentTimeMillis()
+        val elapsed = now - start
+        if (elapsed > 0) {
+            screenTimeStore?.let { store ->
+                kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO + kotlinx.coroutines.SupervisorJob()).launch {
+                    store.add(childId, elapsed)
+                    val total = store.current(childId)
+                    withContext(kotlinx.coroutines.Dispatchers.Main) {
+                        screenTimeMillis = total
+                    }
+                }
+            }
+        }
+        sessionStartMillis = null
     }
 
     fun recordEvent(type: SessionEventType) {

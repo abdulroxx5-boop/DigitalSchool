@@ -137,6 +137,7 @@
     <string name="parent_stats_games">Games played</string>
     <string name="parent_stats_drawings">Drawings saved</string>
     <string name="parent_stats_stories">Stories opened</string>
+    <string name="parent_stats_screen_time">Screen time</string>
     <string name="parent_recent">Recent activity</string>
     <string name="parent_no_activity">No activity recorded yet in this session.</string>
     <string name="parent_records_note">These counts come from real activity in this app session. Durable history and a PIN arrive in Stage 2.</string>
