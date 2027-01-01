@@ -3,7 +3,6 @@ package com.digitalschool.app.data
 import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
-import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 
@@ -22,8 +21,9 @@ class ScreenTimeStore(private val context: Context) {
         fun screenTime(childId: String) = longPreferencesKey("screen_time_$childId")
     }
 
-    private val dataStore: DataStore<Preferences> =
-        preferencesDataStore(name = "screen_time")
+    private val dataStore: DataStore<Preferences> by lazy {
+        context.preferencesDataStore(name = "screen_time").getValue(context, Context::class)
+    }
 
     /** Accumulated screen time in milliseconds for a child (0 if never tracked). */
     suspend fun current(childId: String): Long =
