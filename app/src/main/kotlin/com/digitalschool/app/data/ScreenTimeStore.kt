@@ -1,10 +1,11 @@
 package com.digitalschool.app.data
 
 import android.content.Context
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
-import kotlinx.coroutines.flow.first
 
 /**
  * Persisted per-child screen time (accumulated milliseconds).
@@ -21,7 +22,8 @@ class ScreenTimeStore(private val context: Context) {
         fun screenTime(childId: String) = longPreferencesKey("screen_time_$childId")
     }
 
-    private val dataStore = preferencesDataStore(name = "screen_time")
+    private val dataStore: DataStore<Preferences> =
+        preferencesDataStore(name = "screen_time")
 
     /** Accumulated screen time in milliseconds for a child (0 if never tracked). */
     suspend fun current(childId: String): Long =
