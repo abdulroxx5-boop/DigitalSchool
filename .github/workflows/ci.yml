@@ -47,6 +47,17 @@ jobs:
                   for fail in list(case.findall('failure')) + list(case.findall('error')):
                       msg = (fail.get('message') or '')[:300].replace('\n', ' ')
                       print(f"::error::TEST {case.get('classname')}.{case.get('name')}: {msg}")
+          for f in glob.glob('app/build/reports/lint-results*.xml'):
+              try:
+                  root = ET.parse(f).getroot()
+              except Exception:
+                  continue
+              for issue in root.iter('issue'):
+                  if (issue.get('severity') or '').lower() == 'error':
+                      msg = (issue.get('message') or '')[:200].replace('\n', ' ')
+                      loc = issue.find('location')
+                      where = f" ({loc.get('file')}:{loc.get('line')})" if loc is not None else ''
+                      print(f"::error::LINT {issue.get('id')}: {msg}{where}")
           PYEOF
 
       - name: Upload debug APK
