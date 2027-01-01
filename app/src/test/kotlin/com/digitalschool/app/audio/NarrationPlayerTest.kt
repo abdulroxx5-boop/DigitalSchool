@@ -1,5 +1,6 @@
 package com.digitalschool.app.audio
 
+import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -22,13 +23,13 @@ import org.robolectric.annotation.Config
 @Config(sdk = [34])
 class NarrationPlayerTest {
 
-    private val context = ApplicationProvider.getApplicationContext()
+    private fun context(): Context = ApplicationProvider.getApplicationContext()
 
     @Test
     fun `unregistered text reports missing`() {
         seedRegistry()
-        val result = NarrationPlayer.play(
-            context = context,
+        val result: NarrationPlayer.PlayResult = NarrationPlayer.play(
+            context = context(),
             key = "player-test-1",
             text = "This line is not in the registry.",
             language = "en",
@@ -49,8 +50,8 @@ class NarrationPlayerTest {
                 synthetic = true,
             )
         )
-        val result = NarrationPlayer.play(
-            context = context,
+        val result: NarrationPlayer.PlayResult = NarrationPlayer.play(
+            context = context(),
             key = "player-test-2",
             text = "A line whose clip is missing.",
             language = "en",
@@ -64,8 +65,8 @@ class NarrationPlayerTest {
     @Test
     fun `registered text with a bundled asset starts playback`() {
         seedRegistry()
-        val result = NarrationPlayer.play(
-            context = context,
+        val result: NarrationPlayer.PlayResult = NarrationPlayer.play(
+            context = context(),
             key = "player-test-3",
             text = "This is capital A.",
             language = "en",
@@ -81,7 +82,7 @@ class NarrationPlayerTest {
     fun `stop ends playback for a key`() {
         seedRegistry()
         NarrationPlayer.play(
-            context = context,
+            context = context(),
             key = "player-test-4",
             text = "Tap the number three.",
             language = "en",
@@ -95,8 +96,8 @@ class NarrationPlayerTest {
         seedRegistry()
         NarrationPlayer.setEnabled(false)
         try {
-            val result = NarrationPlayer.play(
-                context = context,
+            val result: NarrationPlayer.PlayResult = NarrationPlayer.play(
+                context = context(),
                 key = "player-test-5",
                 text = "This is capital A.",
                 language = "en",
