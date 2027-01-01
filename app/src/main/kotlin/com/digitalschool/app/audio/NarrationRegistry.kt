@@ -74,7 +74,7 @@ object NarrationRegistry {
     fun totalCount(): Int = entries.size
 
     /**
-     * Seeds bundled narration clips (Batch B-R + UR-1 to 11, deduplicated). Idempotent: safe to
+     * Seeds bundled narration clips (Batch B-R + UR-1 to 12, deduplicated). Idempotent: safe to
      * call from [AppStore.init] once and from every test.
      *
      * First 10 entries (Batch B): counting + letter A, EN + UR.
@@ -104,6 +104,7 @@ object NarrationRegistry {
      * Next 10 entries (UR-10): Urdu teach captions, synthetic.
      * Next 10 entries (Batch Q): counting number captions 2, 13-21, synthetic.
      * Next 10 entries (Batch R): counting number captions 22-31, synthetic.
+     * Next 10 entries (UR-12): Urdu teach captions, synthetic.
      * Next 10 entries (UR-11): Urdu teach captions, synthetic.
      */
     fun seedRegistry() {
@@ -2333,6 +2334,86 @@ object NarrationRegistry {
                 text = "The number 31.",
                 language = "en",
                 asset = "audio/narration/en/lesson_number_31_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Nashta subah ko taaqat deta hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_breakfast_energy.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Paani ka matlab paani hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_paani_means.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Pakistan hamara mulk hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_pakistan_mulk.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Papa mehnat karte hain.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_papa_hard.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Phal vitamins aur taaqat dete hain.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_fruits_vitamins.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Poochho: kaun madad kar raha hai?",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_who_helps.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Poochho: mera bag kahan hai?",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_where_bag.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Poochho: yeh kya hai?",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_what_this.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Poora jumla: main billi dekhti hoon.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_full_sentence_cat.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Printer kagaz print karta hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_printer_paper.mp3",
                 synthetic = true,
             )
         )
