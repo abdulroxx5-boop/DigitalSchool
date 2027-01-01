@@ -2,6 +2,7 @@ package com.digitalschool.app.data
 
 import android.content.Context
 import androidx.room.Room
+import androidx.room.withTransaction
 import com.digitalschool.app.engine.AttemptRecord
 import com.digitalschool.app.model.Child
 import com.digitalschool.app.model.ClassLevel
@@ -145,7 +146,7 @@ class Repository private constructor(private val context: Context) {
      */
     fun recordLessonCompletion(childId: String, lessonId: String, attempts: List<AttemptRecord>, atMillis: Long, stepCount: Int) {
         scope.launch {
-            androidx.room.withTransaction(database) {
+            database.withTransaction {
                 database.attemptDao().insertAttempts(
                     attempts.map {
                         AttemptEntity(
