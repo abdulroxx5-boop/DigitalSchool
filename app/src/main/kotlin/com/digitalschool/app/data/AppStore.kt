@@ -7,6 +7,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.digitalschool.app.model.Child
 import com.digitalschool.app.model.ClassLevel
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * App-wide session state backed by Room via [Repository]. The public API from Stage 1d is kept
@@ -96,12 +101,12 @@ object AppStore {
             onDone(false)
             return
         }
-        kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO + kotlinx.coroutines.SupervisorJob()).launch {
+        CoroutineScope(Dispatchers.IO + SupervisorJob()).launch {
             try {
                 repo.deleteChild(childId)
-                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) { onDone(true) }
+                withContext(Dispatchers.Main) { onDone(true) }
             } catch (e: Exception) {
-                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) { onDone(false) }
+                withContext(Dispatchers.Main) { onDone(false) }
             }
         }
     }

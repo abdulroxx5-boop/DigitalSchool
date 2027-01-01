@@ -65,6 +65,7 @@ private sealed interface GateUi {
 fun ParentGateScreen(onBack: () -> Unit, onEnter: () -> Unit) {
     val context = LocalContext.current
     val store = remember { ParentSecurityStore(context) }
+    val scope = rememberCoroutineScope()
     var ui by rememberSaveable { mutableStateOf<GateUi>(GateUi.Loading) }
     var banner by remember { mutableStateOf<Pair<BannerKind, String>?>(null) }
 
@@ -291,7 +292,7 @@ private fun UnlockSection(
         },
         modifier = Modifier.fillMaxWidth(),
     )
-    TextButton(onClick = onForgot, modifier = Modifier.align(Alignment.CenterHorizontally)) {
+    TextButton(onClick = onForgot) {
         Text(stringResource(R.string.forgot_pin))
     }
 }
