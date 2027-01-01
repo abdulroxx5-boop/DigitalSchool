@@ -1,6 +1,7 @@
 package com.digitalschool.app.data
 
 import androidx.room.Room
+import androidx.room.withTransaction
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import kotlinx.coroutines.flow.first
@@ -96,7 +97,7 @@ class AttemptTransactionTest {
     @Test
     fun `one transaction writes attempts, progress and completion history together`() = runBlocking {
         db.childDao().insert(child("a"))
-        androidx.room.withTransaction(db) {
+        db.withTransaction {
             db.attemptDao().insertAttempts(
                 attempts("a", "l1", "RETRY", "CORRECT"),
             )
