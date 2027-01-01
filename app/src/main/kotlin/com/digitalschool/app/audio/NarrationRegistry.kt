@@ -150,7 +150,6 @@ object NarrationRegistry {
                 synthetic = true,
             )
         )
-    }
 
         // Batch C: English teach captions (synthetic)
         register(
