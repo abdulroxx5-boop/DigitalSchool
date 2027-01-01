@@ -71,7 +71,7 @@ object NarrationRegistry {
     fun totalCount(): Int = entries.size
 
     /**
-     * Seeds bundled narration clips (Batch B-H + UR-1/2). Idempotent: safe to
+     * Seeds bundled narration clips (Batch B-I + UR-1/2). Idempotent: safe to
      * call from [AppStore.init] once and from every test.
      *
      * First 10 entries (Batch B): counting + letter A, EN + UR.
@@ -83,6 +83,7 @@ object NarrationRegistry {
      * Next 10 entries (UR-1): Urdu teach captions, synthetic.
      * Next 10 entries (Batch H): high-frequency captions across worlds, synthetic.
      * Next 10 entries (UR-2): Urdu teach captions, synthetic.
+     * Next 10 entries (Batch I): high-frequency captions across worlds, synthetic.
      */
     fun seedRegistry() {
         entries.clear()
@@ -807,6 +808,86 @@ object NarrationRegistry {
                 text = "Paani paudon ko barhne mein madad deta hai.",
                 language = "ur",
                 asset = "audio/narration/ur/lesson_ur_water_plants.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "The sun gives light and heat.",
+                language = "en",
+                asset = "audio/narration/en/lesson_sun_light_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "This is orange.",
+                language = "en",
+                asset = "audio/narration/en/lesson_color_orange_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Twinkle, twinkle, little star.",
+                language = "en",
+                asset = "audio/narration/en/lesson_twinkle_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Water helps plants grow.",
+                language = "en",
+                asset = "audio/narration/en/lesson_water_plants_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "We learn at school.",
+                language = "en",
+                asset = "audio/narration/en/lesson_school_learn_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Winter is cold.",
+                language = "en",
+                asset = "audio/narration/en/lesson_winter_cold_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Zer sits below a letter and gives the \"i\" sound.",
+                language = "en",
+                asset = "audio/narration/en/lesson_zer_below_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "9 needs 1 more to make 10. Make ten first!",
+                language = "en",
+                asset = "audio/narration/en/lesson_make_ten_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "A bath keeps your body clean.",
+                language = "en",
+                asset = "audio/narration/en/lesson_bath_clean_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Ask two questions, then listen to the answer.",
+                language = "en",
+                asset = "audio/narration/en/lesson_two_questions_teach.mp3",
                 synthetic = true,
             )
         )
