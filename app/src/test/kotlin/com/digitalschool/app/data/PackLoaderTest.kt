@@ -25,8 +25,8 @@ class PackLoaderTest {
         // The pack is content that grows — assert a floor instead of an exact count.
         val totalLessons = LessonCatalogFacade.totalLessons(result.subjects)
         assertTrue(
-            "Pack should carry at least 263 lessons (found $totalLessons)",
-            totalLessons >= 263,
+            "Pack should carry at least 303 lessons (found $totalLessons)",
+            totalLessons >= 303,
         )
     }
 

@@ -1844,60 +1844,410 @@
                   }
                 }
               ]
+            }
+          ]
+        },
+        {
+          "id": "core-en-ur-v2-chapter-3",
+          "title": {
+            "en": "Harakaat Sounds",
+            "ur": "زبر زیر پیش"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v2-lesson-3-1",
+              "title": {
+                "en": "Zabar gives \"a\"",
+                "ur": "زبر \"a\" awaz"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-3-1-t1",
+                  "caption": {
+                    "en": "Zabar sits above a letter and gives the \"a\" sound.",
+                    "ur": "Zabar harf ke upar hota hai aur \"a\" awaz deta hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-3-1-p1",
+                  "prompt": {
+                    "en": "Tap the zabar sign.",
+                    "ur": "Zabar ka nishan chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-3-1-p1-o0",
+                      "label": {
+                        "en": "Zabar (a)",
+                        "ur": "زَبر"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-3-1-p1-o1",
+                      "label": {
+                        "en": "Zer (i)",
+                        "ur": "زیر"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-3-1-p1-o2",
+                      "label": {
+                        "en": "Pesh (u)",
+                        "ur": "پیش"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Zabar: the line above.",
+                    "ur": "Zabar: upar wali lakeer."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v2-lesson-3-2",
+              "title": {
+                "en": "Zer gives \"i\"",
+                "ur": "زیر \"i\" awaz"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-3-2-t1",
+                  "caption": {
+                    "en": "Zer sits below a letter and gives the \"i\" sound.",
+                    "ur": "Zer harf ke neechay hota hai aur \"i\" awaz deta hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-3-2-p1",
+                  "prompt": {
+                    "en": "Tap the zer sign.",
+                    "ur": "Zer ka nishan chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-3-2-p1-o0",
+                      "label": {
+                        "en": "Zer (i)",
+                        "ur": "زیر"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-3-2-p1-o1",
+                      "label": {
+                        "en": "Zabar (a)",
+                        "ur": "زَبر"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-3-2-p1-o2",
+                      "label": {
+                        "en": "Pesh (u)",
+                        "ur": "پیش"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Zer: the line below.",
+                    "ur": "Zer: neechay wali lakeer."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v2-lesson-3-3",
+              "title": {
+                "en": "Pesh gives \"u\"",
+                "ur": "پیش \"u\" awaz"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-3-3-t1",
+                  "caption": {
+                    "en": "Pesh sits above a letter and gives the \"u\" sound.",
+                    "ur": "Pesh harf ke upar hota hai aur \"u\" awaz deta hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-3-3-p1",
+                  "prompt": {
+                    "en": "Tap the pesh sign.",
+                    "ur": "Pesh ka nishan chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-3-3-p1-o0",
+                      "label": {
+                        "en": "Pesh (u)",
+                        "ur": "پیش"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-3-3-p1-o1",
+                      "label": {
+                        "en": "Zabar (a)",
+                        "ur": "زَبر"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-3-3-p1-o2",
+                      "label": {
+                        "en": "Zer (i)",
+                        "ur": "زیر"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Pesh looks like a tiny damroo.",
+                    "ur": "Pesh chota damroo jaisa lagta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v2-lesson-3-4",
+              "title": {
+                "en": "Ba + zabar = ba",
+                "ur": "ب + زبر = بَ"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-3-4-t1",
+                  "caption": {
+                    "en": "Ba with zabar sounds \"ba\".",
+                    "ur": "Bay ke saath zabar \"ba\" bola."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-3-4-p1",
+                  "prompt": {
+                    "en": "Tap ba.",
+                    "ur": "Ba chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-3-4-p1-o0",
+                      "label": {
+                        "en": "ba (بَ)",
+                        "ur": "بَ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-3-4-p1-o1",
+                      "label": {
+                        "en": "bi (بِ)",
+                        "ur": "بِ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-3-4-p1-o2",
+                      "label": {
+                        "en": "bu (بُ)",
+                        "ur": "بُ"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Zabar on Ba makes ba.",
+                    "ur": "Bay par zabar ba banata hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v2-lesson-3-5",
+              "title": {
+                "en": "Ta + zabar = ta",
+                "ur": "ت + زبر = تَ"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-3-5-t1",
+                  "caption": {
+                    "en": "Ta with zabar sounds \"ta\".",
+                    "ur": "Tay ke saath zabar \"ta\" bola."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-3-5-p1",
+                  "prompt": {
+                    "en": "Tap ta.",
+                    "ur": "Ta chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-3-5-p1-o0",
+                      "label": {
+                        "en": "ta (تَ)",
+                        "ur": "تَ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-3-5-p1-o1",
+                      "label": {
+                        "en": "ti (تِ)",
+                        "ur": "تِ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-3-5-p1-o2",
+                      "label": {
+                        "en": "tu (تُ)",
+                        "ur": "تُ"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Zabar on Ta makes ta.",
+                    "ur": "Tay par zabar ta banata hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v2-lesson-3-6",
+              "title": {
+                "en": "Jeem + zabar = ja",
+                "ur": "ج + زبر = جَ"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-3-6-t1",
+                  "caption": {
+                    "en": "Jeem with zabar sounds \"ja\".",
+                    "ur": "Jeem ke saath zabar \"ja\" bola."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-3-6-p1",
+                  "prompt": {
+                    "en": "Tap ja.",
+                    "ur": "Ja chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-3-6-p1-o0",
+                      "label": {
+                        "en": "ja (جَ)",
+                        "ur": "جَ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-3-6-p1-o1",
+                      "label": {
+                        "en": "ji (جِ)",
+                        "ur": "جِ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-3-6-p1-o2",
+                      "label": {
+                        "en": "ju (جُ)",
+                        "ur": "جُ"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Zabar on Jeem makes ja.",
+                    "ur": "Jeem par zabar ja banata hai."
+                  }
+                }
+              ]
             },
             {
               "id": "core-en-ur-v2-review-2",
               "title": {
-                "en": "Review: Abba",
-                "ur": "دہرائی: باپ"
+                "en": "Review: Zer gives \"i\"",
+                "ur": "دہرائی: زیر \"i\" awaz"
               },
               "classes": [
-                "PLAYGROUP",
-                "NURSERY"
+                "KINDERGARTEN",
+                "ADVANCED"
               ],
               "steps": [
                 {
                   "type": "teach",
                   "id": "core-en-ur-v2-review-2-t1",
                   "caption": {
-                    "en": "Review: Abba means father.",
-                    "ur": "دہرائی: Abba ka matlab baap hai."
+                    "en": "Review: Zer sits below a letter and gives the \"i\" sound.",
+                    "ur": "دہرائی: Zer harf ke neechay hota hai aur \"i\" awaz deta hai."
                   }
                 },
                 {
                   "type": "pick",
                   "id": "core-en-ur-v2-review-2-p1",
                   "prompt": {
-                    "en": "Review: Tap Abba.",
-                    "ur": "دہرائی: Abba chhuyein."
+                    "en": "Review: Tap the zer sign.",
+                    "ur": "دہرائی: Zer ka nishan chhuyein."
                   },
                   "options": [
                     {
                       "id": "core-en-ur-v2-review-2-p1-o0",
                       "label": {
-                        "en": "باپ",
-                        "ur": "باپ"
+                        "en": "Zer (i)",
+                        "ur": "زیر"
                       }
                     },
                     {
                       "id": "core-en-ur-v2-review-2-p1-o1",
                       "label": {
-                        "en": "بھائی",
-                        "ur": "بھائی"
+                        "en": "Zabar (a)",
+                        "ur": "زَبر"
                       }
                     },
                     {
                       "id": "core-en-ur-v2-review-2-p1-o2",
                       "label": {
-                        "en": "بہن",
-                        "ur": "بہن"
+                        "en": "Pesh (u)",
+                        "ur": "پیش"
                       }
                     }
                   ],
                   "correctIndex": 0,
                   "hint": {
-                    "en": "Review again: Abba is your father.",
-                    "ur": "دہرائی پھر آزمائیں: Abba aap ke baap hain."
+                    "en": "Review again: Zer: the line below.",
+                    "ur": "دہرائی پھر آزمائیں: Zer: neechay wali lakeer."
                   }
                 }
               ]
@@ -1905,56 +2255,56 @@
             {
               "id": "core-en-ur-v2-review-17",
               "title": {
-                "en": "Review: Behen",
-                "ur": "دہرائی: بہن"
+                "en": "Review: Pesh gives \"u\"",
+                "ur": "دہرائی: پیش \"u\" awaz"
               },
               "classes": [
-                "PLAYGROUP",
-                "NURSERY"
+                "KINDERGARTEN",
+                "ADVANCED"
               ],
               "steps": [
                 {
                   "type": "teach",
                   "id": "core-en-ur-v2-review-17-t1",
                   "caption": {
-                    "en": "Review: Behen means sister.",
-                    "ur": "دہرائی: Behen ka matlab behen hai."
+                    "en": "Review: Pesh sits above a letter and gives the \"u\" sound.",
+                    "ur": "دہرائی: Pesh harf ke upar hota hai aur \"u\" awaz deta hai."
                   }
                 },
                 {
                   "type": "pick",
                   "id": "core-en-ur-v2-review-17-p1",
                   "prompt": {
-                    "en": "Review: Tap Behen.",
-                    "ur": "دہرائی: Behen chhuyein."
+                    "en": "Review: Tap the pesh sign.",
+                    "ur": "دہرائی: Pesh ka nishan chhuyein."
                   },
                   "options": [
                     {
                       "id": "core-en-ur-v2-review-17-p1-o0",
                       "label": {
-                        "en": "بہن",
-                        "ur": "بہن"
+                        "en": "Pesh (u)",
+                        "ur": "پیش"
                       }
                     },
                     {
                       "id": "core-en-ur-v2-review-17-p1-o1",
                       "label": {
-                        "en": "گھر",
-                        "ur": "گھر"
+                        "en": "Zabar (a)",
+                        "ur": "زَبر"
                       }
                     },
                     {
                       "id": "core-en-ur-v2-review-17-p1-o2",
                       "label": {
-                        "en": "پانی",
-                        "ur": "پانی"
+                        "en": "Zer (i)",
+                        "ur": "زیر"
                       }
                     }
                   ],
                   "correctIndex": 0,
                   "hint": {
-                    "en": "Review again: Behen is your sister.",
-                    "ur": "دہرائی پھر آزمائیں: Behen aap ki behen hain."
+                    "en": "Review again: Pesh looks like a tiny damroo.",
+                    "ur": "دہرائی پھر آزمائیں: Pesh chota damroo jaisa lagta hai."
                   }
                 }
               ]
@@ -1962,56 +2312,56 @@
             {
               "id": "core-en-ur-v2-review-32",
               "title": {
-                "en": "Review: Behen",
-                "ur": "دہرائی: بہن"
+                "en": "Review: Review: Pesh gives \"u\"",
+                "ur": "دہرائی: دہرائی: پیش \"u\" awaz"
               },
               "classes": [
-                "PLAYGROUP",
-                "NURSERY"
+                "KINDERGARTEN",
+                "ADVANCED"
               ],
               "steps": [
                 {
                   "type": "teach",
                   "id": "core-en-ur-v2-review-32-t1",
                   "caption": {
-                    "en": "Review: Behen means sister.",
-                    "ur": "دہرائی: Behen ka matlab behen hai."
+                    "en": "Review: Review: Pesh sits above a letter and gives the \"u\" sound.",
+                    "ur": "دہرائی: دہرائی: Pesh harf ke upar hota hai aur \"u\" awaz deta hai."
                   }
                 },
                 {
                   "type": "pick",
                   "id": "core-en-ur-v2-review-32-p1",
                   "prompt": {
-                    "en": "Review: Tap Behen.",
-                    "ur": "دہرائی: Behen chhuyein."
+                    "en": "Review: Review: Tap the pesh sign.",
+                    "ur": "دہرائی: دہرائی: Pesh ka nishan chhuyein."
                   },
                   "options": [
                     {
                       "id": "core-en-ur-v2-review-32-p1-o0",
                       "label": {
-                        "en": "بہن",
-                        "ur": "بہن"
+                        "en": "Pesh (u)",
+                        "ur": "پیش"
                       }
                     },
                     {
                       "id": "core-en-ur-v2-review-32-p1-o1",
                       "label": {
-                        "en": "گھر",
-                        "ur": "گھر"
+                        "en": "Zabar (a)",
+                        "ur": "زَبر"
                       }
                     },
                     {
                       "id": "core-en-ur-v2-review-32-p1-o2",
                       "label": {
-                        "en": "پانی",
-                        "ur": "پانی"
+                        "en": "Zer (i)",
+                        "ur": "زیر"
                       }
                     }
                   ],
                   "correctIndex": 0,
                   "hint": {
-                    "en": "Review again: Behen is your sister.",
-                    "ur": "دہرائی پھر آزمائیں: Behen aap ki behen hain."
+                    "en": "Review again: Review again: Pesh looks like a tiny damroo.",
+                    "ur": "دہرائی پھر آزمائیں: دہرائی پھر آزمائیں: Pesh chota damroo jaisa lagta hai."
                   }
                 }
               ]

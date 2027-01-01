@@ -3211,60 +3211,870 @@
                   }
                 }
               ]
+            }
+          ]
+        },
+        {
+          "id": "core-en-ur-v3-chapter-3",
+          "title": {
+            "en": "Number Bonds to 5",
+            "ur": "۵ کے jode"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v3-lesson-3-1",
+              "title": {
+                "en": "1 and 4 make 5",
+                "ur": "۱ اور ۴ = ۵"
+              },
+              "classes": [
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-3-1-t1",
+                  "caption": {
+                    "en": "1 and 4 together make 5!",
+                    "ur": "۱ اور ۴ مل کر ۵ بنے!"
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-3-1-p1",
+                  "prompt": {
+                    "en": "Tap what makes 5 with 1.",
+                    "ur": "۱ کے saath ۵ kaun banata hai?"
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-3-1-p1-o0",
+                      "label": {
+                        "en": "4",
+                        "ur": "۴"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-3-1-p1-o1",
+                      "label": {
+                        "en": "2",
+                        "ur": "۲"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-3-1-p1-o2",
+                      "label": {
+                        "en": "3",
+                        "ur": "۳"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "1 + 4 = 5.",
+                    "ur": "۱ + ۴ = ۵."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-3-2",
+              "title": {
+                "en": "2 and 3 make 5",
+                "ur": "۲ اور ۳ = ۵"
+              },
+              "classes": [
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-3-2-t1",
+                  "caption": {
+                    "en": "2 and 3 together make 5!",
+                    "ur": "۲ اور ۳ مل کر ۵ بنے!"
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-3-2-p1",
+                  "prompt": {
+                    "en": "Tap what makes 5 with 2.",
+                    "ur": "۲ کے saath ۵ kaun banata hai?"
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-3-2-p1-o0",
+                      "label": {
+                        "en": "3",
+                        "ur": "۳"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-3-2-p1-o1",
+                      "label": {
+                        "en": "4",
+                        "ur": "۴"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-3-2-p1-o2",
+                      "label": {
+                        "en": "1",
+                        "ur": "۱"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "2 + 3 = 5.",
+                    "ur": "۲ + ۳ = ۵."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-3-3",
+              "title": {
+                "en": "0 and 5 make 5",
+                "ur": "۰ اور ۵ = ۵"
+              },
+              "classes": [
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-3-3-t1",
+                  "caption": {
+                    "en": "0 and 5 together make 5!",
+                    "ur": "۰ اور ۵ مل کر ۵ بنے!"
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-3-3-p1",
+                  "prompt": {
+                    "en": "Tap what makes 5 with 0.",
+                    "ur": "۰ کے saath ۵ kaun banata hai?"
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-3-3-p1-o0",
+                      "label": {
+                        "en": "5",
+                        "ur": "۵"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-3-3-p1-o1",
+                      "label": {
+                        "en": "1",
+                        "ur": "۱"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-3-3-p1-o2",
+                      "label": {
+                        "en": "4",
+                        "ur": "۴"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Nothing added to 5 stays 5.",
+                    "ur": "Kuch nahi mila to 5 hi raha."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-3-4",
+              "title": {
+                "en": "Apple story: 2 + 3",
+                "ur": "Seb ki kahani: ۲ + ۳"
+              },
+              "classes": [
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-3-4-t1",
+                  "caption": {
+                    "en": "2 apples + 3 apples = 5 apples.",
+                    "ur": "۲ seb + ۳ seb = ۵ seb."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-3-4-p1",
+                  "prompt": {
+                    "en": "Tap the total apples.",
+                    "ur": "Kul seb kitne?"
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-3-4-p1-o0",
+                      "label": {
+                        "en": "5",
+                        "ur": "۵"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-3-4-p1-o1",
+                      "label": {
+                        "en": "4",
+                        "ur": "۴"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-3-4-p1-o2",
+                      "label": {
+                        "en": "6",
+                        "ur": "۶"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Count them all: 5!",
+                    "ur": "Sab gin lo: ۵!"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-3-5",
+              "title": {
+                "en": "Which pair makes 5?",
+                "ur": "Kaun sa joda ۵ banaye?"
+              },
+              "classes": [
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-3-5-t1",
+                  "caption": {
+                    "en": "Find the pair that makes 5.",
+                    "ur": "Wo joda dhoondo jo ۵ banaye."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-3-5-p1",
+                  "prompt": {
+                    "en": "Tap the pair that makes 5.",
+                    "ur": "۵ banane wala joda chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-3-5-p1-o0",
+                      "label": {
+                        "en": "2 and 3",
+                        "ur": "۲ اور ۳"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-3-5-p1-o1",
+                      "label": {
+                        "en": "1 and 3",
+                        "ur": "۱ اور ۳"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-3-5-p1-o2",
+                      "label": {
+                        "en": "2 and 2",
+                        "ur": "۲ اور ۲"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "2 + 3 = 5 — well done!",
+                    "ur": "۲ + ۳ = ۵ — shabash!"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "core-en-ur-v3-chapter-4",
+          "title": {
+            "en": "Tens and Ones",
+            "ur": "Dhai aur ikai"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v3-lesson-4-1",
+              "title": {
+                "en": "10 ones make 1 ten",
+                "ur": "۱۰ ikai = ۱ dhai"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-4-1-t1",
+                  "caption": {
+                    "en": "10 ones group together to make 1 ten!",
+                    "ur": "۱۰ ikai milkar ۱ dhai banti hain!"
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-4-1-p1",
+                  "prompt": {
+                    "en": "Tap 1 ten.",
+                    "ur": "۱ dhai chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-4-1-p1-o0",
+                      "label": {
+                        "en": "10",
+                        "ur": "۱۰"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-4-1-p1-o1",
+                      "label": {
+                        "en": "1",
+                        "ur": "۱"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-4-1-p1-o2",
+                      "label": {
+                        "en": "100",
+                        "ur": "100"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "A ten is ten ones hugged together.",
+                    "ur": "Dahi das ikai ka jhund hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-4-2",
+              "title": {
+                "en": "Ones in 14",
+                "ur": "۱۴ mein ikai"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-4-2-t1",
+                  "caption": {
+                    "en": "In 14, the digit 4 means 4 ones.",
+                    "ur": "۱۴ mein angka ۴ ka matlab ۴ ikai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-4-2-p1",
+                  "prompt": {
+                    "en": "Tap the ones digit of 14.",
+                    "ur": "۱۴ ki ikai chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-4-2-p1-o0",
+                      "label": {
+                        "en": "4",
+                        "ur": "۴"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-4-2-p1-o1",
+                      "label": {
+                        "en": "1",
+                        "ur": "۱"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-4-2-p1-o2",
+                      "label": {
+                        "en": "14",
+                        "ur": "۱۴"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "The last digit counts ones.",
+                    "ur": "Aakhri angka ikai ginta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-4-3",
+              "title": {
+                "en": "Build 23",
+                "ur": "۲۳ banao"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-4-3-t1",
+                  "caption": {
+                    "en": "2 tens + 3 ones = 23.",
+                    "ur": "۲ dhai + ۳ ikai = ۲۳."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-4-3-p1",
+                  "prompt": {
+                    "en": "Tap 2 tens and 3 ones.",
+                    "ur": "۲ dhai aur ۳ ikai wala angka chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-4-3-p1-o0",
+                      "label": {
+                        "en": "23",
+                        "ur": "۲۳"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-4-3-p1-o1",
+                      "label": {
+                        "en": "32",
+                        "ur": "۳۲"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-4-3-p1-o2",
+                      "label": {
+                        "en": "25",
+                        "ur": "۲۵"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Tens first, ones second: 23.",
+                    "ur": "Pehle dhai, phir ikai: ۲۳."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-4-4",
+              "title": {
+                "en": "Compare 45 and 54",
+                "ur": "۴۵ aur ۵۴"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-4-4-t1",
+                  "caption": {
+                    "en": "45 and 54: compare the tens first. 54 is bigger!",
+                    "ur": "۴۵ aur ۵۴: pehle dhai dekho. ۵۴ bara hai!"
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-4-4-p1",
+                  "prompt": {
+                    "en": "Tap the bigger number.",
+                    "ur": "Bara angka chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-4-4-p1-o0",
+                      "label": {
+                        "en": "54",
+                        "ur": "54"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-4-4-p1-o1",
+                      "label": {
+                        "en": "45",
+                        "ur": "۴۵"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-4-4-p1-o2",
+                      "label": {
+                        "en": "40",
+                        "ur": "۴۰"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "5 tens beat 4 tens.",
+                    "ur": "۵ dhai, ۴ dhai se bare."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-4-5",
+              "title": {
+                "en": "Make ten: 9 + 1",
+                "ur": "Das banao: ۹ + ۱"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-4-5-t1",
+                  "caption": {
+                    "en": "9 needs 1 more to make 10. Make ten first!",
+                    "ur": "۹ ko ۱ aur chahiye das ke liye. Pehle das banao!"
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-4-5-p1",
+                  "prompt": {
+                    "en": "Tap what makes 10 with 9.",
+                    "ur": "۹ کے saath ۱۰ kaun banata hai?"
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-4-5-p1-o0",
+                      "label": {
+                        "en": "1",
+                        "ur": "۱"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-4-5-p1-o1",
+                      "label": {
+                        "en": "2",
+                        "ur": "۲"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-4-5-p1-o2",
+                      "label": {
+                        "en": "9",
+                        "ur": "۹"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "9 + 1 = 10. Making ten helps big sums!",
+                    "ur": "۹ + ۱ = ۱۰. Das banana bare sawal asaan karta hai!"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "core-en-ur-v3-chapter-5",
+          "title": {
+            "en": "Add & Subtract within 20",
+            "ur": "۲۰ tak jama aur tafreeq"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v3-lesson-5-1",
+              "title": {
+                "en": "Count on: 8 + 2",
+                "ur": "Ginti jari rakho: ۸ + ۲"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-5-1-t1",
+                  "caption": {
+                    "en": "8 + 2: put 8 in your head, count on: 9, 10!",
+                    "ur": "۸ + ۲: 8 yaad rakho, ginti: ۹, ۱۰!"
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-5-1-p1",
+                  "prompt": {
+                    "en": "Tap 8 + 2.",
+                    "ur": "۸ + ۲ chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-5-1-p1-o0",
+                      "label": {
+                        "en": "10",
+                        "ur": "۱۰"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-5-1-p1-o1",
+                      "label": {
+                        "en": "9",
+                        "ur": "۹"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-5-1-p1-o2",
+                      "label": {
+                        "en": "12",
+                        "ur": "۱۲"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Count on from the bigger number.",
+                    "ur": "Bare angka se ginti jari rakho."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-5-2",
+              "title": {
+                "en": "Doubles: 6 + 6",
+                "ur": "Dugna: ۶ + ۶"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-5-2-t1",
+                  "caption": {
+                    "en": "6 + 6 = 12. Doubles are easy to remember!",
+                    "ur": "۶ + ۶ = ۱۲. Dugne yaad rakhna asaan!"
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-5-2-p1",
+                  "prompt": {
+                    "en": "Tap 6 + 6.",
+                    "ur": "۶ + ۶ chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-5-2-p1-o0",
+                      "label": {
+                        "en": "12",
+                        "ur": "۱۲"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-5-2-p1-o1",
+                      "label": {
+                        "en": "10",
+                        "ur": "۱۰"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-5-2-p1-o2",
+                      "label": {
+                        "en": "14",
+                        "ur": "۱۴"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "6 and 6 — double six!",
+                    "ur": "۶ aur ۶ — dugna chhe!"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-5-3",
+              "title": {
+                "en": "Think addition: 12 - 3",
+                "ur": "Jama se socho: ۱۲ - ۳"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-5-3-t1",
+                  "caption": {
+                    "en": "12 - 3: think 3 + ? = 12. It is 9!",
+                    "ur": "۱۲ - ۳: socho ۳ + ? = ۱۲. Jawab ۹!"
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-5-3-p1",
+                  "prompt": {
+                    "en": "Tap 12 - 3.",
+                    "ur": "۱۲ - ۳ chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-5-3-p1-o0",
+                      "label": {
+                        "en": "9",
+                        "ur": "۹"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-5-3-p1-o1",
+                      "label": {
+                        "en": "8",
+                        "ur": "۸"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-5-3-p1-o2",
+                      "label": {
+                        "en": "10",
+                        "ur": "۱۰"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Subtraction and addition are partners.",
+                    "ur": "Tafreeq aur jama dost hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-5-4",
+              "title": {
+                "en": "Ball story",
+                "ur": "Gend ki kahani"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-5-4-t1",
+                  "caption": {
+                    "en": "You have 5 balls and get 3 more. 5 + 3 = 8!",
+                    "ur": "Tumhare paas ۵ gend, ۳ aur milein. ۵ + ۳ = ۸!"
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-5-4-p1",
+                  "prompt": {
+                    "en": "Tap how many balls now.",
+                    "ur": "Ab kitni gend hain?"
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-5-4-p1-o0",
+                      "label": {
+                        "en": "8",
+                        "ur": "۸"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-5-4-p1-o1",
+                      "label": {
+                        "en": "7",
+                        "ur": "۷"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-5-4-p1-o2",
+                      "label": {
+                        "en": "6",
+                        "ur": "۶"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "5 + 3 = 8 balls.",
+                    "ur": "۵ + ۳ = ۸ gend."
+                  }
+                }
+              ]
             },
             {
               "id": "core-en-ur-v3-review-3",
               "title": {
-                "en": "Review: Triangle",
-                "ur": "دہرائی: مثلث"
+                "en": "Review: Think addition: 12 - 3",
+                "ur": "دہرائی: Jama se socho: ۱۲ - ۳"
               },
               "classes": [
-                "KINDERGARTEN",
-                "ADVANCED"
+                "GRADE1"
               ],
               "steps": [
                 {
                   "type": "teach",
                   "id": "core-en-ur-v3-review-3-t1",
                   "caption": {
-                    "en": "Review: A triangle has three sides.",
-                    "ur": "دہرائی: Musalas ke teen kinare hote hain."
+                    "en": "Review: 12 - 3: think 3 + ? = 12. It is 9!",
+                    "ur": "دہرائی: ۱۲ - ۳: socho ۳ + ? = ۱۲. Jawab ۹!"
                   }
                 },
                 {
                   "type": "pick",
                   "id": "core-en-ur-v3-review-3-p1",
                   "prompt": {
-                    "en": "Review: Tap the triangle.",
-                    "ur": "دہرائی: Musalas chhuyein."
+                    "en": "Review: Tap 12 - 3.",
+                    "ur": "دہرائی: ۱۲ - ۳ chhuyein."
                   },
                   "options": [
                     {
                       "id": "core-en-ur-v3-review-3-p1-o0",
                       "label": {
-                        "en": "Triangle",
-                        "ur": "مثلث"
+                        "en": "9",
+                        "ur": "۹"
                       }
                     },
                     {
                       "id": "core-en-ur-v3-review-3-p1-o1",
                       "label": {
-                        "en": "Square",
-                        "ur": "مربع"
+                        "en": "8",
+                        "ur": "۸"
                       }
                     },
                     {
                       "id": "core-en-ur-v3-review-3-p1-o2",
                       "label": {
-                        "en": "Circle",
-                        "ur": "دائرہ"
+                        "en": "10",
+                        "ur": "۱۰"
                       }
                     }
                   ],
                   "correctIndex": 0,
                   "hint": {
-                    "en": "Review again: Three sides make a triangle.",
-                    "ur": "دہرائی پھر آزمائیں: Teen kinare musalas banate hain."
+                    "en": "Review again: Subtraction and addition are partners.",
+                    "ur": "دہرائی پھر آزمائیں: Tafreeq aur jama dost hain."
                   }
                 }
               ]
@@ -3272,56 +4082,55 @@
             {
               "id": "core-en-ur-v3-review-18",
               "title": {
-                "en": "Review: Rectangle",
-                "ur": "دہرائی: مستطیل"
+                "en": "Review: Think addition: 12 - 3",
+                "ur": "دہرائی: Jama se socho: ۱۲ - ۳"
               },
               "classes": [
-                "KINDERGARTEN",
-                "ADVANCED"
+                "GRADE1"
               ],
               "steps": [
                 {
                   "type": "teach",
                   "id": "core-en-ur-v3-review-18-t1",
                   "caption": {
-                    "en": "Review: A rectangle has four sides.",
-                    "ur": "دہرائی: Imtiazi shakl ke char kinare hote hain."
+                    "en": "Review: 12 - 3: think 3 + ? = 12. It is 9!",
+                    "ur": "دہرائی: ۱۲ - ۳: socho ۳ + ? = ۱۲. Jawab ۹!"
                   }
                 },
                 {
                   "type": "pick",
                   "id": "core-en-ur-v3-review-18-p1",
                   "prompt": {
-                    "en": "Review: Tap the rectangle.",
-                    "ur": "دہرائی: Rectangle chhuyein."
+                    "en": "Review: Tap 12 - 3.",
+                    "ur": "دہرائی: ۱۲ - ۳ chhuyein."
                   },
                   "options": [
                     {
                       "id": "core-en-ur-v3-review-18-p1-o0",
                       "label": {
-                        "en": "Rectangle",
-                        "ur": "rectangle"
+                        "en": "9",
+                        "ur": "۹"
                       }
                     },
                     {
                       "id": "core-en-ur-v3-review-18-p1-o1",
                       "label": {
-                        "en": "Circle",
-                        "ur": "دائرہ"
+                        "en": "8",
+                        "ur": "۸"
                       }
                     },
                     {
                       "id": "core-en-ur-v3-review-18-p1-o2",
                       "label": {
-                        "en": "Triangle",
-                        "ur": "مثلث"
+                        "en": "10",
+                        "ur": "۱۰"
                       }
                     }
                   ],
                   "correctIndex": 0,
                   "hint": {
-                    "en": "Review again: Opposite sides are equal.",
-                    "ur": "دہرائی پھر آزمائیں: Mukhalif kinare barabar hain."
+                    "en": "Review again: Subtraction and addition are partners.",
+                    "ur": "دہرائی پھر آزمائیں: Tafreeq aur jama dost hain."
                   }
                 }
               ]
@@ -3329,56 +4138,55 @@
             {
               "id": "core-en-ur-v3-review-33",
               "title": {
-                "en": "Review: Circle",
-                "ur": "دہرائی: دائرہ"
+                "en": "Review: Think addition: 12 - 3",
+                "ur": "دہرائی: Jama se socho: ۱۲ - ۳"
               },
               "classes": [
-                "NURSERY",
-                "KINDERGARTEN"
+                "GRADE1"
               ],
               "steps": [
                 {
                   "type": "teach",
                   "id": "core-en-ur-v3-review-33-t1",
                   "caption": {
-                    "en": "Review: A circle is round.",
-                    "ur": "دہرائی: Daira gol hota hai."
+                    "en": "Review: 12 - 3: think 3 + ? = 12. It is 9!",
+                    "ur": "دہرائی: ۱۲ - ۳: socho ۳ + ? = ۱۲. Jawab ۹!"
                   }
                 },
                 {
                   "type": "pick",
                   "id": "core-en-ur-v3-review-33-p1",
                   "prompt": {
-                    "en": "Review: Tap the circle.",
-                    "ur": "دہرائی: Daira chhuyein."
+                    "en": "Review: Tap 12 - 3.",
+                    "ur": "دہرائی: ۱۲ - ۳ chhuyein."
                   },
                   "options": [
                     {
                       "id": "core-en-ur-v3-review-33-p1-o0",
                       "label": {
-                        "en": "Circle",
-                        "ur": "دائرہ"
+                        "en": "9",
+                        "ur": "۹"
                       }
                     },
                     {
                       "id": "core-en-ur-v3-review-33-p1-o1",
                       "label": {
-                        "en": "Square",
-                        "ur": "مربع"
+                        "en": "8",
+                        "ur": "۸"
                       }
                     },
                     {
                       "id": "core-en-ur-v3-review-33-p1-o2",
                       "label": {
-                        "en": "Triangle",
-                        "ur": "مثلث"
+                        "en": "10",
+                        "ur": "۱۰"
                       }
                     }
                   ],
                   "correctIndex": 0,
                   "hint": {
-                    "en": "Review again: The round shape is a circle.",
-                    "ur": "دہرائی پھر آزمائیں: Gol shakl daira hai."
+                    "en": "Review again: Subtraction and addition are partners.",
+                    "ur": "دہرائی پھر آزمائیں: Tafreeq aur jama dost hain."
                   }
                 }
               ]

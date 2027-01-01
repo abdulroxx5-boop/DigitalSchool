@@ -52,7 +52,7 @@ Digital School is a genuine educational platform, not a collection of games. Eve
 13. **Music, Rhymes & Storytelling World** — Urdu/English rhymes, rhythm, listening, comprehension, retelling.
 14. **Communication & Speaking World** — conversation turns, vocabulary in talk, asking questions, show-and-tell.
 
-**Coverage vs shipped packs (15 packs / 263 lessons, verified 2027-01-01):** English(43), Urdu(37), Maths(60), Science(12), GK(11), Islamiyat(8), Qaida(8), Art(12), Computer(9), EVS/Social(7+8), Life Skills(8), Rhymes(10), **Health & PE (22), Communication & Speaking (17)** — all 14 worlds now have content packs; `build-content.mjs --check` prints `Content OK: 15 packs, 263 lessons, 0 errors`.
+**Coverage vs shipped packs (15 packs / 303 lessons, verified 2027-01-01):** English(57: letters, first words, +CVC blending, digraphs, sight words), Urdu(41: huroof, words, +harakaat), Maths(73: counting 1-50, shapes, +number bonds, place value, add/subtract strategies), Science(11), GK(10), Islamiyat(7), Qaida(11: +harakaat fluency), Art(11), Computer(8), EVS/Social(6+7), Life Skills(7), Rhymes(9), Health & PE(25), Communication & Speaking(20) - all 14 worlds have packs; `build-content.mjs --check` prints `Content OK: 15 packs, 303 lessons, 0 errors`.
 
 ## 5. Teaching modes (three languages)
 

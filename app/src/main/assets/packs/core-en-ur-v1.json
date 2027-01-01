@@ -2180,60 +2180,982 @@
                   }
                 }
               ]
+            }
+          ]
+        },
+        {
+          "id": "core-en-ur-v1-chapter-3",
+          "title": {
+            "en": "Blending Fun (CVC)",
+            "ur": "Awazain milao"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v1-lesson-3-1",
+              "title": {
+                "en": "Blend c-a-t",
+                "ur": "Milao c-a-t"
+              },
+              "classes": [
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-3-1-t1",
+                  "caption": {
+                    "en": "Blend the sounds: c-a-t says cat!",
+                    "ur": "Awazain milao: c-a-t bola cat!"
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-3-1-p1",
+                  "prompt": {
+                    "en": "Tap the word cat.",
+                    "ur": "Alfaz cat chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-3-1-p1-o0",
+                      "label": {
+                        "en": "Cat",
+                        "ur": "billi"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-3-1-p1-o1",
+                      "label": {
+                        "en": "Cap",
+                        "ur": "topi"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-3-1-p1-o2",
+                      "label": {
+                        "en": "Dog",
+                        "ur": "kutta"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "C-a-t blends into cat.",
+                    "ur": "C-a-t milkar cat banta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-3-2",
+              "title": {
+                "en": "Blend d-o-g",
+                "ur": "Milao d-o-g"
+              },
+              "classes": [
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-3-2-t1",
+                  "caption": {
+                    "en": "Blend the sounds: d-o-g says dog!",
+                    "ur": "Awazain milao: d-o-g bola dog!"
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-3-2-p1",
+                  "prompt": {
+                    "en": "Tap the word dog.",
+                    "ur": "Alfaz dog chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-3-2-p1-o0",
+                      "label": {
+                        "en": "Dot",
+                        "ur": "nuqta"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-3-2-p1-o1",
+                      "label": {
+                        "en": "Dog",
+                        "ur": "kutta"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-3-2-p1-o2",
+                      "label": {
+                        "en": "Cat",
+                        "ur": "billi"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "D-o-g blends into dog.",
+                    "ur": "D-o-g milkar dog banta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-3-3",
+              "title": {
+                "en": "Blend p-i-n",
+                "ur": "Milao p-i-n"
+              },
+              "classes": [
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-3-3-t1",
+                  "caption": {
+                    "en": "Blend the sounds: p-i-n says pin!",
+                    "ur": "Awazain milao: p-i-n bola pin!"
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-3-3-p1",
+                  "prompt": {
+                    "en": "Tap the word pin.",
+                    "ur": "Alfaz pin chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-3-3-p1-o0",
+                      "label": {
+                        "en": "Pan",
+                        "ur": "patili"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-3-3-p1-o1",
+                      "label": {
+                        "en": "Pen",
+                        "ur": "qalam"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-3-3-p1-o2",
+                      "label": {
+                        "en": "Pin",
+                        "ur": "pin"
+                      }
+                    }
+                  ],
+                  "correctIndex": 2,
+                  "hint": {
+                    "en": "P-i-n blends into pin.",
+                    "ur": "P-i-n milkar pin banta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-3-4",
+              "title": {
+                "en": "Blend b-e-d",
+                "ur": "Milao b-e-d"
+              },
+              "classes": [
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-3-4-t1",
+                  "caption": {
+                    "en": "Blend the sounds: b-e-d says bed!",
+                    "ur": "Awazain milao: b-e-d bola bed!"
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-3-4-p1",
+                  "prompt": {
+                    "en": "Tap the word bed.",
+                    "ur": "Alfaz bed chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-3-4-p1-o0",
+                      "label": {
+                        "en": "Bed",
+                        "ur": "bistar"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-3-4-p1-o1",
+                      "label": {
+                        "en": "Red",
+                        "ur": "laal"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-3-4-p1-o2",
+                      "label": {
+                        "en": "Bud",
+                        "ur": "kali"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "B-e-d blends into bed.",
+                    "ur": "B-e-d milkar bed banta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-3-5",
+              "title": {
+                "en": "Blend c-u-p",
+                "ur": "Milao c-u-p"
+              },
+              "classes": [
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-3-5-t1",
+                  "caption": {
+                    "en": "Blend the sounds: c-u-p says cup!",
+                    "ur": "Awazain milao: c-u-p bola cup!"
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-3-5-p1",
+                  "prompt": {
+                    "en": "Tap the word cup.",
+                    "ur": "Alfaz cup chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-3-5-p1-o0",
+                      "label": {
+                        "en": "Cap",
+                        "ur": "topi"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-3-5-p1-o1",
+                      "label": {
+                        "en": "Cup",
+                        "ur": "cup"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-3-5-p1-o2",
+                      "label": {
+                        "en": "Pup",
+                        "ur": "kutte ka bacha"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "C-u-p blends into cup.",
+                    "ur": "C-u-p milkar cup banta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-3-6",
+              "title": {
+                "en": "Blend s-u-n",
+                "ur": "Milao s-u-n"
+              },
+              "classes": [
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-3-6-t1",
+                  "caption": {
+                    "en": "Blend the sounds: s-u-n says sun!",
+                    "ur": "Awazain milao: s-u-n bola sun!"
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-3-6-p1",
+                  "prompt": {
+                    "en": "Tap the word sun.",
+                    "ur": "Alfaz sun chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-3-6-p1-o0",
+                      "label": {
+                        "en": "Fun",
+                        "ur": "mazaa"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-3-6-p1-o1",
+                      "label": {
+                        "en": "Bun",
+                        "ur": "bun"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-3-6-p1-o2",
+                      "label": {
+                        "en": "Sun",
+                        "ur": "suraj"
+                      }
+                    }
+                  ],
+                  "correctIndex": 2,
+                  "hint": {
+                    "en": "S-u-n blends into sun.",
+                    "ur": "S-u-n milkar sun banta hai."
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "core-en-ur-v1-chapter-4",
+          "title": {
+            "en": "Digraph Friends",
+            "ur": "Do hurf ki awaz"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v1-lesson-4-1",
+              "title": {
+                "en": "sh says shhh",
+                "ur": "sh ki awaz"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-4-1-t1",
+                  "caption": {
+                    "en": "s and h join: sh says \"shhh\". Ship starts with sh.",
+                    "ur": "s aur h milte hain: sh \"shhh\" bola. Ship sh se shuru."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-4-1-p1",
+                  "prompt": {
+                    "en": "Tap the sh word.",
+                    "ur": "sh wala alfaz chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-4-1-p1-o0",
+                      "label": {
+                        "en": "Ship",
+                        "ur": "jahaz"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-4-1-p1-o1",
+                      "label": {
+                        "en": "Cat",
+                        "ur": "billi"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-4-1-p1-o2",
+                      "label": {
+                        "en": "Sun",
+                        "ur": "suraj"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Shhh — the quiet sound.",
+                    "ur": "Shhh — khamosh awaz."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-4-2",
+              "title": {
+                "en": "ch says ch",
+                "ur": "ch ki awaz"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-4-2-t1",
+                  "caption": {
+                    "en": "c and h join: ch says \"ch\". Chair starts with ch.",
+                    "ur": "c aur h milte hain: ch \"ch\" bola. Chair ch se shuru."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-4-2-p1",
+                  "prompt": {
+                    "en": "Tap the ch word.",
+                    "ur": "ch wala alfaz chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-4-2-p1-o0",
+                      "label": {
+                        "en": "Chair",
+                        "ur": "kursi"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-4-2-p1-o1",
+                      "label": {
+                        "en": "Ship",
+                        "ur": "jahaz"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-4-2-p1-o2",
+                      "label": {
+                        "en": "Ball",
+                        "ur": "gend"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Chair, cheese, chalk — all start with ch.",
+                    "ur": "Chair, cheese, chalk — sab ch se shuru."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-4-3",
+              "title": {
+                "en": "th says th",
+                "ur": "th ki awaz"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-4-3-t1",
+                  "caption": {
+                    "en": "t and h join: th says \"th\". Thumb starts with th.",
+                    "ur": "t aur h milte hain: th \"th\" bola. Thumb th se shuru."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-4-3-p1",
+                  "prompt": {
+                    "en": "Tap the th word.",
+                    "ur": "th wala alfaz chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-4-3-p1-o0",
+                      "label": {
+                        "en": "Thumb",
+                        "ur": "angootha"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-4-3-p1-o1",
+                      "label": {
+                        "en": "Chair",
+                        "ur": "kursi"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-4-3-p1-o2",
+                      "label": {
+                        "en": "Ship",
+                        "ur": "jahaz"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Thumb, three, think — th words.",
+                    "ur": "Thumb, three, think — th alfaz."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-4-4",
+              "title": {
+                "en": "ng at the end",
+                "ur": "ng aakhir mein"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-4-4-t1",
+                  "caption": {
+                    "en": "n and g join: ng ends words. Ring ends with ng.",
+                    "ur": "n aur g milte hain: ng alfaz ke aakhir. Ring ng pe khatam."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-4-4-p1",
+                  "prompt": {
+                    "en": "Tap the ng word.",
+                    "ur": "ng wala alfaz chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-4-4-p1-o0",
+                      "label": {
+                        "en": "Ring",
+                        "ur": "angoothi"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-4-4-p1-o1",
+                      "label": {
+                        "en": "Sun",
+                        "ur": "suraj"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-4-4-p1-o2",
+                      "label": {
+                        "en": "Chair",
+                        "ur": "kursi"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Ring, king, song — all end with ng.",
+                    "ur": "Ring, king, song — sab ng pe khatam."
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "core-en-ur-v1-chapter-5",
+          "title": {
+            "en": "Sight Word Street",
+            "ur": "Jaldi parhne ke alfaz"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v1-lesson-5-1",
+              "title": {
+                "en": "Sight word: the",
+                "ur": "Lafz: the"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-5-1-t1",
+                  "caption": {
+                    "en": "Sight word: the. We see it everywhere!",
+                    "ur": "Lafz: the. Yeh har jagah hota hai!"
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-5-1-p1",
+                  "prompt": {
+                    "en": "Tap the word 'the'.",
+                    "ur": "'the' lafz chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-5-1-p1-o0",
+                      "label": {
+                        "en": "the",
+                        "ur": "the"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-5-1-p1-o1",
+                      "label": {
+                        "en": "and",
+                        "ur": "and"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-5-1-p1-o2",
+                      "label": {
+                        "en": "see",
+                        "ur": "see"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "T-h-e spells 'the'.",
+                    "ur": "T-h-e milkar the banta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-5-2",
+              "title": {
+                "en": "Sight word: and",
+                "ur": "Lafz: and"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-5-2-t1",
+                  "caption": {
+                    "en": "Sight word: and joins two things.",
+                    "ur": "Lafz: and do cheezain jorta hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-5-2-p1",
+                  "prompt": {
+                    "en": "Tap the word 'and'.",
+                    "ur": "'and' lafz chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-5-2-p1-o0",
+                      "label": {
+                        "en": "and",
+                        "ur": "and"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-5-2-p1-o1",
+                      "label": {
+                        "en": "the",
+                        "ur": "the"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-5-2-p1-o2",
+                      "label": {
+                        "en": "is",
+                        "ur": "is"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "A-n-d spells 'and'.",
+                    "ur": "A-n-d milkar and banta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-5-3",
+              "title": {
+                "en": "Sight word: is",
+                "ur": "Lafz: is"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-5-3-t1",
+                  "caption": {
+                    "en": "Sight word: is tells what something is.",
+                    "ur": "Lafz: is batata hai kya hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-5-3-p1",
+                  "prompt": {
+                    "en": "Tap the word 'is'.",
+                    "ur": "'is' lafz chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-5-3-p1-o0",
+                      "label": {
+                        "en": "is",
+                        "ur": "is"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-5-3-p1-o1",
+                      "label": {
+                        "en": "it",
+                        "ur": "it"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-5-3-p1-o2",
+                      "label": {
+                        "en": "the",
+                        "ur": "the"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "I-s spells 'is'.",
+                    "ur": "I-s milkar is banta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-5-4",
+              "title": {
+                "en": "Sight word: it",
+                "ur": "Lafz: it"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-5-4-t1",
+                  "caption": {
+                    "en": "Sight word: it points to a thing.",
+                    "ur": "Lafz: it kisi cheez ki taraf ishara."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-5-4-p1",
+                  "prompt": {
+                    "en": "Tap the word 'it'.",
+                    "ur": "'it' lafz chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-5-4-p1-o0",
+                      "label": {
+                        "en": "it",
+                        "ur": "it"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-5-4-p1-o1",
+                      "label": {
+                        "en": "is",
+                        "ur": "is"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-5-4-p1-o2",
+                      "label": {
+                        "en": "in",
+                        "ur": "in"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "I-t spells 'it'.",
+                    "ur": "I-t milkar it banta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-5-5",
+              "title": {
+                "en": "Sight word: I",
+                "ur": "Lafz: I"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-5-5-t1",
+                  "caption": {
+                    "en": "Sight word: I means yourself!",
+                    "ur": "Lafz: I ka matlab aap khud!"
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-5-5-p1",
+                  "prompt": {
+                    "en": "Tap the word 'I'.",
+                    "ur": "'I' lafz chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-5-5-p1-o0",
+                      "label": {
+                        "en": "I",
+                        "ur": "I"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-5-5-p1-o1",
+                      "label": {
+                        "en": "a",
+                        "ur": "a"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-5-5-p1-o2",
+                      "label": {
+                        "en": "the",
+                        "ur": "the"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "'I' is always written big.",
+                    "ur": "'I' hamesha bade hurf se."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-5-6",
+              "title": {
+                "en": "Sight word: see",
+                "ur": "Lafz: see"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-5-6-t1",
+                  "caption": {
+                    "en": "Sight word: see — with your eyes!",
+                    "ur": "Lafz: see — aankhon se!"
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-5-6-p1",
+                  "prompt": {
+                    "en": "Tap the word 'see'.",
+                    "ur": "'see' lafz chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-5-6-p1-o0",
+                      "label": {
+                        "en": "see",
+                        "ur": "see"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-5-6-p1-o1",
+                      "label": {
+                        "en": "the",
+                        "ur": "the"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-5-6-p1-o2",
+                      "label": {
+                        "en": "and",
+                        "ur": "and"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "S-e-e spells 'see'.",
+                    "ur": "S-e-e milkar see banta hai."
+                  }
+                }
+              ]
             },
             {
               "id": "core-en-ur-v1-review-1",
               "title": {
-                "en": "Review: A for Apple",
-                "ur": "دہرائی: A — سیب"
+                "en": "Review: Sight word: the",
+                "ur": "دہرائی: Lafz: the"
               },
               "classes": [
-                "PLAYGROUP",
-                "NURSERY"
+                "GRADE1"
               ],
               "steps": [
                 {
                   "type": "teach",
                   "id": "core-en-ur-v1-review-1-t1",
                   "caption": {
-                    "en": "Review: A for Apple.",
-                    "ur": "دہرائی: A ka matlab apple hai."
+                    "en": "Review: Sight word: the. We see it everywhere!",
+                    "ur": "دہرائی: Lafz: the. Yeh har jagah hota hai!"
                   }
                 },
                 {
                   "type": "pick",
                   "id": "core-en-ur-v1-review-1-p1",
                   "prompt": {
-                    "en": "Review: Tap the word Apple.",
-                    "ur": "دہرائی: Alfaz Apple chhuyein."
+                    "en": "Review: Tap the word 'the'.",
+                    "ur": "دہرائی: 'the' lafz chhuyein."
                   },
                   "options": [
                     {
                       "id": "core-en-ur-v1-review-1-p1-o0",
                       "label": {
-                        "en": "Apple",
-                        "ur": "سیب"
+                        "en": "the",
+                        "ur": "the"
                       }
                     },
                     {
                       "id": "core-en-ur-v1-review-1-p1-o1",
                       "label": {
-                        "en": "Ball",
-                        "ur": "گند"
+                        "en": "and",
+                        "ur": "and"
                       }
                     },
                     {
                       "id": "core-en-ur-v1-review-1-p1-o2",
                       "label": {
-                        "en": "Cat",
-                        "ur": "بلی"
+                        "en": "see",
+                        "ur": "see"
                       }
                     }
                   ],
                   "correctIndex": 0,
                   "hint": {
-                    "en": "Review again: Apple starts with A.",
-                    "ur": "دہرائی پھر آزمائیں: Apple ka naam A se shuru hota hai."
+                    "en": "Review again: T-h-e spells 'the'.",
+                    "ur": "دہرائی پھر آزمائیں: T-h-e milkar the banta hai."
                   }
                 }
               ]
@@ -2241,56 +3163,55 @@
             {
               "id": "core-en-ur-v1-review-16",
               "title": {
-                "en": "Review: C for Cat",
-                "ur": "دہرائی: C — بلی"
+                "en": "Review: Sight word: and",
+                "ur": "دہرائی: Lafz: and"
               },
               "classes": [
-                "NURSERY",
-                "KINDERGARTEN"
+                "GRADE1"
               ],
               "steps": [
                 {
                   "type": "teach",
                   "id": "core-en-ur-v1-review-16-t1",
                   "caption": {
-                    "en": "Review: C for Cat.",
-                    "ur": "دہرائی: C ka matlab billi hai."
+                    "en": "Review: Sight word: and joins two things.",
+                    "ur": "دہرائی: Lafz: and do cheezain jorta hai."
                   }
                 },
                 {
                   "type": "pick",
                   "id": "core-en-ur-v1-review-16-p1",
                   "prompt": {
-                    "en": "Review: Tap the word Cat.",
-                    "ur": "دہرائی: Alfaz Cat chhuyein."
+                    "en": "Review: Tap the word 'and'.",
+                    "ur": "دہرائی: 'and' lafz chhuyein."
                   },
                   "options": [
                     {
                       "id": "core-en-ur-v1-review-16-p1-o0",
                       "label": {
-                        "en": "Cat",
-                        "ur": "بلی"
+                        "en": "and",
+                        "ur": "and"
                       }
                     },
                     {
                       "id": "core-en-ur-v1-review-16-p1-o1",
                       "label": {
-                        "en": "Cow",
-                        "ur": "گائے"
+                        "en": "the",
+                        "ur": "the"
                       }
                     },
                     {
                       "id": "core-en-ur-v1-review-16-p1-o2",
                       "label": {
-                        "en": "Cup",
-                        "ur": "کپ"
+                        "en": "is",
+                        "ur": "is"
                       }
                     }
                   ],
                   "correctIndex": 0,
                   "hint": {
-                    "en": "Review again: The cat says meow.",
-                    "ur": "دہرائی پھر آزمائیں: Billi miaow marti hai."
+                    "en": "Review again: A-n-d spells 'and'.",
+                    "ur": "دہرائی پھر آزمائیں: A-n-d milkar and banta hai."
                   }
                 }
               ]
@@ -2298,56 +3219,55 @@
             {
               "id": "core-en-ur-v1-review-31",
               "title": {
-                "en": "Review: C for Cat",
-                "ur": "دہرائی: C — بلی"
+                "en": "Review: Review: Sight word: the",
+                "ur": "دہرائی: دہرائی: Lafz: the"
               },
               "classes": [
-                "NURSERY",
-                "KINDERGARTEN"
+                "GRADE1"
               ],
               "steps": [
                 {
                   "type": "teach",
                   "id": "core-en-ur-v1-review-31-t1",
                   "caption": {
-                    "en": "Review: C for Cat.",
-                    "ur": "دہرائی: C ka matlab billi hai."
+                    "en": "Review: Review: Sight word: the. We see it everywhere!",
+                    "ur": "دہرائی: دہرائی: Lafz: the. Yeh har jagah hota hai!"
                   }
                 },
                 {
                   "type": "pick",
                   "id": "core-en-ur-v1-review-31-p1",
                   "prompt": {
-                    "en": "Review: Tap the word Cat.",
-                    "ur": "دہرائی: Alfaz Cat chhuyein."
+                    "en": "Review: Review: Tap the word 'the'.",
+                    "ur": "دہرائی: دہرائی: 'the' lafz chhuyein."
                   },
                   "options": [
                     {
                       "id": "core-en-ur-v1-review-31-p1-o0",
                       "label": {
-                        "en": "Cat",
-                        "ur": "بلی"
+                        "en": "the",
+                        "ur": "the"
                       }
                     },
                     {
                       "id": "core-en-ur-v1-review-31-p1-o1",
                       "label": {
-                        "en": "Cow",
-                        "ur": "گائے"
+                        "en": "and",
+                        "ur": "and"
                       }
                     },
                     {
                       "id": "core-en-ur-v1-review-31-p1-o2",
                       "label": {
-                        "en": "Cup",
-                        "ur": "کپ"
+                        "en": "see",
+                        "ur": "see"
                       }
                     }
                   ],
                   "correctIndex": 0,
                   "hint": {
-                    "en": "Review again: The cat says meow.",
-                    "ur": "دہرائی پھر آزمائیں: Billi miaow marti hai."
+                    "en": "Review again: Review again: T-h-e spells 'the'.",
+                    "ur": "دہرائی پھر آزمائیں: دہرائی پھر آزمائیں: T-h-e milkar the banta hai."
                   }
                 }
               ]
