@@ -74,7 +74,7 @@ object NarrationRegistry {
     fun totalCount(): Int = entries.size
 
     /**
-     * Seeds bundled narration clips (Batch B-P + UR-1 to 10, deduplicated). Idempotent: safe to
+     * Seeds bundled narration clips (Batch B-Q + UR-1 to 10, deduplicated). Idempotent: safe to
      * call from [AppStore.init] once and from every test.
      *
      * First 10 entries (Batch B): counting + letter A, EN + UR.
@@ -102,6 +102,7 @@ object NarrationRegistry {
      * Next 10 entries (UR-9): Urdu teach captions, synthetic.
      * Next 10 entries (Batch P): computer, maths numbers, Qaida, health captions, synthetic.
      * Next 10 entries (UR-10): Urdu teach captions, synthetic.
+     * Next 10 entries (Batch Q): counting number captions 2, 13-21, synthetic.
      */
     fun seedRegistry() {
         entries.clear()
@@ -2090,6 +2091,86 @@ object NarrationRegistry {
                 text = "Lafz: see — aankhon se!",
                 language = "ur",
                 asset = "audio/narration/ur/lesson_ur_sight_see.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "The number 2.",
+                language = "en",
+                asset = "audio/narration/en/lesson_number_2_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "The number 13.",
+                language = "en",
+                asset = "audio/narration/en/lesson_number_13_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "The number 14.",
+                language = "en",
+                asset = "audio/narration/en/lesson_number_14_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "The number 15.",
+                language = "en",
+                asset = "audio/narration/en/lesson_number_15_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "The number 16.",
+                language = "en",
+                asset = "audio/narration/en/lesson_number_16_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "The number 17.",
+                language = "en",
+                asset = "audio/narration/en/lesson_number_17_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "The number 18.",
+                language = "en",
+                asset = "audio/narration/en/lesson_number_18_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "The number 19.",
+                language = "en",
+                asset = "audio/narration/en/lesson_number_19_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "The number 20.",
+                language = "en",
+                asset = "audio/narration/en/lesson_number_20_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "The number 21.",
+                language = "en",
+                asset = "audio/narration/en/lesson_number_21_teach.mp3",
                 synthetic = true,
             )
         )
