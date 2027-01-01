@@ -61,8 +61,11 @@ object NarrationRegistry {
     fun totalCount(): Int = entries.size
 
     /**
-     * Seeds the first 10 bundled synthetic narration clips (Batch B). Idempotent: safe to
+     * Seeds bundled narration clips (Batch B + Batch C). Idempotent: safe to
      * call from [AppStore.init] once and from every test.
+     *
+     * First 10 entries (Batch B): counting + letter A, EN + UR.
+     * Next 10 entries (Batch C): English teach captions, synthetic.
      */
     fun seedRegistry() {
         entries.clear()
@@ -144,6 +147,89 @@ object NarrationRegistry {
                 text = "\u064a\u0647 \u0628\u0631\u062f\u0627 \u062d\u0631\u0641 A \u0647\u06cc\u0647.",
                 language = "ur",
                 asset = "audio/narration/ur/lesson_letter_a_teach.mp3",
+                synthetic = true,
+            )
+        )
+    }
+
+        // Batch C: English teach captions (synthetic)
+        register(
+            Entry(
+                text = "A B C D E F G.",
+                language = "en",
+                asset = "audio/narration/en/lesson_abc_song_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "A circle is round.",
+                language = "en",
+                asset = "audio/narration/en/lesson_circle_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "A for Apple.",
+                language = "en",
+                asset = "audio/narration/en/lesson_apple_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "A friend plays and shares.",
+                language = "en",
+                asset = "audio/narration/en/lesson_friend_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "A heart means love.",
+                language = "en",
+                asset = "audio/narration/en/lesson_heart_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "A rectangle has four sides.",
+                language = "en",
+                asset = "audio/narration/en/lesson_rectangle_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "A square has four equal sides.",
+                language = "en",
+                asset = "audio/narration/en/lesson_square_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "A star shines in the night.",
+                language = "en",
+                asset = "audio/narration/en/lesson_star_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "A triangle has three sides.",
+                language = "en",
+                asset = "audio/narration/en/lesson_triangle_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Abba means father.",
+                language = "en",
+                asset = "audio/narration/en/lesson_abba_teach.mp3",
                 synthetic = true,
             )
         )
