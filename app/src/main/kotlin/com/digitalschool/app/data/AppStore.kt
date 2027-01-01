@@ -133,9 +133,6 @@ object AppStore {
         startSession()
         // Load this child's accumulated screen time.
         screenTimeMillis = screenTimeStore?.current(id) ?: 0L
-                }
-            }
-        }
     }
 
     /** Call when the app comes to the foreground — starts/stretches the current child's session. */
@@ -161,9 +158,6 @@ object AppStore {
         if (elapsed > 0) {
             screenTimeStore?.add(childId, elapsed)
             screenTimeMillis = screenTimeStore?.current(childId) ?: 0L
-                    }
-                }
-            }
         }
         sessionStartMillis = null
     }
