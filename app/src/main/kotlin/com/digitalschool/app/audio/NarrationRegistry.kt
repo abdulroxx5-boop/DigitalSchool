@@ -71,7 +71,7 @@ object NarrationRegistry {
     fun totalCount(): Int = entries.size
 
     /**
-     * Seeds bundled narration clips (Batch B-I + UR-1/2). Idempotent: safe to
+     * Seeds bundled narration clips (Batch B-I + UR-1/2/3). Idempotent: safe to
      * call from [AppStore.init] once and from every test.
      *
      * First 10 entries (Batch B): counting + letter A, EN + UR.
@@ -84,6 +84,7 @@ object NarrationRegistry {
      * Next 10 entries (Batch H): high-frequency captions across worlds, synthetic.
      * Next 10 entries (UR-2): Urdu teach captions, synthetic.
      * Next 10 entries (Batch I): high-frequency captions across worlds, synthetic.
+     * Next 10 entries (UR-3): Urdu teach captions, synthetic.
      */
     fun seedRegistry() {
         entries.clear()
@@ -888,6 +889,86 @@ object NarrationRegistry {
                 text = "Ask two questions, then listen to the answer.",
                 language = "en",
                 asset = "audio/narration/en/lesson_two_questions_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Pesh harf ke upar hota hai aur \"u\" awaz deta hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_pesh_above.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Ruko, baayein dekho, daayein dekho, phir par karo.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_road_cross.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Sardiyan sard hoti hain.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_winter_cold.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Suraj roshni aur garmi deta hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_sun_light.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Tay ke saath zer \"ti\" bola.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_ta_kasra.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Yeh narangi rang hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_color_orange.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Zer harf ke neechay hota hai aur \"i\" awaz deta hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_zer_below.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "A B C D E F G.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_abc_song.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "A ka matlab apple hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_a_apple.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Aadhi sabzi, chauthai roti, chauthai protein.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_balanced_plate.mp3",
                 synthetic = true,
             )
         )
