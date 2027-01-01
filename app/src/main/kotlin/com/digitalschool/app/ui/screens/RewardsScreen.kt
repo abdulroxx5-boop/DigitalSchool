@@ -22,6 +22,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.digitalschool.app.R
+import com.digitalschool.app.data.AppStore
+import com.digitalschool.app.engine.Rewards
 import com.digitalschool.app.ui.components.CircleIconButton
 import com.digitalschool.app.ui.components.DsCard
 import com.digitalschool.app.ui.components.EmptyState
@@ -30,8 +32,12 @@ import com.digitalschool.app.ui.theme.DsColor
 import com.digitalschool.app.ui.theme.DsSpacing
 import com.digitalschool.app.ui.theme.DsTheme
 
+/** Badges come only from real recorded lesson completions — criteria are always shown. */
 @Composable
 fun RewardsScreen(onBack: () -> Unit) {
+    val lessons = AppStore.countOf(AppStore.SessionEventType.LESSON_COMPLETED)
+    val earned = Rewards.earnedBadgeIds(lessons)
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -40,26 +46,60 @@ fun RewardsScreen(onBack: () -> Unit) {
         verticalArrangement = Arrangement.spacedBy(DsSpacing.l),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
-            CircleIconButton(
-                icon = Icons.AutoMirrored.Filled.ArrowBack,
-                contentDescription = stringResource(R.string.cd_back),
-                onClick = onBack,
-            )
+            CircleIconButton(icon = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.cd_back), onClick = onBack)
             SectionHeader(text = stringResource(R.string.rewards_title))
         }
-        EmptyState(
-            title = stringResource(R.string.rewards_empty_title),
-            body = stringResource(R.string.rewards_empty_body),
+        if (lessons == 0) {
+            EmptyState(
+                title = stringResource(R.string.rewards_empty_title),
+                body = stringResource(R.string.rewards_empty_body),
+            )
+        }
+        BadgeCard(
+            title = stringResource(R.string.badge_first),
+            criteria = stringResource(R.string.criteria_1),
+            earned = Rewards.FIRST_STEPS in earned,
+            note = null,
         )
-        listOf(R.string.criteria_1, R.string.criteria_2, R.string.criteria_3).forEach { criteriaRes ->
-            DsCard(onClick = null, modifier = Modifier.fillMaxWidth()) {
-                Row(
-                    modifier = Modifier.padding(DsSpacing.m),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(DsSpacing.m),
-                ) {
-                    Icon(Icons.Filled.Star, contentDescription = null, tint = DsColor.MangoDeep, modifier = Modifier.size(22.dp))
-                    Text(text = stringResource(criteriaRes), style = MaterialTheme.typography.bodyMedium)
+        BadgeCard(
+            title = stringResource(R.string.badge_curious),
+            criteria = stringResource(R.string.criteria_2),
+            earned = Rewards.CURIOUS_LEARNER in earned,
+            note = null,
+        )
+        BadgeCard(
+            title = stringResource(R.string.badge_steady),
+            criteria = stringResource(R.string.criteria_3),
+            earned = false, // needs day-by-day history — never faked from session data
+            note = stringResource(R.string.badge_steady_note),
+        )
+    }
+}
+
+@Composable
+private fun BadgeCard(title: String, criteria: String, earned: Boolean, note: String?) {
+    DsCard(onClick = null, modifier = Modifier.fillMaxWidth()) {
+        Row(
+            modifier = Modifier.padding(DsSpacing.m),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(DsSpacing.m),
+        ) {
+            Icon(
+                Icons.Filled.Star,
+                contentDescription = null,
+                tint = if (earned) DsColor.MangoDeep else DsColor.Slate,
+                modifier = Modifier.size(28.dp),
+            )
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(DsSpacing.xs)) {
+                Text(text = title, style = MaterialTheme.typography.titleMedium)
+                Text(
+                    text = stringResource(if (earned) R.string.badge_earned else R.string.badge_not_earned),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = if (earned) DsColor.Success else DsColor.Slate,
+                )
+                Text(text = criteria, style = MaterialTheme.typography.bodyMedium)
+                note?.let {
+                    Text(text = it, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         }

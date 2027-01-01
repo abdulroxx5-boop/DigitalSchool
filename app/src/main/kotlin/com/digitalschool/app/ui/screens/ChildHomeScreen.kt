@@ -17,7 +17,10 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.MenuBook
+import androidx.compose.material.icons.filled.AutoStories
+import androidx.compose.material.icons.filled.Brush
 import androidx.compose.material.icons.filled.Shield
+import androidx.compose.material.icons.filled.SportsEsports
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -33,12 +36,13 @@ import com.digitalschool.app.R
 import com.digitalschool.app.model.Child
 import com.digitalschool.app.model.ClassLevel
 import com.digitalschool.app.model.LessonCatalog
+import com.digitalschool.app.model.StoryCatalog
 import com.digitalschool.app.ui.components.AvatarGlyph
 import com.digitalschool.app.ui.components.ChildActionButton
+import com.digitalschool.app.ui.components.CourtyardHero
 import com.digitalschool.app.ui.components.DsCard
 import com.digitalschool.app.ui.components.EmptyState
 import com.digitalschool.app.ui.components.ProgressDots
-import com.digitalschool.app.ui.components.QuietButton
 import com.digitalschool.app.ui.theme.DsColor
 import com.digitalschool.app.ui.theme.DsSpacing
 import com.digitalschool.app.ui.theme.DsTheme
@@ -48,6 +52,9 @@ import com.digitalschool.app.util.localizeNumber
 fun ChildHomeScreen(
     child: Child?,
     onOpenLessons: () -> Unit,
+    onOpenStories: () -> Unit,
+    onOpenGames: () -> Unit,
+    onOpenDraw: () -> Unit,
     onOpenRewards: () -> Unit,
     onContinuePlan: () -> Unit,
     onOpenParent: () -> Unit,
@@ -81,6 +88,13 @@ fun ChildHomeScreen(
                 )
             }
         }
+
+        CourtyardHero(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(170.dp),
+            description = stringResource(R.string.home_hero_cd),
+        )
 
         Surface(
             onClick = onContinuePlan,
@@ -119,7 +133,9 @@ fun ChildHomeScreen(
                 ChildActionButton(
                     text = stringResource(R.string.plan_cta),
                     onClick = onContinuePlan,
-                    modifier = Modifier.fillMaxWidth().padding(top = DsSpacing.s),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = DsSpacing.s),
                     containerColor = DsColor.OnPrimary,
                     contentColor = DsColor.Primary,
                 )
@@ -127,40 +143,50 @@ fun ChildHomeScreen(
         }
 
         Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.l)) {
-            DsCard(onClick = onOpenLessons, modifier = Modifier.weight(1f)) {
-                Column(
-                    modifier = Modifier.padding(DsSpacing.m),
-                    verticalArrangement = Arrangement.spacedBy(DsSpacing.xs),
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .size(44.dp)
-                            .background(DsColor.PrimaryContainer, CircleShape),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Icon(Icons.AutoMirrored.Filled.MenuBook, contentDescription = null, tint = DsColor.Ink, modifier = Modifier.size(22.dp))
-                    }
-                    Text(text = stringResource(R.string.activity_lessons), style = MaterialTheme.typography.titleMedium)
-                    Text(
-                        text = stringResource(R.string.lessons_ready, localizeNumber(LessonCatalog.totalLessons(), lang)),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-            }
-            DsCard(onClick = onOpenRewards, modifier = Modifier.weight(1f)) {
-                Column(
-                    modifier = Modifier.padding(DsSpacing.m),
-                    verticalArrangement = Arrangement.spacedBy(DsSpacing.xs),
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .size(44.dp)
-                            .background(DsColor.MangoLight, CircleShape),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Icon(Icons.Filled.Star, contentDescription = null, tint = DsColor.Ink, modifier = Modifier.size(22.dp))
-                    }
+            HomeTile(
+                icon = Icons.AutoMirrored.Filled.MenuBook,
+                bg = DsColor.PrimaryContainer,
+                title = stringResource(R.string.activity_lessons),
+                subtitle = stringResource(R.string.lessons_ready, localizeNumber(LessonCatalog.totalLessons(), lang)),
+                onClick = onOpenLessons,
+                modifier = Modifier.weight(1f),
+            )
+            HomeTile(
+                icon = Icons.Filled.AutoStories,
+                bg = DsColor.Sky,
+                title = stringResource(R.string.activity_stories),
+                subtitle = stringResource(R.string.stories_count, localizeNumber(StoryCatalog.stories.size, lang)),
+                onClick = onOpenStories,
+                modifier = Modifier.weight(1f),
+            )
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.l)) {
+            HomeTile(
+                icon = Icons.Filled.SportsEsports,
+                bg = DsColor.MangoLight,
+                title = stringResource(R.string.activity_play),
+                subtitle = stringResource(R.string.games_count, localizeNumber(1, lang)),
+                onClick = onOpenGames,
+                modifier = Modifier.weight(1f),
+            )
+            HomeTile(
+                icon = Icons.Filled.Brush,
+                bg = DsColor.ErrorContainer,
+                title = stringResource(R.string.activity_draw),
+                subtitle = stringResource(R.string.draw_card_sub),
+                onClick = onOpenDraw,
+                modifier = Modifier.weight(1f),
+            )
+        }
+
+        DsCard(onClick = onOpenRewards, modifier = Modifier.fillMaxWidth()) {
+            Row(
+                modifier = Modifier.padding(DsSpacing.m),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(DsSpacing.m),
+            ) {
+                Icon(Icons.Filled.Star, contentDescription = null, tint = DsColor.MangoDeep, modifier = Modifier.size(22.dp))
+                Column(modifier = Modifier.weight(1f)) {
                     Text(text = stringResource(R.string.activity_rewards), style = MaterialTheme.typography.titleMedium)
                     Text(
                         text = stringResource(R.string.rewards_first_hint),
@@ -168,18 +194,12 @@ fun ChildHomeScreen(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
+                Icon(
+                    Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
-        }
-
-        Text(
-            text = stringResource(R.string.coming_soon_label),
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.s)) {
-            QuietButton(text = stringResource(R.string.activity_play), onClick = {}, enabled = false, modifier = Modifier.weight(1f))
-            QuietButton(text = stringResource(R.string.activity_stories), onClick = {}, enabled = false, modifier = Modifier.weight(1f))
-            QuietButton(text = stringResource(R.string.activity_draw), onClick = {}, enabled = false, modifier = Modifier.weight(1f))
         }
 
         DsCard(onClick = onOpenParent, modifier = Modifier.fillMaxWidth()) {
@@ -208,13 +228,46 @@ fun ChildHomeScreen(
     }
 }
 
-@Preview(showBackground = true, name = "Child Home", widthDp = 412, heightDp = 900)
+@Composable
+private fun HomeTile(
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    bg: androidx.compose.ui.graphics.Color,
+    title: String,
+    subtitle: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    DsCard(onClick = onClick, modifier = modifier) {
+        Column(
+            modifier = Modifier.padding(DsSpacing.m),
+            verticalArrangement = Arrangement.spacedBy(DsSpacing.xs),
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(44.dp)
+                    .background(bg, CircleShape),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(icon, contentDescription = null, tint = DsColor.Ink, modifier = Modifier.size(22.dp))
+            }
+            Text(text = title, style = MaterialTheme.typography.titleMedium)
+            Text(
+                text = subtitle,
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+@Preview(showBackground = true, name = "Child Home", widthDp = 412, heightDp = 980)
 @Composable
 private fun HomePreview() {
     DsTheme {
         ChildHomeScreen(
             child = Child("demo-1", "Haroon", ClassLevel.NURSERY, 0, "en"),
-            onOpenLessons = {}, onOpenRewards = {}, onContinuePlan = {}, onOpenParent = {},
+            onOpenLessons = {}, onOpenStories = {}, onOpenGames = {}, onOpenDraw = {},
+            onOpenRewards = {}, onContinuePlan = {}, onOpenParent = {},
         )
     }
 }

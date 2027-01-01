@@ -10,10 +10,17 @@ import com.digitalschool.app.ui.screens.ChildCreateScreen
 import com.digitalschool.app.ui.screens.ChildHomeScreen
 import com.digitalschool.app.ui.screens.ChildPickerScreen
 import com.digitalschool.app.ui.screens.ClassroomScreen
+import com.digitalschool.app.ui.screens.CountTapGameScreen
+import com.digitalschool.app.ui.screens.DrawScreen
+import com.digitalschool.app.ui.screens.GalleryScreen
+import com.digitalschool.app.ui.screens.GamesHubScreen
 import com.digitalschool.app.ui.screens.LessonMissingScreen
 import com.digitalschool.app.ui.screens.LessonsHubScreen
+import com.digitalschool.app.ui.screens.ParentDashboardScreen
 import com.digitalschool.app.ui.screens.ParentGateScreen
 import com.digitalschool.app.ui.screens.RewardsScreen
+import com.digitalschool.app.ui.screens.StoriesShelfScreen
+import com.digitalschool.app.ui.screens.StoryReaderScreen
 import com.digitalschool.app.ui.screens.SubjectLessonsScreen
 import com.digitalschool.app.ui.screens.WelcomeScreen
 
@@ -43,6 +50,9 @@ fun DsApp() {
             ChildHomeScreen(
                 child = AppStore.currentChild,
                 onOpenLessons = { navController.navigate("lessons") },
+                onOpenStories = { navController.navigate("stories") },
+                onOpenGames = { navController.navigate("games") },
+                onOpenDraw = { navController.navigate("draw") },
                 onOpenRewards = { navController.navigate("rewards") },
                 onContinuePlan = { navController.navigate("classroom/english/${LessonCatalog.planLesson.id}") },
                 onOpenParent = { navController.navigate("parent") },
@@ -76,11 +86,48 @@ fun DsApp() {
                 )
             }
         }
+        composable("stories") {
+            StoriesShelfScreen(
+                onOpenStory = { storyId -> navController.navigate("story/$storyId") },
+                onBack = { navController.popBackStack() },
+            )
+        }
+        composable("story/{storyId}") { entry ->
+            val storyId = entry.arguments?.getString("storyId").orEmpty()
+            StoryReaderScreen(storyId = storyId, onBack = { navController.popBackStack() })
+        }
+        composable("games") {
+            GamesHubScreen(
+                onOpenGame = { navController.navigate("game/count-tap") },
+                onBack = { navController.popBackStack() },
+            )
+        }
+        composable("game/count-tap") {
+            CountTapGameScreen(onExit = { navController.popBackStack() })
+        }
+        composable("draw") {
+            DrawScreen(
+                onBack = { navController.popBackStack() },
+                onOpenGallery = { navController.navigate("gallery") },
+            )
+        }
+        composable("gallery") {
+            GalleryScreen(
+                onBack = { navController.popBackStack() },
+                onDraw = { navController.popBackStack() },
+            )
+        }
         composable("rewards") {
             RewardsScreen(onBack = { navController.popBackStack() })
         }
         composable("parent") {
-            ParentGateScreen(onBack = { navController.popBackStack() })
+            ParentGateScreen(
+                onBack = { navController.popBackStack() },
+                onEnter = { navController.navigate("parent-dashboard") },
+            )
+        }
+        composable("parent-dashboard") {
+            ParentDashboardScreen(onBack = { navController.popBackStack() })
         }
     }
 }

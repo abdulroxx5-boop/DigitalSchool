@@ -24,6 +24,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.Saver
@@ -37,6 +38,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.digitalschool.app.R
+import com.digitalschool.app.data.AppStore
 import com.digitalschool.app.engine.AttemptKind
 import com.digitalschool.app.engine.AttemptRecord
 import com.digitalschool.app.engine.FlowEvent
@@ -103,6 +105,13 @@ fun ClassroomScreen(
         mutableStateOf(initialState ?: initialFlowState(lesson))
     }
     val view = LocalView.current
+    var summaryRecorded by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(state.phase) {
+        if (state.phase == FlowPhase.SUMMARY && !summaryRecorded) {
+            AppStore.recordEvent(AppStore.SessionEventType.LESSON_COMPLETED)
+            summaryRecorded = true
+        }
+    }
 
     Column(
         modifier = Modifier
