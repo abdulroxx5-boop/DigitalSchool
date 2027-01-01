@@ -34,8 +34,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.digitalschool.app.R
-import com.digitalschool.app.audio.CharacterVoices
-import com.digitalschool.app.audio.VoiceNarrator
+import com.digitalschool.app.audio.NarrationPlayer
+import com.digitalschool.app.audio.NarrationRegistry
 import com.digitalschool.app.data.AppStore
 import com.digitalschool.app.model.Story
 import com.digitalschool.app.model.StoryArt
@@ -119,21 +119,47 @@ fun StoryReaderScreen(storyId: String, onBack: () -> Unit) {
 
     LaunchedEffect(safePage) { AppStore.setBookmark(AppStore.currentChild?.id, storyId, safePage) }
 
-    // Character-voice pilot: the storyteller voice reads the page; captions always remain.
+    // Bundled-clip narration: the storyteller reads the page; captions always remain.
     // Focus releases on pause or exit so nothing plays over other apps or in background.
-    val lifecycleForVoice = LocalContext.current as? androidx.lifecycle.LifecycleOwner
-    DisposableEffect(lifecycleForVoice) {
+    val context = LocalContext.current
+    val lifecycleOwner = context as? androidx.lifecycle.LifecycleOwner
+    val narrationKey = "story-$storyId"
+    var narrationMissing by rememberSaveable { mutableStateOf(false) }
+    var narrationPlaying by rememberSaveable { mutableStateOf(false) }
+
+    DisposableEffect(lifecycleOwner, narrationKey) {
         val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
-            if (event == androidx.lifecycle.Lifecycle.Event.ON_PAUSE) VoiceNarrator.stop()
+            if (event == androidx.lifecycle.Lifecycle.Event.ON_PAUSE) {
+                NarrationPlayer.stop(narrationKey)
+                narrationPlaying = false
+            }
         }
-        lifecycleForVoice?.lifecycle?.addObserver(observer)
+        lifecycleOwner?.lifecycle?.addObserver(observer)
         onDispose {
-            lifecycleForVoice?.lifecycle?.removeObserver(observer)
-            VoiceNarrator.stop()
+            lifecycleOwner?.lifecycle?.removeObserver(observer)
+            NarrationPlayer.stop(narrationKey)
         }
     }
+
+    val pageText = story.pages[safePage].text.forLanguage(lang)
     LaunchedEffect(safePage, lang) {
-        VoiceNarrator.speak(CharacterVoices.VoiceRole.TEACHER, story.pages[safePage].text.forLanguage(lang), lang)
+        narrationPlaying = false
+        narrationMissing = false
+        val result = NarrationPlayer.play(
+            context = context,
+            key = narrationKey,
+            text = pageText,
+            language = lang,
+            onLineStart = { narrationPlaying = true },
+            onComplete = { narrationPlaying = false },
+            onError = { narrationMissing = true; narrationPlaying = false },
+        )
+        narrationMissing = narrationMissing || result.missing
+    }
+    if (narrationMissing) {
+        StateBanner(kind = BannerKind.INFO, text = stringResource(R.string.audio_missing_note))
+    } else {
+        StateBanner(kind = BannerKind.INFO, text = stringResource(R.string.audio_note))
     }
 
     Column(

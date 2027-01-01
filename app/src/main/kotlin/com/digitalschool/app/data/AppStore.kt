@@ -55,6 +55,8 @@ object AppStore {
         kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO + kotlinx.coroutines.SupervisorJob()).launch {
             // Voice toggle persists across restarts; the engine itself warms up lazily on first use.
             com.digitalschool.app.audio.VoiceNarrator.setPersisted(VoiceSettingsStore(context).current())
+        // Seed the exact-text narration registry (bundled MP3 clips, build-time synthetic).
+        com.digitalschool.app.audio.NarrationRegistry.seedRegistry()
         }
     }
 

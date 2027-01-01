@@ -41,8 +41,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.digitalschool.app.R
 import com.digitalschool.app.data.AppStore
-import com.digitalschool.app.audio.CharacterVoices
-import com.digitalschool.app.audio.VoiceNarrator
+import com.digitalschool.app.audio.NarrationPlayer
+import com.digitalschool.app.audio.NarrationRegistry
 import com.digitalschool.app.engine.AttemptKind
 import com.digitalschool.app.engine.AttemptRecord
 import com.digitalschool.app.engine.FlowEvent
@@ -119,17 +119,25 @@ fun ClassroomScreen(
         }
     }
 
-    // Character-voice pilot: Momo speaks lesson captions; captions stay visible regardless.
+    // Bundled-clip narration: Momo speaks lesson captions; captions stay visible regardless.
     // Audio focus releases on pause or exit so nothing plays over other apps or in background.
-    val lifecycleForVoice = LocalContext.current as? androidx.lifecycle.LifecycleOwner
-    DisposableEffect(lifecycleForVoice) {
+    val context = LocalContext.current
+    val lifecycleOwner = context as? androidx.lifecycle.LifecycleOwner
+    val narrationKey = "classroom-${lesson.id}"
+    var narrationMissing by rememberSaveable { mutableStateOf(false) }
+    var narrationPlaying by rememberSaveable { mutableStateOf(false) }
+
+    DisposableEffect(lifecycleOwner, narrationKey) {
         val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
-            if (event == androidx.lifecycle.Lifecycle.Event.ON_PAUSE) VoiceNarrator.stop()
+            if (event == androidx.lifecycle.Lifecycle.Event.ON_PAUSE) {
+                NarrationPlayer.stop(narrationKey)
+                narrationPlaying = false
+            }
         }
-        lifecycleForVoice?.lifecycle?.addObserver(observer)
+        lifecycleOwner?.lifecycle?.addObserver(observer)
         onDispose {
-            lifecycleForVoice?.lifecycle?.removeObserver(observer)
-            VoiceNarrator.stop()
+            lifecycleOwner?.lifecycle?.removeObserver(observer)
+            NarrationPlayer.stop(narrationKey)
         }
     }
 
@@ -175,19 +183,44 @@ fun ClassroomScreen(
                         modifier = Modifier.weight(1f),
                     )
                 }
-                // Momo's voice reads the caption aloud when the device engine has the language.
+                // Bundled-clip narration: plays the registered MP3 for this exact caption.
+                // Captions always stay visible; a missing clip is shown honestly, never faked.
+                val caption = step.caption.forLanguage(lessonLanguage)
                 LaunchedEffect(step.id, lessonLanguage) {
-                    VoiceNarrator.speak(CharacterVoices.VoiceRole.MOMO, step.caption.forLanguage(lessonLanguage), lessonLanguage)
+                    narrationPlaying = false
+                    narrationMissing = false
+                    val result = NarrationPlayer.play(
+                        context = context,
+                        key = narrationKey,
+                        text = caption,
+                        language = lessonLanguage,
+                        onLineStart = { narrationPlaying = true },
+                        onComplete = { narrationPlaying = false },
+                        onError = { narrationMissing = true; narrationPlaying = false },
+                    )
+                    narrationMissing = narrationMissing || result.missing
                 }
-                StateBanner(kind = BannerKind.INFO, text = stringResource(R.string.audio_note))
+                if (narrationMissing) {
+                    StateBanner(kind = BannerKind.INFO, text = stringResource(R.string.audio_missing_note))
+                } else {
+                    StateBanner(kind = BannerKind.INFO, text = stringResource(R.string.audio_note))
+                }
                 Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
                     QuietButton(
                         text = stringResource(R.string.replay),
                         onClick = {
-                            // Re-reads the caption for screen readers AND replays Momo's voice line.
-                            val caption = step.caption.forLanguage(lessonLanguage)
+                            // Re-reads the caption for screen readers AND replays the bundled clip.
                             view.announceForAccessibility(caption)
-                            VoiceNarrator.speak(CharacterVoices.VoiceRole.MOMO, caption, lessonLanguage)
+                            val result = NarrationPlayer.play(
+                                context = context,
+                                key = narrationKey,
+                                text = caption,
+                                language = lessonLanguage,
+                                onLineStart = { narrationPlaying = true },
+                                onComplete = { narrationPlaying = false },
+                                onError = { narrationMissing = true; narrationPlaying = false },
+                            )
+                            narrationMissing = narrationMissing || result.missing
                         },
                         modifier = Modifier.weight(1f),
                     )

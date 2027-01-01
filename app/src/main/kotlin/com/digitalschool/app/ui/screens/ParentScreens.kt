@@ -397,29 +397,20 @@ fun ParentSettingsScreen(onBack: () -> Unit, onOpenMomo3d: () -> Unit = {}) {
             )
         }
 
-        // Character voices: real on-device engine availability shown honestly; captions are unconditional.
+        // Bundled narration coverage: what share of registered lesson/story lines have an
+        // offline MP3 clip. Captions always play regardless; nothing is synthesized at runtime
+        // and nothing leaves the device.
         SectionHeader(text = stringResource(R.string.settings_voice_title), modifier = Modifier.padding(top = DsSpacing.s))
-        var voiceOn by remember { mutableStateOf(com.digitalschool.app.audio.VoiceNarrator.enabled) }
-        var enVoice by remember { mutableStateOf<Boolean?>(null) }
-        var urVoice by remember { mutableStateOf<Boolean?>(null) }
+        var voiceOn by remember { mutableStateOf(VoiceSettingsStore(context).current()) }
         LaunchedEffect(voiceOn) {
-            if (voiceOn) {
-                com.digitalschool.app.audio.VoiceNarrator.ensureStarted(context)
-                // Poll briefly until the engine init callback answers, then show the real matrix.
-                var waited = 0
-                while (com.digitalschool.app.audio.VoiceNarrator.initStatus == null && waited < 6000) {
-                    kotlinx.coroutines.delay(300)
-                    waited += 300
-                }
-                enVoice = com.digitalschool.app.audio.VoiceNarrator.availabilityFor("en")
-                urVoice = com.digitalschool.app.audio.VoiceNarrator.availabilityFor("ur")
-            } else {
-                enVoice = null
-                urVoice = null
-            }
+            com.digitalschool.app.audio.NarrationPlayer.setEnabled(voiceOn)
+            scope.launch { VoiceSettingsStore(context).setEnabled(voiceOn) }
         }
+        val reg = com.digitalschool.app.audio.NarrationRegistry
+        val total = reg.totalCount()
+        val synthetic = reg.syntheticCount()
         Text(
-            text = stringResource(R.string.voice_character_note),
+            text = stringResource(R.string.narration_coverage_summary, total, synthetic),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -429,7 +420,7 @@ fun ParentSettingsScreen(onBack: () -> Unit, onOpenMomo3d: () -> Unit = {}) {
                 selected = voiceOn,
                 onClick = {
                     voiceOn = true
-                    com.digitalschool.app.audio.VoiceNarrator.setEnabled(true, context)
+                    com.digitalschool.app.audio.NarrationPlayer.setEnabled(true)
                     scope.launch { VoiceSettingsStore(context).setEnabled(true) }
                 },
             )
@@ -438,16 +429,12 @@ fun ParentSettingsScreen(onBack: () -> Unit, onOpenMomo3d: () -> Unit = {}) {
                 selected = !voiceOn,
                 onClick = {
                     voiceOn = false
-                    com.digitalschool.app.audio.VoiceNarrator.setEnabled(false, context)
+                    com.digitalschool.app.audio.NarrationPlayer.setEnabled(false)
                     scope.launch { VoiceSettingsStore(context).setEnabled(false) }
                 },
             )
         }
-        if (voiceOn) {
-            VoiceLanguageRow(stringResource(R.string.voice_en_label), enVoice)
-            VoiceLanguageRow(stringResource(R.string.voice_ur_label), urVoice)
-        }
-        StateBanner(kind = BannerKind.INFO, text = stringResource(R.string.voice_note))
+        StateBanner(kind = BannerKind.INFO, text = stringResource(R.string.narration_offline_note))
 
         // 3D pilot entry point: kept out of the child flow until the pilot passes review.
         SectionHeader(text = stringResource(R.string.momo3d_parent_section), modifier = Modifier.padding(top = DsSpacing.s))
@@ -633,21 +620,6 @@ private fun lessonTitle(lessonId: String): String =
 
 /** Certificate chosen for PDF export, with display strings resolved ahead of the SAF launch. */
 private data class CertExport(val childName: String, val title: String, val subtitle: String, val earnedOn: java.time.LocalDate)
-
-/** One honest availability line: "checking" until the device engine answers, never a guess. */
-@Composable
-private fun VoiceLanguageRow(label: String, status: Boolean?) {
-    val text = when (status) {
-        true -> stringResource(R.string.voice_available)
-        false -> stringResource(R.string.voice_not_available)
-        null -> stringResource(R.string.voice_checking)
-    }
-    Text(
-        text = "$label · $text",
-        style = MaterialTheme.typography.bodyMedium,
-        modifier = Modifier.padding(start = DsSpacing.m),
-    )
-}
 
 private fun certTitleRes(id: String): Int = when (id) {
     Certificates.FIRST_STEPS -> R.string.cert_first_steps

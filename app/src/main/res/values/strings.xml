@@ -48,7 +48,8 @@
     <string name="steps_count">%1$s steps</string>
     <string name="caption_speaker">Caption &#183; Momo</string>
     <string name="replay">Listen again</string>
-    <string name="audio_note">Momo&#8217;s voice comes from your device&#8217;s speech engine &#8212; if it lacks this language, captions still carry the lesson.</string>
+    <string name="audio_note">Momo reads this step from a bundled clip; captions stay visible whether or not the clip is available.</string>
+    <string name="audio_missing_note">No bundled narration clip for this line yet; captions still carry the lesson.</string>
     <string name="learn_label">Learn</string>
     <string name="practice_label">Practice</string>
     <string name="next">Next</string>
@@ -277,7 +278,7 @@
     <string name="health_checking">Checking the curriculum pack&#8230;</string>
     <string name="health_retry">Check again</string>
 
-    <string name="settings_voice_title">Character voices</string>
+    <string name="settings_voice_title">Narration</string>
     <string name="voice_on">Voice on</string>
     <string name="voice_off">Voice off</string>
     <string name="voice_en_label">English voice</string>
@@ -286,7 +287,9 @@
     <string name="voice_not_available">not on this device &#8212; captions stay visible</string>
     <string name="voice_checking">checking&#8230;</string>
     <string name="voice_character_note">Momo speaks the lessons; the storyteller reads the stories. Captions are always shown with or without voice.</string>
-    <string name="voice_note">Voices come from the speech engine installed on this device. Digital School sends nothing anywhere and records nothing while speaking.</string>
+    <string name="voice_note">Narration uses bundled offline MP3 clips. Digital School sends nothing anywhere, records nothing while speaking, and never synthesizes at runtime.</string>
+    <string name="narration_coverage_summary">%1$d narration lines registered (%2$d build-time synthetic); captions play regardless of clip availability.</string>
+    <string name="narration_offline_note">All narration clips are bundled with the app and work offline. No internet, no accounts, no tracking.</string>
 
     <string name="momo3d_title">Momo 3D pilot</string>
     <string name="momo3d_parent_section">3D pilot</string>
