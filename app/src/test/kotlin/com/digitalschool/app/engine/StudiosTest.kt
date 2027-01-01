@@ -36,17 +36,19 @@ class StudiosTest {
 
     private fun traceAlong(vararg pts: Pair<Float, Float>, step: Float = 0.02f): List<Pair<Float, Float>> {
         val points = mutableListOf<Pair<Float, Float>>()
-        pts.zipWithNext { a, b ->
+        for (i in 0 until pts.size - 1) {
+            val a = pts[i]
+            val b = pts[i + 1]
             val dx = b.first - a.first
             val dy = b.second - a.second
             val dist = Math.hypot(dx.toDouble(), dy.toDouble()).toFloat()
             val steps = (dist / step).toInt().coerceAtLeast(1)
-            repeat(steps) { i ->
-                val t = i.toFloat() / steps
+            for (s in 0 until steps) {
+                val t = s.toFloat() / steps
                 points.add(Pair(a.first + dx * t, a.second + dy * t))
             }
         }
-        points.add(pts.last())
+        if (pts.isNotEmpty()) points.add(pts.last())
         return points
     }
 
