@@ -71,7 +71,7 @@ object NarrationRegistry {
     fun totalCount(): Int = entries.size
 
     /**
-     * Seeds bundled narration clips (Batch B-I + UR-1/2/3). Idempotent: safe to
+     * Seeds bundled narration clips (Batch B-I + UR-1/2/3, deduplicated). Idempotent: safe to
      * call from [AppStore.init] once and from every test.
      *
      * First 10 entries (Batch B): counting + letter A, EN + UR.
@@ -649,22 +649,6 @@ object NarrationRegistry {
                 text = "Chamak chamak, chota sitara.",
                 language = "ur",
                 asset = "audio/narration/ur/lesson_ur_twinkle.mp3",
-                synthetic = true,
-            )
-        )
-        register(
-            Entry(
-                text = "Ba with damma sounds \"bu\".",
-                language = "en",
-                asset = "audio/narration/en/lesson_ba_damma_en_teach.mp3",
-                synthetic = true,
-            )
-        )
-        register(
-            Entry(
-                text = "Ba with kasra sounds \"bi\".",
-                language = "en",
-                asset = "audio/narration/en/lesson_ba_kasra_en_teach.mp3",
                 synthetic = true,
             )
         )
