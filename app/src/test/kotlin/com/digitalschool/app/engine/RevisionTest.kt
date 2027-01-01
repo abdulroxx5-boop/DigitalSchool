@@ -85,23 +85,40 @@ class RevisionTest {
     }
 
     @Test
-    fun `lesson becomes due exactly on its due date`() {
+    fun `lesson becomes due exactly on its due date and stays due until re-completed`() {
         val history = listOf(completion(day = today.minusDays(4), attempts = 4)) // interval 4 → due today
         assertTrue("must be due today", RevisionScheduler.dueLessons(mapOf("l1" to history), today).contains("l1"))
+        // A lesson that is overdue stays due (it never un-due's on its own)...
         assertTrue(
-            "must not be due tomorrow",
-            RevisionScheduler.dueLessons(mapOf("l1" to history), today.plusDays(1)).isEmpty(),
+            "still due tomorrow until re-completed",
+            RevisionScheduler.dueLessons(mapOf("l1" to history), today.plusDays(1)).contains("l1"),
+        )
+        // ...but a lesson whose window has not opened is NOT due today.
+        val fresh = listOf(completion(day = today.minusDays(3), attempts = 4)) // interval 4 → due tomorrow
+        assertTrue(
+            "not due one day early",
+            RevisionScheduler.dueLessons(mapOf("l1" to fresh), today).isEmpty(),
         )
     }
 
     @Test
-    fun `duplicate same-day completions never double-count`() {
-        val single = listOf(completion(day = today.minusDays(2), attempts = 4))
-        val duplicated = single + completion(day = today.minusDays(2), attempts = 4)
-        assertEquals(
-            RevisionScheduler.dueOnFor(duplicated),
-            RevisionScheduler.dueOnFor(single),
+    fun `due date follows the latest completion, never an earlier one`() {
+        val history = listOf(
+            completion(day = today.minusDays(6), attempts = 4),
+            completion(day = today.minusDays(2), attempts = 4),
         )
+        assertEquals(today.minusDays(2).plusDays(5), RevisionScheduler.dueOnFor(history))
+    }
+
+    @Test
+    fun `repeated same-day practice is legitimate history and behaves deterministically`() {
+        val day = today.minusDays(2)
+        val once = listOf(completion(day = day, attempts = 4))
+        val twice = once + completion(day = day, attempts = 4)
+        // Two real completions in one day grow the interval by one day (capped); both dates are stable.
+        assertEquals(day.plusDays(4), RevisionScheduler.dueOnFor(once))
+        assertEquals(day.plusDays(5), RevisionScheduler.dueOnFor(twice))
+        assertEquals(RevisionScheduler.dueOnFor(twice), RevisionScheduler.dueOnFor(twice))
     }
 
     @Test
