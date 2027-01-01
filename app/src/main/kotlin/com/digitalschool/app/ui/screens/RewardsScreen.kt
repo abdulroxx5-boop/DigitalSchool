@@ -1,5 +1,6 @@
 package com.digitalschool.app.ui.screens
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -17,6 +18,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -25,7 +27,7 @@ import com.digitalschool.app.R
 import com.digitalschool.app.data.AppStore
 import com.digitalschool.app.engine.Rewards
 import com.digitalschool.app.ui.components.CircleIconButton
-import com.digitalschool.app.ui.components.DsCard
+import com.digitalschool.app.ui.components.ClayListCard
 import com.digitalschool.app.ui.components.EmptyState
 import com.digitalschool.app.ui.components.SectionHeader
 import com.digitalschool.app.ui.theme.DsColor
@@ -41,6 +43,7 @@ fun RewardsScreen(onBack: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .background(Brush.verticalGradient(listOf(DsColor.ClaySkyTop, DsColor.ClaySkyBottom)))
             .verticalScroll(rememberScrollState())
             .padding(DsSpacing.l),
         verticalArrangement = Arrangement.spacedBy(DsSpacing.l),
@@ -78,12 +81,8 @@ fun RewardsScreen(onBack: () -> Unit) {
 
 @Composable
 private fun BadgeCard(title: String, criteria: String, earned: Boolean, note: String?) {
-    DsCard(onClick = null, modifier = Modifier.fillMaxWidth()) {
-        Row(
-            modifier = Modifier.padding(DsSpacing.m),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(DsSpacing.m),
-        ) {
+    ClayListCard(onClick = {}, modifier = Modifier.fillMaxWidth()) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
             Icon(
                 Icons.Filled.Star,
                 contentDescription = null,

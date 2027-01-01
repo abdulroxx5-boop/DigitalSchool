@@ -1,6 +1,7 @@
 package com.digitalschool.app.ui.screens
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -25,6 +26,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -43,7 +45,7 @@ import com.digitalschool.app.model.StoryCatalog
 import com.digitalschool.app.ui.components.CaptionBubble
 import com.digitalschool.app.ui.components.ChildActionButton
 import com.digitalschool.app.ui.components.CircleIconButton
-import com.digitalschool.app.ui.components.DsCard
+import com.digitalschool.app.ui.components.ClayListCard
 import com.digitalschool.app.ui.components.MomoFigure
 import com.digitalschool.app.ui.components.MomoPose
 import com.digitalschool.app.ui.components.ProgressDots
@@ -63,6 +65,7 @@ fun StoriesShelfScreen(onOpenStory: (String) -> Unit, onBack: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .background(Brush.verticalGradient(listOf(DsColor.ClaySkyTop, DsColor.ClaySkyBottom)))
             .verticalScroll(rememberScrollState())
             .padding(DsSpacing.l),
         verticalArrangement = Arrangement.spacedBy(DsSpacing.l),
@@ -72,12 +75,8 @@ fun StoriesShelfScreen(onOpenStory: (String) -> Unit, onBack: () -> Unit) {
             SectionHeader(text = stringResource(R.string.stories_title))
         }
         StoryCatalog.stories.forEach { story ->
-            DsCard(onClick = { onOpenStory(story.id) }, modifier = Modifier.fillMaxWidth()) {
-                Row(
-                    modifier = Modifier.padding(DsSpacing.m),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(DsSpacing.m),
-                ) {
+            ClayListCard(onClick = { onOpenStory(story.id) }, modifier = Modifier.fillMaxWidth()) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
                     StoryArtFigure(art = story.pages.first().art, modifier = Modifier.size(64.dp))
                     Column(modifier = Modifier.weight(1f)) {
                         Text(text = story.title.forLanguage(lang), style = MaterialTheme.typography.titleMedium)
@@ -165,6 +164,7 @@ fun StoryReaderScreen(storyId: String, onBack: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .background(Brush.verticalGradient(listOf(DsColor.ClaySkyTop, DsColor.ClaySkyBottom)))
             .verticalScroll(rememberScrollState())
             .padding(DsSpacing.l),
         verticalArrangement = Arrangement.spacedBy(DsSpacing.l),

@@ -57,8 +57,8 @@ import com.digitalschool.app.model.Step
 import com.digitalschool.app.ui.components.BannerKind
 import com.digitalschool.app.ui.components.CaptionBubble
 import com.digitalschool.app.ui.components.ChildActionButton
+import com.digitalschool.app.ui.components.ClayListCard
 import com.digitalschool.app.ui.components.CircleIconButton
-import com.digitalschool.app.ui.components.DsCard
 import com.digitalschool.app.ui.components.MomoFigure
 import com.digitalschool.app.ui.components.MomoPose
 import com.digitalschool.app.ui.components.ProgressDots
@@ -434,12 +434,8 @@ fun ClassroomScreen(
 
 @Composable
 private fun HintCard(hint: String) {
-    DsCard(onClick = null, modifier = Modifier.fillMaxWidth()) {
-        Row(
-            modifier = Modifier.padding(DsSpacing.m),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(DsSpacing.m),
-        ) {
+    ClayListCard(onClick = {}, modifier = Modifier.fillMaxWidth()) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
             Icon(Icons.Filled.Lightbulb, contentDescription = null, tint = DsColor.Warning)
             Column {
                 Text(text = stringResource(R.string.hint_label), style = MaterialTheme.typography.labelLarge, color = DsColor.Warning)

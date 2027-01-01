@@ -31,6 +31,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -43,7 +44,7 @@ import com.digitalschool.app.engine.generateCountRound
 import com.digitalschool.app.ui.components.BannerKind
 import com.digitalschool.app.ui.components.ChildActionButton
 import com.digitalschool.app.ui.components.CircleIconButton
-import com.digitalschool.app.ui.components.DsCard
+import com.digitalschool.app.ui.components.ClayListCard
 import com.digitalschool.app.ui.components.MomoFigure
 import com.digitalschool.app.ui.components.MomoPose
 import com.digitalschool.app.ui.components.ProgressDots
@@ -63,6 +64,7 @@ fun GamesHubScreen(onOpenGame: () -> Unit, onBack: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .background(Brush.verticalGradient(listOf(DsColor.ClaySkyTop, DsColor.ClaySkyBottom)))
             .verticalScroll(rememberScrollState())
             .padding(DsSpacing.l),
         verticalArrangement = Arrangement.spacedBy(DsSpacing.l),
@@ -71,12 +73,8 @@ fun GamesHubScreen(onOpenGame: () -> Unit, onBack: () -> Unit) {
             CircleIconButton(icon = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.cd_back), onClick = onBack)
             SectionHeader(text = stringResource(R.string.games_title))
         }
-        DsCard(onClick = onOpenGame, modifier = Modifier.fillMaxWidth()) {
-            Row(
-                modifier = Modifier.padding(DsSpacing.m),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(DsSpacing.m),
-            ) {
+        ClayListCard(onClick = onOpenGame, modifier = Modifier.fillMaxWidth()) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
                 Box(
                     modifier = Modifier.size(48.dp).background(DsColor.MangoLight, CircleShape),
                     contentAlignment = Alignment.Center,
@@ -110,6 +108,7 @@ fun CountTapGameScreen(onExit: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .background(Brush.verticalGradient(listOf(DsColor.ClaySkyTop, DsColor.ClaySkyBottom)))
             .verticalScroll(rememberScrollState())
             .padding(DsSpacing.l),
         verticalArrangement = Arrangement.spacedBy(DsSpacing.l),

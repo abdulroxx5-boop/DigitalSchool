@@ -11,6 +11,7 @@ import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -244,6 +245,45 @@ fun ClayCountBadge(
                 fontWeight = FontWeight.ExtraBold,
                 fontSize = 22.sp,
                 color = DsColor.Ink,
+            )
+        }
+    }
+}
+
+/**
+ * Horizontal clay card for list rows: white clay by default, or a gradient when
+ * [colors] is given. Child-facing lists use this for the soft-3D look.
+ */
+@Composable
+fun ClayListCard(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    colors: ClayTileColors? = null,
+    content: @Composable RowScope.() -> Unit,
+) {
+    val interaction = remember { MutableInteractionSource() }
+    val shape = RoundedCornerShape(24.dp)
+    Surface(
+        onClick = onClick,
+        interactionSource = interaction,
+        shape = shape,
+        color = Color.Transparent,
+        modifier = modifier.clayPressScale(interaction),
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(
+                    if (colors != null) clayGradient(colors.top, colors.bottom)
+                    else clayGradient(Color.White, DsColor.Paper),
+                    shape,
+                ),
+        ) {
+            Row(
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                content = content,
             )
         }
     }

@@ -64,8 +64,8 @@ import com.digitalschool.app.R
 import com.digitalschool.app.data.AppStore
 import com.digitalschool.app.ui.components.BannerKind
 import com.digitalschool.app.ui.components.ChildActionButton
+import com.digitalschool.app.ui.components.ClayListCard
 import com.digitalschool.app.ui.components.CircleIconButton
-import com.digitalschool.app.ui.components.DsCard
 import com.digitalschool.app.ui.components.DsChip
 import com.digitalschool.app.ui.components.EmptyState
 import com.digitalschool.app.ui.components.SectionHeader
@@ -308,12 +308,8 @@ private fun GalleryRow(
     onDelete: () -> Unit,
     onMove: (() -> Unit)?,
 ) {
-    DsCard(onClick = onOpen, modifier = Modifier.fillMaxWidth()) {
-        Row(
-            modifier = Modifier.padding(DsSpacing.m),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(DsSpacing.m),
-        ) {
+    ClayListCard(onClick = onOpen, modifier = Modifier.fillMaxWidth()) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
             DrawingThumb(file = file, modifier = Modifier.size(72.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(

@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -26,6 +27,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -38,7 +41,9 @@ import com.digitalschool.app.model.Subject
 import com.digitalschool.app.ui.components.BannerKind
 import com.digitalschool.app.ui.components.ChildActionButton
 import com.digitalschool.app.ui.components.CircleIconButton
-import com.digitalschool.app.ui.components.DsCard
+import com.digitalschool.app.ui.components.ClayListCard
+import com.digitalschool.app.ui.components.ClayTileColors
+import com.digitalschool.app.ui.components.clayGradient
 import com.digitalschool.app.ui.components.EmptyState
 import com.digitalschool.app.ui.components.SectionHeader
 import com.digitalschool.app.ui.components.StateBanner
@@ -61,11 +66,11 @@ private fun subjectIcon(id: String): ImageVector = when (id) {
     else -> Icons.Filled.Science
 }
 
-private fun subjectBg(id: String) = when (id) {
-    "english" -> DsColor.PrimaryContainer
-    "urdu" -> DsColor.ErrorContainer
-    "maths" -> DsColor.MangoLight
-    else -> DsColor.Sky
+private fun subjectGrad(id: String): ClayTileColors = when (id) {
+    "english" -> ClayTileColors(DsColor.ClayBlueTop, DsColor.ClayBlueBottom, Color.White, Color.White.copy(alpha = 0.8f))
+    "urdu" -> ClayTileColors(DsColor.ClayCoralTop, DsColor.ClayCoralBottom, Color.White, Color.White.copy(alpha = 0.8f))
+    "maths" -> ClayTileColors(DsColor.ClayYellowTop, DsColor.ClayYellowBottom, DsColor.Ink, DsColor.Warning)
+    else -> ClayTileColors(DsColor.ClayMintTop, DsColor.ClayMintBottom, Color.White, Color.White.copy(alpha = 0.8f))
 }
 
 @Composable
@@ -75,6 +80,7 @@ fun LessonsHubScreen(onOpenSubject: (String) -> Unit, onBack: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .background(Brush.verticalGradient(listOf(DsColor.ClaySkyTop, DsColor.ClaySkyBottom)))
             .verticalScroll(rememberScrollState())
             .padding(DsSpacing.l),
         verticalArrangement = Arrangement.spacedBy(DsSpacing.l),
@@ -113,19 +119,15 @@ fun LessonsHubScreen(onOpenSubject: (String) -> Unit, onBack: () -> Unit) {
                     )
                 }
                 subjects.forEach { subject ->
-                    DsCard(onClick = { onOpenSubject(subject.id) }, modifier = Modifier.fillMaxWidth()) {
-                        Row(
-                            modifier = Modifier.padding(DsSpacing.m),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(DsSpacing.m),
-                        ) {
+                    ClayListCard(onClick = { onOpenSubject(subject.id) }, modifier = Modifier.fillMaxWidth()) {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
                             Box(
                                 modifier = Modifier
-                                    .size(44.dp)
-                                    .background(subjectBg(subject.id), CircleShape),
+                                    .size(52.dp)
+                                    .background(clayGradient(subjectGrad(subject.id).top, subjectGrad(subject.id).bottom), RoundedCornerShape(18.dp)),
                                 contentAlignment = Alignment.Center,
                             ) {
-                                Icon(subjectIcon(subject.id), contentDescription = null, tint = DsColor.Ink, modifier = Modifier.size(22.dp))
+                                Icon(subjectIcon(subject.id), contentDescription = null, tint = Color.White, modifier = Modifier.size(26.dp))
                             }
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(text = stringResource(subjectNameRes(subject.id)), style = MaterialTheme.typography.titleMedium)
@@ -160,6 +162,7 @@ fun SubjectLessonsScreen(subjectId: String, onOpenLesson: (String) -> Unit, onBa
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .background(Brush.verticalGradient(listOf(DsColor.ClaySkyTop, DsColor.ClaySkyBottom)))
             .verticalScroll(rememberScrollState())
             .padding(DsSpacing.l),
         verticalArrangement = Arrangement.spacedBy(DsSpacing.l),
@@ -183,12 +186,8 @@ fun SubjectLessonsScreen(subjectId: String, onOpenLesson: (String) -> Unit, onBa
             SectionHeader(text = chapter.title.forLanguage(lang), modifier = Modifier.padding(top = DsSpacing.s))
             lessons.forEach { lesson ->
                 val isCompleted = lesson.id in completed
-                DsCard(onClick = { onOpenLesson(lesson.id) }, modifier = Modifier.fillMaxWidth()) {
-                    Row(
-                        modifier = Modifier.padding(DsSpacing.m),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(DsSpacing.m),
-                    ) {
+                ClayListCard(onClick = { onOpenLesson(lesson.id) }, modifier = Modifier.fillMaxWidth()) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(text = lesson.title.forLanguage(lang), style = MaterialTheme.typography.titleMedium)
                             Text(
