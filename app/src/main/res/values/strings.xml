@@ -40,6 +40,11 @@
     <string name="char_name_alif">Alif</string>
     <string name="char_name_bey">Bey</string>
     <string name="char_name_jeem">Jeem</string>
+    <string name="char_name_haroon">Haroon</string>
+    <string name="char_name_zimal">Zimal</string>
+    <string name="char_name_momo">Momo</string>
+    <string name="char_name_kiki">Kiki</string>
+    <string name="char_name_bibi">Bibi</string>
     <string name="home_badge_cd">%1$s lessons completed</string>
     <string name="parent_corner">Parent corner</string>
         <string name="back">Back</string>

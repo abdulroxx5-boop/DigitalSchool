@@ -49,6 +49,7 @@ import com.digitalschool.app.ui.components.BannerKind
 import com.digitalschool.app.ui.components.ChildActionButton
 import com.digitalschool.app.ui.components.ClayCharacterBounce
 import com.digitalschool.app.ui.components.ClayCountBadge
+import com.digitalschool.app.ui.components.ClayGuideStrip
 import com.digitalschool.app.ui.components.ClayTile
 import com.digitalschool.app.ui.components.ClayTileColors
 import com.digitalschool.app.ui.components.EmptyState
@@ -145,6 +146,9 @@ fun ChildHomeScreen(
             ClayCharacterBounce(2, 72.dp, stringResource(R.string.char_name_bey), onClick = { })
             ClayCharacterBounce(3, 72.dp, stringResource(R.string.char_name_jeem), onClick = { })
         }
+
+        // Guide characters: Haroon, Zimal, Momo, Kiki, Bibi (approved originals)
+        ClayGuideStrip()
 
         if (firstActivity != null && firstLesson != null) {
             Surface(

@@ -40,6 +40,11 @@
     <string name="char_name_alif">الف</string>
     <string name="char_name_bey">بے</string>
     <string name="char_name_jeem">جیم</string>
+    <string name="char_name_haroon">ہارون</string>
+    <string name="char_name_zimal">زمال</string>
+    <string name="char_name_momo">مومو</string>
+    <string name="char_name_kiki">کیکی</string>
+    <string name="char_name_bibi">بی بی</string>
     <string name="home_badge_cd">%1$s سبق مکمل</string>
     <string name="parent_corner">والدین کا کونہ</string>
         <string name="back">واپس</string>

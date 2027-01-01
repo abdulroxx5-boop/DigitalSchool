@@ -169,6 +169,8 @@ fun ClayTile(
 /**
  * Character with name label and a springy bounce animation on tap
  * (animation skipped under reduced motion). Always a real, visible reaction.
+ * Pass [artRes] to use a specific drawable (guide characters); otherwise the
+ * avatar variant mapping is used.
  */
 @Composable
 fun ClayCharacterBounce(
@@ -177,6 +179,7 @@ fun ClayCharacterBounce(
     name: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    artRes: Int? = null,
 ) {
     val scale = remember { Animatable(1f) }
     val reduced = rememberReducedMotion()
@@ -204,7 +207,7 @@ fun ClayCharacterBounce(
             color = Color.Transparent,
         ) {
             Image(
-                painter = painterResource(characterArtRes(variant)),
+                painter = painterResource(artRes ?: characterArtRes(variant)),
                 contentDescription = null,
                 contentScale = ContentScale.Fit,
                 modifier = Modifier
@@ -296,4 +299,40 @@ fun characterArtRes(variant: Int): Int = when (((variant % 4) + 4) % 4) {
     1 -> R.drawable.char_alif
     2 -> R.drawable.char_bey
     else -> R.drawable.char_jeem
+}
+
+/** Guide characters (approved originals): Haroon, Zimal, Momo, Kiki, Bibi. */
+val guideCharacters: List<Pair<Int, Int>> = listOf(
+    R.drawable.char_haroon to R.string.char_name_haroon,
+    R.drawable.char_zimal to R.string.char_name_zimal,
+    R.drawable.char_momo to R.string.char_name_momo,
+    R.drawable.char_kiki to R.string.char_name_kiki,
+    R.drawable.char_bibi to R.string.char_name_bibi,
+)
+
+/**
+ * Guide-character strip: the five approved friends (Haroon, Zimal, Momo, Kiki,
+ * Bibi) rendered with the same clay bounce component as the avatar strip.
+ * Tap = springy bounce (the real, visible reaction).
+ */
+@Composable
+fun ClayGuideStrip(
+    modifier: Modifier = Modifier,
+    size: Dp = 76.dp,
+) {
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceEvenly,
+        verticalAlignment = Alignment.Bottom,
+    ) {
+        guideCharacters.forEach { (artRes, nameRes) ->
+            ClayCharacterBounce(
+                variant = 0,
+                size = size,
+                name = stringResource(nameRes),
+                onClick = { },
+                artRes = artRes,
+            )
+        }
+    }
 }

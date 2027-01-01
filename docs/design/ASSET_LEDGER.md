@@ -15,6 +15,7 @@
 
 | DS-S001 | In-app `StoryArtFigure` (Compose code, 8 geometric page-art variants) | Story page art | Agent-authored original Compose drawing | Project original | In-app since Stage 1d; final illustration coverage will replace/extend it |
 | DS-C002–005 | `app/src/main/res/drawable-nodpi/char_abc.png`, `char_alif.png`, `char_bey.png`, `char_jeem.png` | Clay mascot characters (Abc blue, Alif yellow, Bey coral, Jeem mint) | AI-generated original art (Arena image generation, 2027-01-01); checkerboard background removed + downscaled to ≤460px via `tools/artwork/make_transparent.py` (agent-authored) | Project original | In-app clay UI v2 (owner direction 2027-01-01): home character strip, welcome, avatar picker |
+| DS-C006–010 | `app/src/main/res/drawable-nodpi/char_haroon.png`, `char_zimal.png`, `char_momo.png`, `char_kiki.png`, `char_bibi.png` | Guide characters: Haroon (boy, blue varsity), Zimal (girl, pink cardigan), Momo (bunny), Kiki (lion cub), Bibi (kitten) | AI-generated original art (Arena image generation, 2027-01-01); owner-approved from reference sheet; green-screen chroma-keyed + downscaled ≤640px via `tools/artwork/make_transparent.py` pipeline (agent-authored) | Project original | In-app (owner approval 2027-01-01): home guide strip; educational guide roles per master curriculum |
 
 ## Pending provenance decisions
 - Bundled Latin/Urdu fonts: must pass license + glyph-coverage review before Stage 1c ships any font file (system fallbacks until then).
