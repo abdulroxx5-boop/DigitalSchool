@@ -17,6 +17,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -33,6 +34,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.digitalschool.app.R
+import com.digitalschool.app.audio.CharacterVoices
+import com.digitalschool.app.audio.VoiceNarrator
 import com.digitalschool.app.data.AppStore
 import com.digitalschool.app.model.Story
 import com.digitalschool.app.model.StoryArt
@@ -52,6 +55,7 @@ import com.digitalschool.app.ui.theme.DsColor
 import com.digitalschool.app.ui.theme.DsSpacing
 import com.digitalschool.app.ui.theme.DsTheme
 import com.digitalschool.app.util.localizeNumber
+import androidx.compose.ui.platform.LocalContext
 
 @Composable
 fun StoriesShelfScreen(onOpenStory: (String) -> Unit, onBack: () -> Unit) {
@@ -114,6 +118,23 @@ fun StoryReaderScreen(storyId: String, onBack: () -> Unit) {
     if (page != safePage) page = safePage
 
     LaunchedEffect(safePage) { AppStore.setBookmark(AppStore.currentChild?.id, storyId, safePage) }
+
+    // Character-voice pilot: the storyteller voice reads the page; captions always remain.
+    // Focus releases on pause or exit so nothing plays over other apps or in background.
+    val lifecycleForVoice = LocalContext.current as? androidx.lifecycle.LifecycleOwner
+    DisposableEffect(lifecycleForVoice) {
+        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+            if (event == androidx.lifecycle.Lifecycle.Event.ON_PAUSE) VoiceNarrator.stop()
+        }
+        lifecycleForVoice?.lifecycle?.addObserver(observer)
+        onDispose {
+            lifecycleForVoice?.lifecycle?.removeObserver(observer)
+            VoiceNarrator.stop()
+        }
+    }
+    LaunchedEffect(safePage, lang) {
+        VoiceNarrator.speak(CharacterVoices.VoiceRole.TEACHER, story.pages[safePage].text.forLanguage(lang), lang)
+    }
 
     Column(
         modifier = Modifier

@@ -48,7 +48,7 @@
     <string name="steps_count">%1$s قدم</string>
     <string name="caption_speaker">کیپشن · مومو</string>
     <string name="replay">دوبارہ سنیں</string>
-    <string name="audio_note">آواز بعد کے مرحلے میں شامل ہوگی — ابھی کیپشن سے سیکھیں۔</string>
+    <string name="audio_note">مومو کی آواز آپ کی ڈیوائس کے اسپیچ انجن سے آتی ہے — اگر وہ یہ زبان نہ رکھتا تو کیپشن سبق پورا کرتے ہیں۔</string>
     <string name="learn_label">سیکھیں</string>
     <string name="practice_label">مشق</string>
     <string name="next">آگے بڑھیں</string>
@@ -276,4 +276,15 @@
     <string name="health_failed">نصاب کی جانچ ناکام — سیکھنے کی اسکرینیں واضح خرابی دکھاتی ہیں۔</string>
     <string name="health_checking">نصاب کی جانچ جاری ہے…</string>
     <string name="health_retry">دوبارہ جانچیں</string>
+
+    <string name="settings_voice_title">کرداروں کی آوازیں</string>
+    <string name="voice_on">آواز آن</string>
+    <string name="voice_off">آواز آف</string>
+    <string name="voice_en_label">انگریزی آواز</string>
+    <string name="voice_ur_label">اردو آواز</string>
+    <string name="voice_available">اس ڈیوائس پر موجود ہے</string>
+    <string name="voice_not_available">اس ڈیوائس پر نہیں — کیپشن دکھتے رہیں گے</string>
+    <string name="voice_checking">جانچ جاری ہے…</string>
+    <string name="voice_character_note">مومو اسباق پڑھتا ہے؛ قصہ گو کہانیاں سنانے ہیں۔ آواز ہو یا نہ ہو، کیپشن ہمیشہ دکھائی دیں گے۔</string>
+    <string name="voice_note">آوازیں اسی ڈیوائس پر نصب اسپیچ انجن سے آتی ہیں۔ ڈیجیٹل اسکول کہیں کچھ نہیں بھیجتا اور بولنے کے دوران کچھ ریکارڈ نہیں کرتا۔</string>
 </resources>

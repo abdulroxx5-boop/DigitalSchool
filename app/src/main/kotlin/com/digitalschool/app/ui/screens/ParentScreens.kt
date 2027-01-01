@@ -30,6 +30,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -47,6 +48,7 @@ import com.digitalschool.app.data.BackupCodec
 import com.digitalschool.app.data.BackupPayload
 import com.digitalschool.app.data.CatalogStore
 import com.digitalschool.app.data.PdfWriters
+import com.digitalschool.app.data.VoiceSettingsStore
 import com.digitalschool.app.engine.Certificates
 import com.digitalschool.app.model.Child
 import com.digitalschool.app.ui.components.AvatarGlyph
@@ -395,6 +397,58 @@ fun ParentSettingsScreen(onBack: () -> Unit) {
             )
         }
 
+        // Character voices: real on-device engine availability shown honestly; captions are unconditional.
+        SectionHeader(text = stringResource(R.string.settings_voice_title), modifier = Modifier.padding(top = DsSpacing.s))
+        var voiceOn by remember { mutableStateOf(com.digitalschool.app.audio.VoiceNarrator.enabled) }
+        var enVoice by remember { mutableStateOf<Boolean?>(null) }
+        var urVoice by remember { mutableStateOf<Boolean?>(null) }
+        LaunchedEffect(voiceOn) {
+            if (voiceOn) {
+                com.digitalschool.app.audio.VoiceNarrator.ensureStarted(context)
+                // Poll briefly until the engine init callback answers, then show the real matrix.
+                var waited = 0
+                while (com.digitalschool.app.audio.VoiceNarrator.initStatus == null && waited < 6000) {
+                    kotlinx.coroutines.delay(300)
+                    waited += 300
+                }
+                enVoice = com.digitalschool.app.audio.VoiceNarrator.availabilityFor("en")
+                urVoice = com.digitalschool.app.audio.VoiceNarrator.availabilityFor("ur")
+            } else {
+                enVoice = null
+                urVoice = null
+            }
+        }
+        Text(
+            text = stringResource(R.string.voice_character_note),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.s)) {
+            DsChip(
+                text = stringResource(R.string.voice_on),
+                selected = voiceOn,
+                onClick = {
+                    voiceOn = true
+                    com.digitalschool.app.audio.VoiceNarrator.setEnabled(true, context)
+                    scope.launch { VoiceSettingsStore(context).setEnabled(true) }
+                },
+            )
+            DsChip(
+                text = stringResource(R.string.voice_off),
+                selected = !voiceOn,
+                onClick = {
+                    voiceOn = false
+                    com.digitalschool.app.audio.VoiceNarrator.setEnabled(false, context)
+                    scope.launch { VoiceSettingsStore(context).setEnabled(false) }
+                },
+            )
+        }
+        if (voiceOn) {
+            VoiceLanguageRow(stringResource(R.string.voice_en_label), enVoice)
+            VoiceLanguageRow(stringResource(R.string.voice_ur_label), urVoice)
+        }
+        StateBanner(kind = BannerKind.INFO, text = stringResource(R.string.voice_note))
+
         SectionHeader(text = stringResource(R.string.parent_children_title), modifier = Modifier.padding(top = DsSpacing.s))
         val children = AppStore.children.toList()
         if (children.isEmpty()) {
@@ -575,6 +629,21 @@ private fun lessonTitle(lessonId: String): String =
 
 /** Certificate chosen for PDF export, with display strings resolved ahead of the SAF launch. */
 private data class CertExport(val childName: String, val title: String, val subtitle: String, val earnedOn: java.time.LocalDate)
+
+/** One honest availability line: "checking" until the device engine answers, never a guess. */
+@Composable
+private fun VoiceLanguageRow(label: String, status: Boolean?) {
+    val text = when (status) {
+        true -> stringResource(R.string.voice_available)
+        false -> stringResource(R.string.voice_not_available)
+        null -> stringResource(R.string.voice_checking)
+    }
+    Text(
+        text = "$label · $text",
+        style = MaterialTheme.typography.bodyMedium,
+        modifier = Modifier.padding(start = DsSpacing.m),
+    )
+}
 
 private fun certTitleRes(id: String): Int = when (id) {
     Certificates.FIRST_STEPS -> R.string.cert_first_steps

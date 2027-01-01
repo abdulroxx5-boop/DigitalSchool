@@ -52,6 +52,10 @@ object AppStore {
         kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO + kotlinx.coroutines.SupervisorJob()).launch {
             repo.loadCatalog()
         }
+        kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO + kotlinx.coroutines.SupervisorJob()).launch {
+            // Voice toggle persists across restarts; the engine itself warms up lazily on first use.
+            com.digitalschool.app.audio.VoiceNarrator.setPersisted(VoiceSettingsStore(context).current())
+        }
     }
 
     fun replaceChildren(updated: List<Child>) {

@@ -24,6 +24,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -39,6 +40,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.digitalschool.app.R
 import com.digitalschool.app.data.AppStore
+import com.digitalschool.app.audio.CharacterVoices
+import com.digitalschool.app.audio.VoiceNarrator
 import com.digitalschool.app.engine.AttemptKind
 import com.digitalschool.app.engine.AttemptRecord
 import com.digitalschool.app.engine.FlowEvent
@@ -115,6 +118,20 @@ fun ClassroomScreen(
         }
     }
 
+    // Character-voice pilot: Momo speaks lesson captions; captions stay visible regardless.
+    // Audio focus releases on pause or exit so nothing plays over other apps or in background.
+    val lifecycleForVoice = LocalContext.current as? androidx.lifecycle.LifecycleOwner
+    DisposableEffect(lifecycleForVoice) {
+        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+            if (event == androidx.lifecycle.Lifecycle.Event.ON_PAUSE) VoiceNarrator.stop()
+        }
+        lifecycleForVoice?.lifecycle?.addObserver(observer)
+        onDispose {
+            lifecycleForVoice?.lifecycle?.removeObserver(observer)
+            VoiceNarrator.stop()
+        }
+    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -157,13 +174,19 @@ fun ClassroomScreen(
                         modifier = Modifier.weight(1f),
                     )
                 }
+                // Momo's voice reads the caption aloud when the device engine has the language.
+                LaunchedEffect(step.id, lessonLanguage) {
+                    VoiceNarrator.speak(CharacterVoices.VoiceRole.MOMO, step.caption.forLanguage(lessonLanguage), lessonLanguage)
+                }
                 StateBanner(kind = BannerKind.INFO, text = stringResource(R.string.audio_note))
                 Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
                     QuietButton(
                         text = stringResource(R.string.replay),
                         onClick = {
-                            // Real function: re-reads the caption for screen readers; audio arrives later.
-                            view.announceForAccessibility(step.caption.forLanguage(lessonLanguage))
+                            // Re-reads the caption for screen readers AND replays Momo's voice line.
+                            val caption = step.caption.forLanguage(lessonLanguage)
+                            view.announceForAccessibility(caption)
+                            VoiceNarrator.speak(CharacterVoices.VoiceRole.MOMO, caption, lessonLanguage)
                         },
                         modifier = Modifier.weight(1f),
                     )
