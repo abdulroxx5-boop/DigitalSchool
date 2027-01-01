@@ -71,7 +71,7 @@ object NarrationRegistry {
     fun totalCount(): Int = entries.size
 
     /**
-     * Seeds bundled narration clips (Batch B-G + UR-1). Idempotent: safe to
+     * Seeds bundled narration clips (Batch B-H + UR-1). Idempotent: safe to
      * call from [AppStore.init] once and from every test.
      *
      * First 10 entries (Batch B): counting + letter A, EN + UR.
@@ -81,6 +81,7 @@ object NarrationRegistry {
      * Next 10 entries (Batch F): Grade 1 maths captions, synthetic.
      * Next 10 entries (Batch G): high-frequency captions across worlds, synthetic.
      * Next 10 entries (UR-1): Urdu teach captions, synthetic.
+     * Next 10 entries (Batch H): high-frequency captions across worlds, synthetic.
      */
     fun seedRegistry() {
         entries.clear()
@@ -645,6 +646,86 @@ object NarrationRegistry {
                 text = "Chamak chamak, chota sitara.",
                 language = "ur",
                 asset = "audio/narration/ur/lesson_ur_twinkle.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Ba with damma sounds \"bu\".",
+                language = "en",
+                asset = "audio/narration/en/lesson_ba_damma_en_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Ba with kasra sounds \"bi\".",
+                language = "en",
+                asset = "audio/narration/en/lesson_ba_kasra_en_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Pesh sits above a letter and gives the \"u\" sound.",
+                language = "en",
+                asset = "audio/narration/en/lesson_pesh_above_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Say Bismillah before eating.",
+                language = "en",
+                asset = "audio/narration/en/lesson_bismillah_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Say please when you ask.",
+                language = "en",
+                asset = "audio/narration/en/lesson_say_please_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Say thank you when someone helps.",
+                language = "en",
+                asset = "audio/narration/en/lesson_say_thank_you_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Sight word: and joins two things.",
+                language = "en",
+                asset = "audio/narration/en/lesson_sight_and_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Sight word: the. We see it everywhere!",
+                language = "en",
+                asset = "audio/narration/en/lesson_sight_the_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Stop, look left, look right, then cross.",
+                language = "en",
+                asset = "audio/narration/en/lesson_road_cross_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Ta with kasra sounds \"ti\".",
+                language = "en",
+                asset = "audio/narration/en/lesson_ta_kasra_teach.mp3",
                 synthetic = true,
             )
         )
