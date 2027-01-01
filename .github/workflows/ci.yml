@@ -37,28 +37,42 @@ jobs:
       # is flaky on CI, so we pre-populate its cache first: several short attempts across
       # multiple Maven Central mirrors. If every mirror is down we continue anyway and let
       # the test step surface the real result instead of stalling the job.
-      - name: Pre-fetch Robolectric android-all jar
+      - name: Pre-fetch Robolectric jars
         timeout-minutes: 8
         continue-on-error: true
         run: |
-          DEST=~/.m2/repository/org/robolectric/android-all-instrumented/14-robolectric-10818077-i7/android-all-instrumented-14-robolectric-10818077-i7.jar
-          mkdir -p "$(dirname "$DEST")"
           MIRRORS=(
             https://repo1.maven.org/maven2
             https://maven-central.storage-download.googleapis.com/maven2
             https://maven.aliyun.com/repository/central
           )
-          for attempt in 1 2 3; do
-            for mirror in "${MIRRORS[@]}"; do
-              echo "Attempt $attempt from $mirror"
-              if curl -fsSL --max-time 60 --connect-timeout 10 "$mirror/org/robolectric/android-all-instrumented/14-robolectric-10818077-i7/android-all-instrumented-14-robolectric-10818077-i7.jar" -o "$DEST"; then
-                ls -la "$(dirname "$DEST")"
-                exit 0
+          # Robolectric needs both the android-all-instrumented test fixture and the
+          # native-runtime compat jar at test runtime; pre-fetch both across mirrors so
+          # the test step never stalls on a missing dependency download.
+          JARS=(
+            "org/robolectric/android-all-instrumented/14-robolectric-10818077-i7/android-all-instrumented-14-robolectric-10818077-i7.jar"
+            "org/robolectric/nativeruntime-dist-compat/1.0.16/nativeruntime-dist-compat-1.0.16.jar"
+          )
+          for jar in "${JARS[@]}"; do
+            DEST=~/.m2/repository/$jar
+            mkdir -p "$(dirname "$DEST")"
+            got=0
+            for attempt in 1 2 3; do
+              for mirror in "${MIRRORS[@]}"; do
+                echo "Attempt $attempt from $mirror for $jar"
+                if curl -fsSL --max-time 60 --connect-timeout 10 "$mirror/$jar" -o "$DEST"; then
+                  got=1
+                  break 2
+                fi
               fi
+              sleep 10
             done
-            sleep 10
+            if [ "$got" -eq 0 ]; then
+              echo "::warning::Pre-fetch failed for $jar on all mirrors"
+            fi
           done
-          echo "::warning::Robolectric pre-fetch failed on all mirrors; continuing so the test step reports the real outcome"
+          ls -la ~/.m2/repository/org/robolectric/ 2>/dev/null || true
+          echo "::notice::Robolectric pre-fetch done (missing jars fall back to the test step's own download)"
 
       - name: Validate curriculum content packs
         run: node tools/content-gen/build-content.mjs --check
