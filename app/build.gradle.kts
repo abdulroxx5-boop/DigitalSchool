@@ -14,14 +14,18 @@ android {
         applicationId = "com.digitalschool.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.2.0-stage2"
+        versionCode = 8
+        versionName = "0.8.0-stage8"
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            // Alpha releases are signed with the debug key so the CI artifact installs
+            // directly. Production signing uses the owner's keystore, provided at release
+            // time and NEVER committed (see docs/RELEASE.md).
+            signingConfig = signingConfigs.getByName("debug")
         }
     }
     compileOptions {

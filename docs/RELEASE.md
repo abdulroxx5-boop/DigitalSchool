@@ -1,0 +1,77 @@
+# Release & Handoff — Digital School
+
+Stage 8 record. Everything here is **process truth**: what ships, how it is built, what still
+requires hardware, and what a store submission must disclose. Nothing on this page claims a
+verification that has not happened.
+
+---
+
+## 1 · What ships today (alpha)
+
+| Item | Value |
+|---|---|
+| Version | `0.8.0-stage8` (versionCode 8) |
+| Application ID | `com.digitalschool.app` |
+| Min / target SDK | 26 (Android 8.0) / 35 |
+| Languages | English + Urdu interface (`values`, `values-ur`, localeConfig, RTL) |
+| Permissions | **`RECORD_AUDIO` only** — guardian-consented speaking practice; no `INTERNET` permission, the build literally cannot call out |
+| Backup rules | `allowBackup=false` — child data is excluded from platform cloud backup |
+| Signed with | Debug key (alpha convenience) — see §3 |
+| Artifacts | CI uploads `DigitalSchool-debug-apk` **and** `DigitalSchool-release-apk` |
+| CI gate | 103 unit tests + lint (HardcodedText/MissingTranslation as errors) + both APK builds must pass |
+
+## 2 · What the app contains (release notes draft, bilingual)
+
+- Class-aware curriculum (bilingual pack, validated at build and runtime) with the classroom flow (teach → practice → summary), hints, skip, durable attempts.
+- Daily plan: due revisions first, bounded by per-class time budgets; mastery shown as a changing signal, never a label.
+- Studios: story reader with per-child bookmarks, reading word-match, writing trace with real geometric scoring, speaking practice (device-only recordings), drawing + gallery, count-and-tap game.
+- Parent area: PIN (PBKDF2, persisted lockout, one-time recovery code), dashboard with real session stats and weekly aggregates, learning-report PDF, milestone certificates PDF, backup/restore (restore-as-new only), content health, voice toggle with honest availability matrix, 3D pilot behind settings.
+- Captions are always visible regardless of voice availability; no ads, no tracking, no accounts, no web views, no chat.
+
+## 3 · Signing
+
+- **Alpha (today):** release build type uses the debug keystore so CI artifacts install on any device for QA. Disclosed on the version table above — an alpha APK is not a store artifact.
+- **Production:** the owner generates a keystore (e.g. `keytool -genkeypair -v -keystore digitalschool-release.keystore -alias digitalschool -keyalg RSA -keysize 2048 -validity 10000`), keeps it **outside the repository**, and either builds locally or adds it to GitHub as a secret (`KS_FILE`, `KS_PASS`, `KS_ALIAS`, `KS_KEY_PASS`) wired into a release workflow. The keystore and passwords are never committed; losing the keystore loses the ability to update a published app.
+
+## 4 · Manual device verification checklist (the remaining QA gate)
+
+No release is claimed on CI alone. Run every row on real hardware (at least one low-end device; ideally one with Urdu TTS installed and one without), record the result and date per row, and only then tick the matrix.
+
+| # | Check | Steps | Expected | Result |
+|---|---|---|---|---|
+| 1 | First run & profiles | Install → welcome → create 2 children (different classes) | Both persist after force-stop; plan differs by class | ☐ |
+| 2 | Offline | Airplane mode ON, cold start, full lesson + story + drawing | Everything works; no network error dialogs (there is no network code) | ☐ |
+| 3 | Urdu RTL | Settings → interface language اردو → walk every screen | RTL mirroring correct, Urdu numerals, no clipped text | ☐ |
+| 4 | TalkBack | Navigate home → lesson → parent gate with TalkBack | Sensible order, all 48dp+ targets reachable, icons announced | ☐ |
+| 5 | 200% font | System font size max → walk key screens | No truncation; text wraps; controls stay ≥48dp | ☐ |
+| 6 | Voice pilot (Urdu device) | Settings → voices: check availability matrix states | Truthful checking→available/not-on-device; captions always visible | ☐ |
+| 7 | Voice pilot (no Urdu TTS) | Same on a device without Urdu voice | Urdu row honestly says "not on this device"; captions carry the lesson | ☐ |
+| 8 | Audio focus | Start music app → open lesson | Music ducks/stops, Momo speaks; exiting lesson releases focus | ☐ |
+| 9 | Speaking practice | Consent flow → record → listen → delete | Recording stops on exit/background; files stay app-private | ☐ |
+| 10 | 3D pilot | Settings → 3D pilot: drag/zoom; FPS label | Real rotation; FPS recorded; on GLES2-less device 2D fallback shows | ☐ |
+| 11 | Backup round | Export backup → change data → restore | New profiles added, existing untouched; invalid file writes nothing | ☐ |
+| 12 | Deletion | Delete a child (type nickname) | Cascade delete incl. drawings; honest result banner | ☐ |
+| 13 | Low-end perf | Repeat 1–2 on the slowest device | No ANR; drawing and classroom fluid; record FPS for the 3D pilot | ☐ |
+
+## 5 · Privacy / store review notes
+
+- **Data collected: none.** No analytics, no ads, no accounts, no network capability (no `INTERNET` permission). All learning records, recordings and drawings stay in app-private storage.
+- **Permission declaration:** `RECORD_AUDIO` — used only after a two-step guardian consent inside the speaking studio; recordings are deletable in place; capture stops on exit/background. Play Data Safety form: "No data collected, no data shared".
+- **Child-directed policies:** no chat, no external links, no purchases; parental gate precedes any parent surface.
+- **Content:** all text/art is original or app-drawn; provenance tracked in `docs/design/ASSET_LEDGER.md`.
+
+## 6 · Staged rollout guidance
+
+1. Complete §4 on hardware; paste results into the README matrix.
+2. Cut the production-signed build (§3) and publish to an internal test track first.
+3. Staged rollout: 10% → 50% → 100% with crash monitoring between steps.
+4. Keep the Room schema artifacts per release so future migrations stay testable against every shipped baseline (the schema-baseline commit follow-up closes this loop in-repo).
+
+## 7 · Known limitations at 0.8.0-alpha
+
+- 7a voice matrix and 7b 3D verdicts are **pending device verification** (PARTIAL rows in README).
+- One curriculum pack ships; the authoring workflow scales it later.
+- Revision intervals are deliberately simple (tuning needs real usage data).
+- Report/certificate PDFs are text-only until commissioned art is approved.
+- Backup/restore creates new profiles per import (no merge/dedup), disclosed in the confirm dialog.
+- Room schema JSON baselines are generated in CI; committing them into the repo remains a queued follow-up.
