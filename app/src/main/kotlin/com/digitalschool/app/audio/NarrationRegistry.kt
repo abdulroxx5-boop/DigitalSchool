@@ -61,11 +61,12 @@ object NarrationRegistry {
     fun totalCount(): Int = entries.size
 
     /**
-     * Seeds bundled narration clips (Batch B + Batch C). Idempotent: safe to
+     * Seeds bundled narration clips (Batch B + Batch C + Batch D). Idempotent: safe to
      * call from [AppStore.init] once and from every test.
      *
      * First 10 entries (Batch B): counting + letter A, EN + UR.
      * Next 10 entries (Batch C): English teach captions, synthetic.
+     * Next 10 entries (Batch D): English teach captions, synthetic.
      */
     fun seedRegistry() {
         entries.clear()
@@ -229,6 +230,87 @@ object NarrationRegistry {
                 text = "Abba means father.",
                 language = "en",
                 asset = "audio/narration/en/lesson_abba_teach.mp3",
+                synthetic = true,
+            )
+        )
+        // Batch D: English teach captions (synthetic)
+        register(
+            Entry(
+                text = "Alif with fatha sounds like "aa".",
+                language = "en",
+                asset = "audio/narration/en/lesson_alif_fatha_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Ammi means mother.",
+                language = "en",
+                asset = "audio/narration/en/lesson_ammi_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "B for Ball.",
+                language = "en",
+                asset = "audio/narration/en/lesson_ball_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Ba with fatha sounds like "ba".",
+                language = "en",
+                asset = "audio/narration/en/lesson_ba_fatha_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Baa baa black sheep.",
+                language = "en",
+                asset = "audio/narration/en/lesson_baa_baa_black_sheep_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Behen means sister.",
+                language = "en",
+                asset = "audio/narration/en/lesson_behen_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Bhai means brother.",
+                language = "en",
+                asset = "audio/narration/en/lesson_bhai_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Brush your teeth daily.",
+                language = "en",
+                asset = "audio/narration/en/lesson_brush_teeth_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "C for Cat.",
+                language = "en",
+                asset = "audio/narration/en/lesson_cat_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "D for Dog.",
+                language = "en",
+                asset = "audio/narration/en/lesson_dog_teach.mp3",
                 synthetic = true,
             )
         )
