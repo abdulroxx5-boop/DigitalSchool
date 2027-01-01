@@ -236,7 +236,7 @@ object NarrationRegistry {
         // Batch D: English teach captions (synthetic)
         register(
             Entry(
-                text = """Alif with fatha sounds like "aa"."""
+                text = """Alif with fatha sounds like "aa".""",
                 language = "en",
                 asset = "audio/narration/en/lesson_alif_fatha_teach.mp3",
                 synthetic = true,
@@ -260,7 +260,7 @@ object NarrationRegistry {
         )
         register(
             Entry(
-                text = """Ba with fatha sounds like "ba"."""
+                text = """Ba with fatha sounds like "ba".""",
                 language = "en",
                 asset = "audio/narration/en/lesson_ba_fatha_teach.mp3",
                 synthetic = true,
