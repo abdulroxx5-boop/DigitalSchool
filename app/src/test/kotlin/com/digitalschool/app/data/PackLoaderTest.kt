@@ -22,7 +22,12 @@ class PackLoaderTest {
         result as PackLoader.LoadResult.Success
         assertEquals("core-sample-v1", result.packId)
         assertEquals(4, result.subjects.size)
-        assertEquals(5, LessonCatalogFacade.totalLessons(result.subjects))
+        // The pack is content that grows — assert a floor instead of an exact count.
+        val totalLessons = LessonCatalogFacade.totalLessons(result.subjects)
+        assertTrue(
+            "Pack should carry at least 11 lessons (found $totalLessons)",
+            totalLessons >= 11,
+        )
     }
 
     @Test
