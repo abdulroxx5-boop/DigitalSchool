@@ -92,4 +92,33 @@ class AttemptTransactionTest {
         assertEquals(0, db.attemptDao().attemptsForChild("a"))
         assertTrue(db.attemptDao().observeCompletedLessonIds("a").first().isEmpty())
     }
+
+    @Test
+    fun `one transaction writes attempts, progress and completion history together`() = runBlocking {
+        db.childDao().insert(child("a"))
+        androidx.room.withTransaction(db) {
+            db.attemptDao().insertAttempts(
+                attempts("a", "l1", "RETRY", "CORRECT"),
+            )
+            db.attemptDao().upsertProgress(LessonProgressEntity("a", "l1", 42L, 2, 0))
+            db.completionDao().insert(
+                CompletionEntity(childId = "a", lessonId = "l1", completedAtMillis = 42L, attemptsCount = 2, skipCount = 0, stepCount = 2),
+            )
+        }
+        assertEquals(2, db.attemptDao().attemptsForChild("a"))
+        assertEquals(1, db.attemptDao().observeCompletedLessonIds("a").first().size)
+        val completions = db.completionDao().observeForChild("a").first()
+        assertEquals(1, completions.size)
+        assertEquals(2, completions.first().stepCount)
+    }
+
+    @Test
+    fun `completion history cascades on child delete`() = runBlocking {
+        db.childDao().insert(child("a"))
+        db.completionDao().insert(
+            CompletionEntity(childId = "a", lessonId = "l1", completedAtMillis = 1L, attemptsCount = 1, skipCount = 0, stepCount = 1),
+        )
+        db.childDao().delete("a")
+        assertTrue(db.completionDao().observeForChild("a").first().isEmpty())
+    }
 }

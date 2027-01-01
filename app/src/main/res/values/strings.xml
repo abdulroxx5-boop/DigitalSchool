@@ -194,4 +194,12 @@
     <string name="content_loading">Loading lessons&#8230;</string>
     <string name="plan_completed_n">%1$s of %2$s lessons completed</string>
     <string name="completed_label">Completed</string>
+
+    <string name="plan_revision_heading">Revision time</string>
+    <string name="plan_all_done">All done for today &#8212; come back tomorrow!</string>
+    <string name="plan_activities_n">%1$s activities &#183; about %2$s min</string>
+    <string name="parent_week_completed">This week: %1$s lessons completed</string>
+    <string name="parent_needs_practice">Needs more practice</string>
+    <string name="parent_going_strong">Going strong</string>
+    <string name="parent_no_mastery_yet">Finish a lesson to see practice signals.</string>
 </resources>

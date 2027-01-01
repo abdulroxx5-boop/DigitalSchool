@@ -194,4 +194,12 @@
     <string name="content_loading">سبق لوڈ ہو رہے ہیں…</string>
     <string name="plan_completed_n">%2$s میں سے %1$s سبق مکمل</string>
     <string name="completed_label">مکمل</string>
+
+    <string name="plan_revision_heading">دہرائی کا وقت</string>
+    <string name="plan_all_done">آج کے لیے سب مکمل — کل دوبارہ آئیں!</string>
+    <string name="plan_activities_n">%1$s سرگرمیاں · تقریباً %2$s منٹ</string>
+    <string name="parent_week_completed">اس ہفتے: %1$s سبق مکمل</string>
+    <string name="parent_needs_practice">مزید مشق درکار</string>
+    <string name="parent_going_strong">زبردست چل رہا ہے</string>
+    <string name="parent_no_mastery_yet">مشق کے اشارے دیکھنے کے لیے کوئی سبق مکمل کریں۔</string>
 </resources>

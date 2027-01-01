@@ -24,7 +24,7 @@ class Repository private constructor(private val context: Context) {
         context.applicationContext,
         AppDatabase::class.java,
         AppDatabase.NAME,
-    ).addMigrations(AppDatabase.MIGRATION_1_2).build()
+    ).addMigrations(AppDatabase.MIGRATION_1_2, AppDatabase.MIGRATION_2_3).build()
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val appContext = context.applicationContext
@@ -51,6 +51,23 @@ class Repository private constructor(private val context: Context) {
             database.attemptDao().observeCompletedLessonIds(childId).collectLatest { lessonIds ->
                 withContext(Dispatchers.Main) {
                     AppStore.replaceCompletedLessons(childId, lessonIds.toSet())
+                }
+            }
+        }
+        scope.launch {
+            database.completionDao().observeForChild(childId).collectLatest { rows ->
+                val zone = java.time.ZoneId.systemDefault()
+                val records = rows.map {
+                    com.digitalschool.app.engine.CompletionRecord(
+                        lessonId = it.lessonId,
+                        completedOn = java.time.Instant.ofEpochMilli(it.completedAtMillis).atZone(zone).toLocalDate(),
+                        attemptsCount = it.attemptsCount,
+                        skipCount = it.skipCount,
+                        stepCount = it.stepCount,
+                    )
+                }
+                withContext(Dispatchers.Main) {
+                    AppStore.replaceCompletionHistory(childId, records)
                 }
             }
         }
@@ -122,30 +139,44 @@ class Repository private constructor(private val context: Context) {
     }
 
     /**
-     * Records a finished lesson: every attempt row + the derived progress row are written in
-     * ONE Room transaction, so counts can never be half-written. Idempotent per re-completion:
-     * attempts append, progress upserts.
+     * Records a finished lesson: attempt rows + derived progress + append-only completion
+     * history are written in ONE Room transaction, so counts and scheduling evidence can
+     * never be half-written.
      */
-    fun recordLessonCompletion(childId: String, lessonId: String, attempts: List<AttemptRecord>, atMillis: Long) {
+    fun recordLessonCompletion(childId: String, lessonId: String, attempts: List<AttemptRecord>, atMillis: Long, stepCount: Int) {
         scope.launch {
-            database.attemptDao().recordCompletion(
-                attempts = attempts.map {
-                    AttemptEntity(
+            androidx.room.withTransaction(database) {
+                database.attemptDao().insertAttempts(
+                    attempts.map {
+                        AttemptEntity(
+                            childId = childId,
+                            lessonId = lessonId,
+                            stepId = it.stepId,
+                            kind = it.kind.name,
+                            atMillis = atMillis,
+                        )
+                    },
+                )
+                database.attemptDao().upsertProgress(
+                    LessonProgressEntity(
                         childId = childId,
                         lessonId = lessonId,
-                        stepId = it.stepId,
-                        kind = it.kind.name,
-                        atMillis = atMillis,
-                    )
-                },
-                progress = LessonProgressEntity(
-                    childId = childId,
-                    lessonId = lessonId,
-                    completedAtMillis = atMillis,
-                    attemptsCount = attempts.size,
-                    skipCount = attempts.count { it.kind == com.digitalschool.app.engine.AttemptKind.SKIP },
-                ),
-            )
+                        completedAtMillis = atMillis,
+                        attemptsCount = attempts.size,
+                        skipCount = attempts.count { it.kind == com.digitalschool.app.engine.AttemptKind.SKIP },
+                    ),
+                )
+                database.completionDao().insert(
+                    CompletionEntity(
+                        childId = childId,
+                        lessonId = lessonId,
+                        completedAtMillis = atMillis,
+                        attemptsCount = attempts.size,
+                        skipCount = attempts.count { it.kind == com.digitalschool.app.engine.AttemptKind.SKIP },
+                        stepCount = stepCount,
+                    ),
+                )
+            }
         }
     }
 

@@ -109,8 +109,8 @@ fun ClassroomScreen(
     var summaryRecorded by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(state.phase) {
         if (state.phase == FlowPhase.SUMMARY && !summaryRecorded) {
-            // Durable attempt transaction: attempts + derived progress persist per child.
-            AppStore.recordLessonCompletion(lesson.id, state.attempts)
+            // Durable attempt transaction: attempts + progress + completion history persist per child.
+            AppStore.recordLessonCompletion(lesson.id, state.attempts, lesson.steps.size)
             summaryRecorded = true
         }
     }

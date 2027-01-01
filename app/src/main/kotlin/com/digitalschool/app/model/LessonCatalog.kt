@@ -20,6 +20,9 @@ object LessonCatalog {
     fun lessonById(subjectId: String, lessonId: String): Lesson? =
         subjectById(subjectId)?.chapters?.flatMap { it.lessons }?.firstOrNull { it.id == lessonId }
 
+    fun subjectOfLesson(lessonId: String): Subject? =
+        subjects.firstOrNull { subject -> subject.chapters.any { chapter -> chapter.lessons.any { it.id == lessonId } } }
+
     fun lessonsIn(subject: Subject, classLevel: ClassLevel? = null): Int =
         subject.chapters.sumOf { chapter ->
             chapter.lessons.count { classLevel == null || classLevel in it.classes }

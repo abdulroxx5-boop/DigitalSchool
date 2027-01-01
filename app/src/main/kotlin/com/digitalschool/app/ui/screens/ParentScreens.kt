@@ -92,6 +92,52 @@ fun ParentDashboardScreen(onBack: () -> Unit, onOpenSettings: () -> Unit) {
             StatCard(label = stringResource(R.string.parent_stats_stories), value = stories.toString(), modifier = Modifier.weight(1f))
         }
 
+        // Real weekly aggregate + changing mastery signals, from the completion history only.
+        val today = remember { java.time.LocalDate.now() }
+        val history = AppStore.completionHistoryForChild(AppStore.currentChildId)
+        val flatHistory = history.values.flatten()
+        val weekCount = com.digitalschool.app.engine.LearningStats.completionsWithin(flatHistory, today, days = 7)
+        StateBanner(
+            kind = BannerKind.INFO,
+            text = stringResource(R.string.parent_week_completed, weekCount.toString()),
+        )
+        if (flatHistory.isEmpty()) {
+            Text(
+                text = stringResource(R.string.parent_no_mastery_yet),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        } else {
+            val needsPractice = history.entries.mapNotNull { (lessonId, records) ->
+                val score = com.digitalschool.app.engine.Mastery.score(records)
+                if (score < com.digitalschool.app.engine.Mastery.PRACTICE_THRESHOLD) lessonId else null
+            }
+            val strong = history.entries.mapNotNull { (lessonId, records) ->
+                val score = com.digitalschool.app.engine.Mastery.score(records)
+                if (score >= com.digitalschool.app.engine.Mastery.STRONG_THRESHOLD) lessonId else null
+            }
+            if (needsPractice.isNotEmpty()) {
+                SectionHeader(text = stringResource(R.string.parent_needs_practice), modifier = Modifier.padding(top = DsSpacing.s))
+                needsPractice.forEach { lessonId ->
+                    Text(
+                        text = lessonTitle(lessonId),
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.padding(start = DsSpacing.m),
+                    )
+                }
+            }
+            if (strong.isNotEmpty()) {
+                SectionHeader(text = stringResource(R.string.parent_going_strong), modifier = Modifier.padding(top = DsSpacing.s))
+                strong.forEach { lessonId ->
+                    Text(
+                        text = lessonTitle(lessonId),
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.padding(start = DsSpacing.m),
+                    )
+                }
+            }
+        }
+
         SectionHeader(text = stringResource(R.string.parent_recent), modifier = Modifier.padding(top = DsSpacing.s))
         val events = AppStore.sessionLog.takeLast(8).asReversed()
         if (events.isEmpty()) {
@@ -271,6 +317,12 @@ private fun eventLabelRes(type: AppStore.SessionEventType): Int = when (type) {
     AppStore.SessionEventType.DRAWING_DELETED -> R.string.event_drawing_deleted
     AppStore.SessionEventType.STORY_OPENED -> R.string.event_story_opened
 }
+
+/** Lesson titles for mastery lists come from the loaded pack; unknown IDs degrade honestly. */
+private fun lessonTitle(lessonId: String): String =
+    com.digitalschool.app.model.LessonCatalog.subjectOfLesson(lessonId)
+        ?.let { subject -> com.digitalschool.app.model.LessonCatalog.lessonById(subject.id, lessonId) }
+        ?.title?.en ?: lessonId
 
 @Preview(showBackground = true, name = "Parent dashboard", widthDp = 412)
 @Composable

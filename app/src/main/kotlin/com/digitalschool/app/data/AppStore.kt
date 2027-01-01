@@ -30,6 +30,8 @@ object AppStore {
     val storyBookmarks = mutableStateMapOf<String, Int>()
     /** Keyed by childId — lesson IDs completed with a real recorded attempt transaction. */
     val completedLessons = mutableStateMapOf<String, Set<String>>()
+    /** Keyed by childId — append-only completion history powering revision scheduling. */
+    val completionHistory = mutableStateMapOf<String, List<com.digitalschool.app.engine.CompletionRecord>>()
 
     var currentChildId by mutableStateOf<String?>(null)
         private set
@@ -39,6 +41,11 @@ object AppStore {
 
     val completedForCurrentChild: Set<String>
         get() = currentChildId?.let { completedLessons[it] } ?: emptySet()
+
+    fun completionHistoryForChild(childId: String?): Map<String, List<com.digitalschool.app.engine.CompletionRecord>> {
+        val records = childId?.let { completionHistory[it] } ?: emptyList()
+        return records.groupBy { it.lessonId }
+    }
 
     fun init(context: android.content.Context) {
         val repo = Repository.init(context)
@@ -67,11 +74,15 @@ object AppStore {
         completedLessons[childId] = lessonIds
     }
 
+    fun replaceCompletionHistory(childId: String, records: List<com.digitalschool.app.engine.CompletionRecord>) {
+        completionHistory[childId] = records
+    }
+
     /** Durable attempt transaction + session event. Called once when a lesson reaches SUMMARY. */
-    fun recordLessonCompletion(lessonId: String, attempts: List<com.digitalschool.app.engine.AttemptRecord>) {
+    fun recordLessonCompletion(lessonId: String, attempts: List<com.digitalschool.app.engine.AttemptRecord>, stepCount: Int) {
         val childId = currentChildId ?: return
         val atMillis = System.currentTimeMillis()
-        Repository.get()?.recordLessonCompletion(childId, lessonId, attempts, atMillis)
+        Repository.get()?.recordLessonCompletion(childId, lessonId, attempts, atMillis, stepCount)
         recordEvent(SessionEventType.LESSON_COMPLETED)
     }
 

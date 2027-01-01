@@ -165,6 +165,41 @@ interface AttemptDao {
     suspend fun attemptsForChild(childId: String): Int
 }
 
+/** Append-only completion history: one row per real lesson completion, used for revision scheduling. */
+@Entity(
+    tableName = "lesson_completions",
+    indices = [Index(value = ["childId"]), Index(value = ["childId", "completedAtMillis"])],
+    foreignKeys = [
+        ForeignKey(
+            entity = ChildEntity::class,
+            parentColumns = ["id"],
+            childColumns = ["childId"],
+            onDelete = ForeignKey.CASCADE,
+        ),
+    ],
+)
+data class CompletionEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val childId: String,
+    val lessonId: String,
+    val completedAtMillis: Long,
+    val attemptsCount: Int,
+    val skipCount: Int,
+    val stepCount: Int,
+)
+
+@Dao
+interface CompletionDao {
+    @Insert
+    suspend fun insert(completion: CompletionEntity)
+
+    @Query("SELECT * FROM lesson_completions WHERE childId = :childId ORDER BY completedAtMillis")
+    fun observeForChild(childId: String): Flow<List<CompletionEntity>>
+
+    @Query("DELETE FROM lesson_completions WHERE childId = :childId")
+    suspend fun deleteForChild(childId: String)
+}
+
 @Dao
 interface StoryBookmarkDao {
     @Query("SELECT * FROM story_bookmarks WHERE childId = :childId")
@@ -188,8 +223,9 @@ interface StoryBookmarkDao {
         StoryBookmarkEntity::class,
         AttemptEntity::class,
         LessonProgressEntity::class,
+        CompletionEntity::class,
     ],
-    version = 2,
+    version = 3,
     exportSchema = true,
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -197,9 +233,27 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun sessionEventDao(): SessionEventDao
     abstract fun storyBookmarkDao(): StoryBookmarkDao
     abstract fun attemptDao(): AttemptDao
+    abstract fun completionDao(): CompletionDao
 
     companion object {
         const val NAME = "digitalschool.db"
+
+        /** v2 → v3: add append-only lesson_completions. Existing rows are untouched. */
+        val MIGRATION_2_3 = object : androidx.room.migration.Migration(2, 3) {
+            override fun migrate(db: androidx.sqlite.db.SupportSQLiteDatabase) {
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `lesson_completions` (" +
+                        "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+                        "`childId` TEXT NOT NULL, `lessonId` TEXT NOT NULL, " +
+                        "`completedAtMillis` INTEGER NOT NULL, `attemptsCount` INTEGER NOT NULL, " +
+                        "`skipCount` INTEGER NOT NULL, `stepCount` INTEGER NOT NULL, " +
+                        "FOREIGN KEY(`childId`) REFERENCES `children`(`id`) " +
+                        "ON UPDATE NO ACTION ON DELETE CASCADE)",
+                )
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_lesson_completions_childId` ON `lesson_completions` (`childId`)")
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_lesson_completions_childId_completedAtMillis` ON `lesson_completions` (`childId`, `completedAtMillis`)")
+            }
+        }
 
         /** v1 → v2: add attempts + lesson_progress. Existing rows are untouched. */
         val MIGRATION_1_2 = object : androidx.room.migration.Migration(1, 2) {

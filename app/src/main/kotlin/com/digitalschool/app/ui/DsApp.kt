@@ -57,11 +57,16 @@ fun DsApp() {
                 onOpenRewards = { navController.navigate("rewards") },
                 onContinuePlan = {
                     val child = AppStore.currentChild
-                    val plan = child?.let {
-                        LessonCatalog.nextPlanLesson(it.classLevel, AppStore.completedForCurrentChild)
+                    val first = child?.let {
+                        com.digitalschool.app.model.TodayPlan.activitiesFor(
+                            classLevel = it.classLevel,
+                            completionsByLesson = AppStore.completionHistoryForChild(it.id),
+                            today = java.time.LocalDate.now(),
+                        ).firstOrNull()
                     }
-                    if (plan != null) {
-                        navController.navigate("classroom/${plan.first.id}/${plan.second.id}")
+                    val subject = first?.let { LessonCatalog.subjectOfLesson(it.lessonId) }
+                    if (first != null && subject != null) {
+                        navController.navigate("classroom/${subject.id}/${first.lessonId}")
                     } else {
                         navController.navigate("lessons")
                     }

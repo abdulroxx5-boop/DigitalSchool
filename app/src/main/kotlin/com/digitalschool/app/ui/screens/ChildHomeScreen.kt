@@ -27,6 +27,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -72,7 +73,18 @@ fun ChildHomeScreen(
     }
     val lang = child.lessonLanguage
     val completed = AppStore.completedForCurrentChild
-    val plan = LessonCatalog.nextPlanLesson(child.classLevel, completed)
+    val today = remember { java.time.LocalDate.now() }
+    val activities = remember(child.classLevel, AppStore.completionHistory.size) {
+        com.digitalschool.app.model.TodayPlan.activitiesFor(
+            classLevel = child.classLevel,
+            completionsByLesson = AppStore.completionHistoryForChild(child.id),
+            today = today,
+        )
+    }
+    val firstActivity = activities.firstOrNull()
+    val firstLesson = firstActivity?.let { LessonCatalog.subjectOfLesson(it.lessonId)?.let { s -> LessonCatalog.lessonById(s.id, it.lessonId) } }
+    val planMinutes = activities.sumOf { it.estimatedMinutes }
+    val hasRevision = activities.any { it.kind == com.digitalschool.app.engine.PlanActivityKind.REVISION }
     val (doneCount, totalCount) = LessonCatalog.progressFor(child.classLevel, completed)
 
     Column(
@@ -101,7 +113,7 @@ fun ChildHomeScreen(
             description = stringResource(R.string.home_hero_cd),
         )
 
-        if (plan != null) {
+        if (firstActivity != null && firstLesson != null) {
             Surface(
                 onClick = onContinuePlan,
                 shape = MaterialTheme.shapes.large,
@@ -113,14 +125,23 @@ fun ChildHomeScreen(
                     verticalArrangement = Arrangement.spacedBy(DsSpacing.s),
                 ) {
                     Text(
-                        text = stringResource(R.string.plan_heading),
+                        text = stringResource(if (hasRevision) R.string.plan_revision_heading else R.string.plan_heading),
                         style = MaterialTheme.typography.labelMedium,
                         color = DsColor.PrimarySubtleOnDark,
                     )
                     Text(
-                        text = plan.second.title.forLanguage(lang),
+                        text = firstLesson.title.forLanguage(lang),
                         style = MaterialTheme.typography.titleLarge,
                         color = DsColor.OnPrimary,
+                    )
+                    Text(
+                        text = stringResource(
+                            R.string.plan_activities_n,
+                            localizeNumber(activities.size, lang),
+                            localizeNumber(planMinutes, lang),
+                        ),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = DsColor.PrimarySubtleOnDark,
                     )
                     Text(
                         text = stringResource(
@@ -128,13 +149,8 @@ fun ChildHomeScreen(
                             localizeNumber(doneCount, lang),
                             localizeNumber(totalCount, lang),
                         ),
-                        style = MaterialTheme.typography.bodyMedium,
+                        style = MaterialTheme.typography.labelMedium,
                         color = DsColor.PrimarySubtleOnDark,
-                    )
-                    ProgressDots(
-                        total = totalCount.coerceAtLeast(1),
-                        current = (doneCount + 1).coerceIn(1, totalCount.coerceAtLeast(1)),
-                        progressDescription = stringResource(R.string.plan_progress_cd),
                     )
                     ChildActionButton(
                         text = stringResource(R.string.plan_cta),
@@ -147,6 +163,8 @@ fun ChildHomeScreen(
                     )
                 }
             }
+        } else if (LessonCatalog.isLoaded) {
+            StateBanner(kind = BannerKind.SUCCESS, text = stringResource(R.string.plan_all_done))
         } else {
             StateBanner(
                 kind = if (LessonCatalog.loadFailed) BannerKind.ERROR else BannerKind.INFO,
