@@ -58,7 +58,7 @@ object AppStore {
 
     fun init(context: android.content.Context) {
         val repo = Repository.init(context)
-        screenTimeStore = ScreenTimeStore(context)
+        screenTimeStore = ScreenTimeStore()
         kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO + kotlinx.coroutines.SupervisorJob()).launch {
             repo.loadCatalog()
         }
@@ -131,12 +131,8 @@ object AppStore {
         Repository.get()?.setCurrentChild(id)
         sessionLog.clear()
         startSession()
-        // Load this child's accumulated screen time from persistent storage.
-        screenTimeStore?.let { store ->
-            kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO + kotlinx.coroutines.SupervisorJob()).launch {
-                val total = store.current(id)
-                withContext(kotlinx.coroutines.Dispatchers.Main) {
-                    screenTimeMillis = total
+        // Load this child's accumulated screen time.
+        screenTimeMillis = screenTimeStore?.current(id) ?: 0L
                 }
             }
         }
@@ -163,12 +159,8 @@ object AppStore {
         val now = System.currentTimeMillis()
         val elapsed = now - start
         if (elapsed > 0) {
-            screenTimeStore?.let { store ->
-                kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO + kotlinx.coroutines.SupervisorJob()).launch {
-                    store.add(childId, elapsed)
-                    val total = store.current(childId)
-                    withContext(kotlinx.coroutines.Dispatchers.Main) {
-                        screenTimeMillis = total
+            screenTimeStore?.add(childId, elapsed)
+            screenTimeMillis = screenTimeStore?.current(childId) ?: 0L
                     }
                 }
             }
