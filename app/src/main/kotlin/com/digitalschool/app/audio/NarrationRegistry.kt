@@ -71,7 +71,7 @@ object NarrationRegistry {
     fun totalCount(): Int = entries.size
 
     /**
-     * Seeds bundled narration clips (Batch B-K + UR-1/2/3/4/5, deduplicated). Idempotent: safe to
+     * Seeds bundled narration clips (Batch B-L + UR-1/2/3/4/5, deduplicated). Idempotent: safe to
      * call from [AppStore.init] once and from every test.
      *
      * First 10 entries (Batch B): counting + letter A, EN + UR.
@@ -89,6 +89,7 @@ object NarrationRegistry {
      * Next 10 entries (UR-4): Urdu teach captions, synthetic.
      * Next 10 entries (Batch K): Health & PE captions, synthetic.
      * Next 10 entries (UR-5): Urdu teach captions, synthetic.
+     * Next 10 entries (Batch L): letters, Qaida harakaat, safety, maths captions, synthetic.
      */
     fun seedRegistry() {
         entries.clear()
@@ -1277,6 +1278,86 @@ object NarrationRegistry {
                 text = "Behen ka matlab behen hai.",
                 language = "ur",
                 asset = "audio/narration/ur/lesson_ur_behen_means.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "If touch feels bad, say no and tell a grown-up.",
+                language = "en",
+                asset = "audio/narration/en/lesson_say_no_grownup_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "In 14, the digit 4 means 4 ones.",
+                language = "en",
+                asset = "audio/narration/en/lesson_ones_14_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "J for Jug.",
+                language = "en",
+                asset = "audio/narration/en/lesson_j_jug_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Jeem with damma sounds \"ju\".",
+                language = "en",
+                asset = "audio/narration/en/lesson_jeem_damma_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Jeem with fatha sounds like \"jeem\".",
+                language = "en",
+                asset = "audio/narration/en/lesson_jeem_fatha_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Jeem with zabar sounds \"ja\".",
+                language = "en",
+                asset = "audio/narration/en/lesson_jeem_zabar_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "K for Kite.",
+                language = "en",
+                asset = "audio/narration/en/lesson_k_kite_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Kitab means book.",
+                language = "en",
+                asset = "audio/narration/en/lesson_kitab_book_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "L for Lion.",
+                language = "en",
+                asset = "audio/narration/en/lesson_l_lion_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Maa loves you.",
+                language = "en",
+                asset = "audio/narration/en/lesson_maa_loves_teach.mp3",
                 synthetic = true,
             )
         )
