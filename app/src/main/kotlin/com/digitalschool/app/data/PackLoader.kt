@@ -67,7 +67,7 @@ object PackLoader {
                 is LoadResult.Invalid -> return@withContext parsed
                 is LoadResult.Success -> {
                     subjects.addAll(parsed.subjects)
-                    packIds.add(parsed.packId)
+                    packIds.addAll(parsed.packIds)
                 }
                 LoadResult.NotFound -> return@withContext LoadResult.NotFound
             }
