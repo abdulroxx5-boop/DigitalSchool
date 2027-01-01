@@ -60,6 +60,9 @@ jobs:
           done
           echo "::warning::Robolectric pre-fetch failed on all mirrors; continuing so the test step reports the real outcome"
 
+      - name: Validate curriculum content packs
+        run: node tools/content-gen/build-content.mjs --check
+
       - name: Unit tests, lint, debug + release APKs
         run: set -o pipefail && ./gradlew --no-daemon --stacktrace testDebugUnitTest lintDebug assembleDebug assembleRelease 2>&1 | tee /tmp/gradle.log
 

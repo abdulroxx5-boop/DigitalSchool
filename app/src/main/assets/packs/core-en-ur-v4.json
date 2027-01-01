@@ -1,0 +1,703 @@
+{
+  "schemaVersion": 1,
+  "packId": "core-en-ur-v4",
+  "subjects": [
+    {
+      "id": "subject-science-p4",
+      "chapters": [
+        {
+          "id": "core-en-ur-v4-chapter-1",
+          "title": {
+            "en": "My Five Senses",
+            "ur": "میری پانچ حسیں"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v4-lesson-1-1",
+              "title": {
+                "en": "Seeing",
+                "ur": "دیکھنا"
+              },
+              "classes": [
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v4-lesson-1-1-t1",
+                  "caption": {
+                    "en": "We see with our eyes.",
+                    "ur": "Hum aankhon se dekhte hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v4-lesson-1-1-p1",
+                  "prompt": {
+                    "en": "Tap the eye.",
+                    "ur": "Aankh chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v4-lesson-1-1-p1-o0",
+                      "label": {
+                        "en": "Eye",
+                        "ur": "آنکھ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-lesson-1-1-p1-o1",
+                      "label": {
+                        "en": "Ear",
+                        "ur": "کان"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-lesson-1-1-p1-o2",
+                      "label": {
+                        "en": "Nose",
+                        "ur": "ناک"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Eyes help us see.",
+                    "ur": "Aankhein humein dekhne mein madad karti hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v4-lesson-1-2",
+              "title": {
+                "en": "Hearing",
+                "ur": "سننا"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v4-lesson-1-2-t1",
+                  "caption": {
+                    "en": "We hear with our ears.",
+                    "ur": "Hum kaanon se sunte hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v4-lesson-1-2-p1",
+                  "prompt": {
+                    "en": "Tap the ear.",
+                    "ur": "Kaan chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v4-lesson-1-2-p1-o0",
+                      "label": {
+                        "en": "Nose",
+                        "ur": "ناک"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-lesson-1-2-p1-o1",
+                      "label": {
+                        "en": "Ear",
+                        "ur": "کان"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-lesson-1-2-p1-o2",
+                      "label": {
+                        "en": "Mouth",
+                        "ur": "مون"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "Ears help us hear sounds.",
+                    "ur": "Kaan awaaz sunne mein madad karte hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v4-lesson-1-3",
+              "title": {
+                "en": "Smelling",
+                "ur": "سونگھنا"
+              },
+              "classes": [
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v4-lesson-1-3-t1",
+                  "caption": {
+                    "en": "We smell with our nose.",
+                    "ur": "Hum naak se soonghte hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v4-lesson-1-3-p1",
+                  "prompt": {
+                    "en": "Tap the nose.",
+                    "ur": "Naak chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v4-lesson-1-3-p1-o0",
+                      "label": {
+                        "en": "Nose",
+                        "ur": "ناک"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-lesson-1-3-p1-o1",
+                      "label": {
+                        "en": "Eye",
+                        "ur": "آنکھ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-lesson-1-3-p1-o2",
+                      "label": {
+                        "en": "Tongue",
+                        "ur": "زبان"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "The nose smells flowers.",
+                    "ur": "Naak phoolon ki khushboo soonghti hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v4-lesson-1-4",
+              "title": {
+                "en": "Tasting",
+                "ur": "چکھنا"
+              },
+              "classes": [
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v4-lesson-1-4-t1",
+                  "caption": {
+                    "en": "We taste with our tongue.",
+                    "ur": "Hum zubaan se chakhte hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v4-lesson-1-4-p1",
+                  "prompt": {
+                    "en": "Tap the tongue.",
+                    "ur": "Zubaan chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v4-lesson-1-4-p1-o0",
+                      "label": {
+                        "en": "Tongue",
+                        "ur": "زبان"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-lesson-1-4-p1-o1",
+                      "label": {
+                        "en": "Nose",
+                        "ur": "ناک"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-lesson-1-4-p1-o2",
+                      "label": {
+                        "en": "Eye",
+                        "ur": "آنکھ"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "The tongue tastes food.",
+                    "ur": "Zubaan khane ka swad leti hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v4-lesson-1-5",
+              "title": {
+                "en": "Touching",
+                "ur": "چھونا"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v4-lesson-1-5-t1",
+                  "caption": {
+                    "en": "We touch with our skin.",
+                    "ur": "Hum jald se chhote hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v4-lesson-1-5-p1",
+                  "prompt": {
+                    "en": "Tap the hand.",
+                    "ur": "Haath chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v4-lesson-1-5-p1-o0",
+                      "label": {
+                        "en": "Hand",
+                        "ur": "ہاتھ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-lesson-1-5-p1-o1",
+                      "label": {
+                        "en": "Foot",
+                        "ur": "پاؤں"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-lesson-1-5-p1-o2",
+                      "label": {
+                        "en": "Eye",
+                        "ur": "آنکھ"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Hands touch things.",
+                    "ur": "Haath cheezon ko chhoo-te hain."
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "core-en-ur-v4-chapter-2",
+          "title": {
+            "en": "Plants and Weather",
+            "ur": "پودے اور موسم"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v4-lesson-2-1",
+              "title": {
+                "en": "Plants need water",
+                "ur": "پودوں کو پانی کی ضرورت"
+              },
+              "classes": [
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v4-lesson-2-1-t1",
+                  "caption": {
+                    "en": "Water helps plants grow.",
+                    "ur": "Paani paudon ko barhne mein madad deta hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v4-lesson-2-1-p1",
+                  "prompt": {
+                    "en": "Tap the plant.",
+                    "ur": "Pauda chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v4-lesson-2-1-p1-o0",
+                      "label": {
+                        "en": "Plant",
+                        "ur": "پودا"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-lesson-2-1-p1-o1",
+                      "label": {
+                        "en": "Stone",
+                        "ur": "پتھر"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-lesson-2-1-p1-o2",
+                      "label": {
+                        "en": "Ball",
+                        "ur": "گند"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Green leaves belong to a plant.",
+                    "ur": "Sabz patte paude ke hote hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v4-lesson-2-2",
+              "title": {
+                "en": "Rain",
+                "ur": "بارش"
+              },
+              "classes": [
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v4-lesson-2-2-t1",
+                  "caption": {
+                    "en": "Rain falls from clouds.",
+                    "ur": "Barish badalon se girti hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v4-lesson-2-2-p1",
+                  "prompt": {
+                    "en": "Tap the cloud.",
+                    "ur": "Badal chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v4-lesson-2-2-p1-o0",
+                      "label": {
+                        "en": "Cloud",
+                        "ur": "بادل"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-lesson-2-2-p1-o1",
+                      "label": {
+                        "en": "Sun",
+                        "ur": "سورج"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-lesson-2-2-p1-o2",
+                      "label": {
+                        "en": "Star",
+                        "ur": "ستارہ"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Clouds bring rain.",
+                    "ur": "Badal barish late hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v4-lesson-2-3",
+              "title": {
+                "en": "Sunshine",
+                "ur": "دھوپ"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v4-lesson-2-3-t1",
+                  "caption": {
+                    "en": "The sun gives light and heat.",
+                    "ur": "Suraj roshni aur garmi deta hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v4-lesson-2-3-p1",
+                  "prompt": {
+                    "en": "Tap the sun.",
+                    "ur": "Suraj chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v4-lesson-2-3-p1-o0",
+                      "label": {
+                        "en": "Sun",
+                        "ur": "سورج"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-lesson-2-3-p1-o1",
+                      "label": {
+                        "en": "Moon",
+                        "ur": "چاند"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-lesson-2-3-p1-o2",
+                      "label": {
+                        "en": "Cloud",
+                        "ur": "بادل"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "The sun rises in the morning.",
+                    "ur": "Suraj subah nikalta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v4-review-4",
+              "title": {
+                "en": "Review: Plants need water",
+                "ur": "دہرائی: پودوں کو پانی کی ضرورت"
+              },
+              "classes": [
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v4-review-4-t1",
+                  "caption": {
+                    "en": "Review: Water helps plants grow.",
+                    "ur": "دہرائی: Paani paudon ko barhne mein madad deta hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v4-review-4-p1",
+                  "prompt": {
+                    "en": "Review: Tap the plant.",
+                    "ur": "دہرائی: Pauda chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v4-review-4-p1-o0",
+                      "label": {
+                        "en": "Plant",
+                        "ur": "پودا"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-review-4-p1-o1",
+                      "label": {
+                        "en": "Stone",
+                        "ur": "پتھر"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-review-4-p1-o2",
+                      "label": {
+                        "en": "Ball",
+                        "ur": "گند"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Review again: Green leaves belong to a plant.",
+                    "ur": "دہرائی پھر آزمائیں: Sabz patte paude ke hote hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v4-review-17",
+              "title": {
+                "en": "Review: Plants need water",
+                "ur": "دہرائی: پودوں کو پانی کی ضرورت"
+              },
+              "classes": [
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v4-review-17-t1",
+                  "caption": {
+                    "en": "Review: Water helps plants grow.",
+                    "ur": "دہرائی: Paani paudon ko barhne mein madad deta hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v4-review-17-p1",
+                  "prompt": {
+                    "en": "Review: Tap the plant.",
+                    "ur": "دہرائی: Pauda chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v4-review-17-p1-o0",
+                      "label": {
+                        "en": "Plant",
+                        "ur": "پودا"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-review-17-p1-o1",
+                      "label": {
+                        "en": "Stone",
+                        "ur": "پتھر"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-review-17-p1-o2",
+                      "label": {
+                        "en": "Ball",
+                        "ur": "گند"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Review again: Green leaves belong to a plant.",
+                    "ur": "دہرائی پھر آزمائیں: Sabz patte paude ke hote hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v4-review-30",
+              "title": {
+                "en": "Review: Review: Plants need water",
+                "ur": "دہرائی: دہرائی: پودوں کو پانی کی ضرورت"
+              },
+              "classes": [
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v4-review-30-t1",
+                  "caption": {
+                    "en": "Review: Review: Water helps plants grow.",
+                    "ur": "دہرائی: دہرائی: Paani paudon ko barhne mein madad deta hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v4-review-30-p1",
+                  "prompt": {
+                    "en": "Review: Review: Tap the plant.",
+                    "ur": "دہرائی: دہرائی: Pauda chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v4-review-30-p1-o0",
+                      "label": {
+                        "en": "Plant",
+                        "ur": "پودا"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-review-30-p1-o1",
+                      "label": {
+                        "en": "Stone",
+                        "ur": "پتھر"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-review-30-p1-o2",
+                      "label": {
+                        "en": "Ball",
+                        "ur": "گند"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Review again: Review again: Green leaves belong to a plant.",
+                    "ur": "دہرائی پھر آزمائیں: دہرائی پھر آزمائیں: Sabz patte paude ke hote hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v4-review-43",
+              "title": {
+                "en": "Review: Plants need water",
+                "ur": "دہرائی: پودوں کو پانی کی ضرورت"
+              },
+              "classes": [
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v4-review-43-t1",
+                  "caption": {
+                    "en": "Review: Water helps plants grow.",
+                    "ur": "دہرائی: Paani paudon ko barhne mein madad deta hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v4-review-43-p1",
+                  "prompt": {
+                    "en": "Review: Tap the plant.",
+                    "ur": "دہرائی: Pauda chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v4-review-43-p1-o0",
+                      "label": {
+                        "en": "Plant",
+                        "ur": "پودا"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-review-43-p1-o1",
+                      "label": {
+                        "en": "Stone",
+                        "ur": "پتھر"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-review-43-p1-o2",
+                      "label": {
+                        "en": "Ball",
+                        "ur": "گند"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Review again: Green leaves belong to a plant.",
+                    "ur": "دہرائی پھر آزمائیں: Sabz patte paude ke hote hain."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

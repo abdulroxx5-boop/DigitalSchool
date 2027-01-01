@@ -1,0 +1,473 @@
+{
+  "schemaVersion": 1,
+  "packId": "core-en-ur-v6",
+  "subjects": [
+    {
+      "id": "subject-islamiyat-p6",
+      "chapters": [
+        {
+          "id": "core-en-ur-v6-chapter-1",
+          "title": {
+            "en": "Islamic Basics",
+            "ur": "اسلامی بنیادی باتیں"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v6-lesson-1-1",
+              "title": {
+                "en": "Kalima Tayyaba",
+                "ur": "کلمہ طیّبة"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v6-lesson-1-1-t1",
+                  "caption": {
+                    "en": "La ilaha illallah.",
+                    "ur": "La ilaha illallah."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v6-lesson-1-1-p1",
+                  "prompt": {
+                    "en": "Tap Kalima Tayyaba.",
+                    "ur": "Kalima Tayyaba chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v6-lesson-1-1-p1-o0",
+                      "label": {
+                        "en": "Kalima Tayyaba",
+                        "ur": "کلمہ طیّبة"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v6-lesson-1-1-p1-o1",
+                      "label": {
+                        "en": "Kalima Shahadat",
+                        "ur": "کلمہ شهادت"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v6-lesson-1-1-p1-o2",
+                      "label": {
+                        "en": "Kalima Tamjeed",
+                        "ur": "کلمہ تمجید"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Kalima Tayyaba is the first Kalima.",
+                    "ur": "Kalima Tayyaba pehla kalima hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v6-lesson-1-2",
+              "title": {
+                "en": "Bismillah",
+                "ur": "بسم اللہ"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v6-lesson-1-2-t1",
+                  "caption": {
+                    "en": "Say Bismillah before eating.",
+                    "ur": "Khane se pehle Bismillah kehiyein."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v6-lesson-1-2-p1",
+                  "prompt": {
+                    "en": "Tap Bismillah.",
+                    "ur": "Bismillah chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v6-lesson-1-2-p1-o0",
+                      "label": {
+                        "en": "Bismillah",
+                        "ur": "بسم اللہ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v6-lesson-1-2-p1-o1",
+                      "label": {
+                        "en": "Alhamdulillah",
+                        "ur": "الhamdulillah"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v6-lesson-1-2-p1-o2",
+                      "label": {
+                        "en": "SubhanAllah",
+                        "ur": "سبحان اللہ"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "We say Bismillah before eating food.",
+                    "ur": "Hum khana khane se pehle Bismillah kehte hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v6-lesson-1-3",
+              "title": {
+                "en": "Salam",
+                "ur": "السلام علیکم"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v6-lesson-1-3-t1",
+                  "caption": {
+                    "en": "Say Assalam-o-Alaikum.",
+                    "ur": "Assalam-o-Alaikum kehiyein."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v6-lesson-1-3-p1",
+                  "prompt": {
+                    "en": "Tap Salam.",
+                    "ur": "Salam chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v6-lesson-1-3-p1-o0",
+                      "label": {
+                        "en": "Assalam-o-Alaikum",
+                        "ur": "السلام علیکم"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v6-lesson-1-3-p1-o1",
+                      "label": {
+                        "en": "Hello",
+                        "ur": "ہیلو"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v6-lesson-1-3-p1-o2",
+                      "label": {
+                        "en": "Bye",
+                        "ur": "الविदा"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Muslims greet with Salam.",
+                    "ur": "Musalman Salam se milte hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v6-lesson-1-4",
+              "title": {
+                "en": "Alhamdulillah",
+                "ur": "الحمدللہ"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v6-lesson-1-4-t1",
+                  "caption": {
+                    "en": "Say Alhamdulillah after eating.",
+                    "ur": "Khane ke baad Alhamdulillah kehiyein."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v6-lesson-1-4-p1",
+                  "prompt": {
+                    "en": "Tap Alhamdulillah.",
+                    "ur": "Alhamdulillah chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v6-lesson-1-4-p1-o0",
+                      "label": {
+                        "en": "Alhamdulillah",
+                        "ur": "الحمدللہ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v6-lesson-1-4-p1-o1",
+                      "label": {
+                        "en": "Bismillah",
+                        "ur": "بسم اللہ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v6-lesson-1-4-p1-o2",
+                      "label": {
+                        "en": "MashaAllah",
+                        "ur": "ماشاءاللہ"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Alhamdulillah means all praise is for Allah.",
+                    "ur": "Alhamdulillah ka matlab tamam tareef Allah ke liye hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v6-review-6",
+              "title": {
+                "en": "Review: Bismillah",
+                "ur": "دہرائی: بسم اللہ"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v6-review-6-t1",
+                  "caption": {
+                    "en": "Review: Say Bismillah before eating.",
+                    "ur": "دہرائی: Khane se pehle Bismillah kehiyein."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v6-review-6-p1",
+                  "prompt": {
+                    "en": "Review: Tap Bismillah.",
+                    "ur": "دہرائی: Bismillah chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v6-review-6-p1-o0",
+                      "label": {
+                        "en": "Bismillah",
+                        "ur": "بسم اللہ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v6-review-6-p1-o1",
+                      "label": {
+                        "en": "Alhamdulillah",
+                        "ur": "الhamdulillah"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v6-review-6-p1-o2",
+                      "label": {
+                        "en": "SubhanAllah",
+                        "ur": "سبحان اللہ"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Review again: We say Bismillah before eating food.",
+                    "ur": "دہرائی پھر آزمائیں: Hum khana khane se pehle Bismillah kehte hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v6-review-19",
+              "title": {
+                "en": "Review: Alhamdulillah",
+                "ur": "دہرائی: الحمدللہ"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v6-review-19-t1",
+                  "caption": {
+                    "en": "Review: Say Alhamdulillah after eating.",
+                    "ur": "دہرائی: Khane ke baad Alhamdulillah kehiyein."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v6-review-19-p1",
+                  "prompt": {
+                    "en": "Review: Tap Alhamdulillah.",
+                    "ur": "دہرائی: Alhamdulillah chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v6-review-19-p1-o0",
+                      "label": {
+                        "en": "Alhamdulillah",
+                        "ur": "الحمدللہ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v6-review-19-p1-o1",
+                      "label": {
+                        "en": "Bismillah",
+                        "ur": "بسم اللہ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v6-review-19-p1-o2",
+                      "label": {
+                        "en": "MashaAllah",
+                        "ur": "ماشاءاللہ"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Review again: Alhamdulillah means all praise is for Allah.",
+                    "ur": "دہرائی پھر آزمائیں: Alhamdulillah ka matlab tamam tareef Allah ke liye hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v6-review-32",
+              "title": {
+                "en": "Review: Bismillah",
+                "ur": "دہرائی: بسم اللہ"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v6-review-32-t1",
+                  "caption": {
+                    "en": "Review: Say Bismillah before eating.",
+                    "ur": "دہرائی: Khane se pehle Bismillah kehiyein."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v6-review-32-p1",
+                  "prompt": {
+                    "en": "Review: Tap Bismillah.",
+                    "ur": "دہرائی: Bismillah chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v6-review-32-p1-o0",
+                      "label": {
+                        "en": "Bismillah",
+                        "ur": "بسم اللہ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v6-review-32-p1-o1",
+                      "label": {
+                        "en": "Alhamdulillah",
+                        "ur": "الhamdulillah"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v6-review-32-p1-o2",
+                      "label": {
+                        "en": "SubhanAllah",
+                        "ur": "سبحان اللہ"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Review again: We say Bismillah before eating food.",
+                    "ur": "دہرائی پھر آزمائیں: Hum khana khane se pehle Bismillah kehte hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v6-review-45",
+              "title": {
+                "en": "Review: Salam",
+                "ur": "دہرائی: السلام علیکم"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v6-review-45-t1",
+                  "caption": {
+                    "en": "Review: Say Assalam-o-Alaikum.",
+                    "ur": "دہرائی: Assalam-o-Alaikum kehiyein."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v6-review-45-p1",
+                  "prompt": {
+                    "en": "Review: Tap Salam.",
+                    "ur": "دہرائی: Salam chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v6-review-45-p1-o0",
+                      "label": {
+                        "en": "Assalam-o-Alaikum",
+                        "ur": "السلام علیکم"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v6-review-45-p1-o1",
+                      "label": {
+                        "en": "Hello",
+                        "ur": "ہیلو"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v6-review-45-p1-o2",
+                      "label": {
+                        "en": "Bye",
+                        "ur": "الविदा"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Review again: Muslims greet with Salam.",
+                    "ur": "دہرائی پھر آزمائیں: Musalman Salam se milte hain."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

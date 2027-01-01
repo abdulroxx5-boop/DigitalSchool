@@ -1,0 +1,3447 @@
+{
+  "schemaVersion": 1,
+  "packId": "core-en-ur-v3",
+  "subjects": [
+    {
+      "id": "subject-maths-p3",
+      "chapters": [
+        {
+          "id": "core-en-ur-v3-chapter-1",
+          "title": {
+            "en": "Counting 1 to 50",
+            "ur": "گنتی ۱ سے ۵۰ تک"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v3-lesson-1-1",
+              "title": {
+                "en": "Count to 1",
+                "ur": "۱ گنیں"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-1-1-t1",
+                  "caption": {
+                    "en": "The number 1.",
+                    "ur": "Yeh adad 1 hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-1-1-p1",
+                  "prompt": {
+                    "en": "Tap the number 1.",
+                    "ur": "Adad 1 chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-1-1-p1-o0",
+                      "label": {
+                        "en": "1",
+                        "ur": "۱"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-1-p1-o1",
+                      "label": {
+                        "en": "2",
+                        "ur": "۲"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-1-p1-o2",
+                      "label": {
+                        "en": "2",
+                        "ur": "۲"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Count 1 dots: ● ",
+                    "ur": "۱ ginne: ● "
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-1-2",
+              "title": {
+                "en": "Count to 2",
+                "ur": "۲ گنیں"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-1-2-t1",
+                  "caption": {
+                    "en": "The number 2.",
+                    "ur": "Yeh adad 2 hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-1-2-p1",
+                  "prompt": {
+                    "en": "Tap the number 2.",
+                    "ur": "Adad 2 chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-1-2-p1-o0",
+                      "label": {
+                        "en": "2",
+                        "ur": "۲"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-2-p1-o1",
+                      "label": {
+                        "en": "1",
+                        "ur": "۱"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-2-p1-o2",
+                      "label": {
+                        "en": "3",
+                        "ur": "۳"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Count 2 dots: ● ● ",
+                    "ur": "۲ ginne: ● ● "
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-1-3",
+              "title": {
+                "en": "Count to 3",
+                "ur": "۳ گنیں"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-1-3-t1",
+                  "caption": {
+                    "en": "The number 3.",
+                    "ur": "Yeh adad 3 hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-1-3-p1",
+                  "prompt": {
+                    "en": "Tap the number 3.",
+                    "ur": "Adad 3 chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-1-3-p1-o0",
+                      "label": {
+                        "en": "3",
+                        "ur": "۳"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-3-p1-o1",
+                      "label": {
+                        "en": "2",
+                        "ur": "۲"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-3-p1-o2",
+                      "label": {
+                        "en": "4",
+                        "ur": "۴"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Count 3 dots: ● ● ● ",
+                    "ur": "۳ ginne: ● ● ● "
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-1-4",
+              "title": {
+                "en": "Count to 4",
+                "ur": "۴ گنیں"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-1-4-t1",
+                  "caption": {
+                    "en": "The number 4.",
+                    "ur": "Yeh adad 4 hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-1-4-p1",
+                  "prompt": {
+                    "en": "Tap the number 4.",
+                    "ur": "Adad 4 chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-1-4-p1-o0",
+                      "label": {
+                        "en": "4",
+                        "ur": "۴"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-4-p1-o1",
+                      "label": {
+                        "en": "3",
+                        "ur": "۳"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-4-p1-o2",
+                      "label": {
+                        "en": "5",
+                        "ur": "۵"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Count 4 dots: ● ● ● ● ",
+                    "ur": "۴ ginne: ● ● ● ● "
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-1-5",
+              "title": {
+                "en": "Count to 5",
+                "ur": "۵ گنیں"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-1-5-t1",
+                  "caption": {
+                    "en": "The number 5.",
+                    "ur": "Yeh adad 5 hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-1-5-p1",
+                  "prompt": {
+                    "en": "Tap the number 5.",
+                    "ur": "Adad 5 chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-1-5-p1-o0",
+                      "label": {
+                        "en": "5",
+                        "ur": "۵"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-5-p1-o1",
+                      "label": {
+                        "en": "4",
+                        "ur": "۴"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-5-p1-o2",
+                      "label": {
+                        "en": "6",
+                        "ur": "۶"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Count 5 dots: ● ● ● ● ● ",
+                    "ur": "۵ ginne: ● ● ● ● ● "
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-1-6",
+              "title": {
+                "en": "Count to 6",
+                "ur": "۶ گنیں"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-1-6-t1",
+                  "caption": {
+                    "en": "The number 6.",
+                    "ur": "Yeh adad 6 hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-1-6-p1",
+                  "prompt": {
+                    "en": "Tap the number 6.",
+                    "ur": "Adad 6 chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-1-6-p1-o0",
+                      "label": {
+                        "en": "6",
+                        "ur": "۶"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-6-p1-o1",
+                      "label": {
+                        "en": "5",
+                        "ur": "۵"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-6-p1-o2",
+                      "label": {
+                        "en": "7",
+                        "ur": "۷"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Count 6 dots: ● ● ● ● ● ● ",
+                    "ur": "۶ ginne: ● ● ● ● ● ● "
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-1-7",
+              "title": {
+                "en": "Count to 7",
+                "ur": "۷ گنیں"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-1-7-t1",
+                  "caption": {
+                    "en": "The number 7.",
+                    "ur": "Yeh adad 7 hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-1-7-p1",
+                  "prompt": {
+                    "en": "Tap the number 7.",
+                    "ur": "Adad 7 chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-1-7-p1-o0",
+                      "label": {
+                        "en": "7",
+                        "ur": "۷"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-7-p1-o1",
+                      "label": {
+                        "en": "6",
+                        "ur": "۶"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-7-p1-o2",
+                      "label": {
+                        "en": "8",
+                        "ur": "۸"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Count 7 dots: ● ● ● ● ● ● ● ",
+                    "ur": "۷ ginne: ● ● ● ● ● ● ● "
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-1-8",
+              "title": {
+                "en": "Count to 8",
+                "ur": "۸ گنیں"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-1-8-t1",
+                  "caption": {
+                    "en": "The number 8.",
+                    "ur": "Yeh adad 8 hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-1-8-p1",
+                  "prompt": {
+                    "en": "Tap the number 8.",
+                    "ur": "Adad 8 chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-1-8-p1-o0",
+                      "label": {
+                        "en": "8",
+                        "ur": "۸"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-8-p1-o1",
+                      "label": {
+                        "en": "7",
+                        "ur": "۷"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-8-p1-o2",
+                      "label": {
+                        "en": "9",
+                        "ur": "۹"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Count 8 dots: ● ● ● ● ● ● ● ● ",
+                    "ur": "۸ ginne: ● ● ● ● ● ● ● ● "
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-1-9",
+              "title": {
+                "en": "Count to 9",
+                "ur": "۹ گنیں"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-1-9-t1",
+                  "caption": {
+                    "en": "The number 9.",
+                    "ur": "Yeh adad 9 hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-1-9-p1",
+                  "prompt": {
+                    "en": "Tap the number 9.",
+                    "ur": "Adad 9 chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-1-9-p1-o0",
+                      "label": {
+                        "en": "9",
+                        "ur": "۹"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-9-p1-o1",
+                      "label": {
+                        "en": "8",
+                        "ur": "۸"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-9-p1-o2",
+                      "label": {
+                        "en": "10",
+                        "ur": "۱۰"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Count 9 dots: ● ● ● ● ● ● ● ● ● ",
+                    "ur": "۹ ginne: ● ● ● ● ● ● ● ● ● "
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-1-10",
+              "title": {
+                "en": "Count to 10",
+                "ur": "۱۰ گنیں"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-1-10-t1",
+                  "caption": {
+                    "en": "The number 10.",
+                    "ur": "Yeh adad 10 hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-1-10-p1",
+                  "prompt": {
+                    "en": "Tap the number 10.",
+                    "ur": "Adad 10 chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-1-10-p1-o0",
+                      "label": {
+                        "en": "10",
+                        "ur": "۱۰"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-10-p1-o1",
+                      "label": {
+                        "en": "9",
+                        "ur": "۹"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-10-p1-o2",
+                      "label": {
+                        "en": "11",
+                        "ur": "۱۱"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Count 10 dots: ● ● ● ● ● ● ● ● ● ● ",
+                    "ur": "۱۰ ginne: ● ● ● ● ● ● ● ● ● ● "
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-1-11",
+              "title": {
+                "en": "Count to 11",
+                "ur": "۱۱ گنیں"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-1-11-t1",
+                  "caption": {
+                    "en": "The number 11.",
+                    "ur": "Yeh adad 11 hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-1-11-p1",
+                  "prompt": {
+                    "en": "Tap the number 11.",
+                    "ur": "Adad 11 chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-1-11-p1-o0",
+                      "label": {
+                        "en": "11",
+                        "ur": "۱۱"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-11-p1-o1",
+                      "label": {
+                        "en": "10",
+                        "ur": "۱۰"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-11-p1-o2",
+                      "label": {
+                        "en": "12",
+                        "ur": "۱۲"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Count 11 dots: ● ● ● ● ● ● ● ● ● ● ",
+                    "ur": "۱۱ ginne: ● ● ● ● ● ● ● ● ● ● "
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-1-12",
+              "title": {
+                "en": "Count to 12",
+                "ur": "۱۲ گنیں"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-1-12-t1",
+                  "caption": {
+                    "en": "The number 12.",
+                    "ur": "Yeh adad 12 hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-1-12-p1",
+                  "prompt": {
+                    "en": "Tap the number 12.",
+                    "ur": "Adad 12 chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-1-12-p1-o0",
+                      "label": {
+                        "en": "12",
+                        "ur": "۱۲"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-12-p1-o1",
+                      "label": {
+                        "en": "11",
+                        "ur": "۱۱"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-12-p1-o2",
+                      "label": {
+                        "en": "13",
+                        "ur": "۱۳"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Count 12 dots: ● ● ● ● ● ● ● ● ● ● ",
+                    "ur": "۱۲ ginne: ● ● ● ● ● ● ● ● ● ● "
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-1-13",
+              "title": {
+                "en": "Count to 13",
+                "ur": "۱۳ گنیں"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-1-13-t1",
+                  "caption": {
+                    "en": "The number 13.",
+                    "ur": "Yeh adad 13 hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-1-13-p1",
+                  "prompt": {
+                    "en": "Tap the number 13.",
+                    "ur": "Adad 13 chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-1-13-p1-o0",
+                      "label": {
+                        "en": "13",
+                        "ur": "۱۳"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-13-p1-o1",
+                      "label": {
+                        "en": "12",
+                        "ur": "۱۲"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-13-p1-o2",
+                      "label": {
+                        "en": "14",
+                        "ur": "۱۴"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Count 13 dots: ● ● ● ● ● ● ● ● ● ● ",
+                    "ur": "۱۳ ginne: ● ● ● ● ● ● ● ● ● ● "
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-1-14",
+              "title": {
+                "en": "Count to 14",
+                "ur": "۱۴ گنیں"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-1-14-t1",
+                  "caption": {
+                    "en": "The number 14.",
+                    "ur": "Yeh adad 14 hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-1-14-p1",
+                  "prompt": {
+                    "en": "Tap the number 14.",
+                    "ur": "Adad 14 chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-1-14-p1-o0",
+                      "label": {
+                        "en": "14",
+                        "ur": "۱۴"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-14-p1-o1",
+                      "label": {
+                        "en": "13",
+                        "ur": "۱۳"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-14-p1-o2",
+                      "label": {
+                        "en": "15",
+                        "ur": "۱۵"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Count 14 dots: ● ● ● ● ● ● ● ● ● ● ",
+                    "ur": "۱۴ ginne: ● ● ● ● ● ● ● ● ● ● "
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-1-15",
+              "title": {
+                "en": "Count to 15",
+                "ur": "۱۵ گنیں"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-1-15-t1",
+                  "caption": {
+                    "en": "The number 15.",
+                    "ur": "Yeh adad 15 hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-1-15-p1",
+                  "prompt": {
+                    "en": "Tap the number 15.",
+                    "ur": "Adad 15 chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-1-15-p1-o0",
+                      "label": {
+                        "en": "15",
+                        "ur": "۱۵"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-15-p1-o1",
+                      "label": {
+                        "en": "14",
+                        "ur": "۱۴"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-15-p1-o2",
+                      "label": {
+                        "en": "16",
+                        "ur": "۱۶"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Count 15 dots: ● ● ● ● ● ● ● ● ● ● ",
+                    "ur": "۱۵ ginne: ● ● ● ● ● ● ● ● ● ● "
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-1-16",
+              "title": {
+                "en": "Count to 16",
+                "ur": "۱۶ گنیں"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-1-16-t1",
+                  "caption": {
+                    "en": "The number 16.",
+                    "ur": "Yeh adad 16 hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-1-16-p1",
+                  "prompt": {
+                    "en": "Tap the number 16.",
+                    "ur": "Adad 16 chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-1-16-p1-o0",
+                      "label": {
+                        "en": "16",
+                        "ur": "۱۶"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-16-p1-o1",
+                      "label": {
+                        "en": "15",
+                        "ur": "۱۵"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-16-p1-o2",
+                      "label": {
+                        "en": "17",
+                        "ur": "۱۷"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Count 16 dots: ● ● ● ● ● ● ● ● ● ● ",
+                    "ur": "۱۶ ginne: ● ● ● ● ● ● ● ● ● ● "
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-1-17",
+              "title": {
+                "en": "Count to 17",
+                "ur": "۱۷ گنیں"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-1-17-t1",
+                  "caption": {
+                    "en": "The number 17.",
+                    "ur": "Yeh adad 17 hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-1-17-p1",
+                  "prompt": {
+                    "en": "Tap the number 17.",
+                    "ur": "Adad 17 chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-1-17-p1-o0",
+                      "label": {
+                        "en": "17",
+                        "ur": "۱۷"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-17-p1-o1",
+                      "label": {
+                        "en": "16",
+                        "ur": "۱۶"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-17-p1-o2",
+                      "label": {
+                        "en": "18",
+                        "ur": "۱۸"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Count 17 dots: ● ● ● ● ● ● ● ● ● ● ",
+                    "ur": "۱۷ ginne: ● ● ● ● ● ● ● ● ● ● "
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-1-18",
+              "title": {
+                "en": "Count to 18",
+                "ur": "۱۸ گنیں"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-1-18-t1",
+                  "caption": {
+                    "en": "The number 18.",
+                    "ur": "Yeh adad 18 hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-1-18-p1",
+                  "prompt": {
+                    "en": "Tap the number 18.",
+                    "ur": "Adad 18 chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-1-18-p1-o0",
+                      "label": {
+                        "en": "18",
+                        "ur": "۱۸"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-18-p1-o1",
+                      "label": {
+                        "en": "17",
+                        "ur": "۱۷"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-18-p1-o2",
+                      "label": {
+                        "en": "19",
+                        "ur": "۱۹"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Count 18 dots: ● ● ● ● ● ● ● ● ● ● ",
+                    "ur": "۱۸ ginne: ● ● ● ● ● ● ● ● ● ● "
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-1-19",
+              "title": {
+                "en": "Count to 19",
+                "ur": "۱۹ گنیں"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-1-19-t1",
+                  "caption": {
+                    "en": "The number 19.",
+                    "ur": "Yeh adad 19 hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-1-19-p1",
+                  "prompt": {
+                    "en": "Tap the number 19.",
+                    "ur": "Adad 19 chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-1-19-p1-o0",
+                      "label": {
+                        "en": "19",
+                        "ur": "۱۹"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-19-p1-o1",
+                      "label": {
+                        "en": "18",
+                        "ur": "۱۸"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-19-p1-o2",
+                      "label": {
+                        "en": "20",
+                        "ur": "۲۰"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Count 19 dots: ● ● ● ● ● ● ● ● ● ● ",
+                    "ur": "۱۹ ginne: ● ● ● ● ● ● ● ● ● ● "
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-1-20",
+              "title": {
+                "en": "Count to 20",
+                "ur": "۲۰ گنیں"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-1-20-t1",
+                  "caption": {
+                    "en": "The number 20.",
+                    "ur": "Yeh adad 20 hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-1-20-p1",
+                  "prompt": {
+                    "en": "Tap the number 20.",
+                    "ur": "Adad 20 chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-1-20-p1-o0",
+                      "label": {
+                        "en": "20",
+                        "ur": "۲۰"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-20-p1-o1",
+                      "label": {
+                        "en": "19",
+                        "ur": "۱۹"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-20-p1-o2",
+                      "label": {
+                        "en": "21",
+                        "ur": "۲۱"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Count 20 dots: ● ● ● ● ● ● ● ● ● ● ",
+                    "ur": "۲۰ ginne: ● ● ● ● ● ● ● ● ● ● "
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-1-21",
+              "title": {
+                "en": "Count to 21",
+                "ur": "۲۱ گنیں"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-1-21-t1",
+                  "caption": {
+                    "en": "The number 21.",
+                    "ur": "Yeh adad 21 hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-1-21-p1",
+                  "prompt": {
+                    "en": "Tap the number 21.",
+                    "ur": "Adad 21 chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-1-21-p1-o0",
+                      "label": {
+                        "en": "21",
+                        "ur": "۲۱"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-21-p1-o1",
+                      "label": {
+                        "en": "20",
+                        "ur": "۲۰"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-21-p1-o2",
+                      "label": {
+                        "en": "22",
+                        "ur": "۲۲"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Count 21 dots: ● ● ● ● ● ● ● ● ● ● ",
+                    "ur": "۲۱ ginne: ● ● ● ● ● ● ● ● ● ● "
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-1-22",
+              "title": {
+                "en": "Count to 22",
+                "ur": "۲۲ گنیں"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-1-22-t1",
+                  "caption": {
+                    "en": "The number 22.",
+                    "ur": "Yeh adad 22 hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-1-22-p1",
+                  "prompt": {
+                    "en": "Tap the number 22.",
+                    "ur": "Adad 22 chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-1-22-p1-o0",
+                      "label": {
+                        "en": "22",
+                        "ur": "۲۲"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-22-p1-o1",
+                      "label": {
+                        "en": "21",
+                        "ur": "۲۱"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-22-p1-o2",
+                      "label": {
+                        "en": "23",
+                        "ur": "۲۳"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Count 22 dots: ● ● ● ● ● ● ● ● ● ● ",
+                    "ur": "۲۲ ginne: ● ● ● ● ● ● ● ● ● ● "
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-1-23",
+              "title": {
+                "en": "Count to 23",
+                "ur": "۲۳ گنیں"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-1-23-t1",
+                  "caption": {
+                    "en": "The number 23.",
+                    "ur": "Yeh adad 23 hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-1-23-p1",
+                  "prompt": {
+                    "en": "Tap the number 23.",
+                    "ur": "Adad 23 chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-1-23-p1-o0",
+                      "label": {
+                        "en": "23",
+                        "ur": "۲۳"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-23-p1-o1",
+                      "label": {
+                        "en": "22",
+                        "ur": "۲۲"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-23-p1-o2",
+                      "label": {
+                        "en": "24",
+                        "ur": "۲۴"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Count 23 dots: ● ● ● ● ● ● ● ● ● ● ",
+                    "ur": "۲۳ ginne: ● ● ● ● ● ● ● ● ● ● "
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-1-24",
+              "title": {
+                "en": "Count to 24",
+                "ur": "۲۴ گنیں"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-1-24-t1",
+                  "caption": {
+                    "en": "The number 24.",
+                    "ur": "Yeh adad 24 hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-1-24-p1",
+                  "prompt": {
+                    "en": "Tap the number 24.",
+                    "ur": "Adad 24 chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-1-24-p1-o0",
+                      "label": {
+                        "en": "24",
+                        "ur": "۲۴"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-24-p1-o1",
+                      "label": {
+                        "en": "23",
+                        "ur": "۲۳"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-24-p1-o2",
+                      "label": {
+                        "en": "25",
+                        "ur": "۲۵"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Count 24 dots: ● ● ● ● ● ● ● ● ● ● ",
+                    "ur": "۲۴ ginne: ● ● ● ● ● ● ● ● ● ● "
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-1-25",
+              "title": {
+                "en": "Count to 25",
+                "ur": "۲۵ گنیں"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-1-25-t1",
+                  "caption": {
+                    "en": "The number 25.",
+                    "ur": "Yeh adad 25 hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-1-25-p1",
+                  "prompt": {
+                    "en": "Tap the number 25.",
+                    "ur": "Adad 25 chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-1-25-p1-o0",
+                      "label": {
+                        "en": "25",
+                        "ur": "۲۵"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-25-p1-o1",
+                      "label": {
+                        "en": "24",
+                        "ur": "۲۴"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-25-p1-o2",
+                      "label": {
+                        "en": "26",
+                        "ur": "۲۶"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Count 25 dots: ● ● ● ● ● ● ● ● ● ● ",
+                    "ur": "۲۵ ginne: ● ● ● ● ● ● ● ● ● ● "
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-1-26",
+              "title": {
+                "en": "Count to 26",
+                "ur": "۲۶ گنیں"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-1-26-t1",
+                  "caption": {
+                    "en": "The number 26.",
+                    "ur": "Yeh adad 26 hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-1-26-p1",
+                  "prompt": {
+                    "en": "Tap the number 26.",
+                    "ur": "Adad 26 chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-1-26-p1-o0",
+                      "label": {
+                        "en": "26",
+                        "ur": "۲۶"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-26-p1-o1",
+                      "label": {
+                        "en": "25",
+                        "ur": "۲۵"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-26-p1-o2",
+                      "label": {
+                        "en": "27",
+                        "ur": "۲۷"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Count 26 dots: ● ● ● ● ● ● ● ● ● ● ",
+                    "ur": "۲۶ ginne: ● ● ● ● ● ● ● ● ● ● "
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-1-27",
+              "title": {
+                "en": "Count to 27",
+                "ur": "۲۷ گنیں"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-1-27-t1",
+                  "caption": {
+                    "en": "The number 27.",
+                    "ur": "Yeh adad 27 hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-1-27-p1",
+                  "prompt": {
+                    "en": "Tap the number 27.",
+                    "ur": "Adad 27 chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-1-27-p1-o0",
+                      "label": {
+                        "en": "27",
+                        "ur": "۲۷"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-27-p1-o1",
+                      "label": {
+                        "en": "26",
+                        "ur": "۲۶"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-27-p1-o2",
+                      "label": {
+                        "en": "28",
+                        "ur": "۲۸"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Count 27 dots: ● ● ● ● ● ● ● ● ● ● ",
+                    "ur": "۲۷ ginne: ● ● ● ● ● ● ● ● ● ● "
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-1-28",
+              "title": {
+                "en": "Count to 28",
+                "ur": "۲۸ گنیں"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-1-28-t1",
+                  "caption": {
+                    "en": "The number 28.",
+                    "ur": "Yeh adad 28 hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-1-28-p1",
+                  "prompt": {
+                    "en": "Tap the number 28.",
+                    "ur": "Adad 28 chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-1-28-p1-o0",
+                      "label": {
+                        "en": "28",
+                        "ur": "۲۸"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-28-p1-o1",
+                      "label": {
+                        "en": "27",
+                        "ur": "۲۷"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-28-p1-o2",
+                      "label": {
+                        "en": "29",
+                        "ur": "۲۹"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Count 28 dots: ● ● ● ● ● ● ● ● ● ● ",
+                    "ur": "۲۸ ginne: ● ● ● ● ● ● ● ● ● ● "
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-1-29",
+              "title": {
+                "en": "Count to 29",
+                "ur": "۲۹ گنیں"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-1-29-t1",
+                  "caption": {
+                    "en": "The number 29.",
+                    "ur": "Yeh adad 29 hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-1-29-p1",
+                  "prompt": {
+                    "en": "Tap the number 29.",
+                    "ur": "Adad 29 chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-1-29-p1-o0",
+                      "label": {
+                        "en": "29",
+                        "ur": "۲۹"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-29-p1-o1",
+                      "label": {
+                        "en": "28",
+                        "ur": "۲۸"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-29-p1-o2",
+                      "label": {
+                        "en": "30",
+                        "ur": "۳۰"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Count 29 dots: ● ● ● ● ● ● ● ● ● ● ",
+                    "ur": "۲۹ ginne: ● ● ● ● ● ● ● ● ● ● "
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-1-30",
+              "title": {
+                "en": "Count to 30",
+                "ur": "۳۰ گنیں"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-1-30-t1",
+                  "caption": {
+                    "en": "The number 30.",
+                    "ur": "Yeh adad 30 hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-1-30-p1",
+                  "prompt": {
+                    "en": "Tap the number 30.",
+                    "ur": "Adad 30 chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-1-30-p1-o0",
+                      "label": {
+                        "en": "30",
+                        "ur": "۳۰"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-30-p1-o1",
+                      "label": {
+                        "en": "29",
+                        "ur": "۲۹"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-30-p1-o2",
+                      "label": {
+                        "en": "31",
+                        "ur": "۳۱"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Count 30 dots: ● ● ● ● ● ● ● ● ● ● ",
+                    "ur": "۳۰ ginne: ● ● ● ● ● ● ● ● ● ● "
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-1-31",
+              "title": {
+                "en": "Count to 31",
+                "ur": "۳۱ گنیں"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-1-31-t1",
+                  "caption": {
+                    "en": "The number 31.",
+                    "ur": "Yeh adad 31 hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-1-31-p1",
+                  "prompt": {
+                    "en": "Tap the number 31.",
+                    "ur": "Adad 31 chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-1-31-p1-o0",
+                      "label": {
+                        "en": "31",
+                        "ur": "۳۱"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-31-p1-o1",
+                      "label": {
+                        "en": "30",
+                        "ur": "۳۰"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-31-p1-o2",
+                      "label": {
+                        "en": "32",
+                        "ur": "۳۲"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Count 31 dots: ● ● ● ● ● ● ● ● ● ● ",
+                    "ur": "۳۱ ginne: ● ● ● ● ● ● ● ● ● ● "
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-1-32",
+              "title": {
+                "en": "Count to 32",
+                "ur": "۳۲ گنیں"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-1-32-t1",
+                  "caption": {
+                    "en": "The number 32.",
+                    "ur": "Yeh adad 32 hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-1-32-p1",
+                  "prompt": {
+                    "en": "Tap the number 32.",
+                    "ur": "Adad 32 chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-1-32-p1-o0",
+                      "label": {
+                        "en": "32",
+                        "ur": "۳۲"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-32-p1-o1",
+                      "label": {
+                        "en": "31",
+                        "ur": "۳۱"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-32-p1-o2",
+                      "label": {
+                        "en": "33",
+                        "ur": "۳۳"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Count 32 dots: ● ● ● ● ● ● ● ● ● ● ",
+                    "ur": "۳۲ ginne: ● ● ● ● ● ● ● ● ● ● "
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-1-33",
+              "title": {
+                "en": "Count to 33",
+                "ur": "۳۳ گنیں"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-1-33-t1",
+                  "caption": {
+                    "en": "The number 33.",
+                    "ur": "Yeh adad 33 hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-1-33-p1",
+                  "prompt": {
+                    "en": "Tap the number 33.",
+                    "ur": "Adad 33 chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-1-33-p1-o0",
+                      "label": {
+                        "en": "33",
+                        "ur": "۳۳"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-33-p1-o1",
+                      "label": {
+                        "en": "32",
+                        "ur": "۳۲"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-33-p1-o2",
+                      "label": {
+                        "en": "34",
+                        "ur": "۳۴"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Count 33 dots: ● ● ● ● ● ● ● ● ● ● ",
+                    "ur": "۳۳ ginne: ● ● ● ● ● ● ● ● ● ● "
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-1-34",
+              "title": {
+                "en": "Count to 34",
+                "ur": "۳۴ گنیں"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-1-34-t1",
+                  "caption": {
+                    "en": "The number 34.",
+                    "ur": "Yeh adad 34 hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-1-34-p1",
+                  "prompt": {
+                    "en": "Tap the number 34.",
+                    "ur": "Adad 34 chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-1-34-p1-o0",
+                      "label": {
+                        "en": "34",
+                        "ur": "۳۴"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-34-p1-o1",
+                      "label": {
+                        "en": "33",
+                        "ur": "۳۳"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-34-p1-o2",
+                      "label": {
+                        "en": "35",
+                        "ur": "۳۵"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Count 34 dots: ● ● ● ● ● ● ● ● ● ● ",
+                    "ur": "۳۴ ginne: ● ● ● ● ● ● ● ● ● ● "
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-1-35",
+              "title": {
+                "en": "Count to 35",
+                "ur": "۳۵ گنیں"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-1-35-t1",
+                  "caption": {
+                    "en": "The number 35.",
+                    "ur": "Yeh adad 35 hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-1-35-p1",
+                  "prompt": {
+                    "en": "Tap the number 35.",
+                    "ur": "Adad 35 chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-1-35-p1-o0",
+                      "label": {
+                        "en": "35",
+                        "ur": "۳۵"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-35-p1-o1",
+                      "label": {
+                        "en": "34",
+                        "ur": "۳۴"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-35-p1-o2",
+                      "label": {
+                        "en": "36",
+                        "ur": "۳۶"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Count 35 dots: ● ● ● ● ● ● ● ● ● ● ",
+                    "ur": "۳۵ ginne: ● ● ● ● ● ● ● ● ● ● "
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-1-36",
+              "title": {
+                "en": "Count to 36",
+                "ur": "۳۶ گنیں"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-1-36-t1",
+                  "caption": {
+                    "en": "The number 36.",
+                    "ur": "Yeh adad 36 hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-1-36-p1",
+                  "prompt": {
+                    "en": "Tap the number 36.",
+                    "ur": "Adad 36 chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-1-36-p1-o0",
+                      "label": {
+                        "en": "36",
+                        "ur": "۳۶"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-36-p1-o1",
+                      "label": {
+                        "en": "35",
+                        "ur": "۳۵"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-36-p1-o2",
+                      "label": {
+                        "en": "37",
+                        "ur": "۳۷"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Count 36 dots: ● ● ● ● ● ● ● ● ● ● ",
+                    "ur": "۳۶ ginne: ● ● ● ● ● ● ● ● ● ● "
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-1-37",
+              "title": {
+                "en": "Count to 37",
+                "ur": "۳۷ گنیں"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-1-37-t1",
+                  "caption": {
+                    "en": "The number 37.",
+                    "ur": "Yeh adad 37 hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-1-37-p1",
+                  "prompt": {
+                    "en": "Tap the number 37.",
+                    "ur": "Adad 37 chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-1-37-p1-o0",
+                      "label": {
+                        "en": "37",
+                        "ur": "۳۷"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-37-p1-o1",
+                      "label": {
+                        "en": "36",
+                        "ur": "۳۶"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-37-p1-o2",
+                      "label": {
+                        "en": "38",
+                        "ur": "۳۸"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Count 37 dots: ● ● ● ● ● ● ● ● ● ● ",
+                    "ur": "۳۷ ginne: ● ● ● ● ● ● ● ● ● ● "
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-1-38",
+              "title": {
+                "en": "Count to 38",
+                "ur": "۳۸ گنیں"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-1-38-t1",
+                  "caption": {
+                    "en": "The number 38.",
+                    "ur": "Yeh adad 38 hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-1-38-p1",
+                  "prompt": {
+                    "en": "Tap the number 38.",
+                    "ur": "Adad 38 chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-1-38-p1-o0",
+                      "label": {
+                        "en": "38",
+                        "ur": "۳۸"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-38-p1-o1",
+                      "label": {
+                        "en": "37",
+                        "ur": "۳۷"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-38-p1-o2",
+                      "label": {
+                        "en": "39",
+                        "ur": "۳۹"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Count 38 dots: ● ● ● ● ● ● ● ● ● ● ",
+                    "ur": "۳۸ ginne: ● ● ● ● ● ● ● ● ● ● "
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-1-39",
+              "title": {
+                "en": "Count to 39",
+                "ur": "۳۹ گنیں"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-1-39-t1",
+                  "caption": {
+                    "en": "The number 39.",
+                    "ur": "Yeh adad 39 hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-1-39-p1",
+                  "prompt": {
+                    "en": "Tap the number 39.",
+                    "ur": "Adad 39 chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-1-39-p1-o0",
+                      "label": {
+                        "en": "39",
+                        "ur": "۳۹"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-39-p1-o1",
+                      "label": {
+                        "en": "38",
+                        "ur": "۳۸"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-39-p1-o2",
+                      "label": {
+                        "en": "40",
+                        "ur": "۴۰"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Count 39 dots: ● ● ● ● ● ● ● ● ● ● ",
+                    "ur": "۳۹ ginne: ● ● ● ● ● ● ● ● ● ● "
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-1-40",
+              "title": {
+                "en": "Count to 40",
+                "ur": "۴۰ گنیں"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-1-40-t1",
+                  "caption": {
+                    "en": "The number 40.",
+                    "ur": "Yeh adad 40 hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-1-40-p1",
+                  "prompt": {
+                    "en": "Tap the number 40.",
+                    "ur": "Adad 40 chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-1-40-p1-o0",
+                      "label": {
+                        "en": "40",
+                        "ur": "۴۰"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-40-p1-o1",
+                      "label": {
+                        "en": "39",
+                        "ur": "۳۹"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-40-p1-o2",
+                      "label": {
+                        "en": "41",
+                        "ur": "۴۱"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Count 40 dots: ● ● ● ● ● ● ● ● ● ● ",
+                    "ur": "۴۰ ginne: ● ● ● ● ● ● ● ● ● ● "
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-1-41",
+              "title": {
+                "en": "Count to 41",
+                "ur": "۴۱ گنیں"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-1-41-t1",
+                  "caption": {
+                    "en": "The number 41.",
+                    "ur": "Yeh adad 41 hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-1-41-p1",
+                  "prompt": {
+                    "en": "Tap the number 41.",
+                    "ur": "Adad 41 chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-1-41-p1-o0",
+                      "label": {
+                        "en": "41",
+                        "ur": "۴۱"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-41-p1-o1",
+                      "label": {
+                        "en": "40",
+                        "ur": "۴۰"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-41-p1-o2",
+                      "label": {
+                        "en": "42",
+                        "ur": "۴۲"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Count 41 dots: ● ● ● ● ● ● ● ● ● ● ",
+                    "ur": "۴۱ ginne: ● ● ● ● ● ● ● ● ● ● "
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-1-42",
+              "title": {
+                "en": "Count to 42",
+                "ur": "۴۲ گنیں"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-1-42-t1",
+                  "caption": {
+                    "en": "The number 42.",
+                    "ur": "Yeh adad 42 hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-1-42-p1",
+                  "prompt": {
+                    "en": "Tap the number 42.",
+                    "ur": "Adad 42 chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-1-42-p1-o0",
+                      "label": {
+                        "en": "42",
+                        "ur": "۴۲"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-42-p1-o1",
+                      "label": {
+                        "en": "41",
+                        "ur": "۴۱"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-42-p1-o2",
+                      "label": {
+                        "en": "43",
+                        "ur": "۴۳"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Count 42 dots: ● ● ● ● ● ● ● ● ● ● ",
+                    "ur": "۴۲ ginne: ● ● ● ● ● ● ● ● ● ● "
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-1-43",
+              "title": {
+                "en": "Count to 43",
+                "ur": "۴۳ گنیں"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-1-43-t1",
+                  "caption": {
+                    "en": "The number 43.",
+                    "ur": "Yeh adad 43 hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-1-43-p1",
+                  "prompt": {
+                    "en": "Tap the number 43.",
+                    "ur": "Adad 43 chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-1-43-p1-o0",
+                      "label": {
+                        "en": "43",
+                        "ur": "۴۳"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-43-p1-o1",
+                      "label": {
+                        "en": "42",
+                        "ur": "۴۲"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-43-p1-o2",
+                      "label": {
+                        "en": "44",
+                        "ur": "۴۴"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Count 43 dots: ● ● ● ● ● ● ● ● ● ● ",
+                    "ur": "۴۳ ginne: ● ● ● ● ● ● ● ● ● ● "
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-1-44",
+              "title": {
+                "en": "Count to 44",
+                "ur": "۴۴ گنیں"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-1-44-t1",
+                  "caption": {
+                    "en": "The number 44.",
+                    "ur": "Yeh adad 44 hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-1-44-p1",
+                  "prompt": {
+                    "en": "Tap the number 44.",
+                    "ur": "Adad 44 chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-1-44-p1-o0",
+                      "label": {
+                        "en": "44",
+                        "ur": "۴۴"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-44-p1-o1",
+                      "label": {
+                        "en": "43",
+                        "ur": "۴۳"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-44-p1-o2",
+                      "label": {
+                        "en": "45",
+                        "ur": "۴۵"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Count 44 dots: ● ● ● ● ● ● ● ● ● ● ",
+                    "ur": "۴۴ ginne: ● ● ● ● ● ● ● ● ● ● "
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-1-45",
+              "title": {
+                "en": "Count to 45",
+                "ur": "۴۵ گنیں"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-1-45-t1",
+                  "caption": {
+                    "en": "The number 45.",
+                    "ur": "Yeh adad 45 hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-1-45-p1",
+                  "prompt": {
+                    "en": "Tap the number 45.",
+                    "ur": "Adad 45 chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-1-45-p1-o0",
+                      "label": {
+                        "en": "45",
+                        "ur": "۴۵"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-45-p1-o1",
+                      "label": {
+                        "en": "44",
+                        "ur": "۴۴"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-45-p1-o2",
+                      "label": {
+                        "en": "46",
+                        "ur": "۴۶"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Count 45 dots: ● ● ● ● ● ● ● ● ● ● ",
+                    "ur": "۴۵ ginne: ● ● ● ● ● ● ● ● ● ● "
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-1-46",
+              "title": {
+                "en": "Count to 46",
+                "ur": "۴۶ گنیں"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-1-46-t1",
+                  "caption": {
+                    "en": "The number 46.",
+                    "ur": "Yeh adad 46 hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-1-46-p1",
+                  "prompt": {
+                    "en": "Tap the number 46.",
+                    "ur": "Adad 46 chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-1-46-p1-o0",
+                      "label": {
+                        "en": "46",
+                        "ur": "۴۶"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-46-p1-o1",
+                      "label": {
+                        "en": "45",
+                        "ur": "۴۵"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-46-p1-o2",
+                      "label": {
+                        "en": "47",
+                        "ur": "۴۷"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Count 46 dots: ● ● ● ● ● ● ● ● ● ● ",
+                    "ur": "۴۶ ginne: ● ● ● ● ● ● ● ● ● ● "
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-1-47",
+              "title": {
+                "en": "Count to 47",
+                "ur": "۴۷ گنیں"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-1-47-t1",
+                  "caption": {
+                    "en": "The number 47.",
+                    "ur": "Yeh adad 47 hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-1-47-p1",
+                  "prompt": {
+                    "en": "Tap the number 47.",
+                    "ur": "Adad 47 chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-1-47-p1-o0",
+                      "label": {
+                        "en": "47",
+                        "ur": "۴۷"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-47-p1-o1",
+                      "label": {
+                        "en": "46",
+                        "ur": "۴۶"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-47-p1-o2",
+                      "label": {
+                        "en": "48",
+                        "ur": "۴۸"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Count 47 dots: ● ● ● ● ● ● ● ● ● ● ",
+                    "ur": "۴۷ ginne: ● ● ● ● ● ● ● ● ● ● "
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-1-48",
+              "title": {
+                "en": "Count to 48",
+                "ur": "۴۸ گنیں"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-1-48-t1",
+                  "caption": {
+                    "en": "The number 48.",
+                    "ur": "Yeh adad 48 hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-1-48-p1",
+                  "prompt": {
+                    "en": "Tap the number 48.",
+                    "ur": "Adad 48 chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-1-48-p1-o0",
+                      "label": {
+                        "en": "48",
+                        "ur": "۴۸"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-48-p1-o1",
+                      "label": {
+                        "en": "47",
+                        "ur": "۴۷"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-48-p1-o2",
+                      "label": {
+                        "en": "49",
+                        "ur": "۴۹"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Count 48 dots: ● ● ● ● ● ● ● ● ● ● ",
+                    "ur": "۴۸ ginne: ● ● ● ● ● ● ● ● ● ● "
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-1-49",
+              "title": {
+                "en": "Count to 49",
+                "ur": "۴۹ گنیں"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-1-49-t1",
+                  "caption": {
+                    "en": "The number 49.",
+                    "ur": "Yeh adad 49 hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-1-49-p1",
+                  "prompt": {
+                    "en": "Tap the number 49.",
+                    "ur": "Adad 49 chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-1-49-p1-o0",
+                      "label": {
+                        "en": "49",
+                        "ur": "۴۹"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-49-p1-o1",
+                      "label": {
+                        "en": "48",
+                        "ur": "۴۸"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-49-p1-o2",
+                      "label": {
+                        "en": "50",
+                        "ur": "۵۰"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Count 49 dots: ● ● ● ● ● ● ● ● ● ● ",
+                    "ur": "۴۹ ginne: ● ● ● ● ● ● ● ● ● ● "
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-1-50",
+              "title": {
+                "en": "Count to 50",
+                "ur": "۵۰ گنیں"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-1-50-t1",
+                  "caption": {
+                    "en": "The number 50.",
+                    "ur": "Yeh adad 50 hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-1-50-p1",
+                  "prompt": {
+                    "en": "Tap the number 50.",
+                    "ur": "Adad 50 chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-1-50-p1-o0",
+                      "label": {
+                        "en": "50",
+                        "ur": "۵۰"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-50-p1-o1",
+                      "label": {
+                        "en": "49",
+                        "ur": "۴۹"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-1-50-p1-o2",
+                      "label": {
+                        "en": "49",
+                        "ur": "۴۹"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Count 50 dots: ● ● ● ● ● ● ● ● ● ● ",
+                    "ur": "۵۰ ginne: ● ● ● ● ● ● ● ● ● ● "
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "core-en-ur-v3-chapter-2",
+          "title": {
+            "en": "Shapes and Sizes",
+            "ur": "شکلوں اور سائز"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v3-lesson-2-1",
+              "title": {
+                "en": "Circle",
+                "ur": "دائرہ"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-2-1-t1",
+                  "caption": {
+                    "en": "A circle is round.",
+                    "ur": "Daira gol hota hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-2-1-p1",
+                  "prompt": {
+                    "en": "Tap the circle.",
+                    "ur": "Daira chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-2-1-p1-o0",
+                      "label": {
+                        "en": "Circle",
+                        "ur": "دائرہ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-2-1-p1-o1",
+                      "label": {
+                        "en": "Square",
+                        "ur": "مربع"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-2-1-p1-o2",
+                      "label": {
+                        "en": "Triangle",
+                        "ur": "مثلث"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "The round shape is a circle.",
+                    "ur": "Gol shakl daira hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-2-2",
+              "title": {
+                "en": "Square",
+                "ur": "مربع"
+              },
+              "classes": [
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-2-2-t1",
+                  "caption": {
+                    "en": "A square has four equal sides.",
+                    "ur": "Murabbe ke chabar barabar kinare hote hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-2-2-p1",
+                  "prompt": {
+                    "en": "Tap the square.",
+                    "ur": "Murabba chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-2-2-p1-o0",
+                      "label": {
+                        "en": "Square",
+                        "ur": "مربع"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-2-2-p1-o1",
+                      "label": {
+                        "en": "Circle",
+                        "ur": "دائرہ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-2-2-p1-o2",
+                      "label": {
+                        "en": "Triangle",
+                        "ur": "مثلث"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Four equal sides make a square.",
+                    "ur": "Chabar barabar kinare murabba banate hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-2-3",
+              "title": {
+                "en": "Triangle",
+                "ur": "مثلث"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-2-3-t1",
+                  "caption": {
+                    "en": "A triangle has three sides.",
+                    "ur": "Musalas ke teen kinare hote hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-2-3-p1",
+                  "prompt": {
+                    "en": "Tap the triangle.",
+                    "ur": "Musalas chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-2-3-p1-o0",
+                      "label": {
+                        "en": "Triangle",
+                        "ur": "مثلث"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-2-3-p1-o1",
+                      "label": {
+                        "en": "Square",
+                        "ur": "مربع"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-2-3-p1-o2",
+                      "label": {
+                        "en": "Circle",
+                        "ur": "دائرہ"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Three sides make a triangle.",
+                    "ur": "Teen kinare musalas banate hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-2-4",
+              "title": {
+                "en": "Rectangle",
+                "ur": "مستطیل"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-2-4-t1",
+                  "caption": {
+                    "en": "A rectangle has four sides.",
+                    "ur": "Imtiazi shakl ke char kinare hote hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-2-4-p1",
+                  "prompt": {
+                    "en": "Tap the rectangle.",
+                    "ur": "Rectangle chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-2-4-p1-o0",
+                      "label": {
+                        "en": "Rectangle",
+                        "ur": "rectangle"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-2-4-p1-o1",
+                      "label": {
+                        "en": "Circle",
+                        "ur": "دائرہ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-2-4-p1-o2",
+                      "label": {
+                        "en": "Triangle",
+                        "ur": "مثلث"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Opposite sides are equal.",
+                    "ur": "Mukhalif kinare barabar hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-2-5",
+              "title": {
+                "en": "Star",
+                "ur": "ستارہ"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-2-5-t1",
+                  "caption": {
+                    "en": "A star shines in the night.",
+                    "ur": "Sitara raat ko chamakta hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-2-5-p1",
+                  "prompt": {
+                    "en": "Tap the star.",
+                    "ur": "Sitara chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-2-5-p1-o0",
+                      "label": {
+                        "en": "Star",
+                        "ur": "ستارہ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-2-5-p1-o1",
+                      "label": {
+                        "en": "Moon",
+                        "ur": "چاند"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-2-5-p1-o2",
+                      "label": {
+                        "en": "Sun",
+                        "ur": "سورج"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "The star twinkles.",
+                    "ur": "Sitara chamakta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-2-6",
+              "title": {
+                "en": "Heart",
+                "ur": "دل"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-2-6-t1",
+                  "caption": {
+                    "en": "A heart means love.",
+                    "ur": "Dil ka matlab mohabbat hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-2-6-p1",
+                  "prompt": {
+                    "en": "Tap the heart.",
+                    "ur": "Dil chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-2-6-p1-o0",
+                      "label": {
+                        "en": "Heart",
+                        "ur": "دل"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-2-6-p1-o1",
+                      "label": {
+                        "en": "Star",
+                        "ur": "ستارہ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-2-6-p1-o2",
+                      "label": {
+                        "en": "Circle",
+                        "ur": "دائرہ"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "We love our family.",
+                    "ur": "Hum apne khandan se mohabbat karte hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-review-3",
+              "title": {
+                "en": "Review: Triangle",
+                "ur": "دہرائی: مثلث"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-review-3-t1",
+                  "caption": {
+                    "en": "Review: A triangle has three sides.",
+                    "ur": "دہرائی: Musalas ke teen kinare hote hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-review-3-p1",
+                  "prompt": {
+                    "en": "Review: Tap the triangle.",
+                    "ur": "دہرائی: Musalas chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-review-3-p1-o0",
+                      "label": {
+                        "en": "Triangle",
+                        "ur": "مثلث"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-review-3-p1-o1",
+                      "label": {
+                        "en": "Square",
+                        "ur": "مربع"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-review-3-p1-o2",
+                      "label": {
+                        "en": "Circle",
+                        "ur": "دائرہ"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Review again: Three sides make a triangle.",
+                    "ur": "دہرائی پھر آزمائیں: Teen kinare musalas banate hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-review-16",
+              "title": {
+                "en": "Review: Square",
+                "ur": "دہرائی: مربع"
+              },
+              "classes": [
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-review-16-t1",
+                  "caption": {
+                    "en": "Review: A square has four equal sides.",
+                    "ur": "دہرائی: Murabbe ke chabar barabar kinare hote hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-review-16-p1",
+                  "prompt": {
+                    "en": "Review: Tap the square.",
+                    "ur": "دہرائی: Murabba chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-review-16-p1-o0",
+                      "label": {
+                        "en": "Square",
+                        "ur": "مربع"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-review-16-p1-o1",
+                      "label": {
+                        "en": "Circle",
+                        "ur": "دائرہ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-review-16-p1-o2",
+                      "label": {
+                        "en": "Triangle",
+                        "ur": "مثلث"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Review again: Four equal sides make a square.",
+                    "ur": "دہرائی پھر آزمائیں: Chabar barabar kinare murabba banate hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-review-29",
+              "title": {
+                "en": "Review: Star",
+                "ur": "دہرائی: ستارہ"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-review-29-t1",
+                  "caption": {
+                    "en": "Review: A star shines in the night.",
+                    "ur": "دہرائی: Sitara raat ko chamakta hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-review-29-p1",
+                  "prompt": {
+                    "en": "Review: Tap the star.",
+                    "ur": "دہرائی: Sitara chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-review-29-p1-o0",
+                      "label": {
+                        "en": "Star",
+                        "ur": "ستارہ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-review-29-p1-o1",
+                      "label": {
+                        "en": "Moon",
+                        "ur": "چاند"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-review-29-p1-o2",
+                      "label": {
+                        "en": "Sun",
+                        "ur": "سورج"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Review again: The star twinkles.",
+                    "ur": "دہرائی پھر آزمائیں: Sitara chamakta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-review-42",
+              "title": {
+                "en": "Review: Heart",
+                "ur": "دہرائی: دل"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-review-42-t1",
+                  "caption": {
+                    "en": "Review: A heart means love.",
+                    "ur": "دہرائی: Dil ka matlab mohabbat hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-review-42-p1",
+                  "prompt": {
+                    "en": "Review: Tap the heart.",
+                    "ur": "دہرائی: Dil chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-review-42-p1-o0",
+                      "label": {
+                        "en": "Heart",
+                        "ur": "دل"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-review-42-p1-o1",
+                      "label": {
+                        "en": "Star",
+                        "ur": "ستارہ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-review-42-p1-o2",
+                      "label": {
+                        "en": "Circle",
+                        "ur": "دائرہ"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Review again: We love our family.",
+                    "ur": "دہرائی پھر آزمائیں: Hum apne khandan se mohabbat karte hain."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

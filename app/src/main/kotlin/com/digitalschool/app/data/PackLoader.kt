@@ -40,23 +40,39 @@ object CatalogStore {
  */
 object PackLoader {
 
-    const val PACK_ASSET = "packs/core-en-ur-v1.json"
+    const val PACK_ASSET_PREFIX = "packs/core-en-ur-v"
+    const val PACK_COUNT = 13
 
     private val json = Json { ignoreUnknownKeys = true }
 
     sealed interface LoadResult {
-        data class Success(val subjects: List<Subject>, val packId: String) : LoadResult
+        data class Success(val subjects: List<Subject>, val packIds: List<String>) : LoadResult
         data class Invalid(val problems: List<PackValidator.Problem>) : LoadResult
         data object NotFound : LoadResult
     }
 
     suspend fun loadFromAssets(context: android.content.Context): LoadResult = withContext(Dispatchers.IO) {
-        try {
-            val text = context.assets.open(PACK_ASSET).bufferedReader().use { it.readText() }
-            parse(text)
-        } catch (e: Exception) {
-            LoadResult.NotFound
+        val subjects = mutableListOf<Subject>()
+        val packIds = mutableListOf<String>()
+        for (i in 1..PACK_COUNT) {
+            val assetName = "$PACK_ASSET_PREFIX$i.json"
+            val text: String
+            try {
+                text = context.assets.open(assetName).bufferedReader().use { it.readText() }
+            } catch (e: java.io.IOException) {
+                return@withContext LoadResult.NotFound
+            }
+            val parsed = parse(text)
+            when (parsed) {
+                is LoadResult.Invalid -> return@withContext parsed
+                is LoadResult.Success -> {
+                    subjects.addAll(parsed.subjects)
+                    packIds.add(parsed.packId)
+                }
+                LoadResult.NotFound -> return@withContext LoadResult.NotFound
+            }
         }
+        LoadResult.Success(subjects, packIds)
     }
 
     /** Pure parse+validate+map — used by JVM/Robolectric tests and by the asset loader. */
@@ -68,7 +84,7 @@ object PackLoader {
         }
         val problems = PackValidator.validate(pack)
         if (problems.isNotEmpty()) return LoadResult.Invalid(problems)
-        return LoadResult.Success(mapPack(pack), pack.packId)
+        return LoadResult.Success(mapPack(pack), listOf(pack.packId))
     }
 
     fun mapPack(pack: PackDto): List<Subject> = pack.subjects.map { subject ->

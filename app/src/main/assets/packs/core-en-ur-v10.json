@@ -1,0 +1,412 @@
+{
+  "schemaVersion": 1,
+  "packId": "core-en-ur-v10",
+  "subjects": [
+    {
+      "id": "subject-evs-p10",
+      "chapters": [
+        {
+          "id": "core-en-ur-v10-chapter-1",
+          "title": {
+            "en": "Cleanliness",
+            "ur": "صفائی"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v10-lesson-1-1",
+              "title": {
+                "en": "Wash hands",
+                "ur": "ہاتھ دھونے"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v10-lesson-1-1-t1",
+                  "caption": {
+                    "en": "Wash your hands before eating.",
+                    "ur": "Khane se pehle haath dho lein."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v10-lesson-1-1-p1",
+                  "prompt": {
+                    "en": "Tap the soap.",
+                    "ur": "Sabun chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v10-lesson-1-1-p1-o0",
+                      "label": {
+                        "en": "Soap",
+                        "ur": "صابن"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v10-lesson-1-1-p1-o1",
+                      "label": {
+                        "en": "Brush",
+                        "ur": "برش"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v10-lesson-1-1-p1-o2",
+                      "label": {
+                        "en": "Towel",
+                        "ur": "تویہ"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Soap cleans your hands.",
+                    "ur": "Sabun haath saaf karta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v10-lesson-1-2",
+              "title": {
+                "en": "Brush teeth",
+                "ur": "دانت brushing"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v10-lesson-1-2-t1",
+                  "caption": {
+                    "en": "Brush your teeth daily.",
+                    "ur": "Rozana daant brush karein."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v10-lesson-1-2-p1",
+                  "prompt": {
+                    "en": "Tap the toothbrush.",
+                    "ur": "Daant brush chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v10-lesson-1-2-p1-o0",
+                      "label": {
+                        "en": "Toothbrush",
+                        "ur": "دانت brush"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v10-lesson-1-2-p1-o1",
+                      "label": {
+                        "en": "Comb",
+                        "ur": "کنگھی"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v10-lesson-1-2-p1-o2",
+                      "label": {
+                        "en": "Soap",
+                        "ur": "صابن"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Brushing keeps teeth clean.",
+                    "ur": "Brush daant saaf rakhti hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v10-lesson-1-3",
+              "title": {
+                "en": "Bath",
+                "ur": "غسل"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v10-lesson-1-3-t1",
+                  "caption": {
+                    "en": "Take a bath every day.",
+                    "ur": "Rozana ghuslein."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v10-lesson-1-3-p1",
+                  "prompt": {
+                    "en": "Tap the soap.",
+                    "ur": "Sabun chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v10-lesson-1-3-p1-o0",
+                      "label": {
+                        "en": "Soap",
+                        "ur": "صابن"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v10-lesson-1-3-p1-o1",
+                      "label": {
+                        "en": "Bucket",
+                        "ur": "balty"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v10-lesson-1-3-p1-o2",
+                      "label": {
+                        "en": "Comb",
+                        "ur": "کنگھی"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Bathing keeps us fresh.",
+                    "ur": "Ghuslay se hum taza rehte hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v10-review-10",
+              "title": {
+                "en": "Review: Wash hands",
+                "ur": "دہرائی: ہاتھ دھونے"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v10-review-10-t1",
+                  "caption": {
+                    "en": "Review: Wash your hands before eating.",
+                    "ur": "دہرائی: Khane se pehle haath dho lein."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v10-review-10-p1",
+                  "prompt": {
+                    "en": "Review: Tap the soap.",
+                    "ur": "دہرائی: Sabun chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v10-review-10-p1-o0",
+                      "label": {
+                        "en": "Soap",
+                        "ur": "صابن"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v10-review-10-p1-o1",
+                      "label": {
+                        "en": "Brush",
+                        "ur": "برش"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v10-review-10-p1-o2",
+                      "label": {
+                        "en": "Towel",
+                        "ur": "تویہ"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Review again: Soap cleans your hands.",
+                    "ur": "دہرائی پھر آزمائیں: Sabun haath saaf karta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v10-review-23",
+              "title": {
+                "en": "Review: Bath",
+                "ur": "دہرائی: غسل"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v10-review-23-t1",
+                  "caption": {
+                    "en": "Review: Take a bath every day.",
+                    "ur": "دہرائی: Rozana ghuslein."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v10-review-23-p1",
+                  "prompt": {
+                    "en": "Review: Tap the soap.",
+                    "ur": "دہرائی: Sabun chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v10-review-23-p1-o0",
+                      "label": {
+                        "en": "Soap",
+                        "ur": "صابن"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v10-review-23-p1-o1",
+                      "label": {
+                        "en": "Bucket",
+                        "ur": "balty"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v10-review-23-p1-o2",
+                      "label": {
+                        "en": "Comb",
+                        "ur": "کنگھی"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Review again: Bathing keeps us fresh.",
+                    "ur": "دہرائی پھر آزمائیں: Ghuslay se hum taza rehte hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v10-review-36",
+              "title": {
+                "en": "Review: Wash hands",
+                "ur": "دہرائی: ہاتھ دھونے"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v10-review-36-t1",
+                  "caption": {
+                    "en": "Review: Wash your hands before eating.",
+                    "ur": "دہرائی: Khane se pehle haath dho lein."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v10-review-36-p1",
+                  "prompt": {
+                    "en": "Review: Tap the soap.",
+                    "ur": "دہرائی: Sabun chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v10-review-36-p1-o0",
+                      "label": {
+                        "en": "Soap",
+                        "ur": "صابن"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v10-review-36-p1-o1",
+                      "label": {
+                        "en": "Brush",
+                        "ur": "برش"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v10-review-36-p1-o2",
+                      "label": {
+                        "en": "Towel",
+                        "ur": "تویہ"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Review again: Soap cleans your hands.",
+                    "ur": "دہرائی پھر آزمائیں: Sabun haath saaf karta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v10-review-49",
+              "title": {
+                "en": "Review: Wash hands",
+                "ur": "دہرائی: ہاتھ دھونے"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v10-review-49-t1",
+                  "caption": {
+                    "en": "Review: Wash your hands before eating.",
+                    "ur": "دہرائی: Khane se pehle haath dho lein."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v10-review-49-p1",
+                  "prompt": {
+                    "en": "Review: Tap the soap.",
+                    "ur": "دہرائی: Sabun chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v10-review-49-p1-o0",
+                      "label": {
+                        "en": "Soap",
+                        "ur": "صابن"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v10-review-49-p1-o1",
+                      "label": {
+                        "en": "Brush",
+                        "ur": "برش"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v10-review-49-p1-o2",
+                      "label": {
+                        "en": "Towel",
+                        "ur": "تویہ"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Review again: Soap cleans your hands.",
+                    "ur": "دہرائی پھر آزمائیں: Sabun haath saaf karta hai."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

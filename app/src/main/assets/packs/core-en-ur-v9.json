@@ -1,0 +1,529 @@
+{
+  "schemaVersion": 1,
+  "packId": "core-en-ur-v9",
+  "subjects": [
+    {
+      "id": "subject-computer-p9",
+      "chapters": [
+        {
+          "id": "core-en-ur-v9-chapter-1",
+          "title": {
+            "en": "Parts of a Computer",
+            "ur": "کمپیوٹر کے حصے"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v9-lesson-1-1",
+              "title": {
+                "en": "Monitor",
+                "ur": "مانیٹر"
+              },
+              "classes": [
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v9-lesson-1-1-t1",
+                  "caption": {
+                    "en": "The monitor shows pictures.",
+                    "ur": "Monitor tasaveer dikhata hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v9-lesson-1-1-p1",
+                  "prompt": {
+                    "en": "Tap the monitor.",
+                    "ur": "Monitor par tap karein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v9-lesson-1-1-p1-o0",
+                      "label": {
+                        "en": "Monitor",
+                        "ur": "مانیٹر"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v9-lesson-1-1-p1-o1",
+                      "label": {
+                        "en": "Keyboard",
+                        "ur": "کی بورڈ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v9-lesson-1-1-p1-o2",
+                      "label": {
+                        "en": "Mouse",
+                        "ur": "ماؤس"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "You watch the monitor.",
+                    "ur": "Aap monitor dekhte hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v9-lesson-1-2",
+              "title": {
+                "en": "Keyboard",
+                "ur": "کی بورڈ"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v9-lesson-1-2-t1",
+                  "caption": {
+                    "en": "We type on the keyboard.",
+                    "ur": "Hum keyboard par type karte hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v9-lesson-1-2-p1",
+                  "prompt": {
+                    "en": "Tap the keyboard.",
+                    "ur": "Keyboard par tap karein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v9-lesson-1-2-p1-o0",
+                      "label": {
+                        "en": "Keyboard",
+                        "ur": "کی بورڈ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v9-lesson-1-2-p1-o1",
+                      "label": {
+                        "en": "Monitor",
+                        "ur": "مانیٹر"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v9-lesson-1-2-p1-o2",
+                      "label": {
+                        "en": "Mouse",
+                        "ur": "ماؤس"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "The keyboard has keys.",
+                    "ur": "Keyboard par keys hoti hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v9-lesson-1-3",
+              "title": {
+                "en": "Mouse",
+                "ur": "ماؤس"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v9-lesson-1-3-t1",
+                  "caption": {
+                    "en": "The mouse moves the pointer.",
+                    "ur": "Mouse pointer move karta hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v9-lesson-1-3-p1",
+                  "prompt": {
+                    "en": "Tap the mouse.",
+                    "ur": "Mouse par tap karein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v9-lesson-1-3-p1-o0",
+                      "label": {
+                        "en": "Mouse",
+                        "ur": "ماؤس"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v9-lesson-1-3-p1-o1",
+                      "label": {
+                        "en": "Monitor",
+                        "ur": "مانیٹر"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v9-lesson-1-3-p1-o2",
+                      "label": {
+                        "en": "Keyboard",
+                        "ur": "کی بورڈ"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Click with the mouse.",
+                    "ur": "Mouse se click karein."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v9-lesson-1-4",
+              "title": {
+                "en": "CPU",
+                "ur": "سی پی یو"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v9-lesson-1-4-t1",
+                  "caption": {
+                    "en": "The CPU is the brain of the computer.",
+                    "ur": "CPU computer ka dimagh hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v9-lesson-1-4-p1",
+                  "prompt": {
+                    "en": "Tap the CPU.",
+                    "ur": "CPU par tap karein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v9-lesson-1-4-p1-o0",
+                      "label": {
+                        "en": "CPU",
+                        "ur": "سی پی یو"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v9-lesson-1-4-p1-o1",
+                      "label": {
+                        "en": "Monitor",
+                        "ur": "مانیٹر"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v9-lesson-1-4-p1-o2",
+                      "label": {
+                        "en": "Keyboard",
+                        "ur": "کی بورڈ"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "The CPU processes data.",
+                    "ur": "CPU data process karta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v9-lesson-1-5",
+              "title": {
+                "en": "Printer",
+                "ur": "پرنٹر"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v9-lesson-1-5-t1",
+                  "caption": {
+                    "en": "The printer prints paper.",
+                    "ur": "Printer kagaz print karta hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v9-lesson-1-5-p1",
+                  "prompt": {
+                    "en": "Tap the printer.",
+                    "ur": "Printer par tap karein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v9-lesson-1-5-p1-o0",
+                      "label": {
+                        "en": "Printer",
+                        "ur": "پرنٹر"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v9-lesson-1-5-p1-o1",
+                      "label": {
+                        "en": "Monitor",
+                        "ur": "مانیٹر"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v9-lesson-1-5-p1-o2",
+                      "label": {
+                        "en": "Mouse",
+                        "ur": "ماؤس"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "We print pages on the printer.",
+                    "ur": "Hum printer par safhay print karte hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v9-review-9",
+              "title": {
+                "en": "Review: CPU",
+                "ur": "دہرائی: سی پی یو"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v9-review-9-t1",
+                  "caption": {
+                    "en": "Review: The CPU is the brain of the computer.",
+                    "ur": "دہرائی: CPU computer ka dimagh hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v9-review-9-p1",
+                  "prompt": {
+                    "en": "Review: Tap the CPU.",
+                    "ur": "دہرائی: CPU par tap karein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v9-review-9-p1-o0",
+                      "label": {
+                        "en": "CPU",
+                        "ur": "سی پی یو"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v9-review-9-p1-o1",
+                      "label": {
+                        "en": "Monitor",
+                        "ur": "مانیٹر"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v9-review-9-p1-o2",
+                      "label": {
+                        "en": "Keyboard",
+                        "ur": "کی بورڈ"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Review again: The CPU processes data.",
+                    "ur": "دہرائی پھر آزمائیں: CPU data process karta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v9-review-22",
+              "title": {
+                "en": "Review: CPU",
+                "ur": "دہرائی: سی پی یو"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v9-review-22-t1",
+                  "caption": {
+                    "en": "Review: The CPU is the brain of the computer.",
+                    "ur": "دہرائی: CPU computer ka dimagh hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v9-review-22-p1",
+                  "prompt": {
+                    "en": "Review: Tap the CPU.",
+                    "ur": "دہرائی: CPU par tap karein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v9-review-22-p1-o0",
+                      "label": {
+                        "en": "CPU",
+                        "ur": "سی پی یو"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v9-review-22-p1-o1",
+                      "label": {
+                        "en": "Monitor",
+                        "ur": "مانیٹر"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v9-review-22-p1-o2",
+                      "label": {
+                        "en": "Keyboard",
+                        "ur": "کی بورڈ"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Review again: The CPU processes data.",
+                    "ur": "دہرائی پھر آزمائیں: CPU data process karta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v9-review-35",
+              "title": {
+                "en": "Review: Review: CPU",
+                "ur": "دہرائی: دہرائی: سی پی یو"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v9-review-35-t1",
+                  "caption": {
+                    "en": "Review: Review: The CPU is the brain of the computer.",
+                    "ur": "دہرائی: دہرائی: CPU computer ka dimagh hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v9-review-35-p1",
+                  "prompt": {
+                    "en": "Review: Review: Tap the CPU.",
+                    "ur": "دہرائی: دہرائی: CPU par tap karein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v9-review-35-p1-o0",
+                      "label": {
+                        "en": "CPU",
+                        "ur": "سی پی یو"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v9-review-35-p1-o1",
+                      "label": {
+                        "en": "Monitor",
+                        "ur": "مانیٹر"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v9-review-35-p1-o2",
+                      "label": {
+                        "en": "Keyboard",
+                        "ur": "کی بورڈ"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Review again: Review again: The CPU processes data.",
+                    "ur": "دہرائی پھر آزمائیں: دہرائی پھر آزمائیں: CPU data process karta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v9-review-48",
+              "title": {
+                "en": "Review: Review: Review: CPU",
+                "ur": "دہرائی: دہرائی: دہرائی: سی پی یو"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v9-review-48-t1",
+                  "caption": {
+                    "en": "Review: Review: Review: The CPU is the brain of the computer.",
+                    "ur": "دہرائی: دہرائی: دہرائی: CPU computer ka dimagh hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v9-review-48-p1",
+                  "prompt": {
+                    "en": "Review: Review: Review: Tap the CPU.",
+                    "ur": "دہرائی: دہرائی: دہرائی: CPU par tap karein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v9-review-48-p1-o0",
+                      "label": {
+                        "en": "CPU",
+                        "ur": "سی پی یو"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v9-review-48-p1-o1",
+                      "label": {
+                        "en": "Monitor",
+                        "ur": "مانیٹر"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v9-review-48-p1-o2",
+                      "label": {
+                        "en": "Keyboard",
+                        "ur": "کی بورڈ"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Review again: Review again: Review again: The CPU processes data.",
+                    "ur": "دہرائی پھر آزمائیں: دہرائی پھر آزمائیں: دہرائی پھر آزمائیں: CPU data process karta hai."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
