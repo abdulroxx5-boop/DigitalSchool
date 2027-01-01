@@ -32,7 +32,17 @@ object NarrationRegistry {
     /** Exact (normalized text, language) → entry. */
     private val index = mutableMapOf<String, Entry>()
 
-    private fun normalize(text: String): String = text.trim().replace(Regex("\\s+"), " ")
+    /**
+     * Normalizes caption text for clip lookup: trims, collapses whitespace, and
+     * strips the review-lesson prefix so a review lesson reuses the base
+     * lesson's narration clip ("Review: X" sounds as "X").
+     */
+    private fun normalize(text: String): String = text
+        .trim()
+        .replace(Regex("\\s+"), " ")
+        .removePrefix("Review: ")
+        .removePrefix("دہرائی: ")
+        .trim()
     private fun key(text: String, language: String): String = "${normalize(text)}||$language"
 
     fun register(entry: Entry) {
@@ -61,13 +71,14 @@ object NarrationRegistry {
     fun totalCount(): Int = entries.size
 
     /**
-     * Seeds bundled narration clips (Batch B-E). Idempotent: safe to
+     * Seeds bundled narration clips (Batch B-F). Idempotent: safe to
      * call from [AppStore.init] once and from every test.
      *
      * First 10 entries (Batch B): counting + letter A, EN + UR.
      * Next 10 entries (Batch C): English teach captions, synthetic.
      * Next 10 entries (Batch D): English teach captions, synthetic.
      * Next 10 entries (Batch E): English teach captions, synthetic.
+     * Next 10 entries (Batch F): Grade 1 maths captions, synthetic.
      */
     fun seedRegistry() {
         entries.clear()
@@ -392,6 +403,86 @@ object NarrationRegistry {
                 text = "Islamabad is the capital.",
                 language = "en",
                 asset = "audio/narration/en/lesson_islamabad_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "0 and 5 together make 5!",
+                language = "en",
+                asset = "audio/narration/en/lesson_maths_0_and_5_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "1 and 4 together make 5!",
+                language = "en",
+                asset = "audio/narration/en/lesson_maths_1_and_4_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "10 ones group together to make 1 ten!",
+                language = "en",
+                asset = "audio/narration/en/lesson_maths_10_ones_ten_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "12 - 3: think 3 + ? = 12. It is 9!",
+                language = "en",
+                asset = "audio/narration/en/lesson_maths_12_minus_3_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "2 and 3 together make 5!",
+                language = "en",
+                asset = "audio/narration/en/lesson_maths_2_and_3_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "2 apples + 3 apples = 5 apples.",
+                language = "en",
+                asset = "audio/narration/en/lesson_maths_apple_story_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "2 tens + 3 ones = 23.",
+                language = "en",
+                asset = "audio/narration/en/lesson_maths_2_tens_3_ones_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "45 and 54: compare the tens first. 54 is bigger!",
+                language = "en",
+                asset = "audio/narration/en/lesson_maths_compare_45_54_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "6 + 6 = 12. Doubles are easy to remember!",
+                language = "en",
+                asset = "audio/narration/en/lesson_maths_doubles_6_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "8 + 2: put 8 in your head, count on: 9, 10!",
+                language = "en",
+                asset = "audio/narration/en/lesson_maths_count_on_8_teach.mp3",
                 synthetic = true,
             )
         )

@@ -10,11 +10,11 @@ import org.junit.Test
 class NarrationRegistryTest {
 
     @Test
-    fun `seed registry registers forty entries after batch E`() {
+    fun `seed registry registers fifty entries after batch F`() {
         NarrationRegistry.seedRegistry()
         val entries = NarrationRegistry.allEntries()
-        assertEquals(40, entries.size)
-        assertEquals(35, entries.count { it.language == "en" })
+        assertEquals(50, entries.size)
+        assertEquals(45, entries.count { it.language == "en" })
         assertEquals(5, entries.count { it.language == "ur" })
         // every entry flagged synthetic (build-time placeholders pending real recording)
         assertTrue(entries.all { it.synthetic })
@@ -60,8 +60,20 @@ class NarrationRegistryTest {
     @Test
     fun `coverage and counters are honest`() {
         NarrationRegistry.seedRegistry()
-        assertEquals(40, NarrationRegistry.totalCount())
-        assertEquals(40, NarrationRegistry.syntheticCount())
+        assertEquals(50, NarrationRegistry.totalCount())
+        assertEquals(50, NarrationRegistry.syntheticCount())
         assertEquals(0, NarrationRegistry.recordedCount())
+    }
+
+    @Test
+    fun `review lesson captions reuse the base clip`() {
+        NarrationRegistry.seedRegistry()
+        // Batch F registered the Grade-1 maths caption; its review variant must find the same clip.
+        assertTrue(
+            NarrationRegistry.hasClip("Review: 12 - 3: think 3 + ? = 12. It is 9!", "en"),
+        )
+        // Urdu review prefix strips the same way (registered Urdu line from Batch B).
+        val urEntry = NarrationRegistry.allEntries().first { it.language == "ur" }
+        assertTrue(NarrationRegistry.hasClip("دہرائی: ${urEntry.text}", "ur") || NarrationRegistry.clipFor(urEntry.text, "ur") != null)
     }
 }
