@@ -52,6 +52,10 @@
     <string name="audio_missing_note">No bundled narration clip for this line yet; captions still carry the lesson.</string>
     <string name="learn_label">Learn</string>
     <string name="practice_label">Practice</string>
+    <string name="welcome_label">Welcome</string>
+    <string name="listen_label">Listen</string>
+    <string name="match_label">Match</string>
+    <string name="match_to">matches</string>
     <string name="next">Next</string>
     <string name="skip">Skip</string>
     <string name="hint_label">Hint</string>

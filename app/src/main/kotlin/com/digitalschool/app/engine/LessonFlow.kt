@@ -4,7 +4,7 @@ import com.digitalschool.app.model.Lesson
 import com.digitalschool.app.model.Step
 
 /** Typed lesson state machine: distinguishes shown, attempted, retried, skipped and completed. */
-enum class FlowPhase { TEACHING, AWAITING_ANSWER, FEEDBACK_CORRECT, FEEDBACK_WRONG, SUMMARY }
+enum class FlowPhase { TEACHING, WELCOME, LISTEN, MATCH, AWAITING_ANSWER, FEEDBACK_CORRECT, FEEDBACK_WRONG, SUMMARY }
 
 enum class AttemptKind { CORRECT, RETRY, SKIP }
 
@@ -37,7 +37,13 @@ data class FlowState(
 fun reduceLessonFlow(state: FlowState, event: FlowEvent): FlowState {
     val steps = state.lesson.steps
 
-    fun phaseFor(step: Step) = if (step is Step.Teach) FlowPhase.TEACHING else FlowPhase.AWAITING_ANSWER
+    fun phaseFor(step: Step) = when (step) {
+        is Step.Welcome -> FlowPhase.WELCOME
+        is Step.Listen -> FlowPhase.LISTEN
+        is Step.Teach -> FlowPhase.TEACHING
+        is Step.Match -> FlowPhase.MATCH
+        is Step.Pick -> FlowPhase.AWAITING_ANSWER
+    }
 
     fun advance(s: FlowState): FlowState {
         val next = s.stepIndex + 1
@@ -50,7 +56,8 @@ fun reduceLessonFlow(state: FlowState, event: FlowEvent): FlowState {
 
     return when (event) {
         is FlowEvent.Next -> when (state.phase) {
-            FlowPhase.TEACHING, FlowPhase.FEEDBACK_CORRECT -> advance(state)
+            FlowPhase.TEACHING, FlowPhase.WELCOME, FlowPhase.LISTEN, FlowPhase.MATCH,
+            FlowPhase.FEEDBACK_CORRECT -> advance(state)
             else -> state
         }
         is FlowEvent.Answer -> {
@@ -76,7 +83,8 @@ fun reduceLessonFlow(state: FlowState, event: FlowEvent): FlowState {
             state
         }
         is FlowEvent.Skip -> when (state.phase) {
-            FlowPhase.TEACHING, FlowPhase.AWAITING_ANSWER, FlowPhase.FEEDBACK_WRONG ->
+            FlowPhase.TEACHING, FlowPhase.WELCOME, FlowPhase.LISTEN, FlowPhase.MATCH,
+            FlowPhase.AWAITING_ANSWER, FlowPhase.FEEDBACK_WRONG ->
                 advance(state.copy(attempts = state.attempts + AttemptRecord(steps[state.stepIndex].id, AttemptKind.SKIP)))
             else -> state
         }
@@ -84,6 +92,6 @@ fun reduceLessonFlow(state: FlowState, event: FlowEvent): FlowState {
 }
 
 fun initialFlowState(lesson: Lesson): FlowState {
-    val phase = if (lesson.steps.first() is Step.Teach) FlowPhase.TEACHING else FlowPhase.AWAITING_ANSWER
-    return FlowState(lesson = lesson, stepIndex = 0, phase = phase, hintVisible = false, attempts = emptyList())
+    val first = lesson.steps.firstOrNull() ?: return FlowState(lesson = lesson, stepIndex = 0, phase = FlowPhase.SUMMARY, hintVisible = false, attempts = emptyList())
+    return FlowState(lesson = lesson, stepIndex = 0, phase = phaseFor(first), hintVisible = false, attempts = emptyList())
 }

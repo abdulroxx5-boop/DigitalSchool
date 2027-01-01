@@ -37,13 +37,20 @@ data class PackStepDto(
     val id: String,
     val caption: PackTextDto? = null,
     val prompt: PackTextDto? = null,
+    val instruction: PackTextDto? = null,
+    val message: PackTextDto? = null,
+    val line: PackTextDto? = null,
     val options: List<PackOptionDto> = emptyList(),
     val correctIndex: Int = -1,
     val hint: PackTextDto? = null,
+    val pairs: List<PackPairDto> = emptyList(),
 )
 
 @Serializable
 data class PackOptionDto(val id: String, val label: PackTextDto)
+
+@Serializable
+data class PackPairDto(val left: PackTextDto, val right: PackTextDto)
 
 @Serializable
 data class PackTextDto(val en: String, val ur: String)

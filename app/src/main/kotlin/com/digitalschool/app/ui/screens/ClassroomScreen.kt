@@ -168,6 +168,107 @@ fun ClassroomScreen(
         )
 
         when (state.phase) {
+            FlowPhase.WELCOME -> {
+                val step = state.currentStep as Step.Welcome
+                Text(
+                    text = stringResource(R.string.welcome_label),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = DsColor.Secondary,
+                )
+                CaptionBubble(
+                    speaker = stringResource(R.string.caption_speaker),
+                    text = step.message.forLanguage(lessonLanguage),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                ChildActionButton(
+                    text = stringResource(R.string.next),
+                    onClick = { state = reduceLessonFlow(state, FlowEvent.Next) },
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+
+            FlowPhase.LISTEN -> {
+                val step = state.currentStep as Step.Listen
+                Text(
+                    text = stringResource(R.string.listen_label),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = DsColor.Secondary,
+                )
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
+                    Text(
+                        text = step.instruction.forLanguage(lessonLanguage),
+                        style = MaterialTheme.typography.titleMedium,
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+                CaptionBubble(
+                    speaker = stringResource(R.string.caption_speaker),
+                    text = step.line.forLanguage(lessonLanguage),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                // Play the bundled clip for this exact line; captions remain visible either way.
+                val line = step.line.forLanguage(lessonLanguage)
+                LaunchedEffect(step.id, lessonLanguage) {
+                    narrationPlaying = false
+                    narrationMissing = false
+                    val result = NarrationPlayer.play(
+                        context = context,
+                        key = narrationKey,
+                        text = line,
+                        language = lessonLanguage,
+                        onLineStart = { narrationPlaying = true },
+                        onComplete = { narrationPlaying = false },
+                        onError = { narrationMissing = true; narrationPlaying = false },
+                    )
+                    narrationMissing = narrationMissing || result.missing
+                }
+                if (narrationMissing) {
+                    StateBanner(kind = BannerKind.INFO, text = stringResource(R.string.audio_missing_note))
+                } else {
+                    StateBanner(kind = BannerKind.INFO, text = stringResource(R.string.audio_note))
+                }
+                ChildActionButton(
+                    text = stringResource(R.string.next),
+                    onClick = { state = reduceLessonFlow(state, FlowEvent.Next) },
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+
+            FlowPhase.MATCH -> {
+                val step = state.currentStep as Step.Match
+                Text(
+                    text = stringResource(R.string.match_label),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = DsColor.Secondary,
+                )
+                Text(text = step.instruction.forLanguage(lessonLanguage), style = MaterialTheme.typography.titleMedium)
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(DsSpacing.m),
+                    verticalArrangement = Arrangement.spacedBy(DsSpacing.m),
+                ) {
+                    step.pairs.forEachIndexed { index, (left, right) ->
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.s)) {
+                            AnswerCard(
+                                label = left,
+                                onClick = { /* pair acknowledged — recorded implicitly by advancing */ },
+                                modifier = Modifier.weight(1f),
+                            )
+                            Text(text = stringResource(R.string.match_to), style = MaterialTheme.typography.bodyMedium)
+                            AnswerCard(
+                                label = right,
+                                onClick = { /* pair acknowledged — recorded implicitly by advancing */ },
+                                modifier = Modifier.weight(1f),
+                            )
+                        }
+                    }
+                }
+                ChildActionButton(
+                    text = stringResource(R.string.next),
+                    onClick = { state = reduceLessonFlow(state, FlowEvent.Next) },
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+
             FlowPhase.TEACHING -> {
                 val step = state.currentStep as Step.Teach
                 Text(

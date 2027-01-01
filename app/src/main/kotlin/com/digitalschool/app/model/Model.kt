@@ -12,13 +12,31 @@ data class Option(val id: String, val label: LessonText)
 sealed interface Step {
     val id: String
 
+    /** Introductory screen shown before a lesson's teach/practice steps. */
+    data class Welcome(override val id: String, val message: LessonText) : Step
+
+    /** Listen step: the child hears a line (bundled narration via NarrationPlayer) and taps "got it". */
+    data class Listen(
+        override val id: String,
+        val instruction: LessonText,
+        val line: LessonText,
+    ) : Step
+
     data class Teach(override val id: String, val caption: LessonText) : Step
+
     data class Pick(
         override val id: String,
         val prompt: LessonText,
         val options: List<Option>,
         val correctIndex: Int,
         val hint: LessonText,
+    ) : Step
+
+    /** Match step: connect each left item to its right partner. */
+    data class Match(
+        override val id: String,
+        val instruction: LessonText,
+        val pairs: List<Pair<LessonText, LessonText>>,
     ) : Step
 }
 

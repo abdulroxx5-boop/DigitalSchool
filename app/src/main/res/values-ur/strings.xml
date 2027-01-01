@@ -52,6 +52,10 @@
     <string name="audio_missing_note">اس لائن کے لیے ابھی کوئی باندھا ہوا narration کلپ نہیں ہے؛ کیپشن سبق پورا کرتے ہیں۔</string>
     <string name="learn_label">سیکھیں</string>
     <string name="practice_label">مشق</string>
+    <string name="welcome_label">خوش آمدید</string>
+    <string name="listen_label">سنیں</string>
+    <string name="match_label">مطابقت کریں</string>
+    <string name="match_to">↔</string>
     <string name="next">آگے بڑھیں</string>
     <string name="skip">چھوڑیں</string>
     <string name="hint_label">اشارہ</string>

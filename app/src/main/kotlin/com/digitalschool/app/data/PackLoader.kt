@@ -105,9 +105,23 @@ object PackLoader {
                                         id = step.id,
                                         caption = LessonText(step.caption!!.en, step.caption.ur),
                                     )
+                                    "welcome" -> Step.Welcome(
+                                        id = step.id,
+                                        message = LessonText(step.message!!.en, step.message!!.ur),
+                                    )
+                                    "listen" -> Step.Listen(
+                                        id = step.id,
+                                        instruction = LessonText(step.prompt!!.en, step.prompt!!.ur),
+                                        line = LessonText(step.line!!.en, step.line!!.ur),
+                                    )
+                                    "match" -> Step.Match(
+                                        id = step.id,
+                                        instruction = LessonText(step.instruction!!.en, step.instruction!!.ur),
+                                        pairs = step.pairs.map { Pair(LessonText(it.left.en, it.left.ur), LessonText(it.right.en, it.right.ur)) },
+                                    )
                                     else -> Step.Pick(
                                         id = step.id,
-                                        prompt = LessonText(step.prompt!!.en, step.prompt.ur),
+                                        prompt = LessonText(step.prompt!!.en, step.prompt!!.ur),
                                         options = step.options.map { Option(it.id, LessonText(it.label.en, it.label.ur)) },
                                         correctIndex = step.correctIndex,
                                         hint = LessonText(step.hint!!.en, step.hint.ur),

@@ -85,18 +85,23 @@ push remain part of the evidence discipline).
 
 ## C · Batch schedule (implementation order per directive §10)
 
-- **Batch A (this batch):** requirements + reconciliation; content-gen tool; **13 packs / 233
-  lessons** generated deterministically (validator-clean, all five class levels, cross-pack
-  unique IDs); multi-pack loader + CI/test updates; **new launcher icon** (characters + 123);
+- **Batch A ✅ DONE (run 53115091383 green):** requirements + reconciliation; content-gen tool;
+  **13 packs / 233 lessons** generated deterministically (validator-clean, all five class
+  levels); multi-pack loader + CI/test updates; **new launcher icon** (characters + 123);
   CI green.
-- **Batch B:** narration architecture — registry schema, exact-match rules, sequence player
-  (line-start callbacks/stop/isSpeaking/focus), honest missing-audio state; audition synthetic
-  voices (EN lessons, EN stories, UR); first 10 clips wired; settings shows real coverage
-  (TTS matrix removed from release path when player lands).
-- **Batch C–E:** narration clip batches (10/turn) with registry+tests+docs updated together;
-  exact remaining count reported each batch.
+- **Batch B ✅ DONE (run 53121068585 green):** narration architecture — `NarrationRegistry`
+  (exact text+language → bundled MP3 asset, whitespace-only matching, synthetic/recorded flag);
+  `NarrationPlayer` (MediaPlayer, audio focus, line-start callbacks, stop, isSpeaking, honest
+  missing-asset result); lesson/story flow switched from on-device TTS to bundled clips;
+  runtime TTS removed from narration; **first 10 synthetic MP3 clips** registered under
+  `assets/audio/narration/{en,ur}/`; parent settings shows real coverage %; unit tests
+  (NarrationRegistryTest 10 + NarrationPlayerTest 5); CI green with all 3 artifacts.
+- **Batch C–E (in progress):** narration clip batches (10/turn via
+  `tools/content-gen/gen_narration_mp3.py`), each registered in `NarrationRegistry.seedRegistry()`
+  with registry + tests + docs updated together; exact remaining count reported each batch;
+  coverage target = every registered narration line has a bundled clip (fallback status none).
 - **Batch F:** 3D avatar upgrade — bundled model asset + idle/talk/celebrate animations;
-  LetterBuddies components in Qaida/lesson visuals.
+  letter-buddy visuals in Qaida/lessons.
 - **Batch G:** story-page questions + welcome/listen/match step types; screen-time tracker on
   the parent dashboard.
 - **Batch H:** full test/lint/CI sweep, coverage docs, remaining-work ledger, **final APK

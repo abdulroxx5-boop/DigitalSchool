@@ -69,6 +69,25 @@ object PackValidator {
                                     problems += textProblems(option.label, "step/${step.id} option ${option.id}")
                                 }
                             }
+                            "welcome" -> {
+                                if (step.message == null) problems += Problem("step/${step.id}", "welcome step missing message")
+                                else problems += textProblems(step.message, "step/${step.id} message")
+                            }
+                            "listen" -> {
+                                if (step.line == null) problems += Problem("step/${step.id}", "listen step missing line")
+                                else problems += textProblems(step.line, "step/${step.id} line")
+                                if (step.prompt == null) problems += Problem("step/${step.id}", "listen step missing prompt")
+                                else problems += textProblems(step.prompt, "step/${step.id} prompt")
+                            }
+                            "match" -> {
+                                if (step.instruction == null) problems += Problem("step/${step.id}", "match step missing instruction")
+                                else problems += textProblems(step.instruction, "step/${step.id} instruction")
+                                if (step.pairs.size < 2) problems += Problem("step/${step.id}", "match step needs at least 2 pairs")
+                                step.pairs.forEachIndexed { idx, pair ->
+                                    problems += textProblems(pair.left, "step/${step.id} pair $idx left")
+                                    problems += textProblems(pair.right, "step/${step.id} pair $idx right")
+                                }
+                            }
                             else -> problems += Problem("step/${step.id}", "Unknown step type: ${step.type}")
                         }
                     }
