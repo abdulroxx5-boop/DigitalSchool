@@ -18,6 +18,7 @@ import com.digitalschool.app.ui.screens.LessonMissingScreen
 import com.digitalschool.app.ui.screens.LessonsHubScreen
 import com.digitalschool.app.ui.screens.ParentDashboardScreen
 import com.digitalschool.app.ui.screens.ParentGateScreen
+import com.digitalschool.app.ui.screens.ParentSettingsScreen
 import com.digitalschool.app.ui.screens.RewardsScreen
 import com.digitalschool.app.ui.screens.StoriesShelfScreen
 import com.digitalschool.app.ui.screens.StoryReaderScreen
@@ -127,7 +128,13 @@ fun DsApp() {
             )
         }
         composable("parent-dashboard") {
-            ParentDashboardScreen(onBack = { navController.popBackStack() })
+            ParentDashboardScreen(
+                onBack = { navController.popBackStack() },
+                onOpenSettings = { navController.navigate("parent-settings") },
+            )
+        }
+        composable("parent-settings") {
+            ParentSettingsScreen(onBack = { navController.popBackStack() })
         }
     }
 }

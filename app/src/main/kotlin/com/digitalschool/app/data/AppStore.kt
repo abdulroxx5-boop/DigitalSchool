@@ -7,12 +7,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.digitalschool.app.model.Child
 import com.digitalschool.app.model.ClassLevel
-import java.util.UUID
 
 /**
- * Stage 1d session store. Profiles, badges and activity counts are intentionally in-memory and
- * disclosed as such in the UI; durable Room persistence, isolation and deletion arrive in Stage 2.
- * Everything here records REAL activity — nothing is invented.
+ * App-wide session state backed by Room via [Repository]. The public API from Stage 1d is kept
+ * (children, sessionLog, storyBookmarks, recordEvent, countOf) so screens did not have to change
+ * their read patterns; the durable source of truth is now the database, and this facade is kept
+ * in sync with it. Nothing here invents data — lists only ever mirror real records.
  */
 object AppStore {
     enum class SessionEventType { LESSON_COMPLETED, GAME_PLAYED, DRAWING_SAVED, DRAWING_DELETED, STORY_OPENED }
@@ -21,7 +21,7 @@ object AppStore {
 
     val children = mutableStateListOf<Child>()
     val sessionLog = mutableStateListOf<SessionEvent>()
-    /** Story bookmarks: storyId -> last page index (in-memory until Stage 2). */
+    /** Keyed by "$childId|$storyId" so bookmarks are isolated per child. */
     val storyBookmarks = mutableStateMapOf<String, Int>()
 
     var currentChildId by mutableStateOf<String?>(null)
@@ -30,26 +30,79 @@ object AppStore {
     val currentChild: Child?
         get() = children.firstOrNull { it.id == currentChildId }
 
+    fun init(context: android.content.Context) {
+        Repository.init(context)
+    }
+
+    fun replaceChildren(updated: List<Child>) {
+        children.clear()
+        children.addAll(updated)
+    }
+
+    fun replaceSessionLog(updated: List<SessionEvent>) {
+        sessionLog.clear()
+        sessionLog.addAll(updated)
+    }
+
+    fun replaceBookmarks(childId: String, marks: Map<String, Int>) {
+        val prefix = "$childId|"
+        storyBookmarks.keys.filter { it.startsWith(prefix) }.forEach { storyBookmarks.remove(it) }
+        marks.forEach { (storyId, page) -> storyBookmarks[prefix + storyId] = page }
+    }
+
     fun addChild(nickname: String, classLevel: ClassLevel, avatarIndex: Int, lessonLanguage: String): Child {
         val child = Child(
-            id = "child-" + UUID.randomUUID().toString(),
+            id = Repository.get()?.newChildId() ?: ("child-" + java.util.UUID.randomUUID().toString()),
             nickname = nickname,
             classLevel = classLevel,
             avatarIndex = avatarIndex,
             lessonLanguage = lessonLanguage,
         )
         children.add(child)
+        Repository.get()?.insertChild(child, System.currentTimeMillis())
         currentChildId = child.id
         return child
     }
 
     fun setCurrentChild(id: String) {
         currentChildId = id
+        Repository.get()?.setCurrentChild(id)
+        sessionLog.clear()
     }
 
     fun recordEvent(type: SessionEventType) {
+        val childId = currentChildId ?: return // activity always belongs to a child profile
         sessionLog.add(SessionEvent(type, System.currentTimeMillis()))
+        Repository.get()?.recordEvent(type, childId)
     }
 
     fun countOf(type: SessionEventType): Int = sessionLog.count { it.type == type }
+
+    fun bookmarkFor(childId: String?, storyId: String): Int =
+        childId?.let { storyBookmarks["$it|$storyId"] } ?: 0
+
+    fun setBookmark(childId: String?, storyId: String, page: Int) {
+        if (childId == null) return
+        storyBookmarks["$childId|$storyId"] = page
+        Repository.get()?.setBookmark(childId, storyId, page)
+    }
+
+    /** Called only after the parent's explicit confirmation. Room cascades the child's records. */
+    fun deleteChild(childId: String, onDone: (Boolean) -> Unit) {
+        children.removeAll { it.id == childId }
+        if (currentChildId == childId) currentChildId = null
+        val repo = Repository.get()
+        if (repo == null) {
+            onDone(false)
+            return
+        }
+        kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO + kotlinx.coroutines.SupervisorJob()).launch {
+            try {
+                repo.deleteChild(childId)
+                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) { onDone(true) }
+            } catch (e: Exception) {
+                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) { onDone(false) }
+            }
+        }
+    }
 }

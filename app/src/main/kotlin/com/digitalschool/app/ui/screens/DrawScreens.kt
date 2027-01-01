@@ -19,14 +19,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.DriveFileMove
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -226,7 +225,7 @@ fun DrawScreen(onBack: () -> Unit, onOpenGallery: () -> Unit) {
                 onClick = {
                     val snapshot = strokes.toList()
                     val size = canvasSize
-                    val dir = File(context.filesDir, "drawings")
+                    val dir = File(File(context.filesDir, "drawings"), AppStore.currentChild?.id ?: "_unassigned")
                     scope.launch {
                         val ok = withContext(Dispatchers.IO) { saveStrokesToPng(snapshot, size, dir) }
                         savedBanner = if (ok) {
@@ -303,6 +302,70 @@ private fun decodeSampled(file: File, maxDim: Int): ImageBitmap? {
 }
 
 @Composable
+private fun GalleryRow(
+    file: File,
+    onOpen: () -> Unit,
+    onDelete: () -> Unit,
+    onMove: (() -> Unit)?,
+) {
+    DsCard(onClick = onOpen, modifier = Modifier.fillMaxWidth()) {
+        Row(
+            modifier = Modifier.padding(DsSpacing.m),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(DsSpacing.m),
+        ) {
+            DrawingThumb(file = file, modifier = Modifier.size(72.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = DateFormat.getDateInstance().format(Date(file.lastModified())),
+                    style = MaterialTheme.typography.titleMedium,
+                )
+                Text(
+                    text = stringResource(R.string.gallery_title),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            if (onMove != null) {
+                Surface(
+                    onClick = onMove,
+                    modifier = Modifier.size(44.dp),
+                    shape = CircleShape,
+                    color = DsColor.PrimaryContainer,
+                ) {
+                    Box(contentAlignment = Alignment.Center) {
+                        Icon(
+                            Icons.Filled.DriveFileMove,
+                            contentDescription = stringResource(
+                                R.string.gallery_move_to,
+                                com.digitalschool.app.data.AppStore.currentChild?.nickname ?: "",
+                            ),
+                            tint = DsColor.Primary,
+                            modifier = Modifier.size(22.dp),
+                        )
+                    }
+                }
+            }
+            Surface(
+                onClick = onDelete,
+                modifier = Modifier.size(44.dp),
+                shape = CircleShape,
+                color = MaterialTheme.colorScheme.errorContainer,
+            ) {
+                Box(contentAlignment = Alignment.Center) {
+                    Icon(
+                        Icons.Filled.Delete,
+                        contentDescription = stringResource(R.string.gallery_delete),
+                        tint = DsColor.Error,
+                        modifier = Modifier.size(22.dp),
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
 private fun DrawingThumb(file: File, modifier: Modifier = Modifier) {
     var bitmap by remember(file) { mutableStateOf<ImageBitmap?>(null) }
     LaunchedEffect(file) {
@@ -323,18 +386,29 @@ private fun DrawingThumb(file: File, modifier: Modifier = Modifier) {
 fun GalleryScreen(onBack: () -> Unit, onDraw: () -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val dir = remember { File(context.filesDir, "drawings") }
+    val childId = AppStore.currentChild?.id
+    val childDir = remember(childId) { File(File(context.filesDir, "drawings"), childId ?: "_unassigned") }
     var refresh by remember { mutableIntStateOf(0) }
     var previewFile by remember { mutableStateOf<File?>(null) }
     var confirmDelete by remember { mutableStateOf<File?>(null) }
     var banner by remember { mutableStateOf<Pair<BannerKind, String>?>(null) }
 
-    var files by remember(refresh) { mutableStateOf(emptyList<File>()) }
-    LaunchedEffect(refresh) {
+    var files by remember(refresh, childId) { mutableStateOf(emptyList<File>()) }
+    LaunchedEffect(refresh, childId) {
         files = withContext(Dispatchers.IO) {
-            dir.listFiles { f -> f.isFile && f.name.endsWith(".png") }
+            childDir.listFiles { f -> f.isFile && f.name.endsWith(".png") }
                 ?.sortedByDescending { it.lastModified() }
                 ?: emptyList()
+        }
+    }
+    // Files saved by the earlier single-folder version: shown separately, never silently moved or deleted.
+    var legacyFiles by remember(refresh, childId) { mutableStateOf(emptyList<File>()) }
+    LaunchedEffect(refresh, childId) {
+        legacyFiles = withContext(Dispatchers.IO) {
+            val root = File(context.filesDir, "drawings")
+            val unassigned = File(root, "_unassigned")
+            (root.listFiles { f -> f.isFile && f.name.endsWith(".png") }?.toList() ?: emptyList()) +
+                (unassigned.listFiles { f -> f.isFile && f.name.endsWith(".png") }?.toList() ?: emptyList())
         }
     }
 
@@ -351,7 +425,7 @@ fun GalleryScreen(onBack: () -> Unit, onDraw: () -> Unit) {
 
         banner?.let { (kind, text) -> StateBanner(kind = kind, text = text) }
 
-        if (files.isEmpty()) {
+        if (files.isEmpty() && legacyFiles.isEmpty()) {
             EmptyState(
                 title = stringResource(R.string.gallery_empty_title),
                 body = stringResource(R.string.gallery_empty_body),
@@ -359,45 +433,51 @@ fun GalleryScreen(onBack: () -> Unit, onDraw: () -> Unit) {
                 onAction = onDraw,
             )
         } else {
-            LazyColumn(
-                modifier = Modifier.fillMaxSize(),
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f)
+                    .verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(DsSpacing.m),
             ) {
-                items(files, key = { it.absolutePath }) { file ->
-                    DsCard(onClick = { previewFile = file }, modifier = Modifier.fillMaxWidth()) {
-                        Row(
-                            modifier = Modifier.padding(DsSpacing.m),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(DsSpacing.m),
-                        ) {
-                            DrawingThumb(file = file, modifier = Modifier.size(72.dp))
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = DateFormat.getDateInstance().format(Date(file.lastModified())),
-                                    style = MaterialTheme.typography.titleMedium,
-                                )
-                                Text(
-                                    text = stringResource(R.string.gallery_title),
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            }
-                            Surface(
-                                onClick = { confirmDelete = file },
-                                modifier = Modifier.size(44.dp),
-                                shape = CircleShape,
-                                color = MaterialTheme.colorScheme.errorContainer,
-                            ) {
-                                Box(contentAlignment = Alignment.Center) {
-                                    Icon(
-                                        Icons.Filled.Delete,
-                                        contentDescription = stringResource(R.string.gallery_delete),
-                                        tint = DsColor.Error,
-                                        modifier = Modifier.size(22.dp),
-                                    )
+                files.forEach { file ->
+                    GalleryRow(
+                        file = file,
+                        onOpen = { previewFile = file },
+                        onDelete = { confirmDelete = file },
+                        onMove = null,
+                    )
+                }
+                if (legacyFiles.isNotEmpty()) {
+                    SectionHeader(
+                        text = stringResource(R.string.gallery_legacy),
+                        modifier = Modifier.padding(top = DsSpacing.s),
+                    )
+                    legacyFiles.forEach { file ->
+                        GalleryRow(
+                            file = file,
+                            onOpen = { previewFile = file },
+                            onDelete = { confirmDelete = file },
+                            onMove = childId?.let { activeId ->
+                                {
+                                    scope.launch {
+                                        val ok = withContext(Dispatchers.IO) {
+                                            childDir.mkdirs()
+                                            file.renameTo(File(childDir, file.name))
+                                        }
+                                        banner = if (ok) {
+                                            BannerKind.SUCCESS to context.getString(
+                                                R.string.gallery_moved,
+                                                AppStore.children.firstOrNull { it.id == activeId }?.nickname ?: "",
+                                            )
+                                        } else {
+                                            BannerKind.ERROR to context.getString(R.string.gallery_delete_failed)
+                                        }
+                                        refresh++
+                                    }
                                 }
-                            }
-                        }
+                            },
+                        )
                     }
                 }
             }

@@ -108,12 +108,12 @@ fun StoryReaderScreen(storyId: String, onBack: () -> Unit) {
         return
     }
 
-    var page by rememberSaveable(storyId) { mutableIntStateOf(AppStore.storyBookmarks[storyId] ?: 0) }
+    var page by rememberSaveable(storyId) { mutableIntStateOf(AppStore.bookmarkFor(AppStore.currentChild?.id, storyId)) }
     val totalPages = story.pages.size
     val safePage = page.coerceIn(0, totalPages - 1)
     if (page != safePage) page = safePage
 
-    LaunchedEffect(safePage) { AppStore.storyBookmarks[storyId] = safePage }
+    LaunchedEffect(safePage) { AppStore.setBookmark(AppStore.currentChild?.id, storyId, safePage) }
 
     Column(
         modifier = Modifier
