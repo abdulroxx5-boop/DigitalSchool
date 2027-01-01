@@ -71,7 +71,7 @@ object NarrationRegistry {
     fun totalCount(): Int = entries.size
 
     /**
-     * Seeds bundled narration clips (Batch B-L + UR-1 to 6, deduplicated). Idempotent: safe to
+     * Seeds bundled narration clips (Batch B-M + UR-1 to 6, deduplicated). Idempotent: safe to
      * call from [AppStore.init] once and from every test.
      *
      * First 10 entries (Batch B): counting + letter A, EN + UR.
@@ -91,6 +91,7 @@ object NarrationRegistry {
      * Next 10 entries (UR-5): Urdu teach captions, synthetic.
      * Next 10 entries (Batch L): letters, Qaida harakaat, safety, maths captions, synthetic.
      * Next 10 entries (UR-6): Urdu teach captions, synthetic.
+     * Next 10 entries (Batch M): GK, health, speaking, science captions, synthetic.
      */
     fun seedRegistry() {
         entries.clear()
@@ -1439,6 +1440,86 @@ object NarrationRegistry {
                 text = "Dil ka matlab mohabbat hai.",
                 language = "ur",
                 asset = "audio/narration/ur/lesson_ur_heart_love.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Milk builds strong bones.",
+                language = "en",
+                asset = "audio/narration/en/lesson_milk_bones_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Name your toy and say one thing about it.",
+                language = "en",
+                asset = "audio/narration/en/lesson_toy_show_tell_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Our flag is green and white.",
+                language = "en",
+                asset = "audio/narration/en/lesson_flag_green_white_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Paani means water.",
+                language = "en",
+                asset = "audio/narration/en/lesson_paani_water_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Pakistan is our country.",
+                language = "en",
+                asset = "audio/narration/en/lesson_pakistan_country_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Papa works hard.",
+                language = "en",
+                asset = "audio/narration/en/lesson_papa_hard_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Pick a topic, say three sentences.",
+                language = "en",
+                asset = "audio/narration/en/lesson_three_sentences_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Please to ask, thank you to thank.",
+                language = "en",
+                asset = "audio/narration/en/lesson_polite_pair_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Rain falls from clouds.",
+                language = "en",
+                asset = "audio/narration/en/lesson_rain_clouds_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Rain falls in the monsoon.",
+                language = "en",
+                asset = "audio/narration/en/lesson_rain_monsoon_teach.mp3",
                 synthetic = true,
             )
         )

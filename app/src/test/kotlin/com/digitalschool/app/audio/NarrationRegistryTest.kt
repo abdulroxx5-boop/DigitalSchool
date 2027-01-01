@@ -13,8 +13,8 @@ class NarrationRegistryTest {
     fun `seed registry registers one hundred ten entries after UR batch 3`() {
         NarrationRegistry.seedRegistry()
         val entries = NarrationRegistry.allEntries()
-        assertEquals(168, entries.size)
-        assertEquals(103, entries.count { it.language == "en" })
+        assertEquals(178, entries.size)
+        assertEquals(113, entries.count { it.language == "en" })
         assertEquals(65, entries.count { it.language == "ur" })
         // every entry flagged synthetic (build-time placeholders pending real recording)
         assertTrue(entries.all { it.synthetic })
@@ -63,8 +63,8 @@ class NarrationRegistryTest {
     @Test
     fun `coverage and counters are honest`() {
         NarrationRegistry.seedRegistry()
-        assertEquals(168, NarrationRegistry.totalCount())
-        assertEquals(168, NarrationRegistry.syntheticCount())
+        assertEquals(178, NarrationRegistry.totalCount())
+        assertEquals(178, NarrationRegistry.syntheticCount())
         assertEquals(0, NarrationRegistry.recordedCount())
     }
 
