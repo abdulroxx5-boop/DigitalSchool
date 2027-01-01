@@ -28,6 +28,16 @@ jobs:
       - name: Set up Gradle (caching)
         uses: gradle/actions/setup-gradle@v4
 
+      # Robolectric downloads android-all jars at test runtime into ~/.m2; that in-test fetch
+      # is flaky on CI, so we pre-populate its cache with retries instead.
+      - name: Pre-fetch Robolectric android-all jar
+        run: |
+          mkdir -p ~/.m2/repository/org/robolectric/android-all-instrumented/14-robolectric-10818077-i7
+          curl -fsSL --retry 5 --retry-delay 3 --retry-all-errors \
+            https://repo1.maven.org/maven2/org/robolectric/android-all-instrumented/14-robolectric-10818077-i7/android-all-instrumented-14-robolectric-10818077-i7.jar \
+            -o ~/.m2/repository/org/robolectric/android-all-instrumented/14-robolectric-10818077-i7/android-all-instrumented-14-robolectric-10818077-i7.jar
+          ls -la ~/.m2/repository/org/robolectric/android-all-instrumented/14-robolectric-10818077-i7/
+
       - name: Unit tests, lint, debug APK
         run: set -o pipefail && ./gradlew --no-daemon --stacktrace testDebugUnitTest lintDebug assembleDebug 2>&1 | tee /tmp/gradle.log
 
