@@ -17,6 +17,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.Calculate
+import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Chat
 import androidx.compose.material.icons.filled.Science
 import androidx.compose.material3.Icon
@@ -31,12 +32,16 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.digitalschool.app.R
 import com.digitalschool.app.data.AppStore
+import com.digitalschool.app.model.ClassLevel
 import com.digitalschool.app.model.LessonCatalog
 import com.digitalschool.app.model.Subject
+import com.digitalschool.app.ui.components.BannerKind
+import com.digitalschool.app.ui.components.ChildActionButton
 import com.digitalschool.app.ui.components.CircleIconButton
 import com.digitalschool.app.ui.components.DsCard
 import com.digitalschool.app.ui.components.EmptyState
 import com.digitalschool.app.ui.components.SectionHeader
+import com.digitalschool.app.ui.components.StateBanner
 import com.digitalschool.app.ui.theme.DsColor
 import com.digitalschool.app.ui.theme.DsSpacing
 import com.digitalschool.app.ui.theme.DsTheme
@@ -66,6 +71,7 @@ private fun subjectBg(id: String) = when (id) {
 @Composable
 fun LessonsHubScreen(onOpenSubject: (String) -> Unit, onBack: () -> Unit) {
     val lang = AppStore.currentChild?.lessonLanguage ?: "en"
+    val classLevel = AppStore.currentChild?.classLevel
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -74,41 +80,71 @@ fun LessonsHubScreen(onOpenSubject: (String) -> Unit, onBack: () -> Unit) {
         verticalArrangement = Arrangement.spacedBy(DsSpacing.l),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
-            CircleIconButton(
-                icon = Icons.AutoMirrored.Filled.ArrowBack,
-                contentDescription = stringResource(R.string.cd_back),
-                onClick = onBack,
-            )
+            CircleIconButton(icon = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.cd_back), onClick = onBack)
             SectionHeader(text = stringResource(R.string.lessons_title))
         }
-        LessonCatalog.subjects.forEach { subject ->
-            DsCard(onClick = { onOpenSubject(subject.id) }, modifier = Modifier.fillMaxWidth()) {
-                Row(
-                    modifier = Modifier.padding(DsSpacing.m),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(DsSpacing.m),
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .size(44.dp)
-                            .background(subjectBg(subject.id), CircleShape),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Icon(subjectIcon(subject.id), contentDescription = null, tint = DsColor.Ink, modifier = Modifier.size(22.dp))
-                    }
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(text = stringResource(subjectNameRes(subject.id)), style = MaterialTheme.typography.titleMedium)
-                        Text(
-                            text = stringResource(R.string.lessons_count, localizeNumber(LessonCatalog.lessonsIn(subject), lang)),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                    Icon(
-                        Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+
+        when {
+            LessonCatalog.loadFailed -> {
+                StateBanner(kind = BannerKind.ERROR, text = stringResource(R.string.content_error_body))
+                EmptyState(
+                    title = stringResource(R.string.content_error_title),
+                    body = stringResource(R.string.content_error_body),
+                )
+                ChildActionButton(
+                    text = stringResource(R.string.content_retry),
+                    onClick = { AppStore.retryCatalog() },
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+            !LessonCatalog.isLoaded -> {
+                Text(
+                    text = stringResource(R.string.content_loading),
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            else -> {
+                val subjects = if (classLevel != null) LessonCatalog.subjectsFor(classLevel) else LessonCatalog.subjects
+                if (subjects.isEmpty()) {
+                    EmptyState(
+                        title = stringResource(R.string.content_error_title),
+                        body = stringResource(R.string.content_error_body),
                     )
+                }
+                subjects.forEach { subject ->
+                    DsCard(onClick = { onOpenSubject(subject.id) }, modifier = Modifier.fillMaxWidth()) {
+                        Row(
+                            modifier = Modifier.padding(DsSpacing.m),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(DsSpacing.m),
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .size(44.dp)
+                                    .background(subjectBg(subject.id), CircleShape),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Icon(subjectIcon(subject.id), contentDescription = null, tint = DsColor.Ink, modifier = Modifier.size(22.dp))
+                            }
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(text = stringResource(subjectNameRes(subject.id)), style = MaterialTheme.typography.titleMedium)
+                                Text(
+                                    text = stringResource(
+                                        R.string.lessons_count,
+                                        localizeNumber(LessonCatalog.lessonsIn(subject, classLevel), lang),
+                                    ),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                            Icon(
+                                Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
                 }
             }
         }
@@ -118,6 +154,8 @@ fun LessonsHubScreen(onOpenSubject: (String) -> Unit, onBack: () -> Unit) {
 @Composable
 fun SubjectLessonsScreen(subjectId: String, onOpenLesson: (String) -> Unit, onBack: () -> Unit) {
     val lang = AppStore.currentChild?.lessonLanguage ?: "en"
+    val classLevel = AppStore.currentChild?.classLevel
+    val completed = AppStore.completedForCurrentChild
     val subject: Subject? = LessonCatalog.subjectById(subjectId)
     Column(
         modifier = Modifier
@@ -127,11 +165,7 @@ fun SubjectLessonsScreen(subjectId: String, onOpenLesson: (String) -> Unit, onBa
         verticalArrangement = Arrangement.spacedBy(DsSpacing.l),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
-            CircleIconButton(
-                icon = Icons.AutoMirrored.Filled.ArrowBack,
-                contentDescription = stringResource(R.string.cd_back),
-                onClick = onBack,
-            )
+            CircleIconButton(icon = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.cd_back), onClick = onBack)
             if (subject != null) {
                 SectionHeader(text = stringResource(subjectNameRes(subject.id)))
             }
@@ -144,8 +178,11 @@ fun SubjectLessonsScreen(subjectId: String, onOpenLesson: (String) -> Unit, onBa
             return@Column
         }
         subject.chapters.forEach { chapter ->
+            val lessons = chapter.lessons.filter { classLevel == null || classLevel in it.classes }
+            if (lessons.isEmpty()) return@forEach
             SectionHeader(text = chapter.title.forLanguage(lang), modifier = Modifier.padding(top = DsSpacing.s))
-            chapter.lessons.forEach { lesson ->
+            lessons.forEach { lesson ->
+                val isCompleted = lesson.id in completed
                 DsCard(onClick = { onOpenLesson(lesson.id) }, modifier = Modifier.fillMaxWidth()) {
                     Row(
                         modifier = Modifier.padding(DsSpacing.m),
@@ -158,6 +195,14 @@ fun SubjectLessonsScreen(subjectId: String, onOpenLesson: (String) -> Unit, onBa
                                 text = stringResource(R.string.steps_count, localizeNumber(lesson.steps.size, lang)),
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        if (isCompleted) {
+                            Icon(
+                                Icons.Filled.CheckCircle,
+                                contentDescription = stringResource(R.string.completed_label),
+                                tint = DsColor.Success,
+                                modifier = Modifier.size(24.dp),
                             )
                         }
                         Icon(
@@ -206,3 +251,6 @@ private fun HubPreview() {
 private fun SubjectPreview() {
     DsTheme { SubjectLessonsScreen(subjectId = "english", onOpenLesson = {}, onBack = {}) }
 }
+
+@Suppress("unused")
+private val sampleClass = ClassLevel.PLAYGROUP

@@ -22,7 +22,13 @@ sealed interface Step {
     ) : Step
 }
 
-data class Lesson(val id: String, val title: LessonText, val steps: List<Step>)
+data class Lesson(
+    val id: String,
+    val title: LessonText,
+    val steps: List<Step>,
+    /** Class levels this lesson is offered to; navigation filters by the active child's class. */
+    val classes: List<ClassLevel> = ClassLevel.entries.toList(),
+)
 
 data class Chapter(val id: String, val title: LessonText, val lessons: List<Lesson>)
 

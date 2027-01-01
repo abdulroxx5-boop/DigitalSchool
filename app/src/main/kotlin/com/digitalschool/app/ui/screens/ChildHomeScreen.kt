@@ -33,16 +33,19 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.digitalschool.app.R
+import com.digitalschool.app.data.AppStore
 import com.digitalschool.app.model.Child
 import com.digitalschool.app.model.ClassLevel
 import com.digitalschool.app.model.LessonCatalog
 import com.digitalschool.app.model.StoryCatalog
 import com.digitalschool.app.ui.components.AvatarGlyph
+import com.digitalschool.app.ui.components.BannerKind
 import com.digitalschool.app.ui.components.ChildActionButton
 import com.digitalschool.app.ui.components.CourtyardHero
 import com.digitalschool.app.ui.components.DsCard
 import com.digitalschool.app.ui.components.EmptyState
 import com.digitalschool.app.ui.components.ProgressDots
+import com.digitalschool.app.ui.components.StateBanner
 import com.digitalschool.app.ui.theme.DsColor
 import com.digitalschool.app.ui.theme.DsSpacing
 import com.digitalschool.app.ui.theme.DsTheme
@@ -68,7 +71,9 @@ fun ChildHomeScreen(
         return
     }
     val lang = child.lessonLanguage
-    val plan = LessonCatalog.planLesson
+    val completed = AppStore.completedForCurrentChild
+    val plan = LessonCatalog.nextPlanLesson(child.classLevel, completed)
+    val (doneCount, totalCount) = LessonCatalog.progressFor(child.classLevel, completed)
 
     Column(
         modifier = Modifier
@@ -96,50 +101,57 @@ fun ChildHomeScreen(
             description = stringResource(R.string.home_hero_cd),
         )
 
-        Surface(
-            onClick = onContinuePlan,
-            shape = MaterialTheme.shapes.large,
-            color = DsColor.Primary,
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            Column(
-                modifier = Modifier.padding(DsSpacing.l),
-                verticalArrangement = Arrangement.spacedBy(DsSpacing.s),
+        if (plan != null) {
+            Surface(
+                onClick = onContinuePlan,
+                shape = MaterialTheme.shapes.large,
+                color = DsColor.Primary,
+                modifier = Modifier.fillMaxWidth(),
             ) {
-                Text(
-                    text = stringResource(R.string.plan_heading),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = DsColor.PrimarySubtleOnDark,
-                )
-                Text(
-                    text = plan.title.forLanguage(lang),
-                    style = MaterialTheme.typography.titleLarge,
-                    color = DsColor.OnPrimary,
-                )
-                Text(
-                    text = stringResource(
-                        R.string.plan_step,
-                        localizeNumber(1, lang),
-                        localizeNumber(plan.steps.size, lang),
-                    ),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = DsColor.PrimarySubtleOnDark,
-                )
-                ProgressDots(
-                    total = plan.steps.size,
-                    current = 1,
-                    progressDescription = stringResource(R.string.plan_progress_cd),
-                )
-                ChildActionButton(
-                    text = stringResource(R.string.plan_cta),
-                    onClick = onContinuePlan,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = DsSpacing.s),
-                    containerColor = DsColor.OnPrimary,
-                    contentColor = DsColor.Primary,
-                )
+                Column(
+                    modifier = Modifier.padding(DsSpacing.l),
+                    verticalArrangement = Arrangement.spacedBy(DsSpacing.s),
+                ) {
+                    Text(
+                        text = stringResource(R.string.plan_heading),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = DsColor.PrimarySubtleOnDark,
+                    )
+                    Text(
+                        text = plan.second.title.forLanguage(lang),
+                        style = MaterialTheme.typography.titleLarge,
+                        color = DsColor.OnPrimary,
+                    )
+                    Text(
+                        text = stringResource(
+                            R.string.plan_completed_n,
+                            localizeNumber(doneCount, lang),
+                            localizeNumber(totalCount, lang),
+                        ),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = DsColor.PrimarySubtleOnDark,
+                    )
+                    ProgressDots(
+                        total = totalCount.coerceAtLeast(1),
+                        current = (doneCount + 1).coerceIn(1, totalCount.coerceAtLeast(1)),
+                        progressDescription = stringResource(R.string.plan_progress_cd),
+                    )
+                    ChildActionButton(
+                        text = stringResource(R.string.plan_cta),
+                        onClick = onContinuePlan,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(top = DsSpacing.s),
+                        containerColor = DsColor.OnPrimary,
+                        contentColor = DsColor.Primary,
+                    )
+                }
             }
+        } else {
+            StateBanner(
+                kind = if (LessonCatalog.loadFailed) BannerKind.ERROR else BannerKind.INFO,
+                text = stringResource(if (LessonCatalog.loadFailed) R.string.content_error_body else R.string.content_loading),
+            )
         }
 
         Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.l)) {
@@ -147,7 +159,10 @@ fun ChildHomeScreen(
                 icon = Icons.AutoMirrored.Filled.MenuBook,
                 bg = DsColor.PrimaryContainer,
                 title = stringResource(R.string.activity_lessons),
-                subtitle = stringResource(R.string.lessons_ready, localizeNumber(LessonCatalog.totalLessons(), lang)),
+                subtitle = stringResource(
+                    R.string.lessons_ready,
+                    localizeNumber(LessonCatalog.totalLessons(child.classLevel), lang),
+                ),
                 onClick = onOpenLessons,
                 modifier = Modifier.weight(1f),
             )

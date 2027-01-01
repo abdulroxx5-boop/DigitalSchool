@@ -28,6 +28,8 @@ object AppStore {
     val sessionLog = mutableStateListOf<SessionEvent>()
     /** Keyed by "$childId|$storyId" so bookmarks are isolated per child. */
     val storyBookmarks = mutableStateMapOf<String, Int>()
+    /** Keyed by childId — lesson IDs completed with a real recorded attempt transaction. */
+    val completedLessons = mutableStateMapOf<String, Set<String>>()
 
     var currentChildId by mutableStateOf<String?>(null)
         private set
@@ -35,8 +37,14 @@ object AppStore {
     val currentChild: Child?
         get() = children.firstOrNull { it.id == currentChildId }
 
+    val completedForCurrentChild: Set<String>
+        get() = currentChildId?.let { completedLessons[it] } ?: emptySet()
+
     fun init(context: android.content.Context) {
-        Repository.init(context)
+        val repo = Repository.init(context)
+        kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO + kotlinx.coroutines.SupervisorJob()).launch {
+            repo.loadCatalog()
+        }
     }
 
     fun replaceChildren(updated: List<Child>) {
@@ -53,6 +61,26 @@ object AppStore {
         val prefix = "$childId|"
         storyBookmarks.keys.filter { it.startsWith(prefix) }.forEach { storyBookmarks.remove(it) }
         marks.forEach { (storyId, page) -> storyBookmarks[prefix + storyId] = page }
+    }
+
+    fun replaceCompletedLessons(childId: String, lessonIds: Set<String>) {
+        completedLessons[childId] = lessonIds
+    }
+
+    /** Durable attempt transaction + session event. Called once when a lesson reaches SUMMARY. */
+    fun recordLessonCompletion(lessonId: String, attempts: List<com.digitalschool.app.engine.AttemptRecord>) {
+        val childId = currentChildId ?: return
+        val atMillis = System.currentTimeMillis()
+        Repository.get()?.recordLessonCompletion(childId, lessonId, attempts, atMillis)
+        recordEvent(SessionEventType.LESSON_COMPLETED)
+    }
+
+    /** Re-attempts the pack load after a visible failure — never a silent retry. */
+    fun retryCatalog() {
+        val repo = Repository.get() ?: return
+        kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO + kotlinx.coroutines.SupervisorJob()).launch {
+            repo.loadCatalog()
+        }
     }
 
     fun addChild(nickname: String, classLevel: ClassLevel, avatarIndex: Int, lessonLanguage: String): Child {

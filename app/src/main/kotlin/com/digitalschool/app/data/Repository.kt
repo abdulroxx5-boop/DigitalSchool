@@ -2,6 +2,7 @@ package com.digitalschool.app.data
 
 import android.content.Context
 import androidx.room.Room
+import com.digitalschool.app.engine.AttemptRecord
 import com.digitalschool.app.model.Child
 import com.digitalschool.app.model.ClassLevel
 import java.io.File
@@ -14,16 +15,16 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * Owns the Room database and keeps the in-memory [AppStore] state in sync with it.
- * All durable writes go through here on a single IO scope; UI reads stay synchronous.
+ * Owns the Room database and the pack/catalog lifecycle, and keeps the in-memory [AppStore]
+ * state in sync with durable storage. All durable writes go through here on one IO scope.
  */
-class Repository private constructor(context: Context) {
+class Repository private constructor(private val context: Context) {
 
     private val database: AppDatabase = Room.databaseBuilder(
         context.applicationContext,
         AppDatabase::class.java,
         AppDatabase.NAME,
-    ).build()
+    ).addMigrations(AppDatabase.MIGRATION_1_2).build()
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val appContext = context.applicationContext
@@ -45,6 +46,22 @@ class Repository private constructor(context: Context) {
                     AppStore.replaceBookmarks(childId, marks.associate { it.storyId to it.pageIndex })
                 }
             }
+        }
+        scope.launch {
+            database.attemptDao().observeCompletedLessonIds(childId).collectLatest { lessonIds ->
+                withContext(Dispatchers.Main) {
+                    AppStore.replaceCompletedLessons(childId, lessonIds.toSet())
+                }
+            }
+        }
+    }
+
+    /** Loads and validates the curriculum pack; publishes it or sets the honest error state. */
+    suspend fun loadCatalog() {
+        when (val result = PackLoader.loadFromAssets(appContext)) {
+            is PackLoader.LoadResult.Success -> withContext(Dispatchers.Main) { CatalogStore.publish(result.subjects) }
+            is PackLoader.LoadResult.Invalid -> withContext(Dispatchers.Main) { CatalogStore.markFailed() }
+            PackLoader.LoadResult.NotFound -> withContext(Dispatchers.Main) { CatalogStore.markFailed() }
         }
     }
 
@@ -104,6 +121,34 @@ class Repository private constructor(context: Context) {
         }
     }
 
+    /**
+     * Records a finished lesson: every attempt row + the derived progress row are written in
+     * ONE Room transaction, so counts can never be half-written. Idempotent per re-completion:
+     * attempts append, progress upserts.
+     */
+    fun recordLessonCompletion(childId: String, lessonId: String, attempts: List<AttemptRecord>, atMillis: Long) {
+        scope.launch {
+            database.attemptDao().recordCompletion(
+                attempts = attempts.map {
+                    AttemptEntity(
+                        childId = childId,
+                        lessonId = lessonId,
+                        stepId = it.stepId,
+                        kind = it.kind.name,
+                        atMillis = atMillis,
+                    )
+                },
+                progress = LessonProgressEntity(
+                    childId = childId,
+                    lessonId = lessonId,
+                    completedAtMillis = atMillis,
+                    attemptsCount = attempts.size,
+                    skipCount = attempts.count { it.kind == com.digitalschool.app.engine.AttemptKind.SKIP },
+                ),
+            )
+        }
+    }
+
     suspend fun countEvents(childId: String, type: AppStore.SessionEventType): Int =
         database.sessionEventDao().countForChild(childId, type.name)
 
@@ -114,11 +159,11 @@ class Repository private constructor(context: Context) {
     }
 
     /**
-     * Deletes a child with all their records (Room cascades events and bookmarks) and their
-     * drawings folder on disk. Called only after the parent's explicit confirmation.
+     * Deletes a child with all their records (Room cascades events, bookmarks, attempts and
+     * progress) and their drawings folder on disk. Only called after explicit confirmation.
      */
     suspend fun deleteChild(childId: String) {
-        database.childDao().delete(childId) // cascades events + bookmarks
+        database.childDao().delete(childId) // cascades all child-scoped tables
         val dir = drawingsDir(childId)
         dir.listFiles()?.forEach { it.delete() }
         dir.delete()

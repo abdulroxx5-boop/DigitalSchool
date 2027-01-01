@@ -12,13 +12,30 @@ import org.junit.Test
 
 class CatalogValidatorTest {
 
+    // The shipped catalog is validated by PackLoaderTest (pack gate). Here we test the
+    // domain-model rules themselves with hand-built subjects.
+
     @Test
-    fun `shipped catalog passes validation`() {
-        val problems = CatalogValidator.validate(LessonCatalog.subjects)
-        assertTrue(
-            "Expected no problems but found: $problems",
-            problems.isEmpty(),
+    fun `valid subject list passes`() {
+        val subjects = listOf(
+            Subject(
+                id = "s",
+                chapters = listOf(
+                    Chapter(
+                        id = "c",
+                        title = LessonText("Chapter", "باب"),
+                        lessons = listOf(
+                            Lesson(
+                                id = "l",
+                                title = LessonText("Lesson", "سبق"),
+                                steps = listOf(Step.Teach("t", LessonText("Hi", "سلام"))),
+                            ),
+                        ),
+                    ),
+                ),
+            ),
         )
+        assertTrue(CatalogValidator.validate(subjects).isEmpty())
     }
 
     @Test

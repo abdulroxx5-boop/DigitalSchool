@@ -92,6 +92,79 @@ interface SessionEventDao {
     suspend fun deleteForChild(childId: String)
 }
 
+/** One recorded answer: correct, retry or skip — child-scoped, lesson-scoped, timestamped. */
+@Entity(
+    tableName = "attempts",
+    indices = [Index(value = ["childId"]), Index(value = ["childId", "lessonId"])],
+    foreignKeys = [
+        ForeignKey(
+            entity = ChildEntity::class,
+            parentColumns = ["id"],
+            childColumns = ["childId"],
+            onDelete = ForeignKey.CASCADE,
+        ),
+    ],
+)
+data class AttemptEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val childId: String,
+    val lessonId: String,
+    val stepId: String,
+    val kind: String,
+    val atMillis: Long,
+)
+
+/** Derived lesson progress, upserted in the same transaction as its attempts. */
+@Entity(
+    tableName = "lesson_progress",
+    indices = [Index(value = ["childId"])],
+    primaryKeys = ["childId", "lessonId"],
+    foreignKeys = [
+        ForeignKey(
+            entity = ChildEntity::class,
+            parentColumns = ["id"],
+            childColumns = ["childId"],
+            onDelete = ForeignKey.CASCADE,
+        ),
+    ],
+)
+data class LessonProgressEntity(
+    val childId: String,
+    val lessonId: String,
+    val completedAtMillis: Long,
+    val attemptsCount: Int,
+    val skipCount: Int,
+)
+
+@Dao
+interface AttemptDao {
+
+    /** Insert every attempt of a finished lesson and upsert its progress in ONE transaction. */
+    @androidx.room.Transaction
+    suspend fun recordCompletion(
+        attempts: List<AttemptEntity>,
+        progress: LessonProgressEntity,
+    ) {
+        insertAttempts(attempts)
+        upsertProgress(progress)
+    }
+
+    @Insert
+    suspend fun insertAttempts(attempts: List<AttemptEntity>)
+
+    @androidx.room.Upsert
+    suspend fun upsertProgress(progress: LessonProgressEntity)
+
+    @Query("SELECT lessonId FROM lesson_progress WHERE childId = :childId")
+    fun observeCompletedLessonIds(childId: String): Flow<List<String>>
+
+    @Query("SELECT COUNT(*) FROM lesson_progress WHERE childId = :childId AND lessonId = :lessonId")
+    suspend fun isCompleted(childId: String, lessonId: String): Int
+
+    @Query("SELECT COUNT(*) FROM attempts WHERE childId = :childId")
+    suspend fun attemptsForChild(childId: String): Int
+}
+
 @Dao
 interface StoryBookmarkDao {
     @Query("SELECT * FROM story_bookmarks WHERE childId = :childId")
@@ -105,20 +178,53 @@ interface StoryBookmarkDao {
 }
 
 /**
- * App database v1. Schema JSON is exported to app/schemas (KSP arg) and committed so future
- * migrations are non-destructive and testable.
+ * App database v2. Schema JSON is exported to app/schemas (KSP arg) so future migrations are
+ * non-destructive and testable; v1→v2 is an additive hand-written migration.
  */
 @Database(
-    entities = [ChildEntity::class, SessionEventEntity::class, StoryBookmarkEntity::class],
-    version = 1,
+    entities = [
+        ChildEntity::class,
+        SessionEventEntity::class,
+        StoryBookmarkEntity::class,
+        AttemptEntity::class,
+        LessonProgressEntity::class,
+    ],
+    version = 2,
     exportSchema = true,
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun childDao(): ChildDao
     abstract fun sessionEventDao(): SessionEventDao
     abstract fun storyBookmarkDao(): StoryBookmarkDao
+    abstract fun attemptDao(): AttemptDao
 
     companion object {
         const val NAME = "digitalschool.db"
+
+        /** v1 → v2: add attempts + lesson_progress. Existing rows are untouched. */
+        val MIGRATION_1_2 = object : androidx.room.migration.Migration(1, 2) {
+            override fun migrate(db: androidx.sqlite.db.SupportSQLiteDatabase) {
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `attempts` (" +
+                        "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+                        "`childId` TEXT NOT NULL, `lessonId` TEXT NOT NULL, `stepId` TEXT NOT NULL, " +
+                        "`kind` TEXT NOT NULL, `atMillis` INTEGER NOT NULL, " +
+                        "FOREIGN KEY(`childId`) REFERENCES `children`(`id`) " +
+                        "ON UPDATE NO ACTION ON DELETE CASCADE)",
+                )
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_attempts_childId` ON `attempts` (`childId`)")
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_attempts_childId_lessonId` ON `attempts` (`childId`, `lessonId`)")
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `lesson_progress` (" +
+                        "`childId` TEXT NOT NULL, `lessonId` TEXT NOT NULL, " +
+                        "`completedAtMillis` INTEGER NOT NULL, `attemptsCount` INTEGER NOT NULL, " +
+                        "`skipCount` INTEGER NOT NULL, " +
+                        "PRIMARY KEY(`childId`, `lessonId`), " +
+                        "FOREIGN KEY(`childId`) REFERENCES `children`(`id`) " +
+                        "ON UPDATE NO ACTION ON DELETE CASCADE)",
+                )
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_lesson_progress_childId` ON `lesson_progress` (`childId`)")
+            }
+        }
     }
 }

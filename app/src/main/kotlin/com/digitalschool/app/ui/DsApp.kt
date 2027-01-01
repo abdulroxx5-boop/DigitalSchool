@@ -55,7 +55,17 @@ fun DsApp() {
                 onOpenGames = { navController.navigate("games") },
                 onOpenDraw = { navController.navigate("draw") },
                 onOpenRewards = { navController.navigate("rewards") },
-                onContinuePlan = { navController.navigate("classroom/english/${LessonCatalog.planLesson.id}") },
+                onContinuePlan = {
+                    val child = AppStore.currentChild
+                    val plan = child?.let {
+                        LessonCatalog.nextPlanLesson(it.classLevel, AppStore.completedForCurrentChild)
+                    }
+                    if (plan != null) {
+                        navController.navigate("classroom/${plan.first.id}/${plan.second.id}")
+                    } else {
+                        navController.navigate("lessons")
+                    }
+                },
                 onOpenParent = { navController.navigate("parent") },
             )
         }

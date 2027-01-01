@@ -187,4 +187,11 @@
     <string name="gallery_move_to">%1$s کی گیلری میں منتقل کریں</string>
     <string name="gallery_moved">%1$s کی گیلری میں منتقل ہو گیا۔</string>
     <string name="badge_steady_note">اس کے لیے دن بہ دن محفوظ شدہ سلسلہ چاہیے، جو ریکارڈ کی تاریخ کے مرحلے میں آئے گا۔</string>
+
+    <string name="content_error_title">سیکھنے کا مواد لوڈ نہیں ہو سکا</string>
+    <string name="content_error_body">سبق پیک میں کوئی خرابی ہے۔ درست ہونے تک کچھ نہیں دکھایا جائے گا — دوبارہ کوشش کریں۔</string>
+    <string name="content_retry">دوبارہ کوشش کریں</string>
+    <string name="content_loading">سبق لوڈ ہو رہے ہیں…</string>
+    <string name="plan_completed_n">%2$s میں سے %1$s سبق مکمل</string>
+    <string name="completed_label">مکمل</string>
 </resources>

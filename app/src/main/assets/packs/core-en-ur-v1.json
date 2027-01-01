@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "packId": "core-sample-v1",
+  "subjects": [
+    {
+      "id": "english",
+      "chapters": [
+        {
+          "id": "en-counting",
+          "title": { "en": "Counting 1–10", "ur": "گنتی ۱ سے ۱۰" },
+          "lessons": [
+            {
+              "id": "counting-1-10",
+              "title": { "en": "Counting 1–10", "ur": "گنتی ۱ سے ۱۰" },
+              "classes": ["PLAYGROUP", "NURSERY"],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "counting-1-10-t1",
+                  "caption": { "en": "Let’s count with Momo: one, two, three!", "ur": "آئیے مومو کے ساتھ گنیں: ایک، دو، تین!" }
+                },
+                {
+                  "type": "pick",
+                  "id": "counting-1-10-p1",
+                  "prompt": { "en": "Tap the number three.", "ur": "تین عدد چھوئیے۔" },
+                  "options": [
+                    { "id": "1", "label": { "en": "1", "ur": "۱" } },
+                    { "id": "2", "label": { "en": "2", "ur": "۲" } },
+                    { "id": "3", "label": { "en": "3", "ur": "۳" } }
+                  ],
+                  "correctIndex": 2,
+                  "hint": { "en": "Count the dots: ● ● ●", "ur": "نقطے گنیں: ● ● ●" }
+                },
+                {
+                  "type": "teach",
+                  "id": "counting-1-10-t2",
+                  "caption": { "en": "Three dots together make a small group.", "ur": "تین نقطے مل کر ایک چھوٹا گروہ بناتے ہیں۔" }
+                },
+                {
+                  "type": "pick",
+                  "id": "counting-1-10-p2",
+                  "prompt": { "en": "Tap the card with three dots.", "ur": "تین نقطوں والا کارڈ چھوئیے۔" },
+                  "options": [
+                    { "id": "d1", "label": { "en": "●", "ur": "●" } },
+                    { "id": "d2", "label": { "en": "● ●", "ur": "● ●" } },
+                    { "id": "d3", "label": { "en": "● ● ●", "ur": "● ● ●" } },
+                    { "id": "d4", "label": { "en": "● ● ● ●", "ur": "● ● ● ●" } }
+                  ],
+                  "correctIndex": 2,
+                  "hint": { "en": "Count them one by one with Momo.", "ur": "مومو کے ساتھ ایک ایک کر کے گنیں۔" }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-letters",
+          "title": { "en": "Letters A–E", "ur": "حروف A–E" },
+          "lessons": [
+            {
+              "id": "letter-a",
+              "title": { "en": "The letter A", "ur": "حرف A" },
+              "classes": ["NURSERY", "KINDERGARTEN"],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "letter-a-t1",
+                  "caption": { "en": "This is the letter A. A is for apple.", "ur": "یہ حرف اے (A) ہے۔ A سیب (apple) کے لیے۔" }
+                },
+                {
+                  "type": "pick",
+                  "id": "letter-a-p1",
+                  "prompt": { "en": "Tap the letter A.", "ur": "حرف A چھوئیے۔" },
+                  "options": [
+                    { "id": "a", "label": { "en": "A", "ur": "A" } },
+                    { "id": "b", "label": { "en": "B", "ur": "B" } },
+                    { "id": "c", "label": { "en": "C", "ur": "C" } }
+                  ],
+                  "correctIndex": 0,
+                  "hint": { "en": "A is the first letter we learn.", "ur": "A سب سے پہلا حرف ہے جو ہم سیکھتے ہیں۔" }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "urdu",
+      "chapters": [
+        {
+          "id": "ur-haruf",
+          "title": { "en": "Recognising letters", "ur": "حروف کی پہچان" },
+          "lessons": [
+            {
+              "id": "harf-meem",
+              "title": { "en": "The letter Meem", "ur": "حرف ”م“" },
+              "classes": ["PLAYGROUP", "NURSERY"],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "harf-meem-t1",
+                  "caption": { "en": "This is Meem. It makes the sound ‘m’, as in fish.", "ur": "یہ حرف ”م“ ہے۔ ”م“ سے مچھلی۔" }
+                },
+                {
+                  "type": "pick",
+                  "id": "harf-meem-p1",
+                  "prompt": { "en": "Tap the word that starts with Meem.", "ur": "”م“ سے شروع ہونے والا لفظ چھوئیے۔" },
+                  "options": [
+                    { "id": "fish", "label": { "en": "Fish", "ur": "مچھلی" } },
+                    { "id": "moon", "label": { "en": "Moon", "ur": "چاند" } },
+                    { "id": "book", "label": { "en": "Book", "ur": "کتاب" } }
+                  ],
+                  "correctIndex": 0,
+                  "hint": { "en": "Fish starts with ‘m’ — look at the first letter.", "ur": "مچھلی کا پہلا حرف ”م“ ہے — پہلا حرف دیکھیں۔" }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maths",
+      "chapters": [
+        {
+          "id": "math-shapes",
+          "title": { "en": "Shapes around us", "ur": "ہمارے ارد گرد اشکال" },
+          "lessons": [
+            {
+              "id": "shapes-circle",
+              "title": { "en": "The circle", "ur": "دائرہ" },
+              "classes": ["NURSERY", "KINDERGARTEN"],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "shapes-circle-t1",
+                  "caption": { "en": "A circle is round like the sun.", "ur": "دائرہ گول ہوتا ہے، سورج کی طرح۔" }
+                },
+                {
+                  "type": "pick",
+                  "id": "shapes-circle-p1",
+                  "prompt": { "en": "Tap the circle.", "ur": "دائرہ چھوئیے۔" },
+                  "options": [
+                    { "id": "circle", "label": { "en": "●", "ur": "●" } },
+                    { "id": "triangle", "label": { "en": "▲", "ur": "▲" } },
+                    { "id": "square", "label": { "en": "■", "ur": "■" } }
+                  ],
+                  "correctIndex": 0,
+                  "hint": { "en": "A circle has no corners at all.", "ur": "دائرے کے کوئی کونے نہیں ہوتے۔" }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "science",
+      "chapters": [
+        {
+          "id": "sci-senses",
+          "title": { "en": "My senses", "ur": "میرے حواس" },
+          "lessons": [
+            {
+              "id": "senses-hearing",
+              "title": { "en": "Listening", "ur": "سننا" },
+              "classes": ["KINDERGARTEN", "ADVANCED"],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "senses-hearing-t1",
+                  "caption": { "en": "We see with our eyes and hear with our ears.", "ur": "ہم آنکھوں سے دیکھتے ہیں اور کانوں سے سنتے ہیں۔" }
+                },
+                {
+                  "type": "pick",
+                  "id": "senses-hearing-p1",
+                  "prompt": { "en": "Which sense helps us enjoy a song?", "ur": "گانا سننے میں کون سا حواس مدد دیتا ہے؟" },
+                  "options": [
+                    { "id": "hearing", "label": { "en": "Listening", "ur": "سننا" } },
+                    { "id": "seeing", "label": { "en": "Seeing", "ur": "دیکھنا" } },
+                    { "id": "smelling", "label": { "en": "Smelling", "ur": "سونگھنا" } }
+                  ],
+                  "correctIndex": 0,
+                  "hint": { "en": "We listen to songs with our ears.", "ur": "ہم گانے کانوں سے سنتے ہیں۔" }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

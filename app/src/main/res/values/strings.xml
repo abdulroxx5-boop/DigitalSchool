@@ -187,4 +187,11 @@
     <string name="gallery_move_to">Move to %1$s&#8217;s gallery</string>
     <string name="gallery_moved">Moved to %1$s&#8217;s gallery.</string>
     <string name="badge_steady_note">Needs a saved day-by-day streak, which arrives with the progress-history stage.</string>
+
+    <string name="content_error_title">Learning content could not be loaded</string>
+    <string name="content_error_body">Something is wrong with the lesson pack. Nothing is shown until it is fixed &#8212; please try again.</string>
+    <string name="content_retry">Try again</string>
+    <string name="content_loading">Loading lessons&#8230;</string>
+    <string name="plan_completed_n">%1$s of %2$s lessons completed</string>
+    <string name="completed_label">Completed</string>
 </resources>

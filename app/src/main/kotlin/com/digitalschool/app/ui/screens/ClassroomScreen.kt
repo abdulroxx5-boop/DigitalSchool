@@ -47,7 +47,8 @@ import com.digitalschool.app.engine.FlowState
 import com.digitalschool.app.engine.initialFlowState
 import com.digitalschool.app.engine.reduceLessonFlow
 import com.digitalschool.app.model.Lesson
-import com.digitalschool.app.model.LessonCatalog
+import com.digitalschool.app.model.Option
+import com.digitalschool.app.model.LessonText
 import com.digitalschool.app.model.Step
 import com.digitalschool.app.ui.components.BannerKind
 import com.digitalschool.app.ui.components.CaptionBubble
@@ -108,7 +109,8 @@ fun ClassroomScreen(
     var summaryRecorded by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(state.phase) {
         if (state.phase == FlowPhase.SUMMARY && !summaryRecorded) {
-            AppStore.recordEvent(AppStore.SessionEventType.LESSON_COMPLETED)
+            // Durable attempt transaction: attempts + derived progress persist per child.
+            AppStore.recordLessonCompletion(lesson.id, state.attempts)
             summaryRecorded = true
         }
     }
@@ -310,16 +312,37 @@ private fun AnswerCard(label: String, modifier: Modifier = Modifier, onClick: ()
     }
 }
 
+/** Self-contained demo lesson for previews — never touches the real pack. */
+private val demoLesson = Lesson(
+    id = "demo-lesson",
+    title = LessonText("Demo lesson", "ڈیمو سبق"),
+    steps = listOf(
+        Step.Teach("d-t1", LessonText("Listen to Momo!", "مومو کی بات سنیں!")),
+        Step.Pick(
+            "d-p1",
+            prompt = LessonText("Tap the number three.", "تین عدد چھوئیے۔"),
+            options = listOf(
+                Option("1", LessonText("1", "۱")),
+                Option("2", LessonText("2", "۲")),
+                Option("3", LessonText("3", "۳")),
+            ),
+            correctIndex = 2,
+            hint = LessonText("Count the dots: ● ● ●", "نقطے گنیں: ● ● ●"),
+        ),
+        Step.Teach("d-t2", LessonText("Great job!", "زبردست!")),
+    ),
+)
+
 @Preview(showBackground = true, name = "Classroom teaching", widthDp = 412, heightDp = 900)
 @Composable
 private fun ClassroomTeachPreview() {
-    DsTheme { ClassroomScreen(lesson = LessonCatalog.planLesson, lessonLanguage = "en", onExit = {}) }
+    DsTheme { ClassroomScreen(lesson = demoLesson, lessonLanguage = "en", onExit = {}) }
 }
 
 @Preview(showBackground = true, name = "Classroom summary", widthDp = 412, heightDp = 900)
 @Composable
 private fun ClassroomSummaryPreview() {
-    val lesson = LessonCatalog.planLesson
+    val lesson = demoLesson
     val summary = FlowState(
         lesson = lesson,
         stepIndex = lesson.steps.lastIndex,
