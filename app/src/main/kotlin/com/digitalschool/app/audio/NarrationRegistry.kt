@@ -71,7 +71,7 @@ object NarrationRegistry {
     fun totalCount(): Int = entries.size
 
     /**
-     * Seeds bundled narration clips (Batch B-J + UR-1/2/3, deduplicated). Idempotent: safe to
+     * Seeds bundled narration clips (Batch B-J + UR-1/2/3/4, deduplicated). Idempotent: safe to
      * call from [AppStore.init] once and from every test.
      *
      * First 10 entries (Batch B): counting + letter A, EN + UR.
@@ -86,6 +86,7 @@ object NarrationRegistry {
      * Next 10 entries (Batch I): high-frequency captions across worlds, synthetic.
      * Next 10 entries (UR-3): Urdu teach captions, synthetic.
      * Next 10 entries (Batch J): CVC blending + question captions, synthetic.
+     * Next 10 entries (UR-4): Urdu teach captions, synthetic.
      */
     fun seedRegistry() {
         entries.clear()
@@ -1034,6 +1035,86 @@ object NarrationRegistry {
                 text = "Blend the sounds: s-u-n says sun!",
                 language = "en",
                 asset = "audio/narration/en/lesson_blend_sun_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Abba ka matlab baap hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_abba_means.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Agar touch bura lage, naa kaho aur baray ko batao.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_say_no_touch.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Alif fatha \"آ\" bola jata hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_alif_fatha.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Ammi ka matlab maan hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_ammi_means.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Apni cheez ka naam batao aur ek baat kaho.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_show_tell.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Assalam-o-Alaikum kehiyein.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_assalam_greet.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Assalam-o-Alaikum se salam karein.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_salam_way.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Awazain milao: b-e-d bola bed!",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_blend_bed.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Awazain milao: c-a-t bola cat!",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_blend_cat.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Awazain milao: c-u-p bola cup!",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_blend_cup.mp3",
                 synthetic = true,
             )
         )
