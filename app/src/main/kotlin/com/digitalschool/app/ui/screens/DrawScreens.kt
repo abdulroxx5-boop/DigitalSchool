@@ -33,11 +33,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -304,8 +304,9 @@ private fun decodeSampled(file: File, maxDim: Int): ImageBitmap? {
 
 @Composable
 private fun DrawingThumb(file: File, modifier: Modifier = Modifier) {
-    val bitmap by produceState<ImageBitmap?>(initialValue = null, key1 = file) {
-        value = withContext(Dispatchers.IO) { decodeSampled(file, 512) }
+    var bitmap by remember(file) { mutableStateOf<ImageBitmap?>(null) }
+    LaunchedEffect(file) {
+        bitmap = withContext(Dispatchers.IO) { decodeSampled(file, 512) }
     }
     Box(
         modifier = modifier
@@ -328,8 +329,9 @@ fun GalleryScreen(onBack: () -> Unit, onDraw: () -> Unit) {
     var confirmDelete by remember { mutableStateOf<File?>(null) }
     var banner by remember { mutableStateOf<Pair<BannerKind, String>?>(null) }
 
-    val files by produceState(initialValue = emptyList<File>(), key1 = refresh) {
-        value = withContext(Dispatchers.IO) {
+    var files by remember(refresh) { mutableStateOf(emptyList<File>()) }
+    LaunchedEffect(refresh) {
+        files = withContext(Dispatchers.IO) {
             dir.listFiles { f -> f.isFile && f.name.endsWith(".png") }
                 ?.sortedByDescending { it.lastModified() }
                 ?: emptyList()
@@ -403,8 +405,9 @@ fun GalleryScreen(onBack: () -> Unit, onDraw: () -> Unit) {
     }
 
     previewFile?.let { file ->
-        val bitmap by produceState<ImageBitmap?>(initialValue = null, key1 = file) {
-            value = withContext(Dispatchers.IO) { decodeSampled(file, 1440) }
+        var bitmap by remember(file) { mutableStateOf<ImageBitmap?>(null) }
+        LaunchedEffect(file) {
+            bitmap = withContext(Dispatchers.IO) { decodeSampled(file, 1440) }
         }
         Dialog(onDismissRequest = { previewFile = null }) {
             Surface(shape = MaterialTheme.shapes.extraLarge, color = MaterialTheme.colorScheme.surface) {
