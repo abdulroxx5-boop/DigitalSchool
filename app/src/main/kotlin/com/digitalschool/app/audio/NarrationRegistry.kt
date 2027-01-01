@@ -34,15 +34,18 @@ object NarrationRegistry {
 
     /**
      * Normalizes caption text for clip lookup: trims, collapses whitespace, and
-     * strips the review-lesson prefix so a review lesson reuses the base
-     * lesson's narration clip ("Review: X" sounds as "X").
+     * strips (possibly repeated) review-lesson prefixes so a review lesson —
+     * even a review of a review — reuses the base lesson's narration clip.
      */
-    private fun normalize(text: String): String = text
-        .trim()
-        .replace(Regex("\\s+"), " ")
-        .removePrefix("Review: ")
-        .removePrefix("دہرائی: ")
-        .trim()
+    private fun normalize(text: String): String {
+        var t = text.trim().replace(Regex("\\s+"), " ")
+        while (true) {
+            val stripped = t.removePrefix("Review: ").removePrefix("دہرائی: ").trim()
+            if (stripped == t) break
+            t = stripped
+        }
+        return t
+    }
     private fun key(text: String, language: String): String = "${normalize(text)}||$language"
 
     fun register(entry: Entry) {
@@ -71,7 +74,7 @@ object NarrationRegistry {
     fun totalCount(): Int = entries.size
 
     /**
-     * Seeds bundled narration clips (Batch B-M + UR-1 to 7, deduplicated). Idempotent: safe to
+     * Seeds bundled narration clips (Batch B-N + UR-1 to 7, deduplicated). Idempotent: safe to
      * call from [AppStore.init] once and from every test.
      *
      * First 10 entries (Batch B): counting + letter A, EN + UR.
@@ -93,6 +96,7 @@ object NarrationRegistry {
      * Next 10 entries (UR-6): Urdu teach captions, synthetic.
      * Next 10 entries (Batch M): GK, health, speaking, science captions, synthetic.
      * Next 10 entries (UR-7): Urdu teach captions, synthetic.
+     * Next 10 entries (Batch N): adab phrases, speaking, science captions, synthetic.
      */
     fun seedRegistry() {
         entries.clear()
@@ -1601,6 +1605,86 @@ object NarrationRegistry {
                 text = "Geelay haath, sabun, ragarna, dhona, sukana — paanch steps.",
                 language = "ur",
                 asset = "audio/narration/ur/lesson_ur_handwash_5.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Reach up high, then touch your toes.",
+                language = "en",
+                asset = "audio/narration/en/lesson_reach_toes_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Retell: Momo waved, hopped, and smiled.",
+                language = "en",
+                asset = "audio/narration/en/lesson_momo_retell_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Roti means bread.",
+                language = "en",
+                asset = "audio/narration/en/lesson_roti_bread_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Say Alhamdulillah after eating.",
+                language = "en",
+                asset = "audio/narration/en/lesson_alhamdulillah_eat_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Say Assalam-o-Alaikum.",
+                language = "en",
+                asset = "audio/narration/en/lesson_say_assalam_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Say a full sentence: I see a cat.",
+                language = "en",
+                asset = "audio/narration/en/lesson_full_sentence_cat_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Say excuse me to pass.",
+                language = "en",
+                asset = "audio/narration/en/lesson_excuse_me_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Say goodbye with a smile.",
+                language = "en",
+                asset = "audio/narration/en/lesson_goodbye_smile_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Say sorry after a mistake.",
+                language = "en",
+                asset = "audio/narration/en/lesson_say_sorry_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Say the color, the size, then the name.",
+                language = "en",
+                asset = "audio/narration/en/lesson_describe_order_teach.mp3",
                 synthetic = true,
             )
         )

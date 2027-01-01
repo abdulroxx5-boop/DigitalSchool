@@ -13,8 +13,8 @@ class NarrationRegistryTest {
     fun `seed registry registers one hundred ten entries after UR batch 3`() {
         NarrationRegistry.seedRegistry()
         val entries = NarrationRegistry.allEntries()
-        assertEquals(188, entries.size)
-        assertEquals(113, entries.count { it.language == "en" })
+        assertEquals(198, entries.size)
+        assertEquals(123, entries.count { it.language == "en" })
         assertEquals(75, entries.count { it.language == "ur" })
         // every entry flagged synthetic (build-time placeholders pending real recording)
         assertTrue(entries.all { it.synthetic })
@@ -63,9 +63,16 @@ class NarrationRegistryTest {
     @Test
     fun `coverage and counters are honest`() {
         NarrationRegistry.seedRegistry()
-        assertEquals(188, NarrationRegistry.totalCount())
-        assertEquals(188, NarrationRegistry.syntheticCount())
+        assertEquals(198, NarrationRegistry.totalCount())
+        assertEquals(198, NarrationRegistry.syntheticCount())
         assertEquals(0, NarrationRegistry.recordedCount())
+    }
+
+    @Test
+    fun `repeated review prefixes still reuse the base clip`() {
+        NarrationRegistry.seedRegistry()
+        // A review of a review must collapse to the base caption's clip.
+        assertTrue(NarrationRegistry.hasClip("Review: Review: Winter is cold.", "en"))
     }
 
     @Test
