@@ -1903,10 +1903,10 @@
               ]
             },
             {
-              "id": "core-en-ur-v2-review-15",
+              "id": "core-en-ur-v2-review-17",
               "title": {
-                "en": "Review: Abba",
-                "ur": "دہرائی: باپ"
+                "en": "Review: Behen",
+                "ur": "دہرائی: بہن"
               },
               "classes": [
                 "PLAYGROUP",
@@ -1915,217 +1915,103 @@
               "steps": [
                 {
                   "type": "teach",
-                  "id": "core-en-ur-v2-review-15-t1",
+                  "id": "core-en-ur-v2-review-17-t1",
                   "caption": {
-                    "en": "Review: Abba means father.",
-                    "ur": "دہرائی: Abba ka matlab baap hai."
+                    "en": "Review: Behen means sister.",
+                    "ur": "دہرائی: Behen ka matlab behen hai."
                   }
                 },
                 {
                   "type": "pick",
-                  "id": "core-en-ur-v2-review-15-p1",
+                  "id": "core-en-ur-v2-review-17-p1",
                   "prompt": {
-                    "en": "Review: Tap Abba.",
-                    "ur": "دہرائی: Abba chhuyein."
+                    "en": "Review: Tap Behen.",
+                    "ur": "دہرائی: Behen chhuyein."
                   },
                   "options": [
                     {
-                      "id": "core-en-ur-v2-review-15-p1-o0",
-                      "label": {
-                        "en": "باپ",
-                        "ur": "باپ"
-                      }
-                    },
-                    {
-                      "id": "core-en-ur-v2-review-15-p1-o1",
-                      "label": {
-                        "en": "بھائی",
-                        "ur": "بھائی"
-                      }
-                    },
-                    {
-                      "id": "core-en-ur-v2-review-15-p1-o2",
+                      "id": "core-en-ur-v2-review-17-p1-o0",
                       "label": {
                         "en": "بہن",
                         "ur": "بہن"
                       }
-                    }
-                  ],
-                  "correctIndex": 0,
-                  "hint": {
-                    "en": "Review again: Abba is your father.",
-                    "ur": "دہرائی پھر آزمائیں: Abba aap ke baap hain."
-                  }
-                }
-              ]
-            },
-            {
-              "id": "core-en-ur-v2-review-28",
-              "title": {
-                "en": "Review: Review: Abba",
-                "ur": "دہرائی: دہرائی: باپ"
-              },
-              "classes": [
-                "PLAYGROUP",
-                "NURSERY"
-              ],
-              "steps": [
-                {
-                  "type": "teach",
-                  "id": "core-en-ur-v2-review-28-t1",
-                  "caption": {
-                    "en": "Review: Review: Abba means father.",
-                    "ur": "دہرائی: دہرائی: Abba ka matlab baap hai."
-                  }
-                },
-                {
-                  "type": "pick",
-                  "id": "core-en-ur-v2-review-28-p1",
-                  "prompt": {
-                    "en": "Review: Review: Tap Abba.",
-                    "ur": "دہرائی: دہرائی: Abba chhuyein."
-                  },
-                  "options": [
+                    },
                     {
-                      "id": "core-en-ur-v2-review-28-p1-o0",
+                      "id": "core-en-ur-v2-review-17-p1-o1",
                       "label": {
-                        "en": "باپ",
-                        "ur": "باپ"
+                        "en": "گھر",
+                        "ur": "گھر"
                       }
                     },
                     {
-                      "id": "core-en-ur-v2-review-28-p1-o1",
-                      "label": {
-                        "en": "بھائی",
-                        "ur": "بھائی"
-                      }
-                    },
-                    {
-                      "id": "core-en-ur-v2-review-28-p1-o2",
-                      "label": {
-                        "en": "بہن",
-                        "ur": "بہن"
-                      }
-                    }
-                  ],
-                  "correctIndex": 0,
-                  "hint": {
-                    "en": "Review again: Review again: Abba is your father.",
-                    "ur": "دہرائی پھر آزمائیں: دہرائی پھر آزمائیں: Abba aap ke baap hain."
-                  }
-                }
-              ]
-            },
-            {
-              "id": "core-en-ur-v2-review-41",
-              "title": {
-                "en": "Review: Maa",
-                "ur": "دہرائی: ماں"
-              },
-              "classes": [
-                "PLAYGROUP",
-                "NURSERY"
-              ],
-              "steps": [
-                {
-                  "type": "teach",
-                  "id": "core-en-ur-v2-review-41-t1",
-                  "caption": {
-                    "en": "Review: Maa loves you.",
-                    "ur": "دہرائی: Maa aap se mohabbat karti hai."
-                  }
-                },
-                {
-                  "type": "pick",
-                  "id": "core-en-ur-v2-review-41-p1",
-                  "prompt": {
-                    "en": "Review: Tap Maa.",
-                    "ur": "دہرائی: Maa chhuyein."
-                  },
-                  "options": [
-                    {
-                      "id": "core-en-ur-v2-review-41-p1-o0",
-                      "label": {
-                        "en": "ماں",
-                        "ur": "ماں"
-                      }
-                    },
-                    {
-                      "id": "core-en-ur-v2-review-41-p1-o1",
-                      "label": {
-                        "en": "باپ",
-                        "ur": "باپ"
-                      }
-                    },
-                    {
-                      "id": "core-en-ur-v2-review-41-p1-o2",
-                      "label": {
-                        "en": "ماں",
-                        "ur": "ماں"
-                      }
-                    }
-                  ],
-                  "correctIndex": 0,
-                  "hint": {
-                    "en": "Review again: Maa takes care of you.",
-                    "ur": "دہرائی پھر آزمائیں: Maa aap ki dekh-bhal karti hai."
-                  }
-                }
-              ]
-            },
-            {
-              "id": "core-en-ur-v2-review-54",
-              "title": {
-                "en": "Review: Paani",
-                "ur": "دہرائی: پانی"
-              },
-              "classes": [
-                "PLAYGROUP",
-                "NURSERY"
-              ],
-              "steps": [
-                {
-                  "type": "teach",
-                  "id": "core-en-ur-v2-review-54-t1",
-                  "caption": {
-                    "en": "Review: Paani means water.",
-                    "ur": "دہرائی: Paani ka matlab paani hai."
-                  }
-                },
-                {
-                  "type": "pick",
-                  "id": "core-en-ur-v2-review-54-p1",
-                  "prompt": {
-                    "en": "Review: Tap Paani.",
-                    "ur": "دہرائی: Paani chhuyein."
-                  },
-                  "options": [
-                    {
-                      "id": "core-en-ur-v2-review-54-p1-o0",
+                      "id": "core-en-ur-v2-review-17-p1-o2",
                       "label": {
                         "en": "پانی",
                         "ur": "پانی"
                       }
-                    },
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Review again: Behen is your sister.",
+                    "ur": "دہرائی پھر آزمائیں: Behen aap ki behen hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v2-review-32",
+              "title": {
+                "en": "Review: Behen",
+                "ur": "دہرائی: بہن"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-review-32-t1",
+                  "caption": {
+                    "en": "Review: Behen means sister.",
+                    "ur": "دہرائی: Behen ka matlab behen hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-review-32-p1",
+                  "prompt": {
+                    "en": "Review: Tap Behen.",
+                    "ur": "دہرائی: Behen chhuyein."
+                  },
+                  "options": [
                     {
-                      "id": "core-en-ur-v2-review-54-p1-o1",
+                      "id": "core-en-ur-v2-review-32-p1-o0",
                       "label": {
-                        "en": "روٹی",
-                        "ur": "روٹی"
+                        "en": "بہن",
+                        "ur": "بہن"
                       }
                     },
                     {
-                      "id": "core-en-ur-v2-review-54-p1-o2",
+                      "id": "core-en-ur-v2-review-32-p1-o1",
                       "label": {
-                        "en": "کتاب",
-                        "ur": "کتاب"
+                        "en": "گھر",
+                        "ur": "گھر"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-review-32-p1-o2",
+                      "label": {
+                        "en": "پانی",
+                        "ur": "پانی"
                       }
                     }
                   ],
                   "correctIndex": 0,
                   "hint": {
-                    "en": "Review again: We drink clean paani.",
-                    "ur": "دہرائی پھر آزمائیں: Hum saaf paani peete hain."
+                    "en": "Review again: Behen is your sister.",
+                    "ur": "دہرائی پھر آزمائیں: Behen aap ki behen hain."
                   }
                 }
               ]

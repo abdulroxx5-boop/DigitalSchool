@@ -528,63 +528,63 @@
               ]
             },
             {
-              "id": "core-en-ur-v4-review-17",
+              "id": "core-en-ur-v4-review-19",
               "title": {
-                "en": "Review: Plants need water",
-                "ur": "دہرائی: پودوں کو پانی کی ضرورت"
+                "en": "Review: Sunshine",
+                "ur": "دہرائی: دھوپ"
               },
               "classes": [
-                "KINDERGARTEN"
+                "GRADE1"
               ],
               "steps": [
                 {
                   "type": "teach",
-                  "id": "core-en-ur-v4-review-17-t1",
+                  "id": "core-en-ur-v4-review-19-t1",
                   "caption": {
-                    "en": "Review: Water helps plants grow.",
-                    "ur": "دہرائی: Paani paudon ko barhne mein madad deta hai."
+                    "en": "Review: The sun gives light and heat.",
+                    "ur": "دہرائی: Suraj roshni aur garmi deta hai."
                   }
                 },
                 {
                   "type": "pick",
-                  "id": "core-en-ur-v4-review-17-p1",
+                  "id": "core-en-ur-v4-review-19-p1",
                   "prompt": {
-                    "en": "Review: Tap the plant.",
-                    "ur": "دہرائی: Pauda chhuyein."
+                    "en": "Review: Tap the sun.",
+                    "ur": "دہرائی: Suraj chhuyein."
                   },
                   "options": [
                     {
-                      "id": "core-en-ur-v4-review-17-p1-o0",
+                      "id": "core-en-ur-v4-review-19-p1-o0",
                       "label": {
-                        "en": "Plant",
-                        "ur": "پودا"
+                        "en": "Sun",
+                        "ur": "سورج"
                       }
                     },
                     {
-                      "id": "core-en-ur-v4-review-17-p1-o1",
+                      "id": "core-en-ur-v4-review-19-p1-o1",
                       "label": {
-                        "en": "Stone",
-                        "ur": "پتھر"
+                        "en": "Moon",
+                        "ur": "چاند"
                       }
                     },
                     {
-                      "id": "core-en-ur-v4-review-17-p1-o2",
+                      "id": "core-en-ur-v4-review-19-p1-o2",
                       "label": {
-                        "en": "Ball",
-                        "ur": "گند"
+                        "en": "Cloud",
+                        "ur": "بادل"
                       }
                     }
                   ],
                   "correctIndex": 0,
                   "hint": {
-                    "en": "Review again: Green leaves belong to a plant.",
-                    "ur": "دہرائی پھر آزمائیں: Sabz patte paude ke hote hain."
+                    "en": "Review again: The sun rises in the morning.",
+                    "ur": "دہرائی پھر آزمائیں: Suraj subah nikalta hai."
                   }
                 }
               ]
             },
             {
-              "id": "core-en-ur-v4-review-30",
+              "id": "core-en-ur-v4-review-34",
               "title": {
                 "en": "Review: Review: Plants need water",
                 "ur": "دہرائی: دہرائی: پودوں کو پانی کی ضرورت"
@@ -595,7 +595,7 @@
               "steps": [
                 {
                   "type": "teach",
-                  "id": "core-en-ur-v4-review-30-t1",
+                  "id": "core-en-ur-v4-review-34-t1",
                   "caption": {
                     "en": "Review: Review: Water helps plants grow.",
                     "ur": "دہرائی: دہرائی: Paani paudon ko barhne mein madad deta hai."
@@ -603,28 +603,28 @@
                 },
                 {
                   "type": "pick",
-                  "id": "core-en-ur-v4-review-30-p1",
+                  "id": "core-en-ur-v4-review-34-p1",
                   "prompt": {
                     "en": "Review: Review: Tap the plant.",
                     "ur": "دہرائی: دہرائی: Pauda chhuyein."
                   },
                   "options": [
                     {
-                      "id": "core-en-ur-v4-review-30-p1-o0",
+                      "id": "core-en-ur-v4-review-34-p1-o0",
                       "label": {
                         "en": "Plant",
                         "ur": "پودا"
                       }
                     },
                     {
-                      "id": "core-en-ur-v4-review-30-p1-o1",
+                      "id": "core-en-ur-v4-review-34-p1-o1",
                       "label": {
                         "en": "Stone",
                         "ur": "پتھر"
                       }
                     },
                     {
-                      "id": "core-en-ur-v4-review-30-p1-o2",
+                      "id": "core-en-ur-v4-review-34-p1-o2",
                       "label": {
                         "en": "Ball",
                         "ur": "گند"
@@ -635,62 +635,6 @@
                   "hint": {
                     "en": "Review again: Review again: Green leaves belong to a plant.",
                     "ur": "دہرائی پھر آزمائیں: دہرائی پھر آزمائیں: Sabz patte paude ke hote hain."
-                  }
-                }
-              ]
-            },
-            {
-              "id": "core-en-ur-v4-review-43",
-              "title": {
-                "en": "Review: Plants need water",
-                "ur": "دہرائی: پودوں کو پانی کی ضرورت"
-              },
-              "classes": [
-                "KINDERGARTEN"
-              ],
-              "steps": [
-                {
-                  "type": "teach",
-                  "id": "core-en-ur-v4-review-43-t1",
-                  "caption": {
-                    "en": "Review: Water helps plants grow.",
-                    "ur": "دہرائی: Paani paudon ko barhne mein madad deta hai."
-                  }
-                },
-                {
-                  "type": "pick",
-                  "id": "core-en-ur-v4-review-43-p1",
-                  "prompt": {
-                    "en": "Review: Tap the plant.",
-                    "ur": "دہرائی: Pauda chhuyein."
-                  },
-                  "options": [
-                    {
-                      "id": "core-en-ur-v4-review-43-p1-o0",
-                      "label": {
-                        "en": "Plant",
-                        "ur": "پودا"
-                      }
-                    },
-                    {
-                      "id": "core-en-ur-v4-review-43-p1-o1",
-                      "label": {
-                        "en": "Stone",
-                        "ur": "پتھر"
-                      }
-                    },
-                    {
-                      "id": "core-en-ur-v4-review-43-p1-o2",
-                      "label": {
-                        "en": "Ball",
-                        "ur": "گند"
-                      }
-                    }
-                  ],
-                  "correctIndex": 0,
-                  "hint": {
-                    "en": "Review again: Green leaves belong to a plant.",
-                    "ur": "دہرائی پھر آزمائیں: Sabz patte paude ke hote hain."
                   }
                 }
               ]

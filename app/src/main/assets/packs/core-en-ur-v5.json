@@ -473,10 +473,10 @@
               ]
             },
             {
-              "id": "core-en-ur-v5-review-18",
+              "id": "core-en-ur-v5-review-20",
               "title": {
-                "en": "Review: Winter",
-                "ur": "دہرائی: سرمیاں"
+                "en": "Review: Review: Winter",
+                "ur": "دہرائی: دہرائی: سرمیاں"
               },
               "classes": [
                 "ADVANCED",
@@ -485,36 +485,36 @@
               "steps": [
                 {
                   "type": "teach",
-                  "id": "core-en-ur-v5-review-18-t1",
+                  "id": "core-en-ur-v5-review-20-t1",
                   "caption": {
-                    "en": "Review: Winter is cold.",
-                    "ur": "دہرائی: Sardiyan sard hoti hain."
+                    "en": "Review: Review: Winter is cold.",
+                    "ur": "دہرائی: دہرائی: Sardiyan sard hoti hain."
                   }
                 },
                 {
                   "type": "pick",
-                  "id": "core-en-ur-v5-review-18-p1",
+                  "id": "core-en-ur-v5-review-20-p1",
                   "prompt": {
-                    "en": "Review: Tap the snow.",
-                    "ur": "دہرائی: Baraf chhuyein."
+                    "en": "Review: Review: Tap the snow.",
+                    "ur": "دہرائی: دہرائی: Baraf chhuyein."
                   },
                   "options": [
                     {
-                      "id": "core-en-ur-v5-review-18-p1-o0",
+                      "id": "core-en-ur-v5-review-20-p1-o0",
                       "label": {
                         "en": "Snow",
                         "ur": "برف"
                       }
                     },
                     {
-                      "id": "core-en-ur-v5-review-18-p1-o1",
+                      "id": "core-en-ur-v5-review-20-p1-o1",
                       "label": {
                         "en": "Sun",
                         "ur": "سورج"
                       }
                     },
                     {
-                      "id": "core-en-ur-v5-review-18-p1-o2",
+                      "id": "core-en-ur-v5-review-20-p1-o2",
                       "label": {
                         "en": "Rain",
                         "ur": "بارش"
@@ -523,73 +523,17 @@
                   ],
                   "correctIndex": 0,
                   "hint": {
-                    "en": "Review again: Snow falls in winter.",
-                    "ur": "دہرائی پھر آزمائیں: Sardiyon mein baraf girti hai."
+                    "en": "Review again: Review again: Snow falls in winter.",
+                    "ur": "دہرائی پھر آزمائیں: دہرائی پھر آزمائیں: Sardiyon mein baraf girti hai."
                   }
                 }
               ]
             },
             {
-              "id": "core-en-ur-v5-review-31",
+              "id": "core-en-ur-v5-review-35",
               "title": {
-                "en": "Review: Summer",
-                "ur": "دہرائی: گرمیاں"
-              },
-              "classes": [
-                "ADVANCED"
-              ],
-              "steps": [
-                {
-                  "type": "teach",
-                  "id": "core-en-ur-v5-review-31-t1",
-                  "caption": {
-                    "en": "Review: Summer is hot.",
-                    "ur": "دہرائی: Garmiyan garam hoti hain."
-                  }
-                },
-                {
-                  "type": "pick",
-                  "id": "core-en-ur-v5-review-31-p1",
-                  "prompt": {
-                    "en": "Review: Tap the sun.",
-                    "ur": "دہرائی: Suraj chhuyein."
-                  },
-                  "options": [
-                    {
-                      "id": "core-en-ur-v5-review-31-p1-o0",
-                      "label": {
-                        "en": "Sun",
-                        "ur": "سورج"
-                      }
-                    },
-                    {
-                      "id": "core-en-ur-v5-review-31-p1-o1",
-                      "label": {
-                        "en": "Cloud",
-                        "ur": "بادل"
-                      }
-                    },
-                    {
-                      "id": "core-en-ur-v5-review-31-p1-o2",
-                      "label": {
-                        "en": "Snow",
-                        "ur": "برف"
-                      }
-                    }
-                  ],
-                  "correctIndex": 0,
-                  "hint": {
-                    "en": "Review again: The sun shines in summer.",
-                    "ur": "دہرائی پھر آزمائیں: Garmiyon mein suraj chamakta hai."
-                  }
-                }
-              ]
-            },
-            {
-              "id": "core-en-ur-v5-review-44",
-              "title": {
-                "en": "Review: Winter",
-                "ur": "دہرائی: سرمیاں"
+                "en": "Review: Review: Review: Winter",
+                "ur": "دہرائی: دہرائی: دہرائی: سرمیاں"
               },
               "classes": [
                 "ADVANCED",
@@ -598,36 +542,36 @@
               "steps": [
                 {
                   "type": "teach",
-                  "id": "core-en-ur-v5-review-44-t1",
+                  "id": "core-en-ur-v5-review-35-t1",
                   "caption": {
-                    "en": "Review: Winter is cold.",
-                    "ur": "دہرائی: Sardiyan sard hoti hain."
+                    "en": "Review: Review: Review: Winter is cold.",
+                    "ur": "دہرائی: دہرائی: دہرائی: Sardiyan sard hoti hain."
                   }
                 },
                 {
                   "type": "pick",
-                  "id": "core-en-ur-v5-review-44-p1",
+                  "id": "core-en-ur-v5-review-35-p1",
                   "prompt": {
-                    "en": "Review: Tap the snow.",
-                    "ur": "دہرائی: Baraf chhuyein."
+                    "en": "Review: Review: Review: Tap the snow.",
+                    "ur": "دہرائی: دہرائی: دہرائی: Baraf chhuyein."
                   },
                   "options": [
                     {
-                      "id": "core-en-ur-v5-review-44-p1-o0",
+                      "id": "core-en-ur-v5-review-35-p1-o0",
                       "label": {
                         "en": "Snow",
                         "ur": "برف"
                       }
                     },
                     {
-                      "id": "core-en-ur-v5-review-44-p1-o1",
+                      "id": "core-en-ur-v5-review-35-p1-o1",
                       "label": {
                         "en": "Sun",
                         "ur": "سورج"
                       }
                     },
                     {
-                      "id": "core-en-ur-v5-review-44-p1-o2",
+                      "id": "core-en-ur-v5-review-35-p1-o2",
                       "label": {
                         "en": "Rain",
                         "ur": "بارش"
@@ -636,8 +580,8 @@
                   ],
                   "correctIndex": 0,
                   "hint": {
-                    "en": "Review again: Snow falls in winter.",
-                    "ur": "دہرائی پھر آزمائیں: Sardiyon mein baraf girti hai."
+                    "en": "Review again: Review again: Review again: Snow falls in winter.",
+                    "ur": "دہرائی پھر آزمائیں: دہرائی پھر آزمائیں: دہرائی پھر آزمائیں: Sardiyon mein baraf girti hai."
                   }
                 }
               ]

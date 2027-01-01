@@ -524,10 +524,10 @@
               ]
             },
             {
-              "id": "core-en-ur-v8-review-21",
+              "id": "core-en-ur-v8-review-23",
               "title": {
-                "en": "Review: Green",
-                "ur": "دہرائی: سبز"
+                "en": "Review: Orange",
+                "ur": "دہرائی: narangi... no نارنگی"
               },
               "classes": [
                 "KINDERGARTEN"
@@ -535,149 +535,93 @@
               "steps": [
                 {
                   "type": "teach",
-                  "id": "core-en-ur-v8-review-21-t1",
+                  "id": "core-en-ur-v8-review-23-t1",
                   "caption": {
-                    "en": "Review: This is green.",
-                    "ur": "دہرائی: Yeh sabz rang hai."
+                    "en": "Review: This is orange.",
+                    "ur": "دہرائی: Yeh narangi rang hai."
                   }
                 },
                 {
                   "type": "pick",
-                  "id": "core-en-ur-v8-review-21-p1",
+                  "id": "core-en-ur-v8-review-23-p1",
                   "prompt": {
-                    "en": "Review: Tap the green one.",
-                    "ur": "دہرائی: Sabz wala chhuyein."
+                    "en": "Review: Tap the orange one.",
+                    "ur": "دہرائی: Narangi wala chhuyein."
                   },
                   "options": [
                     {
-                      "id": "core-en-ur-v8-review-21-p1-o0",
+                      "id": "core-en-ur-v8-review-23-p1-o0",
                       "label": {
-                        "en": "Green",
-                        "ur": "سبز"
+                        "en": "Orange",
+                        "ur": "narangi"
                       }
                     },
                     {
-                      "id": "core-en-ur-v8-review-21-p1-o1",
+                      "id": "core-en-ur-v8-review-23-p1-o1",
                       "label": {
                         "en": "Red",
                         "ur": "سرخ"
                       }
                     },
                     {
-                      "id": "core-en-ur-v8-review-21-p1-o2",
-                      "label": {
-                        "en": "Blue",
-                        "ur": "نیلا"
-                      }
-                    }
-                  ],
-                  "correctIndex": 0,
-                  "hint": {
-                    "en": "Review again: Leaves are green.",
-                    "ur": "دہرائی پھر آزمائیں: Pattay sabz hote hain."
-                  }
-                }
-              ]
-            },
-            {
-              "id": "core-en-ur-v8-review-34",
-              "title": {
-                "en": "Review: Yellow",
-                "ur": "دہرائی: پیلا"
-              },
-              "classes": [
-                "KINDERGARTEN",
-                "ADVANCED"
-              ],
-              "steps": [
-                {
-                  "type": "teach",
-                  "id": "core-en-ur-v8-review-34-t1",
-                  "caption": {
-                    "en": "Review: This is yellow.",
-                    "ur": "دہرائی: Yeh peela rang hai."
-                  }
-                },
-                {
-                  "type": "pick",
-                  "id": "core-en-ur-v8-review-34-p1",
-                  "prompt": {
-                    "en": "Review: Tap the yellow one.",
-                    "ur": "دہرائی: Peela wala chhuyein."
-                  },
-                  "options": [
-                    {
-                      "id": "core-en-ur-v8-review-34-p1-o0",
+                      "id": "core-en-ur-v8-review-23-p1-o2",
                       "label": {
                         "en": "Yellow",
                         "ur": "پیلا"
                       }
-                    },
-                    {
-                      "id": "core-en-ur-v8-review-34-p1-o1",
-                      "label": {
-                        "en": "Green",
-                        "ur": "سبز"
-                      }
-                    },
-                    {
-                      "id": "core-en-ur-v8-review-34-p1-o2",
-                      "label": {
-                        "en": "Red",
-                        "ur": "سرخ"
-                      }
                     }
                   ],
                   "correctIndex": 0,
                   "hint": {
-                    "en": "Review again: The sun is yellow.",
-                    "ur": "دہرائی پھر آزمائیں: Suraj peela hota hai."
+                    "en": "Review again: Oranges are orange.",
+                    "ur": "دہرائی پھر آزمائیں: Malta narangi hota hai."
                   }
                 }
               ]
             },
             {
-              "id": "core-en-ur-v8-review-47",
+              "id": "core-en-ur-v8-review-38",
               "title": {
-                "en": "Review: Green",
-                "ur": "دہرائی: سبز"
+                "en": "Review: White",
+                "ur": "دہرائی: سفید"
               },
               "classes": [
+                "NURSERY",
                 "KINDERGARTEN"
               ],
               "steps": [
                 {
                   "type": "teach",
-                  "id": "core-en-ur-v8-review-47-t1",
+                  "id": "core-en-ur-v8-review-38-t1",
                   "caption": {
-                    "en": "Review: This is green.",
-                    "ur": "دہرائی: Yeh sabz rang hai."
+                    "en": "Review: This is white.",
+                    "ur": "دہرائی: Yeh safed rang hai."
                   }
                 },
                 {
                   "type": "pick",
-                  "id": "core-en-ur-v8-review-47-p1",
+                  "id": "core-en-ur-v8-review-38-p1",
                   "prompt": {
-                    "en": "Review: Tap the green one.",
-                    "ur": "دہرائی: Sabz wala chhuyein."
+                    "en": "Review: Tap the white one.",
+                    "ur": "دہرائی: Safed wala chhuyein."
                   },
                   "options": [
                     {
-                      "id": "core-en-ur-v8-review-47-p1-o0",
+                      "id": "core-en-ur-v8-review-38-p1-o0",
                       "label": {
-                        "en": "Green",
-                        "ur": "سبز"
+                        "en": "White",
+                        "ur": "سفید"
                       }
                     },
                     {
-                      "id": "core-en-ur-v8-review-47-p1-o1",
+                      "id": "core-en-ur-v8-review-38-p1-o1",
                       "label": {
-                        "en": "Red",
-                        "ur": "سرخ"
+                        "en": "Black",
+                        "ur": "سیاہ"
                       }
                     },
                     {
-                      "id": "core-en-ur-v8-review-47-p1-o2",
+                      "id": "core-en-ur-v8-review-38-p1-o2",
                       "label": {
                         "en": "Blue",
                         "ur": "نیلا"
@@ -686,8 +630,8 @@
                   ],
                   "correctIndex": 0,
                   "hint": {
-                    "en": "Review again: Leaves are green.",
-                    "ur": "دہرائی پھر آزمائیں: Pattay sabz hote hain."
+                    "en": "Review again: Milk is white.",
+                    "ur": "دہرائی پھر آزمائیں: Doodh safed hota hai."
                   }
                 }
               ]

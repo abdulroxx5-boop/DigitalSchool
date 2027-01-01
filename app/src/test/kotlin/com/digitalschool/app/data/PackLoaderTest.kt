@@ -20,13 +20,13 @@ class PackLoaderTest {
         val result = PackLoader.loadFromAssets(ApplicationProvider.getApplicationContext())
         assertTrue("Shipped pack failed to load: $result", result is PackLoader.LoadResult.Success)
         result as PackLoader.LoadResult.Success
-        assertEquals(13, result.packIds.size)
-        assertEquals(13, result.subjects.size)
+        assertEquals(15, result.packIds.size)
+        assertEquals(15, result.subjects.size)
         // The pack is content that grows — assert a floor instead of an exact count.
         val totalLessons = LessonCatalogFacade.totalLessons(result.subjects)
         assertTrue(
-            "Pack should carry at least 233 lessons (found $totalLessons)",
-            totalLessons >= 233,
+            "Pack should carry at least 263 lessons (found $totalLessons)",
+            totalLessons >= 263,
         )
     }
 

@@ -3270,47 +3270,48 @@
               ]
             },
             {
-              "id": "core-en-ur-v3-review-16",
+              "id": "core-en-ur-v3-review-18",
               "title": {
-                "en": "Review: Square",
-                "ur": "دہرائی: مربع"
+                "en": "Review: Rectangle",
+                "ur": "دہرائی: مستطیل"
               },
               "classes": [
-                "KINDERGARTEN"
+                "KINDERGARTEN",
+                "ADVANCED"
               ],
               "steps": [
                 {
                   "type": "teach",
-                  "id": "core-en-ur-v3-review-16-t1",
+                  "id": "core-en-ur-v3-review-18-t1",
                   "caption": {
-                    "en": "Review: A square has four equal sides.",
-                    "ur": "دہرائی: Murabbe ke chabar barabar kinare hote hain."
+                    "en": "Review: A rectangle has four sides.",
+                    "ur": "دہرائی: Imtiazi shakl ke char kinare hote hain."
                   }
                 },
                 {
                   "type": "pick",
-                  "id": "core-en-ur-v3-review-16-p1",
+                  "id": "core-en-ur-v3-review-18-p1",
                   "prompt": {
-                    "en": "Review: Tap the square.",
-                    "ur": "دہرائی: Murabba chhuyein."
+                    "en": "Review: Tap the rectangle.",
+                    "ur": "دہرائی: Rectangle chhuyein."
                   },
                   "options": [
                     {
-                      "id": "core-en-ur-v3-review-16-p1-o0",
+                      "id": "core-en-ur-v3-review-18-p1-o0",
                       "label": {
-                        "en": "Square",
-                        "ur": "مربع"
+                        "en": "Rectangle",
+                        "ur": "rectangle"
                       }
                     },
                     {
-                      "id": "core-en-ur-v3-review-16-p1-o1",
+                      "id": "core-en-ur-v3-review-18-p1-o1",
                       "label": {
                         "en": "Circle",
                         "ur": "دائرہ"
                       }
                     },
                     {
-                      "id": "core-en-ur-v3-review-16-p1-o2",
+                      "id": "core-en-ur-v3-review-18-p1-o2",
                       "label": {
                         "en": "Triangle",
                         "ur": "مثلث"
@@ -3319,17 +3320,17 @@
                   ],
                   "correctIndex": 0,
                   "hint": {
-                    "en": "Review again: Four equal sides make a square.",
-                    "ur": "دہرائی پھر آزمائیں: Chabar barabar kinare murabba banate hain."
+                    "en": "Review again: Opposite sides are equal.",
+                    "ur": "دہرائی پھر آزمائیں: Mukhalif kinare barabar hain."
                   }
                 }
               ]
             },
             {
-              "id": "core-en-ur-v3-review-29",
+              "id": "core-en-ur-v3-review-33",
               "title": {
-                "en": "Review: Star",
-                "ur": "دہرائی: ستارہ"
+                "en": "Review: Circle",
+                "ur": "دہرائی: دائرہ"
               },
               "classes": [
                 "NURSERY",
@@ -3338,103 +3339,46 @@
               "steps": [
                 {
                   "type": "teach",
-                  "id": "core-en-ur-v3-review-29-t1",
+                  "id": "core-en-ur-v3-review-33-t1",
                   "caption": {
-                    "en": "Review: A star shines in the night.",
-                    "ur": "دہرائی: Sitara raat ko chamakta hai."
+                    "en": "Review: A circle is round.",
+                    "ur": "دہرائی: Daira gol hota hai."
                   }
                 },
                 {
                   "type": "pick",
-                  "id": "core-en-ur-v3-review-29-p1",
+                  "id": "core-en-ur-v3-review-33-p1",
                   "prompt": {
-                    "en": "Review: Tap the star.",
-                    "ur": "دہرائی: Sitara chhuyein."
+                    "en": "Review: Tap the circle.",
+                    "ur": "دہرائی: Daira chhuyein."
                   },
                   "options": [
                     {
-                      "id": "core-en-ur-v3-review-29-p1-o0",
-                      "label": {
-                        "en": "Star",
-                        "ur": "ستارہ"
-                      }
-                    },
-                    {
-                      "id": "core-en-ur-v3-review-29-p1-o1",
-                      "label": {
-                        "en": "Moon",
-                        "ur": "چاند"
-                      }
-                    },
-                    {
-                      "id": "core-en-ur-v3-review-29-p1-o2",
-                      "label": {
-                        "en": "Sun",
-                        "ur": "سورج"
-                      }
-                    }
-                  ],
-                  "correctIndex": 0,
-                  "hint": {
-                    "en": "Review again: The star twinkles.",
-                    "ur": "دہرائی پھر آزمائیں: Sitara chamakta hai."
-                  }
-                }
-              ]
-            },
-            {
-              "id": "core-en-ur-v3-review-42",
-              "title": {
-                "en": "Review: Heart",
-                "ur": "دہرائی: دل"
-              },
-              "classes": [
-                "PLAYGROUP",
-                "NURSERY"
-              ],
-              "steps": [
-                {
-                  "type": "teach",
-                  "id": "core-en-ur-v3-review-42-t1",
-                  "caption": {
-                    "en": "Review: A heart means love.",
-                    "ur": "دہرائی: Dil ka matlab mohabbat hai."
-                  }
-                },
-                {
-                  "type": "pick",
-                  "id": "core-en-ur-v3-review-42-p1",
-                  "prompt": {
-                    "en": "Review: Tap the heart.",
-                    "ur": "دہرائی: Dil chhuyein."
-                  },
-                  "options": [
-                    {
-                      "id": "core-en-ur-v3-review-42-p1-o0",
-                      "label": {
-                        "en": "Heart",
-                        "ur": "دل"
-                      }
-                    },
-                    {
-                      "id": "core-en-ur-v3-review-42-p1-o1",
-                      "label": {
-                        "en": "Star",
-                        "ur": "ستارہ"
-                      }
-                    },
-                    {
-                      "id": "core-en-ur-v3-review-42-p1-o2",
+                      "id": "core-en-ur-v3-review-33-p1-o0",
                       "label": {
                         "en": "Circle",
                         "ur": "دائرہ"
                       }
+                    },
+                    {
+                      "id": "core-en-ur-v3-review-33-p1-o1",
+                      "label": {
+                        "en": "Square",
+                        "ur": "مربع"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-review-33-p1-o2",
+                      "label": {
+                        "en": "Triangle",
+                        "ur": "مثلث"
+                      }
                     }
                   ],
                   "correctIndex": 0,
                   "hint": {
-                    "en": "Review again: We love our family.",
-                    "ur": "دہرائی پھر آزمائیں: Hum apne khandan se mohabbat karte hain."
+                    "en": "Review again: The round shape is a circle.",
+                    "ur": "دہرائی پھر آزمائیں: Gol shakl daira hai."
                   }
                 }
               ]

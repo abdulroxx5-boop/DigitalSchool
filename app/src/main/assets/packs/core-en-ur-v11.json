@@ -293,63 +293,7 @@
               ]
             },
             {
-              "id": "core-en-ur-v11-review-24",
-              "title": {
-                "en": "Review: Excuse me",
-                "ur": "دہرائی: معاف کیجیے... no معاف کیجئے گا"
-              },
-              "classes": [
-                "ADVANCED"
-              ],
-              "steps": [
-                {
-                  "type": "teach",
-                  "id": "core-en-ur-v11-review-24-t1",
-                  "caption": {
-                    "en": "Review: Say excuse me to pass.",
-                    "ur": "دہرائی: Guzeer hone ke liye Maaf kijiye."
-                  }
-                },
-                {
-                  "type": "pick",
-                  "id": "core-en-ur-v11-review-24-p1",
-                  "prompt": {
-                    "en": "Review: Tap Excuse me.",
-                    "ur": "دہرائی: Maaf kijiye chhuyein."
-                  },
-                  "options": [
-                    {
-                      "id": "core-en-ur-v11-review-24-p1-o0",
-                      "label": {
-                        "en": "Excuse me",
-                        "ur": "معاف کیجیے"
-                      }
-                    },
-                    {
-                      "id": "core-en-ur-v11-review-24-p1-o1",
-                      "label": {
-                        "en": "Sorry",
-                        "ur": "مف"
-                      }
-                    },
-                    {
-                      "id": "core-en-ur-v11-review-24-p1-o2",
-                      "label": {
-                        "en": "Please",
-                        "ur": "براہ کرم"
-                      }
-                    }
-                  ],
-                  "correctIndex": 0,
-                  "hint": {
-                    "en": "Review again: Excuse me clears the way.",
-                    "ur": "دہرائی پھر آزمائیں: Maaf kijiye se rasta khali hota hai."
-                  }
-                }
-              ]
-            },
-            {
-              "id": "core-en-ur-v11-review-37",
+              "id": "core-en-ur-v11-review-26",
               "title": {
                 "en": "Review: Thank you",
                 "ur": "دہرائی: شکریہ"
@@ -360,7 +304,7 @@
               "steps": [
                 {
                   "type": "teach",
-                  "id": "core-en-ur-v11-review-37-t1",
+                  "id": "core-en-ur-v11-review-26-t1",
                   "caption": {
                     "en": "Review: Say thank you when someone helps.",
                     "ur": "دہرائی: Jab koi madad kare to Shukriya kehiyein."
@@ -368,28 +312,28 @@
                 },
                 {
                   "type": "pick",
-                  "id": "core-en-ur-v11-review-37-p1",
+                  "id": "core-en-ur-v11-review-26-p1",
                   "prompt": {
                     "en": "Review: Tap Thank you.",
                     "ur": "دہرائی: Shukriya chhuyein."
                   },
                   "options": [
                     {
-                      "id": "core-en-ur-v11-review-37-p1-o0",
+                      "id": "core-en-ur-v11-review-26-p1-o0",
                       "label": {
                         "en": "Thank you",
                         "ur": "شکریہ"
                       }
                     },
                     {
-                      "id": "core-en-ur-v11-review-37-p1-o1",
+                      "id": "core-en-ur-v11-review-26-p1-o1",
                       "label": {
                         "en": "Sorry",
                         "ur": "معاف کیجیے"
                       }
                     },
                     {
-                      "id": "core-en-ur-v11-review-37-p1-o2",
+                      "id": "core-en-ur-v11-review-26-p1-o2",
                       "label": {
                         "en": "Please",
                         "ur": "براہ کرم"
@@ -405,10 +349,10 @@
               ]
             },
             {
-              "id": "core-en-ur-v11-review-50",
+              "id": "core-en-ur-v11-review-41",
               "title": {
-                "en": "Review: Thank you",
-                "ur": "دہرائی: شکریہ"
+                "en": "Review: Review: Please",
+                "ur": "دہرائی: دہرائی: براہ کرم"
               },
               "classes": [
                 "KINDERGARTEN"
@@ -416,46 +360,46 @@
               "steps": [
                 {
                   "type": "teach",
-                  "id": "core-en-ur-v11-review-50-t1",
+                  "id": "core-en-ur-v11-review-41-t1",
                   "caption": {
-                    "en": "Review: Say thank you when someone helps.",
-                    "ur": "دہرائی: Jab koi madad kare to Shukriya kehiyein."
+                    "en": "Review: Review: Say please when you ask.",
+                    "ur": "دہرائی: دہرائی: Maangte waqt Barah-e-karam kehiyein."
                   }
                 },
                 {
                   "type": "pick",
-                  "id": "core-en-ur-v11-review-50-p1",
+                  "id": "core-en-ur-v11-review-41-p1",
                   "prompt": {
-                    "en": "Review: Tap Thank you.",
-                    "ur": "دہرائی: Shukriya chhuyein."
+                    "en": "Review: Review: Tap Please.",
+                    "ur": "دہرائی: دہرائی: Barah-e-karam chhuyein."
                   },
                   "options": [
                     {
-                      "id": "core-en-ur-v11-review-50-p1-o0",
+                      "id": "core-en-ur-v11-review-41-p1-o0",
                       "label": {
-                        "en": "Thank you",
-                        "ur": "شکریہ"
+                        "en": "Please",
+                        "ur": "براہ کرم"
                       }
                     },
                     {
-                      "id": "core-en-ur-v11-review-50-p1-o1",
+                      "id": "core-en-ur-v11-review-41-p1-o1",
                       "label": {
                         "en": "Sorry",
                         "ur": "معاف کیجیے"
                       }
                     },
                     {
-                      "id": "core-en-ur-v11-review-50-p1-o2",
+                      "id": "core-en-ur-v11-review-41-p1-o2",
                       "label": {
-                        "en": "Please",
-                        "ur": "براہ کرم"
+                        "en": "Thank you",
+                        "ur": "شکریہ"
                       }
                     }
                   ],
                   "correctIndex": 0,
                   "hint": {
-                    "en": "Review again: Say thank you to be polite.",
-                    "ur": "دہرائی پھر آزمائیں: Nazdiki hone ke liye Shukriya kehiyein."
+                    "en": "Review again: Review again: Please makes requests polite.",
+                    "ur": "دہرائی پھر آزمائیں: دہرائی پھر آزمائیں: Barah-e-karam maang ko narm banata hai."
                   }
                 }
               ]

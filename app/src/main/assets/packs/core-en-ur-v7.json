@@ -294,169 +294,114 @@
               ]
             },
             {
-              "id": "core-en-ur-v7-review-20",
+              "id": "core-en-ur-v7-review-22",
               "title": {
-                "en": "Review: Review: Ta with fatha",
-                "ur": "دہرائی: دہرائی: تاء مع فتحہ"
+                "en": "Review: Ba with fatha",
+                "ur": "دہرائی: بے مع فتحہ"
               },
               "classes": [
-                "ADVANCED"
+                "KINDERGARTEN"
               ],
               "steps": [
                 {
                   "type": "teach",
-                  "id": "core-en-ur-v7-review-20-t1",
+                  "id": "core-en-ur-v7-review-22-t1",
                   "caption": {
-                    "en": "Review: Review: Ta with fatha sounds like \"ta\".",
-                    "ur": "دہرائی: دہرائی: Ta fatha \"تَ\" bola jata hai."
+                    "en": "Review: Ba with fatha sounds like \"ba\".",
+                    "ur": "دہرائی: Ba fatha \"بَ\" bola jata hai."
                   }
                 },
                 {
                   "type": "pick",
-                  "id": "core-en-ur-v7-review-20-p1",
+                  "id": "core-en-ur-v7-review-22-p1",
                   "prompt": {
-                    "en": "Review: Review: Tap Ta.",
-                    "ur": "دہرائی: دہرائی: Ta chhuyein."
+                    "en": "Review: Tap Ba.",
+                    "ur": "دہرائی: Ba chhuyein."
                   },
                   "options": [
                     {
-                      "id": "core-en-ur-v7-review-20-p1-o0",
-                      "label": {
-                        "en": "Ta",
-                        "ur": "تاء"
-                      }
-                    },
-                    {
-                      "id": "core-en-ur-v7-review-20-p1-o1",
+                      "id": "core-en-ur-v7-review-22-p1-o0",
                       "label": {
                         "en": "Ba",
                         "ur": "بے"
                       }
                     },
                     {
-                      "id": "core-en-ur-v7-review-20-p1-o2",
-                      "label": {
-                        "en": "Sa",
-                        "ur": "ث"
-                      }
-                    }
-                  ],
-                  "correctIndex": 0,
-                  "hint": {
-                    "en": "Review again: Review again: Ta has two dots above.",
-                    "ur": "دہرائی پھر آزمائیں: دہرائی پھر آزمائیں: Ta ke upar do nuqte hain."
-                  }
-                }
-              ]
-            },
-            {
-              "id": "core-en-ur-v7-review-33",
-              "title": {
-                "en": "Review: Ta with fatha",
-                "ur": "دہرائی: تاء مع فتحہ"
-              },
-              "classes": [
-                "ADVANCED"
-              ],
-              "steps": [
-                {
-                  "type": "teach",
-                  "id": "core-en-ur-v7-review-33-t1",
-                  "caption": {
-                    "en": "Review: Ta with fatha sounds like \"ta\".",
-                    "ur": "دہرائی: Ta fatha \"تَ\" bola jata hai."
-                  }
-                },
-                {
-                  "type": "pick",
-                  "id": "core-en-ur-v7-review-33-p1",
-                  "prompt": {
-                    "en": "Review: Tap Ta.",
-                    "ur": "دہرائی: Ta chhuyein."
-                  },
-                  "options": [
-                    {
-                      "id": "core-en-ur-v7-review-33-p1-o0",
+                      "id": "core-en-ur-v7-review-22-p1-o1",
                       "label": {
                         "en": "Ta",
                         "ur": "تاء"
                       }
                     },
                     {
-                      "id": "core-en-ur-v7-review-33-p1-o1",
+                      "id": "core-en-ur-v7-review-22-p1-o2",
+                      "label": {
+                        "en": "Alif",
+                        "ur": "الف"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Review again: Ba has one dot below.",
+                    "ur": "دہرائی پھر آزمائیں: Ba ke neechay ek nuqta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v7-review-37",
+              "title": {
+                "en": "Review: Alif with fatha",
+                "ur": "دہرائی: الف مع فتحہ"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v7-review-37-t1",
+                  "caption": {
+                    "en": "Review: Alif with fatha sounds like \"aa\".",
+                    "ur": "دہرائی: Alif fatha \"آ\" bola jata hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v7-review-37-p1",
+                  "prompt": {
+                    "en": "Review: Tap Alif.",
+                    "ur": "دہرائی: Alif chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v7-review-37-p1-o0",
+                      "label": {
+                        "en": "Alif",
+                        "ur": "الف"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v7-review-37-p1-o1",
                       "label": {
                         "en": "Ba",
                         "ur": "بے"
                       }
                     },
                     {
-                      "id": "core-en-ur-v7-review-33-p1-o2",
-                      "label": {
-                        "en": "Sa",
-                        "ur": "ث"
-                      }
-                    }
-                  ],
-                  "correctIndex": 0,
-                  "hint": {
-                    "en": "Review again: Ta has two dots above.",
-                    "ur": "دہرائی پھر آزمائیں: Ta ke upar do nuqte hain."
-                  }
-                }
-              ]
-            },
-            {
-              "id": "core-en-ur-v7-review-46",
-              "title": {
-                "en": "Review: Jeem with fatha",
-                "ur": "دہرائی: جیم مع فتحہ"
-              },
-              "classes": [
-                "ADVANCED"
-              ],
-              "steps": [
-                {
-                  "type": "teach",
-                  "id": "core-en-ur-v7-review-46-t1",
-                  "caption": {
-                    "en": "Review: Jeem with fatha sounds like \"jeem\".",
-                    "ur": "دہرائی: Jeem fatha \"جِم\" bola jata hai."
-                  }
-                },
-                {
-                  "type": "pick",
-                  "id": "core-en-ur-v7-review-46-p1",
-                  "prompt": {
-                    "en": "Review: Tap Jeem.",
-                    "ur": "دہرائی: Jeem chhuyein."
-                  },
-                  "options": [
-                    {
-                      "id": "core-en-ur-v7-review-46-p1-o0",
-                      "label": {
-                        "en": "Jeem",
-                        "ur": "جیم"
-                      }
-                    },
-                    {
-                      "id": "core-en-ur-v7-review-46-p1-o1",
+                      "id": "core-en-ur-v7-review-37-p1-o2",
                       "label": {
                         "en": "Ta",
                         "ur": "تاء"
                       }
-                    },
-                    {
-                      "id": "core-en-ur-v7-review-46-p1-o2",
-                      "label": {
-                        "en": "Da",
-                        "ur": "دال"
-                      }
                     }
                   ],
                   "correctIndex": 0,
                   "hint": {
-                    "en": "Review again: Jeem curves like a hook.",
-                    "ur": "دہرائی پھر آزمائیں: Jeem kucha kaisa hai."
+                    "en": "Review again: Alif is the first letter.",
+                    "ur": "دہرائی پھر آزمائیں: Alif pehla harf hai."
                   }
                 }
               ]

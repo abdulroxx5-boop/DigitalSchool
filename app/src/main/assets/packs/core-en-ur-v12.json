@@ -293,63 +293,7 @@
               ]
             },
             {
-              "id": "core-en-ur-v12-review-25",
-              "title": {
-                "en": "Review: Review: Friend",
-                "ur": "دہرائی: دہرائی: دوست"
-              },
-              "classes": [
-                "GRADE1"
-              ],
-              "steps": [
-                {
-                  "type": "teach",
-                  "id": "core-en-ur-v12-review-25-t1",
-                  "caption": {
-                    "en": "Review: Review: A friend plays and shares.",
-                    "ur": "دہرائی: دہرائی: Dost khelta hai aur baant-ta hai."
-                  }
-                },
-                {
-                  "type": "pick",
-                  "id": "core-en-ur-v12-review-25-p1",
-                  "prompt": {
-                    "en": "Review: Review: Tap Friend.",
-                    "ur": "دہرائی: دہرائی: Dost chhuyein."
-                  },
-                  "options": [
-                    {
-                      "id": "core-en-ur-v12-review-25-p1-o0",
-                      "label": {
-                        "en": "Friend",
-                        "ur": "دوست"
-                      }
-                    },
-                    {
-                      "id": "core-en-ur-v12-review-25-p1-o1",
-                      "label": {
-                        "en": "Teacher",
-                        "ur": "استاد"
-                      }
-                    },
-                    {
-                      "id": "core-en-ur-v12-review-25-p1-o2",
-                      "label": {
-                        "en": "Family",
-                        "ur": "خانداں"
-                      }
-                    }
-                  ],
-                  "correctIndex": 0,
-                  "hint": {
-                    "en": "Review again: Review again: Friends make us happy.",
-                    "ur": "دہرائی پھر آزمائیں: دہرائی پھر آزمائیں: Dost humein khush rakhte hain."
-                  }
-                }
-              ]
-            },
-            {
-              "id": "core-en-ur-v12-review-38",
+              "id": "core-en-ur-v12-review-27",
               "title": {
                 "en": "Review: My school",
                 "ur": "دہرائی: میرا اسکول"
@@ -360,7 +304,7 @@
               "steps": [
                 {
                   "type": "teach",
-                  "id": "core-en-ur-v12-review-38-t1",
+                  "id": "core-en-ur-v12-review-27-t1",
                   "caption": {
                     "en": "Review: We learn at school.",
                     "ur": "دہرائی: Hum school mein seekhte hain."
@@ -368,28 +312,28 @@
                 },
                 {
                   "type": "pick",
-                  "id": "core-en-ur-v12-review-38-p1",
+                  "id": "core-en-ur-v12-review-27-p1",
                   "prompt": {
                     "en": "Review: Tap School.",
                     "ur": "دہرائی: School chhuyein."
                   },
                   "options": [
                     {
-                      "id": "core-en-ur-v12-review-38-p1-o0",
+                      "id": "core-en-ur-v12-review-27-p1-o0",
                       "label": {
                         "en": "School",
                         "ur": "اسکول"
                       }
                     },
                     {
-                      "id": "core-en-ur-v12-review-38-p1-o1",
+                      "id": "core-en-ur-v12-review-27-p1-o1",
                       "label": {
                         "en": "Hospital",
                         "ur": "ہسپتال"
                       }
                     },
                     {
-                      "id": "core-en-ur-v12-review-38-p1-o2",
+                      "id": "core-en-ur-v12-review-27-p1-o2",
                       "label": {
                         "en": "Market",
                         "ur": "مارکیٹ"
@@ -405,10 +349,10 @@
               ]
             },
             {
-              "id": "core-en-ur-v12-review-51",
+              "id": "core-en-ur-v12-review-42",
               "title": {
-                "en": "Review: My school",
-                "ur": "دہرائی: میرا اسکول"
+                "en": "Review: Review: My school",
+                "ur": "دہرائی: دہرائی: میرا اسکول"
               },
               "classes": [
                 "GRADE1"
@@ -416,36 +360,36 @@
               "steps": [
                 {
                   "type": "teach",
-                  "id": "core-en-ur-v12-review-51-t1",
+                  "id": "core-en-ur-v12-review-42-t1",
                   "caption": {
-                    "en": "Review: We learn at school.",
-                    "ur": "دہرائی: Hum school mein seekhte hain."
+                    "en": "Review: Review: We learn at school.",
+                    "ur": "دہرائی: دہرائی: Hum school mein seekhte hain."
                   }
                 },
                 {
                   "type": "pick",
-                  "id": "core-en-ur-v12-review-51-p1",
+                  "id": "core-en-ur-v12-review-42-p1",
                   "prompt": {
-                    "en": "Review: Tap School.",
-                    "ur": "دہرائی: School chhuyein."
+                    "en": "Review: Review: Tap School.",
+                    "ur": "دہرائی: دہرائی: School chhuyein."
                   },
                   "options": [
                     {
-                      "id": "core-en-ur-v12-review-51-p1-o0",
+                      "id": "core-en-ur-v12-review-42-p1-o0",
                       "label": {
                         "en": "School",
                         "ur": "اسکول"
                       }
                     },
                     {
-                      "id": "core-en-ur-v12-review-51-p1-o1",
+                      "id": "core-en-ur-v12-review-42-p1-o1",
                       "label": {
                         "en": "Hospital",
                         "ur": "ہسپتال"
                       }
                     },
                     {
-                      "id": "core-en-ur-v12-review-51-p1-o2",
+                      "id": "core-en-ur-v12-review-42-p1-o2",
                       "label": {
                         "en": "Market",
                         "ur": "مارکیٹ"
@@ -454,8 +398,8 @@
                   ],
                   "correctIndex": 0,
                   "hint": {
-                    "en": "Review again: Teachers teach in school.",
-                    "ur": "دہرائی پھر آزمائیں: Ustad school mein sikhate hain."
+                    "en": "Review again: Review again: Teachers teach in school.",
+                    "ur": "دہرائی پھر آزمائیں: دہرائی پھر آزمائیں: Ustad school mein sikhate hain."
                   }
                 }
               ]

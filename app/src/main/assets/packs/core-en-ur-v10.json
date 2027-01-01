@@ -237,63 +237,7 @@
               ]
             },
             {
-              "id": "core-en-ur-v10-review-23",
-              "title": {
-                "en": "Review: Bath",
-                "ur": "دہرائی: غسل"
-              },
-              "classes": [
-                "GRADE1"
-              ],
-              "steps": [
-                {
-                  "type": "teach",
-                  "id": "core-en-ur-v10-review-23-t1",
-                  "caption": {
-                    "en": "Review: Take a bath every day.",
-                    "ur": "دہرائی: Rozana ghuslein."
-                  }
-                },
-                {
-                  "type": "pick",
-                  "id": "core-en-ur-v10-review-23-p1",
-                  "prompt": {
-                    "en": "Review: Tap the soap.",
-                    "ur": "دہرائی: Sabun chhuyein."
-                  },
-                  "options": [
-                    {
-                      "id": "core-en-ur-v10-review-23-p1-o0",
-                      "label": {
-                        "en": "Soap",
-                        "ur": "صابن"
-                      }
-                    },
-                    {
-                      "id": "core-en-ur-v10-review-23-p1-o1",
-                      "label": {
-                        "en": "Bucket",
-                        "ur": "balty"
-                      }
-                    },
-                    {
-                      "id": "core-en-ur-v10-review-23-p1-o2",
-                      "label": {
-                        "en": "Comb",
-                        "ur": "کنگھی"
-                      }
-                    }
-                  ],
-                  "correctIndex": 0,
-                  "hint": {
-                    "en": "Review again: Bathing keeps us fresh.",
-                    "ur": "دہرائی پھر آزمائیں: Ghuslay se hum taza rehte hain."
-                  }
-                }
-              ]
-            },
-            {
-              "id": "core-en-ur-v10-review-36",
+              "id": "core-en-ur-v10-review-25",
               "title": {
                 "en": "Review: Wash hands",
                 "ur": "دہرائی: ہاتھ دھونے"
@@ -304,7 +248,7 @@
               "steps": [
                 {
                   "type": "teach",
-                  "id": "core-en-ur-v10-review-36-t1",
+                  "id": "core-en-ur-v10-review-25-t1",
                   "caption": {
                     "en": "Review: Wash your hands before eating.",
                     "ur": "دہرائی: Khane se pehle haath dho lein."
@@ -312,28 +256,28 @@
                 },
                 {
                   "type": "pick",
-                  "id": "core-en-ur-v10-review-36-p1",
+                  "id": "core-en-ur-v10-review-25-p1",
                   "prompt": {
                     "en": "Review: Tap the soap.",
                     "ur": "دہرائی: Sabun chhuyein."
                   },
                   "options": [
                     {
-                      "id": "core-en-ur-v10-review-36-p1-o0",
+                      "id": "core-en-ur-v10-review-25-p1-o0",
                       "label": {
                         "en": "Soap",
                         "ur": "صابن"
                       }
                     },
                     {
-                      "id": "core-en-ur-v10-review-36-p1-o1",
+                      "id": "core-en-ur-v10-review-25-p1-o1",
                       "label": {
                         "en": "Brush",
                         "ur": "برش"
                       }
                     },
                     {
-                      "id": "core-en-ur-v10-review-36-p1-o2",
+                      "id": "core-en-ur-v10-review-25-p1-o2",
                       "label": {
                         "en": "Towel",
                         "ur": "تویہ"
@@ -349,10 +293,10 @@
               ]
             },
             {
-              "id": "core-en-ur-v10-review-49",
+              "id": "core-en-ur-v10-review-40",
               "title": {
-                "en": "Review: Wash hands",
-                "ur": "دہرائی: ہاتھ دھونے"
+                "en": "Review: Review: Wash hands",
+                "ur": "دہرائی: دہرائی: ہاتھ دھونے"
               },
               "classes": [
                 "GRADE1"
@@ -360,36 +304,36 @@
               "steps": [
                 {
                   "type": "teach",
-                  "id": "core-en-ur-v10-review-49-t1",
+                  "id": "core-en-ur-v10-review-40-t1",
                   "caption": {
-                    "en": "Review: Wash your hands before eating.",
-                    "ur": "دہرائی: Khane se pehle haath dho lein."
+                    "en": "Review: Review: Wash your hands before eating.",
+                    "ur": "دہرائی: دہرائی: Khane se pehle haath dho lein."
                   }
                 },
                 {
                   "type": "pick",
-                  "id": "core-en-ur-v10-review-49-p1",
+                  "id": "core-en-ur-v10-review-40-p1",
                   "prompt": {
-                    "en": "Review: Tap the soap.",
-                    "ur": "دہرائی: Sabun chhuyein."
+                    "en": "Review: Review: Tap the soap.",
+                    "ur": "دہرائی: دہرائی: Sabun chhuyein."
                   },
                   "options": [
                     {
-                      "id": "core-en-ur-v10-review-49-p1-o0",
+                      "id": "core-en-ur-v10-review-40-p1-o0",
                       "label": {
                         "en": "Soap",
                         "ur": "صابن"
                       }
                     },
                     {
-                      "id": "core-en-ur-v10-review-49-p1-o1",
+                      "id": "core-en-ur-v10-review-40-p1-o1",
                       "label": {
                         "en": "Brush",
                         "ur": "برش"
                       }
                     },
                     {
-                      "id": "core-en-ur-v10-review-49-p1-o2",
+                      "id": "core-en-ur-v10-review-40-p1-o2",
                       "label": {
                         "en": "Towel",
                         "ur": "تویہ"
@@ -398,8 +342,8 @@
                   ],
                   "correctIndex": 0,
                   "hint": {
-                    "en": "Review again: Soap cleans your hands.",
-                    "ur": "دہرائی پھر آزمائیں: Sabun haath saaf karta hai."
+                    "en": "Review again: Review again: Soap cleans your hands.",
+                    "ur": "دہرائی پھر آزمائیں: دہرائی پھر آزمائیں: Sabun haath saaf karta hai."
                   }
                 }
               ]

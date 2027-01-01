@@ -2239,228 +2239,115 @@
               ]
             },
             {
-              "id": "core-en-ur-v1-review-14",
+              "id": "core-en-ur-v1-review-16",
               "title": {
-                "en": "Review: A for Apple",
-                "ur": "دہرائی: A — سیب"
+                "en": "Review: C for Cat",
+                "ur": "دہرائی: C — بلی"
               },
               "classes": [
-                "PLAYGROUP",
-                "NURSERY"
-              ],
-              "steps": [
-                {
-                  "type": "teach",
-                  "id": "core-en-ur-v1-review-14-t1",
-                  "caption": {
-                    "en": "Review: A for Apple.",
-                    "ur": "دہرائی: A ka matlab apple hai."
-                  }
-                },
-                {
-                  "type": "pick",
-                  "id": "core-en-ur-v1-review-14-p1",
-                  "prompt": {
-                    "en": "Review: Tap the word Apple.",
-                    "ur": "دہرائی: Alfaz Apple chhuyein."
-                  },
-                  "options": [
-                    {
-                      "id": "core-en-ur-v1-review-14-p1-o0",
-                      "label": {
-                        "en": "Apple",
-                        "ur": "سیب"
-                      }
-                    },
-                    {
-                      "id": "core-en-ur-v1-review-14-p1-o1",
-                      "label": {
-                        "en": "Ball",
-                        "ur": "گند"
-                      }
-                    },
-                    {
-                      "id": "core-en-ur-v1-review-14-p1-o2",
-                      "label": {
-                        "en": "Cat",
-                        "ur": "بلی"
-                      }
-                    }
-                  ],
-                  "correctIndex": 0,
-                  "hint": {
-                    "en": "Review again: Apple starts with A.",
-                    "ur": "دہرائی پھر آزمائیں: Apple ka naam A se shuru hota hai."
-                  }
-                }
-              ]
-            },
-            {
-              "id": "core-en-ur-v1-review-27",
-              "title": {
-                "en": "Review: Review: A for Apple",
-                "ur": "دہرائی: دہرائی: A — سیب"
-              },
-              "classes": [
-                "PLAYGROUP",
-                "NURSERY"
-              ],
-              "steps": [
-                {
-                  "type": "teach",
-                  "id": "core-en-ur-v1-review-27-t1",
-                  "caption": {
-                    "en": "Review: Review: A for Apple.",
-                    "ur": "دہرائی: دہرائی: A ka matlab apple hai."
-                  }
-                },
-                {
-                  "type": "pick",
-                  "id": "core-en-ur-v1-review-27-p1",
-                  "prompt": {
-                    "en": "Review: Review: Tap the word Apple.",
-                    "ur": "دہرائی: دہرائی: Alfaz Apple chhuyein."
-                  },
-                  "options": [
-                    {
-                      "id": "core-en-ur-v1-review-27-p1-o0",
-                      "label": {
-                        "en": "Apple",
-                        "ur": "سیب"
-                      }
-                    },
-                    {
-                      "id": "core-en-ur-v1-review-27-p1-o1",
-                      "label": {
-                        "en": "Ball",
-                        "ur": "گند"
-                      }
-                    },
-                    {
-                      "id": "core-en-ur-v1-review-27-p1-o2",
-                      "label": {
-                        "en": "Cat",
-                        "ur": "بلی"
-                      }
-                    }
-                  ],
-                  "correctIndex": 0,
-                  "hint": {
-                    "en": "Review again: Review again: Apple starts with A.",
-                    "ur": "دہرائی پھر آزمائیں: دہرائی پھر آزمائیں: Apple ka naam A se shuru hota hai."
-                  }
-                }
-              ]
-            },
-            {
-              "id": "core-en-ur-v1-review-40",
-              "title": {
-                "en": "Review: J for Jug",
-                "ur": "دہرائی: J — जग"
-              },
-              "classes": [
-                "ADVANCED",
-                "GRADE1"
-              ],
-              "steps": [
-                {
-                  "type": "teach",
-                  "id": "core-en-ur-v1-review-40-t1",
-                  "caption": {
-                    "en": "Review: J for Jug.",
-                    "ur": "دہرائی: J ka matlab jag hai."
-                  }
-                },
-                {
-                  "type": "pick",
-                  "id": "core-en-ur-v1-review-40-p1",
-                  "prompt": {
-                    "en": "Review: Tap the word Jug.",
-                    "ur": "دہرائی: Alfaz Jug chhuyein."
-                  },
-                  "options": [
-                    {
-                      "id": "core-en-ur-v1-review-40-p1-o0",
-                      "label": {
-                        "en": "Jug",
-                        "ur": "jug"
-                      }
-                    },
-                    {
-                      "id": "core-en-ur-v1-review-40-p1-o1",
-                      "label": {
-                        "en": "Jar",
-                        "ur": "ジャー"
-                      }
-                    },
-                    {
-                      "id": "core-en-ur-v1-review-40-p1-o2",
-                      "label": {
-                        "en": "Juice",
-                        "ur": "جوس"
-                      }
-                    }
-                  ],
-                  "correctIndex": 2,
-                  "hint": {
-                    "en": "Review again: Juice is sweet.",
-                    "ur": "دہرائی پھر آزمائیں: Juice meetha hota hai."
-                  }
-                }
-              ]
-            },
-            {
-              "id": "core-en-ur-v1-review-53",
-              "title": {
-                "en": "Review: E for Elephant",
-                "ur": "دہرائی: E — ہاتھی"
-              },
-              "classes": [
+                "NURSERY",
                 "KINDERGARTEN"
               ],
               "steps": [
                 {
                   "type": "teach",
-                  "id": "core-en-ur-v1-review-53-t1",
+                  "id": "core-en-ur-v1-review-16-t1",
                   "caption": {
-                    "en": "Review: E for Elephant.",
-                    "ur": "دہرائی: E ka matlab hathi hai."
+                    "en": "Review: C for Cat.",
+                    "ur": "دہرائی: C ka matlab billi hai."
                   }
                 },
                 {
                   "type": "pick",
-                  "id": "core-en-ur-v1-review-53-p1",
+                  "id": "core-en-ur-v1-review-16-p1",
                   "prompt": {
-                    "en": "Review: Tap the word Elephant.",
-                    "ur": "دہرائی: Alfaz Elephant chhuyein."
+                    "en": "Review: Tap the word Cat.",
+                    "ur": "دہرائی: Alfaz Cat chhuyein."
                   },
                   "options": [
                     {
-                      "id": "core-en-ur-v1-review-53-p1-o0",
+                      "id": "core-en-ur-v1-review-16-p1-o0",
                       "label": {
-                        "en": "Elephant",
-                        "ur": "ہاتھی"
+                        "en": "Cat",
+                        "ur": "بلی"
                       }
                     },
                     {
-                      "id": "core-en-ur-v1-review-53-p1-o1",
+                      "id": "core-en-ur-v1-review-16-p1-o1",
                       "label": {
-                        "en": "Egg",
-                        "ur": "انڈا"
+                        "en": "Cow",
+                        "ur": "گائے"
                       }
                     },
                     {
-                      "id": "core-en-ur-v1-review-53-p1-o2",
+                      "id": "core-en-ur-v1-review-16-p1-o2",
                       "label": {
-                        "en": "Elk",
-                        "ur": "ایلک"
+                        "en": "Cup",
+                        "ur": "کپ"
                       }
                     }
                   ],
                   "correctIndex": 0,
                   "hint": {
-                    "en": "Review again: The elephant is big.",
-                    "ur": "دہرائی پھر آزمائیں: Hathi bohat bara hai."
+                    "en": "Review again: The cat says meow.",
+                    "ur": "دہرائی پھر آزمائیں: Billi miaow marti hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-review-31",
+              "title": {
+                "en": "Review: C for Cat",
+                "ur": "دہرائی: C — بلی"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-review-31-t1",
+                  "caption": {
+                    "en": "Review: C for Cat.",
+                    "ur": "دہرائی: C ka matlab billi hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-review-31-p1",
+                  "prompt": {
+                    "en": "Review: Tap the word Cat.",
+                    "ur": "دہرائی: Alfaz Cat chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-review-31-p1-o0",
+                      "label": {
+                        "en": "Cat",
+                        "ur": "بلی"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-review-31-p1-o1",
+                      "label": {
+                        "en": "Cow",
+                        "ur": "گائے"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-review-31-p1-o2",
+                      "label": {
+                        "en": "Cup",
+                        "ur": "کپ"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Review again: The cat says meow.",
+                    "ur": "دہرائی پھر آزمائیں: Billi miaow marti hai."
                   }
                 }
               ]

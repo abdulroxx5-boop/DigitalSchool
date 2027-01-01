@@ -296,10 +296,10 @@
               ]
             },
             {
-              "id": "core-en-ur-v6-review-19",
+              "id": "core-en-ur-v6-review-21",
               "title": {
-                "en": "Review: Alhamdulillah",
-                "ur": "دہرائی: الحمدللہ"
+                "en": "Review: Kalima Tayyaba",
+                "ur": "دہرائی: کلمہ طیّبة"
               },
               "classes": [
                 "ADVANCED",
@@ -308,159 +308,103 @@
               "steps": [
                 {
                   "type": "teach",
-                  "id": "core-en-ur-v6-review-19-t1",
+                  "id": "core-en-ur-v6-review-21-t1",
                   "caption": {
-                    "en": "Review: Say Alhamdulillah after eating.",
-                    "ur": "دہرائی: Khane ke baad Alhamdulillah kehiyein."
+                    "en": "Review: La ilaha illallah.",
+                    "ur": "دہرائی: La ilaha illallah."
                   }
                 },
                 {
                   "type": "pick",
-                  "id": "core-en-ur-v6-review-19-p1",
+                  "id": "core-en-ur-v6-review-21-p1",
                   "prompt": {
-                    "en": "Review: Tap Alhamdulillah.",
-                    "ur": "دہرائی: Alhamdulillah chhuyein."
+                    "en": "Review: Tap Kalima Tayyaba.",
+                    "ur": "دہرائی: Kalima Tayyaba chhuyein."
                   },
                   "options": [
                     {
-                      "id": "core-en-ur-v6-review-19-p1-o0",
+                      "id": "core-en-ur-v6-review-21-p1-o0",
                       "label": {
-                        "en": "Alhamdulillah",
-                        "ur": "الحمدللہ"
+                        "en": "Kalima Tayyaba",
+                        "ur": "کلمہ طیّبة"
                       }
                     },
                     {
-                      "id": "core-en-ur-v6-review-19-p1-o1",
+                      "id": "core-en-ur-v6-review-21-p1-o1",
                       "label": {
-                        "en": "Bismillah",
-                        "ur": "بسم اللہ"
+                        "en": "Kalima Shahadat",
+                        "ur": "کلمہ شهادت"
                       }
                     },
                     {
-                      "id": "core-en-ur-v6-review-19-p1-o2",
+                      "id": "core-en-ur-v6-review-21-p1-o2",
                       "label": {
-                        "en": "MashaAllah",
-                        "ur": "ماشاءاللہ"
+                        "en": "Kalima Tamjeed",
+                        "ur": "کلمہ تمجید"
                       }
                     }
                   ],
                   "correctIndex": 0,
                   "hint": {
-                    "en": "Review again: Alhamdulillah means all praise is for Allah.",
-                    "ur": "دہرائی پھر آزمائیں: Alhamdulillah ka matlab tamam tareef Allah ke liye hai."
+                    "en": "Review again: Kalima Tayyaba is the first Kalima.",
+                    "ur": "دہرائی پھر آزمائیں: Kalima Tayyaba pehla kalima hai."
                   }
                 }
               ]
             },
             {
-              "id": "core-en-ur-v6-review-32",
+              "id": "core-en-ur-v6-review-36",
               "title": {
-                "en": "Review: Bismillah",
-                "ur": "دہرائی: بسم اللہ"
+                "en": "Review: Review: Kalima Tayyaba",
+                "ur": "دہرائی: دہرائی: کلمہ طیّبة"
               },
               "classes": [
+                "ADVANCED",
                 "GRADE1"
               ],
               "steps": [
                 {
                   "type": "teach",
-                  "id": "core-en-ur-v6-review-32-t1",
+                  "id": "core-en-ur-v6-review-36-t1",
                   "caption": {
-                    "en": "Review: Say Bismillah before eating.",
-                    "ur": "دہرائی: Khane se pehle Bismillah kehiyein."
+                    "en": "Review: Review: La ilaha illallah.",
+                    "ur": "دہرائی: دہرائی: La ilaha illallah."
                   }
                 },
                 {
                   "type": "pick",
-                  "id": "core-en-ur-v6-review-32-p1",
+                  "id": "core-en-ur-v6-review-36-p1",
                   "prompt": {
-                    "en": "Review: Tap Bismillah.",
-                    "ur": "دہرائی: Bismillah chhuyein."
+                    "en": "Review: Review: Tap Kalima Tayyaba.",
+                    "ur": "دہرائی: دہرائی: Kalima Tayyaba chhuyein."
                   },
                   "options": [
                     {
-                      "id": "core-en-ur-v6-review-32-p1-o0",
+                      "id": "core-en-ur-v6-review-36-p1-o0",
                       "label": {
-                        "en": "Bismillah",
-                        "ur": "بسم اللہ"
+                        "en": "Kalima Tayyaba",
+                        "ur": "کلمہ طیّبة"
                       }
                     },
                     {
-                      "id": "core-en-ur-v6-review-32-p1-o1",
+                      "id": "core-en-ur-v6-review-36-p1-o1",
                       "label": {
-                        "en": "Alhamdulillah",
-                        "ur": "الhamdulillah"
+                        "en": "Kalima Shahadat",
+                        "ur": "کلمہ شهادت"
                       }
                     },
                     {
-                      "id": "core-en-ur-v6-review-32-p1-o2",
+                      "id": "core-en-ur-v6-review-36-p1-o2",
                       "label": {
-                        "en": "SubhanAllah",
-                        "ur": "سبحان اللہ"
+                        "en": "Kalima Tamjeed",
+                        "ur": "کلمہ تمجید"
                       }
                     }
                   ],
                   "correctIndex": 0,
                   "hint": {
-                    "en": "Review again: We say Bismillah before eating food.",
-                    "ur": "دہرائی پھر آزمائیں: Hum khana khane se pehle Bismillah kehte hain."
-                  }
-                }
-              ]
-            },
-            {
-              "id": "core-en-ur-v6-review-45",
-              "title": {
-                "en": "Review: Salam",
-                "ur": "دہرائی: السلام علیکم"
-              },
-              "classes": [
-                "KINDERGARTEN",
-                "ADVANCED"
-              ],
-              "steps": [
-                {
-                  "type": "teach",
-                  "id": "core-en-ur-v6-review-45-t1",
-                  "caption": {
-                    "en": "Review: Say Assalam-o-Alaikum.",
-                    "ur": "دہرائی: Assalam-o-Alaikum kehiyein."
-                  }
-                },
-                {
-                  "type": "pick",
-                  "id": "core-en-ur-v6-review-45-p1",
-                  "prompt": {
-                    "en": "Review: Tap Salam.",
-                    "ur": "دہرائی: Salam chhuyein."
-                  },
-                  "options": [
-                    {
-                      "id": "core-en-ur-v6-review-45-p1-o0",
-                      "label": {
-                        "en": "Assalam-o-Alaikum",
-                        "ur": "السلام علیکم"
-                      }
-                    },
-                    {
-                      "id": "core-en-ur-v6-review-45-p1-o1",
-                      "label": {
-                        "en": "Hello",
-                        "ur": "ہیلو"
-                      }
-                    },
-                    {
-                      "id": "core-en-ur-v6-review-45-p1-o2",
-                      "label": {
-                        "en": "Bye",
-                        "ur": "الविदा"
-                      }
-                    }
-                  ],
-                  "correctIndex": 0,
-                  "hint": {
-                    "en": "Review again: Muslims greet with Salam.",
-                    "ur": "دہرائی پھر آزمائیں: Musalman Salam se milte hain."
+                    "en": "Review again: Review again: Kalima Tayyaba is the first Kalima.",
+                    "ur": "دہرائی پھر آزمائیں: دہرائی پھر آزمائیں: Kalima Tayyaba pehla kalima hai."
                   }
                 }
               ]

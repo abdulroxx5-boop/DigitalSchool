@@ -4,10 +4,10 @@
  *
  * Deterministic curriculum-pack generator for Digital School.
  *
- * Generates 13 bilingual (English + Urdu) curriculum packs:
- *   app/src/main/assets/packs/core-en-ur-v1.json ... core-en-ur-v13.json
+ * Generates 15 bilingual (English + Urdu) curriculum packs:
+ *   app/src/main/assets/packs/core-en-ur-v1.json ... core-en-ur-v15.json
  *
- * Total lessons: exactly 233 across the 13 packs, covering all five class
+ * Total lessons: exactly 263 across the 15 packs, covering all five class
  * levels (PLAYGROUP, NURSERY, KINDERGARTEN, ADVANCED, GRADE1).
  *
  * Usage:
@@ -15,7 +15,7 @@
  *   node tools/content-gen/build-content.mjs --check      # validate committed packs
  *
  * In --check mode it prints exactly:
- *   Content OK: 13 packs, 233 lessons, 0 errors
+ *   Content OK: 15 packs, 263 lessons, 0 errors
  *   when every pack passes the same conformance rules the Android PackValidator
  *   enforces at runtime (schemaVersion 1, unique ids, valid class levels,
  *   bilingual text on every step, valid pick steps).
@@ -26,8 +26,8 @@ import path from 'path';
 
 const ROOT = process.cwd();
 const OUT_DIR = path.join(ROOT, 'app/src/main/assets/packs');
-const EXPECTED_PACKS = 13;
-const EXPECTED_LESSONS = 233;
+const EXPECTED_PACKS = 15;
+const EXPECTED_LESSONS = 263;
 const SEED = 0xC0DE1AB1;
 
 const CLASSES = ['PLAYGROUP', 'NURSERY', 'KINDERGARTEN', 'ADVANCED', 'GRADE1'];
@@ -650,6 +650,242 @@ const SUBJECTS = [
           direct('Incy Wincy Spider', 'مکڑی', 'Incy Wincy spider climbed up.', 'Makri upar chadhi.', 'Tap the spider.', 'Makri chhuyein.',
             [option('Spider', 'مکڑی'), option('Ant', 'چیونٹی'), option('Bee', 'شہد کی مکھی')], 0,
             'The spider spins a web.', 'Makri jaala baanti hai.', ['NURSERY']),
+        ],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------
+  // 14. Health & Physical Education — hygiene, nutrition, movement, safety
+  // ------------------------------------------------------------------
+  {
+    packId: 'core-en-ur-v14',
+    subjectId: 'subject-health-p14',
+    subjectEn: 'Health & Exercise',
+    subjectUr: 'Sehat aur Warzish',
+    classesBand: ['PLAYGROUP', 'NURSERY'],
+    chapters: [
+      {
+        id: 'chapter-clean-fresh',
+        en: 'Clean & Fresh',
+        ur: 'Safai',
+        lessons: [
+          direct('Wash Your Hands', 'Haath dhoiye', 'Wet hands, soap, scrub, rinse, dry — five steps.', 'Geelay haath, sabun, ragarna, dhona, sukana — paanch steps.',
+            'Tap the soap.', 'Sabun chhuyein.',
+            [option('Soap', 'sabun'), option('Ball', 'gend'), option('Shoe', 'joota')], 0,
+            'Soap kills germs.', 'Sabun keede-khotay khatam karta hai.', ['PLAYGROUP', 'NURSERY']),
+          direct('Brush Twice a Day', 'Din mein do baar brush', 'Brush your teeth morning and night.', 'Subah aur raat daant brush karein.',
+            'Tap the toothbrush.', 'Brush chhuyein.',
+            [option('Toothbrush', 'brush'), option('Spoon', 'chamcha'), option('Cap', 'topi')], 0,
+            'Brushing keeps teeth strong.', 'Brush se daant mazboot rehte hain.', ['PLAYGROUP', 'NURSERY']),
+          direct('Clean Body, Happy Me', 'Saaf jism, khush main', 'A bath keeps your body clean.', 'Nahana jism ko saaf rakhta hai.',
+            'Tap the water drop.', 'Paani ki boond chhuyein.',
+            [option('Water drop', 'paani ki boond'), option('Rock', 'chattan'), option('Chair', 'kursi')], 0,
+            'We bath to stay fresh.', 'Taza rehne ke liye hum nahate hain.', ['NURSERY', 'KINDERGARTEN']),
+          direct('Short Nails, Safe Hands', 'Chhote nakhun', 'Cut nails stay clean and safe.', 'Chhote nakhun saaf aur mehfooz rehte hain.',
+            'Tap the nail cutter.', 'Nail cutter chhuyein.',
+            [option('Nail cutter', 'nail cutter'), option('Toy car', 'khilona gaari'), option('Leaf', 'patta')], 0,
+            'Long nails hide germs.', 'Lambe nakhun keede chhupate hain.', ['KINDERGARTEN']),
+          direct('Tissue Please', 'Tissue istemal karein', 'Use a tissue when you sneeze.', 'Cheenkte waqt tissue istemal karein.',
+            'Tap the tissue.', 'Tissue chhuyein.',
+            [option('Tissue', 'tissue'), option('Plate', 'thali'), option('Book', 'kitab')], 0,
+            'A tissue catches germs.', 'Tissue keede rokta hai.', ['KINDERGARTEN', 'ADVANCED']),
+          direct('My Hygiene Day', 'Meri safai ka din', 'Wash, brush, bath, clean nails — every day.', 'Dhona, brush, nahana, nakhun — har din.',
+            'Tap the first hygiene step.', 'Pehla safai step chhuyein.',
+            [option('Wash hands', 'haath dhona'), option('Sleep', 'sona'), option('Play', 'khelna')], 0,
+            'Start the day with clean hands.', 'Din saaf haathon se shuru karein.', ['ADVANCED', 'GRADE1']),
+        ],
+      },
+      {
+        id: 'chapter-healthy-plates',
+        en: 'Healthy Plates',
+        ur: 'Sehatmand khana',
+        lessons: [
+          direct('Fruits Are Sweet', 'Phal meethay', 'Fruits give vitamins and energy.', 'Phal vitamins aur taaqat dete hain.',
+            'Tap the apple.', 'Seb chhuyein.',
+            [option('Apple', 'seb'), option('Ball', 'gend'), option('Book', 'kitab')], 0,
+            'An apple a day is healthy.', 'Roz ek seb sehatmand hai.', ['PLAYGROUP', 'NURSERY']),
+          direct('Eat Your Veggies', 'Sabzi khaiye', 'Vegetables make your body strong.', 'Sabzi jism ko mazboot banati hai.',
+            'Tap the carrot.', 'Gaajar chhuyein.',
+            [option('Carrot', 'gaajar'), option('Candy', 'candy'), option('Balloon', 'gubbara')], 0,
+            'Carrots are good for eyes.', 'Gaajar aankhon ke liye achi hai.', ['NURSERY']),
+          direct('Water Is Best', 'Paani behtar', 'Drink water when you are thirsty.', 'Pyas lage to paani piyein.',
+            'Tap the glass of water.', 'Paani ka glass chhuyein.',
+            [option('Water', 'paani'), option('Juice box', 'juice box'), option('Soda', 'soda')], 0,
+            'Water has no sugar.', 'Paani mein cheeni nahi hoti.', ['NURSERY', 'KINDERGARTEN']),
+          direct('Milk Makes Bones', 'Doodh haddiyon ko', 'Milk builds strong bones.', 'Doodh haddiyan mazboot banata hai.',
+            'Tap the milk glass.', 'Doodh ka glass chhuyein.',
+            [option('Milk', 'doodh'), option('Chips', 'chips'), option('Bubble', 'bulbulay')], 0,
+            'Calcium in milk helps bones.', 'Doodh ka calcium haddiyon ke kaam aata hai.', ['KINDERGARTEN']),
+          direct('Breakfast First', 'Pehle nashta', 'Breakfast gives morning energy.', 'Nashta subah ko taaqat deta hai.',
+            'Tap the breakfast plate.', 'Nashta plate chhuyein.',
+            [option('Breakfast plate', 'nashta'), option('Pillow', 'takiya'), option('Cycle', 'cycle')], 0,
+            'Never skip breakfast.', 'Nashta kabhi na chhodein.', ['KINDERGARTEN', 'ADVANCED']),
+          direct('Build a Balanced Plate', 'Balance plate banao', 'Half veggies, quarter grains, quarter protein.', 'Aadhi sabzi, chauthai roti, chauthai protein.',
+            'Tap the veggie half.', 'Sabzi wala hissa chhuyein.',
+            [option('Veggies', 'sabzi'), option('Sweets', 'mithai'), option('Water', 'paani')], 0,
+            'A balanced plate feeds every part of you.', 'Balance plate har hisse ko taqat deta hai.', ['ADVANCED', 'GRADE1']),
+        ],
+      },
+      {
+        id: 'chapter-move-balance',
+        en: 'Move & Balance',
+        ur: 'Harkat aur tawazun',
+        lessons: [
+          direct('Morning Stretch', 'Subah ki stretch', 'Reach up high, then touch your toes.', 'Upar ungli uthao, phir paon chhoo.',
+            'Tap the stretch.', 'Stretch chhuyein.',
+            [option('Stretch', 'stretch'), option('Sleep', 'neend'), option('Chair', 'kursi')], 0,
+            'Stretching wakes the body.', 'Stretch jism ko jagati hai.', ['PLAYGROUP', 'NURSERY']),
+          direct('Hop and Stop', 'Kudo aur ruko', 'Hop three times, then freeze.', 'Teen baar kudo, phir ruk jao.',
+            'Tap the hopping kid.', 'Koodta bacha chhuyein.',
+            [option('Hop', 'koodna'), option('Read', 'parhna'), option('Draw', 'banana')], 0,
+            'Hopping builds strong legs.', 'Koodne se taangein mazboot hoti hain.', ['NURSERY', 'KINDERGARTEN']),
+          direct('Catch and Throw', 'Pakro aur phenko', 'Throw the ball, then catch it.', 'Gend phenko, phir pakro.',
+            'Tap the ball.', 'Gend chhuyein.',
+            [option('Ball', 'gend'), option('Stone', 'patthar'), option('Feather', 'pankh')], 0,
+            'Catching trains your eyes and hands.', 'Pakarna aankhein aur haath train karta hai.', ['KINDERGARTEN']),
+          direct('Balance Line', 'Tawazun ki lakeer', 'Walk on the line, arms out, steady.', 'Lakeer pe chalo, haath bahar, santulit.',
+            'Tap the balance line.', 'Tawazun ki lakeer chhuyein.',
+            [option('Balance line', 'lakeer'), option('Wall', 'deewar'), option('Roof', 'chhat')], 0,
+            'Balancing trains your body control.', 'Tawazun jism ka control sikhata hai.', ['ADVANCED']),
+          direct('My Daily Exercise', 'Meri rozana warzish', 'Stretch, hop, catch — ten minutes every day.', 'Stretch, koodna, pakarna — roz dus minute.',
+            'Tap the exercise plan.', 'Warzish ka plan chhuyein.',
+            [option('Exercise plan', 'warzish plan'), option('Cartoon', 'cartoon'), option('Candy', 'candy')], 0,
+            'Daily play keeps the heart happy.', 'Roz khel dil ko khush rakhta hai.', ['GRADE1']),
+        ],
+      },
+      {
+        id: 'chapter-safe-me',
+        en: 'Safe Me',
+        ur: 'Mera suraksha',
+        lessons: [
+          direct('Hold a Grown-up', 'Baray ka haath', 'Hold a grown-up hand on the road.', 'Sadak par baray ka haath pakro.',
+            'Tap the safe hand.', 'Mehfooz haath chhuyein.',
+            [option('Grown-up hand', 'baray ka haath'), option('Ball', 'gend'), option('Balloon', 'gubbara')], 0,
+            'Grown-ups keep you safe on roads.', 'Sadak par baray mehfooz rakhte hain.', ['PLAYGROUP', 'NURSERY']),
+          direct('Look Left, Right', 'Dekho baayein daayein', 'Stop, look left, look right, then cross.', 'Ruko, baayein dekho, daayein dekho, phir par karo.',
+            'Tap the crossing sign.', 'Crossing ka nishan chhuyein.',
+            [option('Crossing', 'crossing'), option('Slide', 'slide'), option('Swing', 'jhoolla')], 0,
+            'Cross only when the road is clear.', 'Sadak khali ho tabhi par karein.', ['KINDERGARTEN']),
+          direct('Say No, Tell Fast', 'Naa kaho, jaldi batao', 'If touch feels bad, say no and tell a grown-up.', 'Agar touch bura lage, naa kaho aur baray ko batao.',
+            'Tap the tell-a-grown-up button.', 'Baray ko batana chhuyein.',
+            [option('Tell a grown-up', 'baray ko batao'), option('Hide', 'chhupna'), option('Wait', 'intezaar')], 0,
+            'Your body belongs to you.', 'Aap ka jism aap ka hai.', ['KINDERGARTEN', 'ADVANCED']),
+          direct('Safe at Home', 'Ghar par mehfooz', 'Knives, fire and medicine are for grown-ups.', 'Chakoo, aag aur dawa baray ke kaam hain.',
+            'Tap what a child should not touch.', 'Bacha kya nahi chhoo sakta?',
+            [option('Knife', 'chakoo'), option('Ball', 'gend'), option('Crayon', 'crayon')], 0,
+            'Dangerous things need grown-ups.', 'Khatreeli cheezon ka kaam baray ka hai.', ['ADVANCED']),
+          direct('My Safety Plan', 'Meri suraksha plan', 'Know your name, your guardian, and your address.', 'Apna naam, apna guardian aur pata yaad rakho.',
+            'Tap the safety helper.', 'Suraksha helper chhuyein.',
+            [option('Guardian', 'guardian'), option('Cartoon', 'cartoon'), option('Game', 'game')], 0,
+            'If lost, find a helper and tell your name.', 'Kho jao to helper dhoondo aur naam batao.', ['GRADE1']),
+        ],
+      },
+    ],
+  },
+  // ------------------------------------------------------------------
+  // 15. Communication & Speaking — conversation, expression, storytelling
+  // ------------------------------------------------------------------
+  {
+    packId: 'core-en-ur-v15',
+    subjectId: 'subject-communication-p15',
+    subjectEn: 'Speaking',
+    subjectUr: 'Gujjar',
+    classesBand: ['PLAYGROUP', 'NURSERY'],
+    chapters: [
+      {
+        id: 'chapter-hello-goodbye',
+        en: 'Hello & Goodbye',
+        ur: 'Salam aur Khuda Hafiz',
+        lessons: [
+          direct('Assalam-o-Alaikum', 'Salam', 'Greet with Assalam-o-Alaikum.', 'Assalam-o-Alaikum se salam karein.',
+            'Tap the greeting.', 'Salam chhuyein.',
+            [option('Assalam-o-Alaikum', 'salam'), option('Ball', 'gend'), option('Shoe', 'joota')], 0,
+            'Salam is our beautiful greeting.', 'Salam hamare pyare andaaz hai.', ['PLAYGROUP', 'NURSERY']),
+          direct('My Name Is…', 'Mera naam…', 'Say: my name is…', 'Kaho: mera naam hai…',
+            'Tap the words for your name.', 'Apne naam ke alfaz chhuyein.',
+            [option('My name', 'mera naam'), option('Your shoe', 'aap ka joota'), option('The sky', 'aasmaan')], 0,
+            'Tell your name to make friends.', 'Naam batane se dost bante hain.', ['PLAYGROUP', 'NURSERY']),
+          direct('Please & Thank You', 'Please aur Shukriya', 'Please to ask, thank you to thank.', 'Maangne ke liye please, shukriya kehne ke liye.',
+            'Tap the polite word.', 'Badtiya alfaz chhuyein.',
+            [option('Thank you', 'shukriya'), option('Gimme', 'de do jaldi'), option('Mine', 'mera hai')], 0,
+            'Polite words open hearts.', 'Badtiya alfaz dil jeete hain.', ['NURSERY', 'KINDERGARTEN']),
+          direct('Goodbye, See You', 'Khuda Hafiz', 'Say goodbye with a smile.', 'Muskura kar khuda hafiz kahein.',
+            'Tap the goodbye word.', 'Alwida ka alfaz chhuyein.',
+            [option('Khuda Hafiz', 'khuda hafiz'), option('Pizza', 'pizza'), option('Moon', 'chand')], 0,
+            'Kind goodbyes end the day well.', 'Pyari alwida din ko acha khatam karti hai.', ['NURSERY']),
+        ],
+      },
+      {
+        id: 'chapter-my-turn-to-talk',
+        en: 'My Turn to Talk',
+        ur: 'Meri baari',
+        lessons: [
+          direct('I See a Cat', 'Main billi dekhti hoon', 'Say a full sentence: I see a cat.', 'Poora jumla: main billi dekhti hoon.',
+            'Tap the full sentence.', 'Poora jumla chhuyein.',
+            [option('I see a cat.', 'main billi dekhti hoon.'), option('Cat.', 'billi.'), option('Run.', 'bhago.')], 0,
+            'Full sentences share big ideas.', 'Poore jumle bare khayal batate hain.', ['NURSERY', 'KINDERGARTEN']),
+          direct('Show and Tell: My Toy', 'Meri cheez dikhaao', 'Name your toy and say one thing about it.', 'Apni cheez ka naam batao aur ek baat kaho.',
+            'Tap the first show-and-tell words.', 'Show and tell ke pehle alfaz chhuyein.',
+            [option('This is my…', 'yeh meri… hai'), option('Go away…', 'bhaago…'), option('Eat it…', 'kha lo…')], 0,
+            'Start with: this is my…', 'Shuru karo: yeh meri… hai.', ['KINDERGARTEN']),
+          direct('Describe It!', 'Bayan karo', 'Say the color, the size, then the name.', 'Rang, size, phir naam batao.',
+            'Tap the describing order.', 'Bayan ka tarteeb chhuyein.',
+            [option('Color, size, name', 'rang, size, naam'), option('Name only', 'sirf naam'), option('Silence', 'khamoshi')], 0,
+            'Three clues describe it well.', 'Teen ishaarat cheez ko bayan karte hain.', ['ADVANCED']),
+          direct('My Feelings Out Loud', 'Meri feelings', 'Say: I feel happy when…', 'Kaho: mujhe khushi hoti hai jab…',
+            'Tap the feelings sentence starter.', 'Feelings jumla starter chhuyein.',
+            [option('I feel…', 'mujhe… lagta hai'), option('You are…', 'aap… ho'), option('It is…', 'yeh… hai')], 0,
+            'Naming feelings helps friends understand.', 'Feelings batane se dost samajhte hain.', ['ADVANCED', 'GRADE1']),
+          direct('My One-Minute Talk', 'Meri ek minute baat', 'Pick a topic, say three sentences.', 'Ek topic chuno, teen jumle kaho.',
+            'Tap the talk plan.', 'Baat ka plan chhuyein.',
+            [option('Topic, 3 sentences', 'topic, teen jumle'), option('One word', 'ek lafz'), option('Whisper', 'dheere')], 0,
+            'A plan makes talking easy.', 'Plan se baat asaan hoti hai.', ['GRADE1']),
+        ],
+      },
+      {
+        id: 'chapter-question-time',
+        en: 'Question Time',
+        ur: 'Sawal ka waqt',
+        lessons: [
+          direct('What Is This?', 'Yeh kya hai?', 'Ask: what is this?', 'Poochho: yeh kya hai?',
+            'Tap the question.', 'Sawal chhuyein.',
+            [option('What is this?', 'yeh kya hai?'), option('This is red.', 'yeh laal hai.'), option('Hi!', 'salam!')], 0,
+            'Questions help us learn.', 'Sawal seekhne mein madad karte hain.', ['NURSERY', 'KINDERGARTEN']),
+          direct('Who Is Helping?', 'Kaun madad kar raha hai?', 'Ask: who is helping you?', 'Poochho: kaun madad kar raha hai?',
+            'Tap the who question.', 'Kaun wala sawal chhuyein.',
+            [option('Who?', 'kaun?'), option('What?', 'kya?'), option('Banana?', 'kela?')], 0,
+            'Who asks about people.', 'Kaun logon ke baare mein poochta hai.', ['KINDERGARTEN']),
+          direct('Where Is It?', 'Yeh kahan hai?', 'Ask: where is my bag?', 'Poochho: mera bag kahan hai?',
+            'Tap the where question.', 'Kahan wala sawal chhuyein.',
+            [option('Where?', 'kahan?'), option('Why?', 'kyun?'), option('Yummy?', 'mazedaar?')], 0,
+            'Where asks about places.', 'Kahan jagah ke baare mein poochta hai.', ['ADVANCED']),
+          direct('The Interview Game', 'Interview khel', 'Ask two questions, then listen to the answer.', 'Do sawal poochho, phir jawab suno.',
+            'Tap the first interview question.', 'Interview ka pehla sawal chhuyein.',
+            [option('What do you like?', 'aap ko kya pasand hai?'), option('Go home!', 'ghar jao!'), option('My ball.', 'meri gend.')], 0,
+            'Good questions start good talks.', 'Achay sawal achi baatein shuru karte hain.', ['GRADE1']),
+        ],
+      },
+      {
+        id: 'chapter-tell-the-story',
+        en: 'Tell the Story',
+        ur: 'Kahani sunao',
+        lessons: [
+          direct('First, Next, Last', 'Pehle, phir, aakhir', 'Tell three events in order.', 'Teen baatein tarteeb se kaho.',
+            'Tap the first word of a story.', 'Kahani ka pehla lafz chhuyein.',
+            [option('First', 'pehle'), option('Last', 'aakhir'), option('Maybe', 'shayad')], 0,
+            'Stories have an order.', 'Kahaniyon ki tarteeb hoti hai.', ['KINDERGARTEN']),
+          direct('Retell Momo Story', 'Momo ki kahani', 'Retell: Momo waved, hopped, and smiled.', 'Dohraao: Momo ne haath hilaya, kooda, muskuraya.',
+            'Tap what Momo did first.', 'Momo ne pehle kya kiya?',
+            [option('Waved', 'haath hilaya'), option('Slept', 'so gaya'), option('Ate rocks', 'patthar khaye')], 0,
+            'Retelling remembers the order.', 'Dohraane se tarteeb yaad rehti hai.', ['ADVANCED']),
+          direct('A New Ending', 'Naya anjaam', 'Change the story ending: and then…', 'Kahani ka anjaam badlo: phir…',
+            'Tap the words for a new ending.', 'Naye anjaam ke alfaz chhuyein.',
+            [option('And then…', 'phir…'), option('The end, no more', 'khatam, aur nahi'), option('I forgot', 'bhool gaya')], 0,
+            'New endings make new stories.', 'Naye anjaam nayi kahani banate hain.', ['GRADE1']),
+          direct('Act It Out', 'Ada karo', 'Tell it with your face and hands.', 'Chehray aur haathon se sunao.',
+            'Tap the acting helper.', 'Acting wala helper chhuyein.',
+            [option('Face + hands', 'chehra + haath'), option('Eyes closed', 'aankhein band'), option('Book only', 'sirf kitab')], 0,
+            'Acting makes stories alive.', 'Acting kahani ko zinda banati hai.', ['GRADE1']),
         ],
       },
     ],

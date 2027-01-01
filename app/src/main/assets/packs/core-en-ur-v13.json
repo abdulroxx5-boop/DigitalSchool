@@ -409,63 +409,7 @@
               ]
             },
             {
-              "id": "core-en-ur-v13-review-26",
-              "title": {
-                "en": "Review: Wheels on the Bus",
-                "ur": "دہرائی: باز کی پہیے"
-              },
-              "classes": [
-                "NURSERY"
-              ],
-              "steps": [
-                {
-                  "type": "teach",
-                  "id": "core-en-ur-v13-review-26-t1",
-                  "caption": {
-                    "en": "Review: The wheels on the bus go round and round.",
-                    "ur": "دہرائی: Bus ke chakkar ghoomte hain."
-                  }
-                },
-                {
-                  "type": "pick",
-                  "id": "core-en-ur-v13-review-26-p1",
-                  "prompt": {
-                    "en": "Review: Tap the bus.",
-                    "ur": "دہرائی: Bus chhuyein."
-                  },
-                  "options": [
-                    {
-                      "id": "core-en-ur-v13-review-26-p1-o0",
-                      "label": {
-                        "en": "Bus",
-                        "ur": "باس"
-                      }
-                    },
-                    {
-                      "id": "core-en-ur-v13-review-26-p1-o1",
-                      "label": {
-                        "en": "Car",
-                        "ur": "کار"
-                      }
-                    },
-                    {
-                      "id": "core-en-ur-v13-review-26-p1-o2",
-                      "label": {
-                        "en": "Bike",
-                        "ur": "بائیک"
-                      }
-                    }
-                  ],
-                  "correctIndex": 0,
-                  "hint": {
-                    "en": "Review again: The bus takes us to school.",
-                    "ur": "دہرائی پھر آزمائیں: Bus humein school le jaati hai."
-                  }
-                }
-              ]
-            },
-            {
-              "id": "core-en-ur-v13-review-39",
+              "id": "core-en-ur-v13-review-28",
               "title": {
                 "en": "Review: Review: Twinkle Twinkle",
                 "ur": "دہرائی: دہرائی: چمک چمک"
@@ -477,7 +421,7 @@
               "steps": [
                 {
                   "type": "teach",
-                  "id": "core-en-ur-v13-review-39-t1",
+                  "id": "core-en-ur-v13-review-28-t1",
                   "caption": {
                     "en": "Review: Review: Twinkle, twinkle, little star.",
                     "ur": "دہرائی: دہرائی: Chamak chamak, chota sitara."
@@ -485,28 +429,28 @@
                 },
                 {
                   "type": "pick",
-                  "id": "core-en-ur-v13-review-39-p1",
+                  "id": "core-en-ur-v13-review-28-p1",
                   "prompt": {
                     "en": "Review: Review: Tap the star.",
                     "ur": "دہرائی: دہرائی: Sitara chhuyein."
                   },
                   "options": [
                     {
-                      "id": "core-en-ur-v13-review-39-p1-o0",
+                      "id": "core-en-ur-v13-review-28-p1-o0",
                       "label": {
                         "en": "Star",
                         "ur": "ستارہ"
                       }
                     },
                     {
-                      "id": "core-en-ur-v13-review-39-p1-o1",
+                      "id": "core-en-ur-v13-review-28-p1-o1",
                       "label": {
                         "en": "Moon",
                         "ur": "چاند"
                       }
                     },
                     {
-                      "id": "core-en-ur-v13-review-39-p1-o2",
+                      "id": "core-en-ur-v13-review-28-p1-o2",
                       "label": {
                         "en": "Sun",
                         "ur": "سورج"
@@ -522,10 +466,10 @@
               ]
             },
             {
-              "id": "core-en-ur-v13-review-52",
+              "id": "core-en-ur-v13-review-43",
               "title": {
-                "en": "Review: Review: Twinkle Twinkle",
-                "ur": "دہرائی: دہرائی: چمک چمک"
+                "en": "Review: Johnny Johnny",
+                "ur": "دہرائی: جانی جانی"
               },
               "classes": [
                 "PLAYGROUP",
@@ -534,46 +478,46 @@
               "steps": [
                 {
                   "type": "teach",
-                  "id": "core-en-ur-v13-review-52-t1",
+                  "id": "core-en-ur-v13-review-43-t1",
                   "caption": {
-                    "en": "Review: Review: Twinkle, twinkle, little star.",
-                    "ur": "دہرائی: دہرائی: Chamak chamak, chota sitara."
+                    "en": "Review: Johnny, Johnny.",
+                    "ur": "دہرائی: Johnny, Johnny."
                   }
                 },
                 {
                   "type": "pick",
-                  "id": "core-en-ur-v13-review-52-p1",
+                  "id": "core-en-ur-v13-review-43-p1",
                   "prompt": {
-                    "en": "Review: Review: Tap the star.",
-                    "ur": "دہرائی: دہرائی: Sitara chhuyein."
+                    "en": "Review: Tap Johnny.",
+                    "ur": "دہرائی: Johnny chhuyein."
                   },
                   "options": [
                     {
-                      "id": "core-en-ur-v13-review-52-p1-o0",
+                      "id": "core-en-ur-v13-review-43-p1-o0",
                       "label": {
-                        "en": "Star",
-                        "ur": "ستارہ"
+                        "en": "Johnny",
+                        "ur": "جانی"
                       }
                     },
                     {
-                      "id": "core-en-ur-v13-review-52-p1-o1",
+                      "id": "core-en-ur-v13-review-43-p1-o1",
                       "label": {
-                        "en": "Moon",
-                        "ur": "چاند"
+                        "en": "Momo",
+                        "ur": "مومو"
                       }
                     },
                     {
-                      "id": "core-en-ur-v13-review-52-p1-o2",
+                      "id": "core-en-ur-v13-review-43-p1-o2",
                       "label": {
-                        "en": "Sun",
-                        "ur": "سورج"
+                        "en": "Alif",
+                        "ur": "الف"
                       }
                     }
                   ],
                   "correctIndex": 0,
                   "hint": {
-                    "en": "Review again: Review again: The star twinkles at night.",
-                    "ur": "دہرائی پھر آزمائیں: دہرائی پھر آزمائیں: Raat ko sitara chamakta hai."
+                    "en": "Review again: Johnny is a little boy.",
+                    "ur": "دہرائی پھر آزمائیں: Johnny ek chota larka hai."
                   }
                 }
               ]

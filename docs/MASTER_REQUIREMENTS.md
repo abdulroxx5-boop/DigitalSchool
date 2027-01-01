@@ -38,7 +38,8 @@ push remain part of the evidence discipline).
    the existing data layer; never delete content to ease narration.
 7. **Content** — audit all packs; if available run
    `node tools/content-gen/build-content.mjs --check` expecting
-   **`Content OK: 13 packs, 233 lessons, 0 errors`**; cover English, Urdu, maths, science, GK,
+   **`Content OK: 15 packs, 263 lessons, 0 errors`** (raised from 13/233 on owner curriculum
+   directive 2027-01-01 — all 14 subject worlds now have packs); cover English, Urdu, maths, science, GK,
    Islamiyat, Qaida, art, computer, EVS, life skills, social studies, rhymes; keep narration
    sources separate (story pages ≠ lesson steps ≠ studio ≠ UI).
 8. **Audio — NO runtime TTS fallback** — final narration must use **bundled offline English
@@ -76,7 +77,7 @@ push remain part of the evidence discipline).
 | 3D avatars, animations, bundled models | Stage 7b pilot: real GLES2 renderer, procedural mesh (no bundled model file), no animations yet | **NEW work:** bundle the mesh as a real model asset, add idle/talk/celebrate procedural animations, keep truthful 2D fallback; no "static 2D = 3D" claims |
 | Full flow screens | Stages 1d–6 cover onboarding → profiles → class → home → lessons/classroom → stories/reader → games → studios (reading/writing/speaking/drawing/gallery) → rewards → parent gate/dashboard/settings/certificates/backup | Preserve; story-page questions and "welcome/listen/match" step types are NEW where missing (see §D) |
 | Step types | teach/pick shipped; trace = writing studio; speak = speaking studio; welcome/listen/match/summary: summary exists (classroom SUMMARY), welcome/listen/match are NEW step types | **NEW work:** extend Lesson schema + reducer + content for welcome/listen/match where content requires |
-| Content 13 packs / 233 lessons | 1 pack / 11 lessons | **NEW work (Batch A):** `tools/content-gen/build-content.mjs` builds 13 packs / 233 lessons deterministically; `--check` prints `Content OK: 13 packs, 233 lessons, 0 errors`; CI gates it |
+| Content 13 packs / 233 lessons | 1 pack / 11 lessons | **NEW work (Batch A):** `tools/content-gen/build-content.mjs` builds the packs deterministically; `--check` prints `Content OK: 15 packs, 263 lessons, 0 errors` (13 packs / 233 lessons original target raised on owner curriculum directive 2027-01-01 to add Health & PE + Communication worlds); CI gates it |
 | Bundled MP3 narration, no runtime TTS | Stage 7a pilot uses on-device TTS (honestly disclosed) — now superseded | **NEW work:** `NarrationRegistry` (exact-text, exact-language) + bundled synthetic MP3s (generated in batches, labeled synthetic) + sequence player (line-start callbacks, stop, isSpeaking); **runtime TTS removed from the release path** when the registry player lands; honest missing-audio state + documented skip; coverage + remaining count reported per batch; final target fallback status none |
 | Legacy 150 cues / 160 root MP3s | Do not exist in this repo (fresh start; recorded in Stage 0a audit) | Nothing to preserve — registry built fresh; documented |
 | Screen-time parent data | Not built yet | **NEW work:** honest per-session duration tracking shown on the parent dashboard |
@@ -86,7 +87,7 @@ push remain part of the evidence discipline).
 ## C · Batch schedule (implementation order per directive §10)
 
 - **Batch A ✅ DONE (run 53115091383 green):** requirements + reconciliation; content-gen tool;
-  **13 packs / 233 lessons** generated deterministically (validator-clean, all five class
+  **15 packs / 263 lessons** generated deterministically (validator-clean, all five class
   levels); multi-pack loader + CI/test updates; **new launcher icon** (characters + 123);
   CI green.
 - **Batch B ✅ DONE (run 53121068585 green):** narration architecture — `NarrationRegistry`

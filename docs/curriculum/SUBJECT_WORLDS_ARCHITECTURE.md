@@ -16,10 +16,10 @@ Each world = distinct identity + purpose + environment + teaching approach + act
 | 8 | Art, Drawing & Coloring | `subject-art-p8` | 12 | Extend |
 | 9 | Computer & Digital Literacy | `subject-computer-p9` | 9 | Extend |
 | 10 | Social Studies | `subject-evs-p10` + `subject-social-p12` | 7 + 8 | Merge under one world identity in-app naming |
-| 11 | Health & Physical Education | — | — | **New pack (Phase 3)** |
+| 11 | Health & Physical Education | `subject-health-p14` | 22 | Shipped (Phase 3, 2027-01-01) |
 | 12 | Life Skills & Emotional Intelligence | `subject-life-p11` | 8 | Extend |
 | 13 | Music, Rhymes & Storytelling | `subject-rhymes-p13` | 10 | Extend |
-| 14 | Communication & Speaking | — | — | **New pack (Phase 3)** |
+| 14 | Communication & Speaking | `subject-communication-p15` | 17 | Shipped (Phase 3, 2027-01-01) |
 
 Step vocabulary stays within the existing engine (`Welcome`, `Listen`, `Teach`, `Pick`, `Match`) plus already-shipped step types; no new UI patterns required.
 
@@ -85,7 +85,7 @@ Step vocabulary stays within the existing engine (`Welcome`, `Listen`, `Teach`, 
 - **Purpose:** family → school → community → Pakistan; citizenship habits.
 - **Assessment:** mapping tasks, discussion checks, projects.
 
-### 11. Health & Physical Education World *(Phase 3 new pack)*
+### 11. Health & Physical Education World
 - **Identity:** the energy garden — hygiene, food, movement, safety.
 - **Purpose:** lifelong health habits + motor skills + personal safety scripts.
 - **Activities:** handwash sequencing, balanced-plate builds, movement mini-games (on-screen, real movement prompts home).
@@ -101,7 +101,7 @@ Step vocabulary stays within the existing engine (`Welcome`, `Listen`, `Teach`, 
 - **Purpose:** phonological awareness (rhyme, beat), listening comprehension, performance joy.
 - **Assessment:** participation + retell quality.
 
-### 14. Communication & Speaking World *(Phase 3 new pack)*
+### 14. Communication & Speaking World
 - **Identity:** the talking circle — turns, questions, presentations.
 - **Purpose:** conversation skills, question-asking, storytelling, polite forms.
 - **Assessment:** speaking rubrics; mic only with guardian consent, stops on exit/background (existing policy).

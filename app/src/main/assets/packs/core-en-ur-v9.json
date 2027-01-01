@@ -351,64 +351,7 @@
               ]
             },
             {
-              "id": "core-en-ur-v9-review-22",
-              "title": {
-                "en": "Review: CPU",
-                "ur": "دہرائی: سی پی یو"
-              },
-              "classes": [
-                "ADVANCED",
-                "GRADE1"
-              ],
-              "steps": [
-                {
-                  "type": "teach",
-                  "id": "core-en-ur-v9-review-22-t1",
-                  "caption": {
-                    "en": "Review: The CPU is the brain of the computer.",
-                    "ur": "دہرائی: CPU computer ka dimagh hai."
-                  }
-                },
-                {
-                  "type": "pick",
-                  "id": "core-en-ur-v9-review-22-p1",
-                  "prompt": {
-                    "en": "Review: Tap the CPU.",
-                    "ur": "دہرائی: CPU par tap karein."
-                  },
-                  "options": [
-                    {
-                      "id": "core-en-ur-v9-review-22-p1-o0",
-                      "label": {
-                        "en": "CPU",
-                        "ur": "سی پی یو"
-                      }
-                    },
-                    {
-                      "id": "core-en-ur-v9-review-22-p1-o1",
-                      "label": {
-                        "en": "Monitor",
-                        "ur": "مانیٹر"
-                      }
-                    },
-                    {
-                      "id": "core-en-ur-v9-review-22-p1-o2",
-                      "label": {
-                        "en": "Keyboard",
-                        "ur": "کی بورڈ"
-                      }
-                    }
-                  ],
-                  "correctIndex": 0,
-                  "hint": {
-                    "en": "Review again: The CPU processes data.",
-                    "ur": "دہرائی پھر آزمائیں: CPU data process karta hai."
-                  }
-                }
-              ]
-            },
-            {
-              "id": "core-en-ur-v9-review-35",
+              "id": "core-en-ur-v9-review-24",
               "title": {
                 "en": "Review: Review: CPU",
                 "ur": "دہرائی: دہرائی: سی پی یو"
@@ -420,7 +363,7 @@
               "steps": [
                 {
                   "type": "teach",
-                  "id": "core-en-ur-v9-review-35-t1",
+                  "id": "core-en-ur-v9-review-24-t1",
                   "caption": {
                     "en": "Review: Review: The CPU is the brain of the computer.",
                     "ur": "دہرائی: دہرائی: CPU computer ka dimagh hai."
@@ -428,28 +371,28 @@
                 },
                 {
                   "type": "pick",
-                  "id": "core-en-ur-v9-review-35-p1",
+                  "id": "core-en-ur-v9-review-24-p1",
                   "prompt": {
                     "en": "Review: Review: Tap the CPU.",
                     "ur": "دہرائی: دہرائی: CPU par tap karein."
                   },
                   "options": [
                     {
-                      "id": "core-en-ur-v9-review-35-p1-o0",
+                      "id": "core-en-ur-v9-review-24-p1-o0",
                       "label": {
                         "en": "CPU",
                         "ur": "سی پی یو"
                       }
                     },
                     {
-                      "id": "core-en-ur-v9-review-35-p1-o1",
+                      "id": "core-en-ur-v9-review-24-p1-o1",
                       "label": {
                         "en": "Monitor",
                         "ur": "مانیٹر"
                       }
                     },
                     {
-                      "id": "core-en-ur-v9-review-35-p1-o2",
+                      "id": "core-en-ur-v9-review-24-p1-o2",
                       "label": {
                         "en": "Keyboard",
                         "ur": "کی بورڈ"
@@ -465,10 +408,10 @@
               ]
             },
             {
-              "id": "core-en-ur-v9-review-48",
+              "id": "core-en-ur-v9-review-39",
               "title": {
-                "en": "Review: Review: Review: CPU",
-                "ur": "دہرائی: دہرائی: دہرائی: سی پی یو"
+                "en": "Review: CPU",
+                "ur": "دہرائی: سی پی یو"
               },
               "classes": [
                 "ADVANCED",
@@ -477,36 +420,36 @@
               "steps": [
                 {
                   "type": "teach",
-                  "id": "core-en-ur-v9-review-48-t1",
+                  "id": "core-en-ur-v9-review-39-t1",
                   "caption": {
-                    "en": "Review: Review: Review: The CPU is the brain of the computer.",
-                    "ur": "دہرائی: دہرائی: دہرائی: CPU computer ka dimagh hai."
+                    "en": "Review: The CPU is the brain of the computer.",
+                    "ur": "دہرائی: CPU computer ka dimagh hai."
                   }
                 },
                 {
                   "type": "pick",
-                  "id": "core-en-ur-v9-review-48-p1",
+                  "id": "core-en-ur-v9-review-39-p1",
                   "prompt": {
-                    "en": "Review: Review: Review: Tap the CPU.",
-                    "ur": "دہرائی: دہرائی: دہرائی: CPU par tap karein."
+                    "en": "Review: Tap the CPU.",
+                    "ur": "دہرائی: CPU par tap karein."
                   },
                   "options": [
                     {
-                      "id": "core-en-ur-v9-review-48-p1-o0",
+                      "id": "core-en-ur-v9-review-39-p1-o0",
                       "label": {
                         "en": "CPU",
                         "ur": "سی پی یو"
                       }
                     },
                     {
-                      "id": "core-en-ur-v9-review-48-p1-o1",
+                      "id": "core-en-ur-v9-review-39-p1-o1",
                       "label": {
                         "en": "Monitor",
                         "ur": "مانیٹر"
                       }
                     },
                     {
-                      "id": "core-en-ur-v9-review-48-p1-o2",
+                      "id": "core-en-ur-v9-review-39-p1-o2",
                       "label": {
                         "en": "Keyboard",
                         "ur": "کی بورڈ"
@@ -515,8 +458,8 @@
                   ],
                   "correctIndex": 0,
                   "hint": {
-                    "en": "Review again: Review again: Review again: The CPU processes data.",
-                    "ur": "دہرائی پھر آزمائیں: دہرائی پھر آزمائیں: دہرائی پھر آزمائیں: CPU data process karta hai."
+                    "en": "Review again: The CPU processes data.",
+                    "ur": "دہرائی پھر آزمائیں: CPU data process karta hai."
                   }
                 }
               ]
