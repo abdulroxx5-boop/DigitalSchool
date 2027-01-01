@@ -66,8 +66,13 @@ object PdfWriters {
 
     private fun persist(doc: PdfDocument, context: Context, uri: Uri): Boolean =
         try {
-            context.contentResolver.openOutputStream(uri, "wt")?.use { out -> doc.writeTo(out) } ?: return false
-            true
+            val stream = context.contentResolver.openOutputStream(uri, "wt")
+            if (stream == null) {
+                false
+            } else {
+                stream.use { out -> doc.writeTo(out) }
+                true
+            }
         } catch (e: Exception) {
             false
         }
@@ -129,7 +134,7 @@ object PdfWriters {
 
         canvas.drawRect(CERT_MARGIN, CERT_MARGIN, PAGE_H - CERT_MARGIN, PAGE_W - CERT_MARGIN, border)
         val cx = PAGE_H / 2f
-        val dateText = earnedOn.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.Medium))
+        val dateText = earnedOn.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM))
         val footerText = "Digital School · offline learning"
 
         var y = 170f

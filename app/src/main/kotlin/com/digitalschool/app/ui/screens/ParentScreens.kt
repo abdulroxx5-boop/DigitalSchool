@@ -76,7 +76,7 @@ fun ParentDashboardScreen(onBack: () -> Unit, onOpenSettings: () -> Unit) {
     val scope = rememberCoroutineScope()
     var toolsBanner by remember { mutableStateOf<Pair<BannerKind, String>?>(null) }
     var certToExport by remember { mutableStateOf<CertExport?>(null) }
-    val dateFormatter = remember { java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.Medium) }
+    val dateFormatter = remember { java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.MEDIUM) }
 
     val reportLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/pdf")) { uri ->
         if (uri != null) {
