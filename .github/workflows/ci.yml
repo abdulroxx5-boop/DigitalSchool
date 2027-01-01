@@ -6,6 +6,11 @@ on:
   pull_request:
   workflow_dispatch:
 
+# Schema-baseline auto-commit needs write access to the repository contents.
+permissions:
+  contents: write
+
+
 jobs:
   build-test:
     runs-on: ubuntu-latest
@@ -107,3 +112,18 @@ jobs:
           name: DigitalSchool-room-schemas
           path: app/schemas
           if-no-files-found: error
+
+      # Persist generated schema JSONs into the repo so future migration tests can use
+      # committed baselines (long-standing follow-up). Pushes with [skip ci] to avoid a loop.
+      - name: Commit Room schema baselines
+        if: success() && github.event_name == 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app/schemas
+          if git diff --cached --quiet; then
+            echo "Schema baselines unchanged — nothing to commit"
+            exit 0
+          fi
+          git commit -m "Record Room schema baseline from CI [skip ci]"
+          git push

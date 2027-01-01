@@ -7,47 +7,231 @@
       "chapters": [
         {
           "id": "en-counting",
-          "title": { "en": "Counting 1–10", "ur": "گنتی ۱ سے ۱۰" },
+          "title": {
+            "en": "Counting 1–10",
+            "ur": "گنتی ۱ سے ۱۰"
+          },
           "lessons": [
             {
               "id": "counting-1-10",
-              "title": { "en": "Counting 1–10", "ur": "گنتی ۱ سے ۱۰" },
-              "classes": ["PLAYGROUP", "NURSERY"],
+              "title": {
+                "en": "Counting 1–10",
+                "ur": "گنتی ۱ سے ۱۰"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
               "steps": [
                 {
                   "type": "teach",
                   "id": "counting-1-10-t1",
-                  "caption": { "en": "Let’s count with Momo: one, two, three!", "ur": "آئیے مومو کے ساتھ گنیں: ایک، دو، تین!" }
+                  "caption": {
+                    "en": "Let’s count with Momo: one, two, three!",
+                    "ur": "آئیے مومو کے ساتھ گنیں: ایک، دو، تین!"
+                  }
                 },
                 {
                   "type": "pick",
                   "id": "counting-1-10-p1",
-                  "prompt": { "en": "Tap the number three.", "ur": "تین عدد چھوئیے۔" },
+                  "prompt": {
+                    "en": "Tap the number three.",
+                    "ur": "تین عدد چھوئیے۔"
+                  },
                   "options": [
-                    { "id": "1", "label": { "en": "1", "ur": "۱" } },
-                    { "id": "2", "label": { "en": "2", "ur": "۲" } },
-                    { "id": "3", "label": { "en": "3", "ur": "۳" } }
+                    {
+                      "id": "1",
+                      "label": {
+                        "en": "1",
+                        "ur": "۱"
+                      }
+                    },
+                    {
+                      "id": "2",
+                      "label": {
+                        "en": "2",
+                        "ur": "۲"
+                      }
+                    },
+                    {
+                      "id": "3",
+                      "label": {
+                        "en": "3",
+                        "ur": "۳"
+                      }
+                    }
                   ],
                   "correctIndex": 2,
-                  "hint": { "en": "Count the dots: ● ● ●", "ur": "نقطے گنیں: ● ● ●" }
+                  "hint": {
+                    "en": "Count the dots: ● ● ●",
+                    "ur": "نقطے گنیں: ● ● ●"
+                  }
                 },
                 {
                   "type": "teach",
                   "id": "counting-1-10-t2",
-                  "caption": { "en": "Three dots together make a small group.", "ur": "تین نقطے مل کر ایک چھوٹا گروہ بناتے ہیں۔" }
+                  "caption": {
+                    "en": "Three dots together make a small group.",
+                    "ur": "تین نقطے مل کر ایک چھوٹا گروہ بناتے ہیں۔"
+                  }
                 },
                 {
                   "type": "pick",
                   "id": "counting-1-10-p2",
-                  "prompt": { "en": "Tap the card with three dots.", "ur": "تین نقطوں والا کارڈ چھوئیے۔" },
+                  "prompt": {
+                    "en": "Tap the card with three dots.",
+                    "ur": "تین نقطوں والا کارڈ چھوئیے۔"
+                  },
                   "options": [
-                    { "id": "d1", "label": { "en": "●", "ur": "●" } },
-                    { "id": "d2", "label": { "en": "● ●", "ur": "● ●" } },
-                    { "id": "d3", "label": { "en": "● ● ●", "ur": "● ● ●" } },
-                    { "id": "d4", "label": { "en": "● ● ● ●", "ur": "● ● ● ●" } }
+                    {
+                      "id": "d1",
+                      "label": {
+                        "en": "●",
+                        "ur": "●"
+                      }
+                    },
+                    {
+                      "id": "d2",
+                      "label": {
+                        "en": "● ●",
+                        "ur": "● ●"
+                      }
+                    },
+                    {
+                      "id": "d3",
+                      "label": {
+                        "en": "● ● ●",
+                        "ur": "● ● ●"
+                      }
+                    },
+                    {
+                      "id": "d4",
+                      "label": {
+                        "en": "● ● ● ●",
+                        "ur": "● ● ● ●"
+                      }
+                    }
                   ],
                   "correctIndex": 2,
-                  "hint": { "en": "Count them one by one with Momo.", "ur": "مومو کے ساتھ ایک ایک کر کے گنیں۔" }
+                  "hint": {
+                    "en": "Count them one by one with Momo.",
+                    "ur": "مومو کے ساتھ ایک ایک کر کے گنیں۔"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "counting-6-10",
+              "title": {
+                "en": "Counting 6–10",
+                "ur": "گنتی ۶ سے ۱۰"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "counting-6-10-t1",
+                  "caption": {
+                    "en": "We know one to five — now let's climb up to ten!",
+                    "ur": "ایک سے پانچ تو آتے ہیں — اب دس تک چڑھتے ہیں!"
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "counting-6-10-p1",
+                  "prompt": {
+                    "en": "Tap the number seven.",
+                    "ur": "سات عدد چھوئیے۔"
+                  },
+                  "options": [
+                    {
+                      "id": "n5",
+                      "label": {
+                        "en": "5",
+                        "ur": "۵"
+                      }
+                    },
+                    {
+                      "id": "n6",
+                      "label": {
+                        "en": "6",
+                        "ur": "۶"
+                      }
+                    },
+                    {
+                      "id": "n7",
+                      "label": {
+                        "en": "7",
+                        "ur": "۷"
+                      }
+                    },
+                    {
+                      "id": "n8",
+                      "label": {
+                        "en": "8",
+                        "ur": "۸"
+                      }
+                    }
+                  ],
+                  "correctIndex": 2,
+                  "hint": {
+                    "en": "Six, then one more: seven.",
+                    "ur": "چھ، پھر ایک اور: سات۔"
+                  }
+                },
+                {
+                  "type": "teach",
+                  "id": "counting-6-10-t2",
+                  "caption": {
+                    "en": "Ten means all ten fingers held up high.",
+                    "ur": "دس کا مطلب دونوں ہاتھوں کی دس انگلیاں بلند۔"
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "counting-6-10-p2",
+                  "prompt": {
+                    "en": "Tap the card with the most dots.",
+                    "ur": "سب سے زیادہ نقطوں والا کارڈ چھوئیے۔"
+                  },
+                  "options": [
+                    {
+                      "id": "d2",
+                      "label": {
+                        "en": "● ●",
+                        "ur": "● ●"
+                      }
+                    },
+                    {
+                      "id": "d9",
+                      "label": {
+                        "en": "● ● ● ● ● ● ● ● ●",
+                        "ur": "● ● ● ● ● ● ● ● ●"
+                      }
+                    },
+                    {
+                      "id": "d4",
+                      "label": {
+                        "en": "● ● ● ●",
+                        "ur": "● ● ● ●"
+                      }
+                    },
+                    {
+                      "id": "d6",
+                      "label": {
+                        "en": "● ● ● ● ● ●",
+                        "ur": "● ● ● ● ● ●"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "Count each card slowly, one dot at a time.",
+                    "ur": "ہر کارڈ کو آہستہ آہستہ، ایک ایک نقطہ گنیں۔"
+                  }
                 }
               ]
             }
@@ -55,29 +239,261 @@
         },
         {
           "id": "en-letters",
-          "title": { "en": "Letters A–E", "ur": "حروف A–E" },
+          "title": {
+            "en": "Letters A–E",
+            "ur": "حروف A–E"
+          },
           "lessons": [
             {
               "id": "letter-a",
-              "title": { "en": "The letter A", "ur": "حرف A" },
-              "classes": ["NURSERY", "KINDERGARTEN"],
+              "title": {
+                "en": "The letter A",
+                "ur": "حرف A"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
               "steps": [
                 {
                   "type": "teach",
                   "id": "letter-a-t1",
-                  "caption": { "en": "This is the letter A. A is for apple.", "ur": "یہ حرف اے (A) ہے۔ A سیب (apple) کے لیے۔" }
+                  "caption": {
+                    "en": "This is the letter A. A is for apple.",
+                    "ur": "یہ حرف اے (A) ہے۔ A سیب (apple) کے لیے۔"
+                  }
                 },
                 {
                   "type": "pick",
                   "id": "letter-a-p1",
-                  "prompt": { "en": "Tap the letter A.", "ur": "حرف A چھوئیے۔" },
+                  "prompt": {
+                    "en": "Tap the letter A.",
+                    "ur": "حرف A چھوئیے۔"
+                  },
                   "options": [
-                    { "id": "a", "label": { "en": "A", "ur": "A" } },
-                    { "id": "b", "label": { "en": "B", "ur": "B" } },
-                    { "id": "c", "label": { "en": "C", "ur": "C" } }
+                    {
+                      "id": "a",
+                      "label": {
+                        "en": "A",
+                        "ur": "A"
+                      }
+                    },
+                    {
+                      "id": "b",
+                      "label": {
+                        "en": "B",
+                        "ur": "B"
+                      }
+                    },
+                    {
+                      "id": "c",
+                      "label": {
+                        "en": "C",
+                        "ur": "C"
+                      }
+                    }
                   ],
                   "correctIndex": 0,
-                  "hint": { "en": "A is the first letter we learn.", "ur": "A سب سے پہلا حرف ہے جو ہم سیکھتے ہیں۔" }
+                  "hint": {
+                    "en": "A is the first letter we learn.",
+                    "ur": "A سب سے پہلا حرف ہے جو ہم سیکھتے ہیں۔"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "letter-b",
+              "title": {
+                "en": "The letter B",
+                "ur": "حرف B"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "letter-b-t1",
+                  "caption": {
+                    "en": "B says buh — ball, boat and book all start with B.",
+                    "ur": "B کی آواز 'بُ' — Ball، Boat اور Book سب B سے شروع ہوتے ہیں۔"
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "letter-b-p1",
+                  "prompt": {
+                    "en": "Which word starts with B?",
+                    "ur": "کن لفظ کا آغاز B سے ہوتا ہے؟"
+                  },
+                  "options": [
+                    {
+                      "id": "w-apple",
+                      "label": {
+                        "en": "Apple",
+                        "ur": "سیب"
+                      }
+                    },
+                    {
+                      "id": "w-ball",
+                      "label": {
+                        "en": "Ball",
+                        "ur": "گیند"
+                      }
+                    },
+                    {
+                      "id": "w-cat",
+                      "label": {
+                        "en": "Cat",
+                        "ur": "بلی"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "Listen for the buh sound at the start.",
+                    "ur": "شروع میں 'بُ' کی آواز سنیں۔"
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "letter-b-p2",
+                  "prompt": {
+                    "en": "Tap the capital B.",
+                    "ur": "بڑے حرف B کو چھوئیے۔"
+                  },
+                  "options": [
+                    {
+                      "id": "l-d",
+                      "label": {
+                        "en": "D",
+                        "ur": "D"
+                      }
+                    },
+                    {
+                      "id": "l-b",
+                      "label": {
+                        "en": "B",
+                        "ur": "B"
+                      }
+                    },
+                    {
+                      "id": "l-p",
+                      "label": {
+                        "en": "P",
+                        "ur": "P"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "B has a straight back and two round bumps.",
+                    "ur": "B کی کمر سیدھی اور دو گول پپڑیاں ہیں۔"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-sentences",
+          "title": {
+            "en": "Small sentences",
+            "ur": "چھوٹے جملے"
+          },
+          "lessons": [
+            {
+              "id": "simple-sentences",
+              "title": {
+                "en": "Small sentences",
+                "ur": "چھوٹے جملے"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "simple-sentences-t1",
+                  "caption": {
+                    "en": "A sentence tells something whole: “Momo runs.”",
+                    "ur": "جملہ پوری بات بتاتا ہے: ”مومو دوڑتا ہے۔“"
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "simple-sentences-p1",
+                  "prompt": {
+                    "en": "Which one is a full sentence?",
+                    "ur": "کن جملہ ہے؟"
+                  },
+                  "options": [
+                    {
+                      "id": "s1",
+                      "label": {
+                        "en": "Momo runs.",
+                        "ur": "مومو دوڑتا ہے۔"
+                      }
+                    },
+                    {
+                      "id": "s2",
+                      "label": {
+                        "en": "runs",
+                        "ur": "دوڑتا"
+                      }
+                    },
+                    {
+                      "id": "s3",
+                      "label": {
+                        "en": "Momo",
+                        "ur": "مومو"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "A full sentence names who and what they do.",
+                    "ur": "مکمل جملہ بتاتا ہے کون اور کیا کرتا ہے۔"
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "simple-sentences-p2",
+                  "prompt": {
+                    "en": "Complete the sentence: Momo ___ a ball.",
+                    "ur": "جملہ مکمل کریں: مومو ___ گیند۔"
+                  },
+                  "options": [
+                    {
+                      "id": "v1",
+                      "label": {
+                        "en": "kicks",
+                        "ur": "للتا ہے"
+                      }
+                    },
+                    {
+                      "id": "v2",
+                      "label": {
+                        "en": "purple",
+                        "ur": "بنفشی"
+                      }
+                    },
+                    {
+                      "id": "v3",
+                      "label": {
+                        "en": "above",
+                        "ur": "اوپر"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "What does Momo do with the ball?",
+                    "ur": "مومو گیند کے ساتھ کیا کرتا ہے؟"
+                  }
                 }
               ]
             }
@@ -90,29 +506,158 @@
       "chapters": [
         {
           "id": "ur-haruf",
-          "title": { "en": "Recognising letters", "ur": "حروف کی پہچان" },
+          "title": {
+            "en": "Recognising letters",
+            "ur": "حروف کی پہچان"
+          },
           "lessons": [
             {
               "id": "harf-meem",
-              "title": { "en": "The letter Meem", "ur": "حرف ”م“" },
-              "classes": ["PLAYGROUP", "NURSERY"],
+              "title": {
+                "en": "The letter Meem",
+                "ur": "حرف ”م“"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
               "steps": [
                 {
                   "type": "teach",
                   "id": "harf-meem-t1",
-                  "caption": { "en": "This is Meem. It makes the sound ‘m’, as in fish.", "ur": "یہ حرف ”م“ ہے۔ ”م“ سے مچھلی۔" }
+                  "caption": {
+                    "en": "This is Meem. It makes the sound ‘m’, as in fish.",
+                    "ur": "یہ حرف ”م“ ہے۔ ”م“ سے مچھلی۔"
+                  }
                 },
                 {
                   "type": "pick",
                   "id": "harf-meem-p1",
-                  "prompt": { "en": "Tap the word that starts with Meem.", "ur": "”م“ سے شروع ہونے والا لفظ چھوئیے۔" },
+                  "prompt": {
+                    "en": "Tap the word that starts with Meem.",
+                    "ur": "”م“ سے شروع ہونے والا لفظ چھوئیے۔"
+                  },
                   "options": [
-                    { "id": "fish", "label": { "en": "Fish", "ur": "مچھلی" } },
-                    { "id": "moon", "label": { "en": "Moon", "ur": "چاند" } },
-                    { "id": "book", "label": { "en": "Book", "ur": "کتاب" } }
+                    {
+                      "id": "fish",
+                      "label": {
+                        "en": "Fish",
+                        "ur": "مچھلی"
+                      }
+                    },
+                    {
+                      "id": "moon",
+                      "label": {
+                        "en": "Moon",
+                        "ur": "چاند"
+                      }
+                    },
+                    {
+                      "id": "book",
+                      "label": {
+                        "en": "Book",
+                        "ur": "کتاب"
+                      }
+                    }
                   ],
                   "correctIndex": 0,
-                  "hint": { "en": "Fish starts with ‘m’ — look at the first letter.", "ur": "مچھلی کا پہلا حرف ”م“ ہے — پہلا حرف دیکھیں۔" }
+                  "hint": {
+                    "en": "Fish starts with ‘m’ — look at the first letter.",
+                    "ur": "مچھلی کا پہلا حرف ”م“ ہے — پہلا حرف دیکھیں۔"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "harf-alif",
+              "title": {
+                "en": "The letter Alif",
+                "ur": "حرف ”ا“"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "harf-alif-t1",
+                  "caption": {
+                    "en": "Alif is the first letter of the Urdu alphabet — it says “aa”.",
+                    "ur": "الف اردو حروف کا پہلا حرف ہے — اس کی آواز 'آ' ہے۔"
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "harf-alif-p1",
+                  "prompt": {
+                    "en": "Where is the letter Alif?",
+                    "ur": "حرف الف کہاں ہے؟"
+                  },
+                  "options": [
+                    {
+                      "id": "u-alif",
+                      "label": {
+                        "en": "ا",
+                        "ur": "ا"
+                      }
+                    },
+                    {
+                      "id": "u-bey",
+                      "label": {
+                        "en": "ب",
+                        "ur": "ب"
+                      }
+                    },
+                    {
+                      "id": "u-meem",
+                      "label": {
+                        "en": "م",
+                        "ur": "م"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Alif stands tall and straight, like the number one.",
+                    "ur": "الف سیدھا کھڑا ہوتا ہے، جیسے عدد ایک۔"
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "harf-alif-p2",
+                  "prompt": {
+                    "en": "“Anaar” starts with which letter?",
+                    "ur": "”انار“ کس حرف سے شروع ہوتا ہے؟"
+                  },
+                  "options": [
+                    {
+                      "id": "o-bey",
+                      "label": {
+                        "en": "ب سے",
+                        "ur": "ب سے"
+                      }
+                    },
+                    {
+                      "id": "o-alif",
+                      "label": {
+                        "en": "ا سے",
+                        "ur": "ا سے"
+                      }
+                    },
+                    {
+                      "id": "o-meem",
+                      "label": {
+                        "en": "م سے",
+                        "ur": "م سے"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "Say it slowly: aa-naar.",
+                    "ur": "آہستہ کہیں: آ، نار۔"
+                  }
                 }
               ]
             }
@@ -125,29 +670,158 @@
       "chapters": [
         {
           "id": "math-shapes",
-          "title": { "en": "Shapes around us", "ur": "ہمارے ارد گرد اشکال" },
+          "title": {
+            "en": "Shapes around us",
+            "ur": "ہمارے ارد گرد اشکال"
+          },
           "lessons": [
             {
               "id": "shapes-circle",
-              "title": { "en": "The circle", "ur": "دائرہ" },
-              "classes": ["NURSERY", "KINDERGARTEN"],
+              "title": {
+                "en": "The circle",
+                "ur": "دائرہ"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
               "steps": [
                 {
                   "type": "teach",
                   "id": "shapes-circle-t1",
-                  "caption": { "en": "A circle is round like the sun.", "ur": "دائرہ گول ہوتا ہے، سورج کی طرح۔" }
+                  "caption": {
+                    "en": "A circle is round like the sun.",
+                    "ur": "دائرہ گول ہوتا ہے، سورج کی طرح۔"
+                  }
                 },
                 {
                   "type": "pick",
                   "id": "shapes-circle-p1",
-                  "prompt": { "en": "Tap the circle.", "ur": "دائرہ چھوئیے۔" },
+                  "prompt": {
+                    "en": "Tap the circle.",
+                    "ur": "دائرہ چھوئیے۔"
+                  },
                   "options": [
-                    { "id": "circle", "label": { "en": "●", "ur": "●" } },
-                    { "id": "triangle", "label": { "en": "▲", "ur": "▲" } },
-                    { "id": "square", "label": { "en": "■", "ur": "■" } }
+                    {
+                      "id": "circle",
+                      "label": {
+                        "en": "●",
+                        "ur": "●"
+                      }
+                    },
+                    {
+                      "id": "triangle",
+                      "label": {
+                        "en": "▲",
+                        "ur": "▲"
+                      }
+                    },
+                    {
+                      "id": "square",
+                      "label": {
+                        "en": "■",
+                        "ur": "■"
+                      }
+                    }
                   ],
                   "correctIndex": 0,
-                  "hint": { "en": "A circle has no corners at all.", "ur": "دائرے کے کوئی کونے نہیں ہوتے۔" }
+                  "hint": {
+                    "en": "A circle has no corners at all.",
+                    "ur": "دائرے کے کوئی کونے نہیں ہوتے۔"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "shapes-triangle",
+              "title": {
+                "en": "The triangle",
+                "ur": "مثلث"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "shapes-triangle-t1",
+                  "caption": {
+                    "en": "A triangle has three straight sides and three corners.",
+                    "ur": "مثلث کے تین سیدھی بازیں اور تین کونے ہوتے ہیں۔"
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "shapes-triangle-p1",
+                  "prompt": {
+                    "en": "Tap the triangle.",
+                    "ur": "مثلث کو چھوئیے۔"
+                  },
+                  "options": [
+                    {
+                      "id": "sh-circle",
+                      "label": {
+                        "en": "●",
+                        "ur": "●"
+                      }
+                    },
+                    {
+                      "id": "sh-triangle",
+                      "label": {
+                        "en": "▲",
+                        "ur": "▲"
+                      }
+                    },
+                    {
+                      "id": "sh-square",
+                      "label": {
+                        "en": "■",
+                        "ur": "■"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "Look for three straight sides.",
+                    "ur": "تین سیدھی بازوں والی شکل ڈھونڈیں۔"
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "shapes-triangle-p2",
+                  "prompt": {
+                    "en": "How many corners does a triangle have?",
+                    "ur": "مثلث کے کتنے کونے ہوتے ہیں؟"
+                  },
+                  "options": [
+                    {
+                      "id": "c2",
+                      "label": {
+                        "en": "2",
+                        "ur": "۲"
+                      }
+                    },
+                    {
+                      "id": "c3",
+                      "label": {
+                        "en": "3",
+                        "ur": "۳"
+                      }
+                    },
+                    {
+                      "id": "c4",
+                      "label": {
+                        "en": "4",
+                        "ur": "۴"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "Count them: one, two, three.",
+                    "ur": "گنیں: ایک، دو، تین۔"
+                  }
                 }
               ]
             }
@@ -160,29 +834,158 @@
       "chapters": [
         {
           "id": "sci-senses",
-          "title": { "en": "My senses", "ur": "میرے حواس" },
+          "title": {
+            "en": "My senses",
+            "ur": "میرے حواس"
+          },
           "lessons": [
             {
               "id": "senses-hearing",
-              "title": { "en": "Listening", "ur": "سننا" },
-              "classes": ["KINDERGARTEN", "ADVANCED"],
+              "title": {
+                "en": "Listening",
+                "ur": "سننا"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
               "steps": [
                 {
                   "type": "teach",
                   "id": "senses-hearing-t1",
-                  "caption": { "en": "We see with our eyes and hear with our ears.", "ur": "ہم آنکھوں سے دیکھتے ہیں اور کانوں سے سنتے ہیں۔" }
+                  "caption": {
+                    "en": "We see with our eyes and hear with our ears.",
+                    "ur": "ہم آنکھوں سے دیکھتے ہیں اور کانوں سے سنتے ہیں۔"
+                  }
                 },
                 {
                   "type": "pick",
                   "id": "senses-hearing-p1",
-                  "prompt": { "en": "Which sense helps us enjoy a song?", "ur": "گانا سننے میں کون سا حواس مدد دیتا ہے؟" },
+                  "prompt": {
+                    "en": "Which sense helps us enjoy a song?",
+                    "ur": "گانا سننے میں کون سا حواس مدد دیتا ہے؟"
+                  },
                   "options": [
-                    { "id": "hearing", "label": { "en": "Listening", "ur": "سننا" } },
-                    { "id": "seeing", "label": { "en": "Seeing", "ur": "دیکھنا" } },
-                    { "id": "smelling", "label": { "en": "Smelling", "ur": "سونگھنا" } }
+                    {
+                      "id": "hearing",
+                      "label": {
+                        "en": "Listening",
+                        "ur": "سننا"
+                      }
+                    },
+                    {
+                      "id": "seeing",
+                      "label": {
+                        "en": "Seeing",
+                        "ur": "دیکھنا"
+                      }
+                    },
+                    {
+                      "id": "smelling",
+                      "label": {
+                        "en": "Smelling",
+                        "ur": "سونگھنا"
+                      }
+                    }
                   ],
                   "correctIndex": 0,
-                  "hint": { "en": "We listen to songs with our ears.", "ur": "ہم گانے کانوں سے سنتے ہیں۔" }
+                  "hint": {
+                    "en": "We listen to songs with our ears.",
+                    "ur": "ہم گانے کانوں سے سنتے ہیں۔"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "senses-seeing",
+              "title": {
+                "en": "Looking",
+                "ur": "دیکھنا"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "senses-seeing-t1",
+                  "caption": {
+                    "en": "Our eyes let us see colours, shapes and the faces we love.",
+                    "ur": "ہماری آنکھیں ہمیں رنگ، شکلیں اور اپنوں کے چہرے دکھاتی ہیں۔"
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "senses-seeing-p1",
+                  "prompt": {
+                    "en": "Which body part do we look with?",
+                    "ur": "ہم کن عضو سے دیکھتے ہیں؟"
+                  },
+                  "options": [
+                    {
+                      "id": "b-eyes",
+                      "label": {
+                        "en": "Eyes",
+                        "ur": "آنکھیں"
+                      }
+                    },
+                    {
+                      "id": "b-ears",
+                      "label": {
+                        "en": "Ears",
+                        "ur": "کان"
+                      }
+                    },
+                    {
+                      "id": "b-hands",
+                      "label": {
+                        "en": "Hands",
+                        "ur": "ہاتھ"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "They blink and close when we sleep.",
+                    "ur": "جو پلکتے ہیں اور سوئے ہوئے بند ہو جاتے ہیں۔"
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "senses-seeing-p2",
+                  "prompt": {
+                    "en": "Close your eyes — what changes?",
+                    "ur": "آنکھیں بند کریں — کیا بدلتا ہے؟"
+                  },
+                  "options": [
+                    {
+                      "id": "e-see",
+                      "label": {
+                        "en": "We stop seeing",
+                        "ur": "ہم دیکھنا بند کر دیتے ہیں"
+                      }
+                    },
+                    {
+                      "id": "e-hear",
+                      "label": {
+                        "en": "We stop hearing",
+                        "ur": "ہم سننا بند کر دیتے ہیں"
+                      }
+                    },
+                    {
+                      "id": "e-walk",
+                      "label": {
+                        "en": "We stop walking",
+                        "ur": "ہم چلنا بند کر دیتے ہیں"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Think about which sense the eyes carry.",
+                    "ur": "سوچیں آنکھیں کن حواس کا کام کرتی ہیں۔"
+                  }
                 }
               ]
             }
