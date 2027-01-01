@@ -33,13 +33,14 @@ class CertificatesTest {
 
     @Test
     fun `ten lessons needs exactly ten completions`() {
-        val nine = (0 until 9).map { record("l$it", today.minusDays(it.toLong())) }
+        // nine on today-30..today-22; the tenth chronologically is today-1
+        val nine = (0 until 9).map { record("l$it", today.minusDays(30 - it.toLong())) }
         val nineResult = Certificates.evaluate(nine, today, emptyMap(), emptyMap(), emptyMap()).first { it.certificateId == Certificates.TEN_LESSONS }
         assertNull(nineResult.earnedOn)
 
-        val ten = nine + record("l9", today.minusDays(20))
+        val ten = nine + record("l9", today.minusDays(1))
         val tenResult = Certificates.evaluate(ten, today, emptyMap(), emptyMap(), emptyMap()).first { it.certificateId == Certificates.TEN_LESSONS }
-        assertEquals(today.minusDays(20), tenResult.earnedOn)
+        assertEquals(today.minusDays(1), tenResult.earnedOn)
     }
 
     @Test
