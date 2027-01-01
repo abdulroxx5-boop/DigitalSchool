@@ -37,7 +37,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
-import kotlinx.coroutines.flow.collectAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -403,7 +402,11 @@ fun ParentSettingsScreen(onBack: () -> Unit, onOpenMomo3d: () -> Unit = {}) {
         // and nothing leaves the device.
         SectionHeader(text = stringResource(R.string.settings_voice_title), modifier = Modifier.padding(top = DsSpacing.s))
         val voiceSettings = VoiceSettingsStore(context)
-        var voiceOn by voiceSettings.enabled.collectAsState(initial = true)
+        var voiceOn by remember { mutableStateOf(true) }
+        // Read the persisted toggle once from DataStore (suspend is safe inside LaunchedEffect).
+        LaunchedEffect(voiceSettings) {
+            voiceOn = voiceSettings.current()
+        }
         LaunchedEffect(voiceOn) {
             com.digitalschool.app.audio.NarrationPlayer.setEnabled(voiceOn)
             scope.launch { voiceSettings.setEnabled(voiceOn) }
