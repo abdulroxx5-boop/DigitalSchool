@@ -71,7 +71,7 @@ object NarrationRegistry {
     fun totalCount(): Int = entries.size
 
     /**
-     * Seeds bundled narration clips (Batch B-I + UR-1/2/3, deduplicated). Idempotent: safe to
+     * Seeds bundled narration clips (Batch B-J + UR-1/2/3, deduplicated). Idempotent: safe to
      * call from [AppStore.init] once and from every test.
      *
      * First 10 entries (Batch B): counting + letter A, EN + UR.
@@ -85,6 +85,7 @@ object NarrationRegistry {
      * Next 10 entries (UR-2): Urdu teach captions, synthetic.
      * Next 10 entries (Batch I): high-frequency captions across worlds, synthetic.
      * Next 10 entries (UR-3): Urdu teach captions, synthetic.
+     * Next 10 entries (Batch J): CVC blending + question captions, synthetic.
      */
     fun seedRegistry() {
         entries.clear()
@@ -953,6 +954,86 @@ object NarrationRegistry {
                 text = "Aadhi sabzi, chauthai roti, chauthai protein.",
                 language = "ur",
                 asset = "audio/narration/ur/lesson_ur_balanced_plate.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Ask: what is this?",
+                language = "en",
+                asset = "audio/narration/en/lesson_ask_what_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Ask: where is my bag?",
+                language = "en",
+                asset = "audio/narration/en/lesson_ask_where_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Ask: who is helping you?",
+                language = "en",
+                asset = "audio/narration/en/lesson_ask_who_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Ba with zabar sounds \"ba\".",
+                language = "en",
+                asset = "audio/narration/en/lesson_ba_zabar_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Blend the sounds: b-e-d says bed!",
+                language = "en",
+                asset = "audio/narration/en/lesson_blend_bed_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Blend the sounds: c-a-t says cat!",
+                language = "en",
+                asset = "audio/narration/en/lesson_blend_cat_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Blend the sounds: c-u-p says cup!",
+                language = "en",
+                asset = "audio/narration/en/lesson_blend_cup_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Blend the sounds: d-o-g says dog!",
+                language = "en",
+                asset = "audio/narration/en/lesson_blend_dog_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Blend the sounds: p-i-n says pin!",
+                language = "en",
+                asset = "audio/narration/en/lesson_blend_pin_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Blend the sounds: s-u-n says sun!",
+                language = "en",
+                asset = "audio/narration/en/lesson_blend_sun_teach.mp3",
                 synthetic = true,
             )
         )
