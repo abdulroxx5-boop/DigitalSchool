@@ -71,7 +71,7 @@ object NarrationRegistry {
     fun totalCount(): Int = entries.size
 
     /**
-     * Seeds bundled narration clips (Batch B-J + UR-1/2/3/4, deduplicated). Idempotent: safe to
+     * Seeds bundled narration clips (Batch B-K + UR-1/2/3/4, deduplicated). Idempotent: safe to
      * call from [AppStore.init] once and from every test.
      *
      * First 10 entries (Batch B): counting + letter A, EN + UR.
@@ -87,6 +87,7 @@ object NarrationRegistry {
      * Next 10 entries (UR-3): Urdu teach captions, synthetic.
      * Next 10 entries (Batch J): CVC blending + question captions, synthetic.
      * Next 10 entries (UR-4): Urdu teach captions, synthetic.
+     * Next 10 entries (Batch K): Health & PE captions, synthetic.
      */
     fun seedRegistry() {
         entries.clear()
@@ -1115,6 +1116,86 @@ object NarrationRegistry {
                 text = "Awazain milao: c-u-p bola cup!",
                 language = "ur",
                 asset = "audio/narration/ur/lesson_ur_blend_cup.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Breakfast gives morning energy.",
+                language = "en",
+                asset = "audio/narration/en/lesson_breakfast_energy_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Brush your teeth morning and night.",
+                language = "en",
+                asset = "audio/narration/en/lesson_brush_morning_night_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Cut nails stay clean and safe.",
+                language = "en",
+                asset = "audio/narration/en/lesson_nails_clean_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Drink water when you are thirsty.",
+                language = "en",
+                asset = "audio/narration/en/lesson_water_thirsty_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Find the pair that makes 5.",
+                language = "en",
+                asset = "audio/narration/en/lesson_pair_makes_5_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Fruits give vitamins and energy.",
+                language = "en",
+                asset = "audio/narration/en/lesson_fruits_vitamins_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Greet with Assalam-o-Alaikum.",
+                language = "en",
+                asset = "audio/narration/en/lesson_greet_assalam_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Half veggies, quarter grains, quarter protein.",
+                language = "en",
+                asset = "audio/narration/en/lesson_balanced_plate_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Hold a grown-up hand on the road.",
+                language = "en",
+                asset = "audio/narration/en/lesson_grownup_hand_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Hop three times, then freeze.",
+                language = "en",
+                asset = "audio/narration/en/lesson_hop_freeze_teach.mp3",
                 synthetic = true,
             )
         )
