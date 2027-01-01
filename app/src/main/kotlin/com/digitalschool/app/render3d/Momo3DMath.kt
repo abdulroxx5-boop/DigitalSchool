@@ -32,7 +32,7 @@ object Momo3DMath {
     }
 
     fun perspective(fovyDegrees: Float, aspect: Float, near: Float, far: Float): FloatArray {
-        val f = 1f / tan(Math.toRadians(fovyDegrees.toDouble())).toFloat() / 2f
+        val f = 1f / tan(Math.toRadians(fovyDegrees.toDouble()) / 2.0).toFloat()
         val nf = 1f / (near - far)
         return floatArrayOf(
             f / aspect, 0f, 0f, 0f,
