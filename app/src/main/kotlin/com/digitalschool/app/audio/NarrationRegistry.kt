@@ -74,7 +74,7 @@ object NarrationRegistry {
     fun totalCount(): Int = entries.size
 
     /**
-     * Seeds bundled narration clips (Batch B-O + UR-1 to 9, deduplicated). Idempotent: safe to
+     * Seeds bundled narration clips (Batch B-P + UR-1 to 9, deduplicated). Idempotent: safe to
      * call from [AppStore.init] once and from every test.
      *
      * First 10 entries (Batch B): counting + letter A, EN + UR.
@@ -100,6 +100,7 @@ object NarrationRegistry {
      * Next 10 entries (UR-8): Urdu teach captions, synthetic.
      * Next 10 entries (Batch O): sight words, feelings, Qaida, weather captions, synthetic.
      * Next 10 entries (UR-9): Urdu teach captions, synthetic.
+     * Next 10 entries (Batch P): computer, maths numbers, Qaida, health captions, synthetic.
      */
     fun seedRegistry() {
         entries.clear()
@@ -1928,6 +1929,86 @@ object NarrationRegistry {
                 text = "K ka matlab patang hai.",
                 language = "ur",
                 asset = "audio/narration/ur/lesson_ur_k_kite.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Ta with zabar sounds \"ta\".",
+                language = "en",
+                asset = "audio/narration/en/lesson_ta_zabar_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Take a bath every day.",
+                language = "en",
+                asset = "audio/narration/en/lesson_bath_daily_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Tell it with your face and hands.",
+                language = "en",
+                asset = "audio/narration/en/lesson_act_face_hands_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Tell three events in order.",
+                language = "en",
+                asset = "audio/narration/en/lesson_three_events_order_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "The monitor shows pictures.",
+                language = "en",
+                asset = "audio/narration/en/lesson_monitor_pictures_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "The mouse moves the pointer.",
+                language = "en",
+                asset = "audio/narration/en/lesson_mouse_pointer_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "The number 1.",
+                language = "en",
+                asset = "audio/narration/en/lesson_number_1_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "The number 10.",
+                language = "en",
+                asset = "audio/narration/en/lesson_number_10_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "The number 11.",
+                language = "en",
+                asset = "audio/narration/en/lesson_number_11_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "The number 12.",
+                language = "en",
+                asset = "audio/narration/en/lesson_number_12_teach.mp3",
                 synthetic = true,
             )
         )
