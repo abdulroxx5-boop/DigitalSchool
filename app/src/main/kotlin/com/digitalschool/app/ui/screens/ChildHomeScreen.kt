@@ -9,10 +9,10 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
@@ -33,7 +33,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.digitalschool.app.R
@@ -42,19 +45,24 @@ import com.digitalschool.app.model.Child
 import com.digitalschool.app.model.ClassLevel
 import com.digitalschool.app.model.LessonCatalog
 import com.digitalschool.app.model.StoryCatalog
-import com.digitalschool.app.ui.components.AvatarGlyph
 import com.digitalschool.app.ui.components.BannerKind
 import com.digitalschool.app.ui.components.ChildActionButton
-import com.digitalschool.app.ui.components.CourtyardHero
-import com.digitalschool.app.ui.components.DsCard
+import com.digitalschool.app.ui.components.ClayCharacterBounce
+import com.digitalschool.app.ui.components.ClayCountBadge
+import com.digitalschool.app.ui.components.ClayTile
+import com.digitalschool.app.ui.components.ClayTileColors
 import com.digitalschool.app.ui.components.EmptyState
-import com.digitalschool.app.ui.components.ProgressDots
 import com.digitalschool.app.ui.components.StateBanner
+import com.digitalschool.app.ui.components.clayGradient
 import com.digitalschool.app.ui.theme.DsColor
 import com.digitalschool.app.ui.theme.DsSpacing
 import com.digitalschool.app.ui.theme.DsTheme
 import com.digitalschool.app.util.localizeNumber
 
+/**
+ * Child home — clay soft-3D design (v2): sky gradient, character strip, plump
+ * gradient tiles. Every tile is a real destination; the count badge shows real data.
+ */
 @Composable
 fun ChildHomeScreen(
     child: Child?,
@@ -96,38 +104,60 @@ fun ChildHomeScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .background(Brush.verticalGradient(listOf(DsColor.ClaySkyTop, DsColor.ClaySkyBottom)))
             .verticalScroll(rememberScrollState())
-            .padding(DsSpacing.l),
+            .padding(horizontal = DsSpacing.l, vertical = DsSpacing.l),
         verticalArrangement = Arrangement.spacedBy(DsSpacing.l),
     ) {
+        // Header: big bubbly title + greeting + real-completion badge
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
-            AvatarGlyph(variant = child.avatarIndex, size = 44.dp)
             Column(modifier = Modifier.weight(1f)) {
-                Text(text = stringResource(R.string.home_greeting, child.nickname), style = MaterialTheme.typography.titleLarge)
+                Text(
+                    text = stringResource(R.string.app_name),
+                    style = MaterialTheme.typography.displaySmall,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = DsColor.HeaderBlue,
+                )
+                Text(
+                    text = stringResource(R.string.home_greeting, child.nickname),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = DsColor.InkSecondary,
+                )
                 Text(
                     text = stringResource(child.classLevel.labelRes),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.labelMedium,
+                    color = DsColor.InkSecondary,
                 )
             }
+            ClayCountBadge(
+                text = localizeNumber(doneCount, lang),
+                cd = stringResource(R.string.home_badge_cd, localizeNumber(doneCount, lang)),
+            )
         }
 
-        CourtyardHero(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(170.dp),
-            description = stringResource(R.string.home_hero_cd),
-        )
+        // Character strip: four clay friends with a springy bounce on tap
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceEvenly,
+        ) {
+            ClayCharacterBounce(0, 72.dp, stringResource(R.string.char_name_abc), onClick = { })
+            ClayCharacterBounce(1, 72.dp, stringResource(R.string.char_name_alif), onClick = { })
+            ClayCharacterBounce(2, 72.dp, stringResource(R.string.char_name_bey), onClick = { })
+            ClayCharacterBounce(3, 72.dp, stringResource(R.string.char_name_jeem), onClick = { })
+        }
 
         if (firstActivity != null && firstLesson != null) {
             Surface(
                 onClick = onContinuePlan,
-                shape = MaterialTheme.shapes.large,
-                color = DsColor.Primary,
+                shape = RoundedCornerShape(28.dp),
+                color = Color.Transparent,
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Column(
-                    modifier = Modifier.padding(DsSpacing.l),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(clayGradient(DsColor.ClayBlueTop, DsColor.ClayBlueBottom), RoundedCornerShape(28.dp))
+                        .padding(DsSpacing.l),
                     verticalArrangement = Arrangement.spacedBy(DsSpacing.s),
                 ) {
                     Text(
@@ -178,177 +208,122 @@ fun ChildHomeScreen(
             )
         }
 
-        Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.l)) {
-            HomeTile(
+        Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
+            ClayTile(
                 icon = Icons.AutoMirrored.Filled.MenuBook,
-                bg = DsColor.PrimaryContainer,
                 title = stringResource(R.string.activity_lessons),
                 subtitle = stringResource(
                     R.string.lessons_ready,
                     localizeNumber(LessonCatalog.totalLessons(child.classLevel), lang),
                 ),
+                colors = ClayTileColors(DsColor.ClayBlueTop, DsColor.ClayBlueBottom, Color.White, Color.White.copy(alpha = 0.8f)),
                 onClick = onOpenLessons,
                 modifier = Modifier.weight(1f),
             )
-            HomeTile(
+            ClayTile(
                 icon = Icons.Filled.AutoStories,
-                bg = DsColor.Sky,
                 title = stringResource(R.string.activity_stories),
                 subtitle = stringResource(R.string.stories_count, localizeNumber(StoryCatalog.stories.size, lang)),
+                colors = ClayTileColors(DsColor.ClayCoralTop, DsColor.ClayCoralBottom, Color.White, Color.White.copy(alpha = 0.8f)),
                 onClick = onOpenStories,
                 modifier = Modifier.weight(1f),
             )
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.l)) {
-            HomeTile(
+        Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
+            ClayTile(
                 icon = Icons.Filled.SportsEsports,
-                bg = DsColor.MangoLight,
                 title = stringResource(R.string.activity_play),
                 subtitle = stringResource(R.string.games_count, localizeNumber(1, lang)),
+                colors = ClayTileColors(DsColor.ClayMintTop, DsColor.ClayMintBottom, Color.White, Color.White.copy(alpha = 0.8f)),
                 onClick = onOpenGames,
                 modifier = Modifier.weight(1f),
             )
-            HomeTile(
+            ClayTile(
                 icon = Icons.Filled.Brush,
-                bg = DsColor.ErrorContainer,
                 title = stringResource(R.string.activity_draw),
                 subtitle = stringResource(R.string.draw_card_sub),
+                colors = ClayTileColors(DsColor.ClayYellowTop, DsColor.ClayYellowBottom, DsColor.Ink, DsColor.Warning),
                 onClick = onOpenDraw,
                 modifier = Modifier.weight(1f),
             )
         }
-
-        Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.l)) {
-            HomeTile(
+        Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
+            ClayTile(
                 icon = Icons.Filled.LocalLibrary,
-                bg = DsColor.Sky,
                 title = stringResource(R.string.activity_reading),
                 subtitle = stringResource(R.string.reading_card_sub),
+                colors = ClayTileColors(DsColor.ClayPurpleTop, DsColor.ClayPurpleBottom, Color.White, Color.White.copy(alpha = 0.8f)),
                 onClick = onOpenReading,
                 modifier = Modifier.weight(1f),
             )
-            HomeTile(
+            ClayTile(
                 icon = Icons.Filled.Edit,
-                bg = DsColor.PrimaryContainer,
                 title = stringResource(R.string.activity_writing),
                 subtitle = stringResource(R.string.writing_card_sub),
+                colors = ClayTileColors(DsColor.ClayTealTop, DsColor.ClayTealBottom, Color.White, Color.White.copy(alpha = 0.8f)),
                 onClick = onOpenWriting,
                 modifier = Modifier.weight(1f),
             )
         }
+        Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
+            ClayTile(
+                icon = Icons.Filled.RecordVoiceOver,
+                title = stringResource(R.string.activity_speaking),
+                subtitle = stringResource(R.string.speaking_card_sub),
+                colors = ClayTileColors(Color.White, DsColor.Paper, DsColor.Ink, DsColor.InkSecondary),
+                iconTint = DsColor.ClayBlueBottom,
+                onClick = onOpenSpeaking,
+                modifier = Modifier.weight(1f),
+            )
+            ClayTile(
+                icon = Icons.Filled.Star,
+                title = stringResource(R.string.activity_rewards),
+                subtitle = stringResource(R.string.rewards_first_hint),
+                colors = ClayTileColors(DsColor.ClayOrangeTop, DsColor.ClayOrangeBottom, Color.White, Color.White.copy(alpha = 0.85f)),
+                onClick = onOpenRewards,
+                modifier = Modifier.weight(1f),
+            )
+        }
 
-        DsCard(onClick = onOpenSpeaking, modifier = Modifier.fillMaxWidth()) {
-            Row(
-                modifier = Modifier.padding(DsSpacing.m),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(DsSpacing.m),
+        // Parent corner: calm white clay tile (parent-facing, not child-facing)
+        Surface(
+            onClick = onOpenParent,
+            shape = RoundedCornerShape(28.dp),
+            color = Color.Transparent,
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(clayGradient(Color.White, DsColor.Paper), RoundedCornerShape(28.dp)),
             ) {
-                Box(
-                    modifier = Modifier
-                        .size(44.dp)
-                        .background(DsColor.SecondaryContainer, CircleShape),
-                    contentAlignment = Alignment.Center,
+                Row(
+                    modifier = Modifier.padding(DsSpacing.l),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(DsSpacing.m),
                 ) {
-                    Icon(Icons.Filled.RecordVoiceOver, contentDescription = null, tint = DsColor.Secondary, modifier = Modifier.size(22.dp))
-                }
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(text = stringResource(R.string.activity_speaking), style = MaterialTheme.typography.titleMedium)
-                    Text(
-                        text = stringResource(R.string.speaking_card_sub),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    Icon(Icons.Filled.Shield, contentDescription = null, tint = DsColor.Secondary, modifier = Modifier.size(26.dp))
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(text = stringResource(R.string.parent_corner), style = MaterialTheme.typography.titleMedium)
+                        Text(
+                            text = stringResource(R.string.parent_locked_note),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = DsColor.InkSecondary,
+                        )
+                    }
+                    Icon(
+                        Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                        contentDescription = null,
+                        tint = DsColor.InkSecondary,
                     )
                 }
-                Icon(
-                    Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-        }
-
-        DsCard(onClick = onOpenRewards, modifier = Modifier.fillMaxWidth()) {
-            Row(
-                modifier = Modifier.padding(DsSpacing.m),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(DsSpacing.m),
-            ) {
-                Icon(Icons.Filled.Star, contentDescription = null, tint = DsColor.MangoDeep, modifier = Modifier.size(22.dp))
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(text = stringResource(R.string.activity_rewards), style = MaterialTheme.typography.titleMedium)
-                    Text(
-                        text = stringResource(R.string.rewards_first_hint),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-                Icon(
-                    Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-        }
-
-        DsCard(onClick = onOpenParent, modifier = Modifier.fillMaxWidth()) {
-            Row(
-                modifier = Modifier.padding(DsSpacing.m),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(DsSpacing.m),
-            ) {
-                Icon(Icons.Filled.Shield, contentDescription = null, tint = DsColor.Secondary, modifier = Modifier.size(22.dp))
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(text = stringResource(R.string.parent_corner), style = MaterialTheme.typography.titleMedium)
-                    Text(
-                        text = stringResource(R.string.parent_locked_note),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-                Icon(
-                    Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
             }
         }
         Spacer(Modifier.height(DsSpacing.s))
     }
 }
 
-@Composable
-private fun HomeTile(
-    icon: androidx.compose.ui.graphics.vector.ImageVector,
-    bg: androidx.compose.ui.graphics.Color,
-    title: String,
-    subtitle: String,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    DsCard(onClick = onClick, modifier = modifier) {
-        Column(
-            modifier = Modifier.padding(DsSpacing.m),
-            verticalArrangement = Arrangement.spacedBy(DsSpacing.xs),
-        ) {
-            Box(
-                modifier = Modifier
-                    .size(44.dp)
-                    .background(bg, CircleShape),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(icon, contentDescription = null, tint = DsColor.Ink, modifier = Modifier.size(22.dp))
-            }
-            Text(text = title, style = MaterialTheme.typography.titleMedium)
-            Text(
-                text = subtitle,
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-    }
-}
-
-@Preview(showBackground = true, name = "Child Home", widthDp = 412, heightDp = 980)
+@Preview(showBackground = true, name = "Child Home Clay", widthDp = 412, heightDp = 1100)
 @Composable
 private fun HomePreview() {
     DsTheme {

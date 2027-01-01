@@ -36,6 +36,11 @@
     <string name="activity_play">کھیل</string>
     <string name="activity_stories">کہانیاں</string>
     <string name="activity_draw">نقاشی</string>
+    <string name="char_name_abc">اے بی سی</string>
+    <string name="char_name_alif">الف</string>
+    <string name="char_name_bey">بے</string>
+    <string name="char_name_jeem">جیم</string>
+    <string name="home_badge_cd">%1$s سبق مکمل</string>
     <string name="parent_corner">والدین کا کونہ</string>
         <string name="back">واپس</string>
     <string name="lessons_title">سبق</string>

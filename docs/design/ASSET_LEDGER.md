@@ -14,6 +14,7 @@
 | DS-C001 | `characters/momo-concept.png` | Mascot concept sheet (Momo the bunny) | AI-generated concept art (Arena image generation, 2026-12-31); **owner-selected from 2 candidates** | Direction only; final in-app Momo will be redrawn as original vector art and re-registered in this ledger | Owner-selected; poses cover wave/read/point/celebrate/listen directions; no app use yet |
 
 | DS-S001 | In-app `StoryArtFigure` (Compose code, 8 geometric page-art variants) | Story page art | Agent-authored original Compose drawing | Project original | In-app since Stage 1d; final illustration coverage will replace/extend it |
+| DS-C002–005 | `app/src/main/res/drawable-nodpi/char_abc.png`, `char_alif.png`, `char_bey.png`, `char_jeem.png` | Clay mascot characters (Abc blue, Alif yellow, Bey coral, Jeem mint) | AI-generated original art (Arena image generation, 2027-01-01); checkerboard background removed + downscaled to ≤460px via `tools/artwork/make_transparent.py` (agent-authored) | Project original | In-app clay UI v2 (owner direction 2027-01-01): home character strip, welcome, avatar picker |
 
 ## Pending provenance decisions
 - Bundled Latin/Urdu fonts: must pass license + glyph-coverage review before Stage 1c ships any font file (system fallbacks until then).

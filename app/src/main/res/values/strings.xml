@@ -36,6 +36,11 @@
     <string name="activity_play">Play</string>
     <string name="activity_stories">Stories</string>
     <string name="activity_draw">Draw</string>
+    <string name="char_name_abc">Abc</string>
+    <string name="char_name_alif">Alif</string>
+    <string name="char_name_bey">Bey</string>
+    <string name="char_name_jeem">Jeem</string>
+    <string name="home_badge_cd">%1$s lessons completed</string>
     <string name="parent_corner">Parent corner</string>
         <string name="back">Back</string>
     <string name="lessons_title">Lessons</string>
