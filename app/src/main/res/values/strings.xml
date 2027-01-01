@@ -202,4 +202,32 @@
     <string name="parent_needs_practice">Needs more practice</string>
     <string name="parent_going_strong">Going strong</string>
     <string name="parent_no_mastery_yet">Finish a lesson to see practice signals.</string>
+
+    <string name="activity_reading">Reading</string>
+    <string name="activity_writing">Writing</string>
+    <string name="activity_speaking">Speaking</string>
+    <string name="reading_card_sub">Match the words</string>
+    <string name="writing_card_sub">Trace letters</string>
+    <string name="speaking_card_sub">Record &amp; listen (grown-up permission)</string>
+    <string name="reading_instruction">Tap the word that matches the big one above.</string>
+    <string name="reading_complete_title">Reading complete!</string>
+    <string name="writing_check">Check</string>
+    <string name="writing_success">Well traced! Coverage %1$s%%</string>
+    <string name="writing_try_hint">Stay close to the dotted line &#8212; try again!</string>
+    <string name="writing_best">Best score: %1$s%%</string>
+    <string name="speak_consent_body">Speaking practice uses the microphone. Recordings stay on this device and can be deleted right away.</string>
+    <string name="speak_consent_note">A grown-up should decide whether to allow microphone use for practice.</string>
+    <string name="speak_consent_allow">I am the grown-up &#8212; continue</string>
+    <string name="speak_perm_note">To record, the app needs microphone permission.</string>
+    <string name="speak_perm_allow">Allow microphone</string>
+    <string name="speak_denied">The microphone is off. You can still read the words aloud together &#8212; nothing is recorded.</string>
+    <string name="speak_practice_note">No automatic checking &#8212; record, listen and compare. Files stay on this device.</string>
+    <string name="speak_words_label">Practice words</string>
+    <string name="speak_record">Record</string>
+    <string name="speak_stop">Stop</string>
+    <string name="speak_play">Listen</string>
+    <string name="speak_error">Could not record &#8212; please try again.</string>
+    <string name="event_reading_completed">Reading practice finished</string>
+    <string name="event_writing_completed">Writing practice finished</string>
+    <string name="event_speaking_practiced">Speaking practiced</string>
 </resources>

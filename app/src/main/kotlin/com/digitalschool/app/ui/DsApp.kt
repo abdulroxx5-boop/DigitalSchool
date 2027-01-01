@@ -14,6 +14,9 @@ import com.digitalschool.app.ui.screens.CountTapGameScreen
 import com.digitalschool.app.ui.screens.DrawScreen
 import com.digitalschool.app.ui.screens.GalleryScreen
 import com.digitalschool.app.ui.screens.GamesHubScreen
+import com.digitalschool.app.ui.screens.ReadingScreen
+import com.digitalschool.app.ui.screens.SpeakScreen
+import com.digitalschool.app.ui.screens.WritingScreen
 import com.digitalschool.app.ui.screens.LessonMissingScreen
 import com.digitalschool.app.ui.screens.LessonsHubScreen
 import com.digitalschool.app.ui.screens.ParentDashboardScreen
@@ -54,6 +57,9 @@ fun DsApp() {
                 onOpenStories = { navController.navigate("stories") },
                 onOpenGames = { navController.navigate("games") },
                 onOpenDraw = { navController.navigate("draw") },
+                onOpenReading = { navController.navigate("reading") },
+                onOpenWriting = { navController.navigate("writing") },
+                onOpenSpeaking = { navController.navigate("speak") },
                 onOpenRewards = { navController.navigate("rewards") },
                 onContinuePlan = {
                     val child = AppStore.currentChild
@@ -132,6 +138,15 @@ fun DsApp() {
                 onBack = { navController.popBackStack() },
                 onDraw = { navController.popBackStack() },
             )
+        }
+        composable("reading") {
+            ReadingScreen(onExit = { navController.popBackStack() })
+        }
+        composable("writing") {
+            WritingScreen(onExit = { navController.popBackStack() })
+        }
+        composable("speak") {
+            SpeakScreen(onExit = { navController.popBackStack() })
         }
         composable("rewards") {
             RewardsScreen(onBack = { navController.popBackStack() })

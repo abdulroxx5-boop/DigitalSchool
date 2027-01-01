@@ -316,6 +316,9 @@ private fun eventLabelRes(type: AppStore.SessionEventType): Int = when (type) {
     AppStore.SessionEventType.DRAWING_SAVED -> R.string.event_drawing_saved
     AppStore.SessionEventType.DRAWING_DELETED -> R.string.event_drawing_deleted
     AppStore.SessionEventType.STORY_OPENED -> R.string.event_story_opened
+    AppStore.SessionEventType.READING_COMPLETED -> R.string.event_reading_completed
+    AppStore.SessionEventType.WRITING_COMPLETED -> R.string.event_writing_completed
+    AppStore.SessionEventType.SPEAKING_PRACTICED -> R.string.event_speaking_practiced
 }
 
 /** Lesson titles for mastery lists come from the loaded pack; unknown IDs degrade honestly. */

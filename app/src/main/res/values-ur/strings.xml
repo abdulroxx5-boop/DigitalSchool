@@ -202,4 +202,32 @@
     <string name="parent_needs_practice">مزید مشق درکار</string>
     <string name="parent_going_strong">زبردست چل رہا ہے</string>
     <string name="parent_no_mastery_yet">مشق کے اشارے دیکھنے کے لیے کوئی سبق مکمل کریں۔</string>
+
+    <string name="activity_reading">پڑھنا</string>
+    <string name="activity_writing">لکھائی</string>
+    <string name="activity_speaking">بولنا</string>
+    <string name="reading_card_sub">الفاظ پہچانیں</string>
+    <string name="writing_card_sub">حروف لکھیں</string>
+    <string name="speaking_card_sub">ریکارڈ اور سنیں (بڑوں کی اجازت)</string>
+    <string name="reading_instruction">اوپر بڑے لفظ جیسا لفظ چھوئیے۔</string>
+    <string name="reading_complete_title">پڑھنا مکمل!</string>
+    <string name="writing_check">جانچیں</string>
+    <string name="writing_success">شاباش! کوریج %1$s%%</string>
+    <string name="writing_try_hint">نقطہ دار لکیر کے قریب رہیں — دوبارہ کوشش کریں!</string>
+    <string name="writing_best">بہترین سکور: %1$s%%</string>
+    <string name="speak_consent_body">بولنے کی مشق مائیکروفون استعمال کرتی ہے۔ ریکارڈنگ اسی ڈیوائس پر رہتی ہے اور فوراً حذف کی جا سکتی ہے۔</string>
+    <string name="speak_consent_note">بڑے فیصلہ کریں کہ مشق کے لیے مائیکروفون کی اجازت دینی ہے یا نہیں۔</string>
+    <string name="speak_consent_allow">میں بڑا ہوں — جاری رکھیں</string>
+    <string name="speak_perm_note">ریکارڈ کے لیے ایپ کو مائیکروفون کی اجازت چاہیے۔</string>
+    <string name="speak_perm_allow">مائیکروفون کی اجازت دیں</string>
+    <string name="speak_denied">مائیکروفون بند ہے۔ پھر بھی الفاظ مل کر بلند آواز پڑھ سکتے ہیں — کچھ ریکارڈ نہیں ہوگا۔</string>
+    <string name="speak_practice_note">کوئی خودکار جانچ نہیں — ریکارڈ کریں، سنیں اور موازنہ کریں۔ فائلیں اسی ڈیوائس پر رہتی ہیں۔</string>
+    <string name="speak_words_label">مشق کے الفاظ</string>
+    <string name="speak_record">ریکارڈ</string>
+    <string name="speak_stop">روکیں</string>
+    <string name="speak_play">سنیں</string>
+    <string name="speak_error">ریکارڈ نہیں ہو سکا — دوبارہ کوشش کریں۔</string>
+    <string name="event_reading_completed">پڑھنے کی مشق مکمل</string>
+    <string name="event_writing_completed">لکھائی کی مشق مکمل</string>
+    <string name="event_speaking_practiced">بولنے کی مشق ہوئی</string>
 </resources>

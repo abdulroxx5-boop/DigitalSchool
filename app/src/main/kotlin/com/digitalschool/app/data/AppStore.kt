@@ -20,7 +20,7 @@ import kotlinx.coroutines.withContext
  * in sync with it. Nothing here invents data — lists only ever mirror real records.
  */
 object AppStore {
-    enum class SessionEventType { LESSON_COMPLETED, GAME_PLAYED, DRAWING_SAVED, DRAWING_DELETED, STORY_OPENED }
+    enum class SessionEventType { LESSON_COMPLETED, GAME_PLAYED, DRAWING_SAVED, DRAWING_DELETED, STORY_OPENED, READING_COMPLETED, WRITING_COMPLETED, SPEAKING_PRACTICED }
 
     data class SessionEvent(val type: SessionEventType, val atMillis: Long)
 

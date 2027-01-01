@@ -19,6 +19,9 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.AutoStories
 import androidx.compose.material.icons.filled.Brush
+import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.LocalLibrary
+import androidx.compose.material.icons.filled.RecordVoiceOver
 import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.SportsEsports
 import androidx.compose.material.icons.filled.Star
@@ -59,6 +62,9 @@ fun ChildHomeScreen(
     onOpenStories: () -> Unit,
     onOpenGames: () -> Unit,
     onOpenDraw: () -> Unit,
+    onOpenReading: () -> Unit,
+    onOpenWriting: () -> Unit,
+    onOpenSpeaking: () -> Unit,
     onOpenRewards: () -> Unit,
     onContinuePlan: () -> Unit,
     onOpenParent: () -> Unit,
@@ -212,6 +218,55 @@ fun ChildHomeScreen(
             )
         }
 
+        Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.l)) {
+            HomeTile(
+                icon = Icons.Filled.LocalLibrary,
+                bg = DsColor.Sky,
+                title = stringResource(R.string.activity_reading),
+                subtitle = stringResource(R.string.reading_card_sub),
+                onClick = onOpenReading,
+                modifier = Modifier.weight(1f),
+            )
+            HomeTile(
+                icon = Icons.Filled.Edit,
+                bg = DsColor.PrimaryContainer,
+                title = stringResource(R.string.activity_writing),
+                subtitle = stringResource(R.string.writing_card_sub),
+                onClick = onOpenWriting,
+                modifier = Modifier.weight(1f),
+            )
+        }
+
+        DsCard(onClick = onOpenSpeaking, modifier = Modifier.fillMaxWidth()) {
+            Row(
+                modifier = Modifier.padding(DsSpacing.m),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(DsSpacing.m),
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(44.dp)
+                        .background(DsColor.SecondaryContainer, CircleShape),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(Icons.Filled.RecordVoiceOver, contentDescription = null, tint = DsColor.Secondary, modifier = Modifier.size(22.dp))
+                }
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(text = stringResource(R.string.activity_speaking), style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        text = stringResource(R.string.speaking_card_sub),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                Icon(
+                    Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+
         DsCard(onClick = onOpenRewards, modifier = Modifier.fillMaxWidth()) {
             Row(
                 modifier = Modifier.padding(DsSpacing.m),
@@ -300,6 +355,7 @@ private fun HomePreview() {
         ChildHomeScreen(
             child = Child("demo-1", "Haroon", ClassLevel.NURSERY, 0, "en"),
             onOpenLessons = {}, onOpenStories = {}, onOpenGames = {}, onOpenDraw = {},
+            onOpenReading = {}, onOpenWriting = {}, onOpenSpeaking = {},
             onOpenRewards = {}, onContinuePlan = {}, onOpenParent = {},
         )
     }
