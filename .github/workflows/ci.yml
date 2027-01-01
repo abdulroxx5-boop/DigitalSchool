@@ -29,15 +29,31 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       # Robolectric downloads android-all jars at test runtime into ~/.m2; that in-test fetch
-      # is flaky on CI, so we pre-populate its cache with retries instead.
+      # is flaky on CI, so we pre-populate its cache first: several short attempts across
+      # multiple Maven Central mirrors. If every mirror is down we continue anyway and let
+      # the test step surface the real result instead of stalling the job.
       - name: Pre-fetch Robolectric android-all jar
         timeout-minutes: 8
+        continue-on-error: true
         run: |
-          mkdir -p ~/.m2/repository/org/robolectric/android-all-instrumented/14-robolectric-10818077-i7
-          curl -fsSL --retry 5 --retry-delay 3 --retry-all-errors --max-time 90 --connect-timeout 15 \
-            https://repo1.maven.org/maven2/org/robolectric/android-all-instrumented/14-robolectric-10818077-i7/android-all-instrumented-14-robolectric-10818077-i7.jar \
-            -o ~/.m2/repository/org/robolectric/android-all-instrumented/14-robolectric-10818077-i7/android-all-instrumented-14-robolectric-10818077-i7.jar
-          ls -la ~/.m2/repository/org/robolectric/android-all-instrumented/14-robolectric-10818077-i7/
+          DEST=~/.m2/repository/org/robolectric/android-all-instrumented/14-robolectric-10818077-i7/android-all-instrumented-14-robolectric-10818077-i7.jar
+          mkdir -p "$(dirname "$DEST")"
+          MIRRORS=(
+            https://repo1.maven.org/maven2
+            https://maven-central.storage-download.googleapis.com/maven2
+            https://maven.aliyun.com/repository/central
+          )
+          for attempt in 1 2 3; do
+            for mirror in "${MIRRORS[@]}"; do
+              echo "Attempt $attempt from $mirror"
+              if curl -fsSL --max-time 60 --connect-timeout 10 "$mirror/org/robolectric/android-all-instrumented/14-robolectric-10818077-i7/android-all-instrumented-14-robolectric-10818077-i7.jar" -o "$DEST"; then
+                ls -la "$(dirname "$DEST")"
+                exit 0
+              fi
+            done
+            sleep 10
+          done
+          echo "::warning::Robolectric pre-fetch failed on all mirrors; continuing so the test step reports the real outcome"
 
       - name: Unit tests, lint, debug + release APKs
         run: set -o pipefail && ./gradlew --no-daemon --stacktrace testDebugUnitTest lintDebug assembleDebug assembleRelease 2>&1 | tee /tmp/gradle.log
