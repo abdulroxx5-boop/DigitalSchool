@@ -120,6 +120,12 @@ Manual release checklist: [ ] airplane-mode core journey; [ ] Urdu RTL + mixed-l
 - **Deliberately unclaimed:** Urdu TTS availability on real devices, 3D FPS/visual verdict, production signing, store rollout — all documented as PARTIAL/BLOCKED rows with the exact steps needed to close them (RELEASE.md §3/§4/§6).
 - **Standing follow-ups:** commit Room schema JSON baselines to the repo; run the device checklist; expand the curriculum pack via the documented authoring workflow.
 
+## 19 · Maintenance record (1 January 2027, post-plan)
+
+- **Curriculum pack expanded 5 → 11 lessons** via the documented authoring workflow, all validator-clean: Counting 6–10 (PLAYGROUP/NURSERY), Letter B (NURSERY/KINDERGARTEN), Small sentences (KINDERGARTEN/ADVANCED/**GRADE1** — the pack now reaches every class level), Urdu Alif (matches the writing-trace glyph), Triangle, and Seeing (science). Content-health card in Settings reflects the real counts; the CI test still gates the shipped asset.
+- **Room schema baselines are now auto-committed by CI:** after a green build on a push, the workflow commits `app/schemas/*.json` with a `[skip ci]` marker (job-level `contents: write`). This closes the long-standing "commit the schema baselines" follow-up — baselines land in-repo without manual artifact downloads.
+- **CI incident (documented for honesty):** the pack-expansion commit accidentally contained the literal `[skip ci]` string in its message, so its push was skipped by GitHub Actions; the change rides into verification with the next normal push (same mechanism the automated baseline commit relies on). No code was lost — both commits are on the remote tip.
+
 
 ## 15 · Stage 7a pilot record (1 January 2027)
 
