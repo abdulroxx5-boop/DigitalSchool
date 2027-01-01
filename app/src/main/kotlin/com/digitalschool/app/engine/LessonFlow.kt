@@ -34,16 +34,16 @@ data class FlowState(
  * Pure reducer — no Android or Compose dependencies, so it is unit-testable on the JVM.
  * Invalid events are ignored (state is returned unchanged), which keeps duplicate taps idempotent.
  */
+private fun phaseFor(step: Step) = when (step) {
+    is Step.Welcome -> FlowPhase.WELCOME
+    is Step.Listen -> FlowPhase.LISTEN
+    is Step.Teach -> FlowPhase.TEACHING
+    is Step.Match -> FlowPhase.MATCH
+    is Step.Pick -> FlowPhase.AWAITING_ANSWER
+}
+
 fun reduceLessonFlow(state: FlowState, event: FlowEvent): FlowState {
     val steps = state.lesson.steps
-
-    fun phaseFor(step: Step) = when (step) {
-        is Step.Welcome -> FlowPhase.WELCOME
-        is Step.Listen -> FlowPhase.LISTEN
-        is Step.Teach -> FlowPhase.TEACHING
-        is Step.Match -> FlowPhase.MATCH
-        is Step.Pick -> FlowPhase.AWAITING_ANSWER
-    }
 
     fun advance(s: FlowState): FlowState {
         val next = s.stepIndex + 1

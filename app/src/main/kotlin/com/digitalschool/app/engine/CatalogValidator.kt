@@ -47,6 +47,20 @@ object CatalogValidator {
                                     problems += textProblems(lesson.id, option.label, "${step.id} option ${option.id}")
                                 }
                             }
+                            is Step.Welcome -> {
+                                problems += textProblems(lesson.id, step.message, "${step.id} message")
+                            }
+                            is Step.Listen -> {
+                                problems += textProblems(lesson.id, step.instruction, "${step.id} instruction")
+                                problems += textProblems(lesson.id, step.line, "${step.id} line")
+                            }
+                            is Step.Match -> {
+                                problems += textProblems(lesson.id, step.instruction, "${step.id} instruction")
+                                step.pairs.forEachIndexed { idx, (left, right) ->
+                                    problems += textProblems(lesson.id, left, "${step.id} pair ${idx} left")
+                                    problems += textProblems(lesson.id, right, "${step.id} pair ${idx} right")
+                                }
+                            }
                         }
                     }
                 }

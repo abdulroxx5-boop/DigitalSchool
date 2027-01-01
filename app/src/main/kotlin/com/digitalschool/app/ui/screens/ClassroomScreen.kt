@@ -249,13 +249,13 @@ fun ClassroomScreen(
                     step.pairs.forEachIndexed { index, (left, right) ->
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.s)) {
                             AnswerCard(
-                                label = left,
+                                label = left.forLanguage(lessonLanguage),
                                 onClick = { /* pair acknowledged — recorded implicitly by advancing */ },
                                 modifier = Modifier.weight(1f),
                             )
                             Text(text = stringResource(R.string.match_to), style = MaterialTheme.typography.bodyMedium)
                             AnswerCard(
-                                label = right,
+                                label = right.forLanguage(lessonLanguage),
                                 onClick = { /* pair acknowledged — recorded implicitly by advancing */ },
                                 modifier = Modifier.weight(1f),
                             )
