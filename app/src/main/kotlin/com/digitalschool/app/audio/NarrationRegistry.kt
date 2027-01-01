@@ -74,7 +74,7 @@ object NarrationRegistry {
     fun totalCount(): Int = entries.size
 
     /**
-     * Seeds bundled narration clips (Batch B-N + UR-1 to 8, deduplicated). Idempotent: safe to
+     * Seeds bundled narration clips (Batch B-O + UR-1 to 8, deduplicated). Idempotent: safe to
      * call from [AppStore.init] once and from every test.
      *
      * First 10 entries (Batch B): counting + letter A, EN + UR.
@@ -98,6 +98,7 @@ object NarrationRegistry {
      * Next 10 entries (UR-7): Urdu teach captions, synthetic.
      * Next 10 entries (Batch N): adab phrases, speaking, science captions, synthetic.
      * Next 10 entries (UR-8): Urdu teach captions, synthetic.
+     * Next 10 entries (Batch O): sight words, feelings, Qaida, weather captions, synthetic.
      */
     fun seedRegistry() {
         entries.clear()
@@ -1766,6 +1767,86 @@ object NarrationRegistry {
                 text = "Hum keyboard par type karte hain.",
                 language = "ur",
                 asset = "audio/narration/ur/lesson_ur_keyboard_type.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Say: I feel happy when…",
+                language = "en",
+                asset = "audio/narration/en/lesson_feel_happy_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Say: my name is…",
+                language = "en",
+                asset = "audio/narration/en/lesson_my_name_is_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "School is where we learn.",
+                language = "en",
+                asset = "audio/narration/en/lesson_school_where_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Sight word: I means yourself!",
+                language = "en",
+                asset = "audio/narration/en/lesson_sight_I_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Sight word: is tells what something is.",
+                language = "en",
+                asset = "audio/narration/en/lesson_sight_is_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Sight word: it points to a thing.",
+                language = "en",
+                asset = "audio/narration/en/lesson_sight_it_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Sight word: see — with your eyes!",
+                language = "en",
+                asset = "audio/narration/en/lesson_sight_see_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Stretch, hop, catch — ten minutes every day.",
+                language = "en",
+                asset = "audio/narration/en/lesson_ten_minutes_day_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Summer is hot.",
+                language = "en",
+                asset = "audio/narration/en/lesson_summer_hot_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Ta with fatha sounds like \"ta\".",
+                language = "en",
+                asset = "audio/narration/en/lesson_ta_fatha_teach.mp3",
                 synthetic = true,
             )
         )
