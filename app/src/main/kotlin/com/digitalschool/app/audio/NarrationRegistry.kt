@@ -72,6 +72,9 @@ object NarrationRegistry {
 // Asset files live under app/src/main/assets/audio/narration/{en,ur}/.
 // ---------------------------------------------------------------------------
 fun seedRegistry() {
+    // Idempotent re-seed: safe to call from AppStore.init once and from every test.
+    entries.clear()
+    index.clear()
     NarrationRegistry.register(
         NarrationRegistry.Entry(
             text = "Let’s count with Momo: one, two, three!",

@@ -31,7 +31,7 @@ class NarrationRegistryTest {
     @Test
     fun `urdu exact match returns the urdu asset`() {
         seedRegistry()
-        val entry = NarrationRegistry.entryFor("\u0622\u06cc\u0644\u064a\u0626 \u0645\u0648\u0645\u0648 \u0643\u0649 \u0633\u0627\u062b \u06af\u06cc\u0646\u064a\u0646: \u0627\u06cc\u06a9\u0648\u0627\u0646\u0627, \u062f\u0648, \u062a\u06cc\u0646\u0627!", "ur")
+        val entry = NarrationRegistry.entryFor("آئیے مومو کے ساتھ گنیں: ایک، دو، تین!", "ur")
         assertNotNull(entry)
         assertTrue(entry!!.asset.contains("audio/narration/ur/"))
     }
