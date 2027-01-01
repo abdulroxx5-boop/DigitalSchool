@@ -71,7 +71,7 @@ object NarrationRegistry {
     fun totalCount(): Int = entries.size
 
     /**
-     * Seeds bundled narration clips (Batch B-H + UR-1). Idempotent: safe to
+     * Seeds bundled narration clips (Batch B-H + UR-1/2). Idempotent: safe to
      * call from [AppStore.init] once and from every test.
      *
      * First 10 entries (Batch B): counting + letter A, EN + UR.
@@ -82,6 +82,7 @@ object NarrationRegistry {
      * Next 10 entries (Batch G): high-frequency captions across worlds, synthetic.
      * Next 10 entries (UR-1): Urdu teach captions, synthetic.
      * Next 10 entries (Batch H): high-frequency captions across worlds, synthetic.
+     * Next 10 entries (UR-2): Urdu teach captions, synthetic.
      */
     fun seedRegistry() {
         entries.clear()
@@ -726,6 +727,86 @@ object NarrationRegistry {
                 text = "Ta with kasra sounds \"ti\".",
                 language = "en",
                 asset = "audio/narration/en/lesson_ta_kasra_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Dost khelta hai aur baant-ta hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_dost_shares.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Hum school mein seekhte hain.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_school_learn.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Jab koi madad kare to Shukriya kehiyein.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_shukriya.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Johnny, Johnny.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_johnny.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Khane se pehle Bismillah kehiyein.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_bismillah_eat.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "La ilaha illallah.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_la_ilaha.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Lafz: and do cheezain jorta hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_sight_and.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Lafz: the. Yeh har jagah hota hai!",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_sight_the.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Maangte waqt Barah-e-karam kehiyein.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_please_ask.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Paani paudon ko barhne mein madad deta hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_water_plants.mp3",
                 synthetic = true,
             )
         )
