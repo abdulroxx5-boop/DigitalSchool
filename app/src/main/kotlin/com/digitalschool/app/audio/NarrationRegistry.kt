@@ -71,7 +71,7 @@ object NarrationRegistry {
     fun totalCount(): Int = entries.size
 
     /**
-     * Seeds bundled narration clips (Batch B-M + UR-1 to 6, deduplicated). Idempotent: safe to
+     * Seeds bundled narration clips (Batch B-M + UR-1 to 7, deduplicated). Idempotent: safe to
      * call from [AppStore.init] once and from every test.
      *
      * First 10 entries (Batch B): counting + letter A, EN + UR.
@@ -92,6 +92,7 @@ object NarrationRegistry {
      * Next 10 entries (Batch L): letters, Qaida harakaat, safety, maths captions, synthetic.
      * Next 10 entries (UR-6): Urdu teach captions, synthetic.
      * Next 10 entries (Batch M): GK, health, speaking, science captions, synthetic.
+     * Next 10 entries (UR-7): Urdu teach captions, synthetic.
      */
     fun seedRegistry() {
         entries.clear()
@@ -1520,6 +1521,86 @@ object NarrationRegistry {
                 text = "Rain falls in the monsoon.",
                 language = "en",
                 asset = "audio/narration/en/lesson_rain_monsoon_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Do sawal poochho, phir jawab suno.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_interview.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Dohraao: Momo ne haath hilaya, kooda, muskuraya.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_momo_retell.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Doodh haddiyan mazboot banata hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_milk_bones.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Dost ka matlab dost hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_dost_means.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "E ka matlab hathi hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_e_elephant.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Ek topic chuno, teen jumle kaho.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_topic_three.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "F ka matlab machhli hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_f_fish.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "G ka matlab bakra hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_g_goat.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Garmiyan garam hoti hain.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_summer_hot.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Geelay haath, sabun, ragarna, dhona, sukana — paanch steps.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_handwash_5.mp3",
                 synthetic = true,
             )
         )
