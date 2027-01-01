@@ -61,12 +61,13 @@ object NarrationRegistry {
     fun totalCount(): Int = entries.size
 
     /**
-     * Seeds bundled narration clips (Batch B + Batch C + Batch D). Idempotent: safe to
+     * Seeds bundled narration clips (Batch B-E). Idempotent: safe to
      * call from [AppStore.init] once and from every test.
      *
      * First 10 entries (Batch B): counting + letter A, EN + UR.
      * Next 10 entries (Batch C): English teach captions, synthetic.
      * Next 10 entries (Batch D): English teach captions, synthetic.
+     * Next 10 entries (Batch E): English teach captions, synthetic.
      */
     fun seedRegistry() {
         entries.clear()
@@ -311,6 +312,86 @@ object NarrationRegistry {
                 text = "D for Dog.",
                 language = "en",
                 asset = "audio/narration/en/lesson_dog_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Dost means friend.",
+                language = "en",
+                asset = "audio/narration/en/lesson_dost_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "E for Elephant.",
+                language = "en",
+                asset = "audio/narration/en/lesson_elephant_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "F for Fish.",
+                language = "en",
+                asset = "audio/narration/en/lesson_fish_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Family loves and cares.",
+                language = "en",
+                asset = "audio/narration/en/lesson_family_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "G for Goat.",
+                language = "en",
+                asset = "audio/narration/en/lesson_goat_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Ghar means home.",
+                language = "en",
+                asset = "audio/narration/en/lesson_ghar_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "H for Hen.",
+                language = "en",
+                asset = "audio/narration/en/lesson_hen_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "I for Igloo.",
+                language = "en",
+                asset = "audio/narration/en/lesson_igloo_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Incy Wincy spider climbed up.",
+                language = "en",
+                asset = "audio/narration/en/lesson_incy_wincy_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Islamabad is the capital.",
+                language = "en",
+                asset = "audio/narration/en/lesson_islamabad_teach.mp3",
                 synthetic = true,
             )
         )
