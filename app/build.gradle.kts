@@ -72,5 +72,8 @@ dependencies {
     testImplementation(libs.robolectric)
     testImplementation(libs.androidx.test.core)
     testImplementation(libs.androidx.test.junit)
+    // Pre-fetch the android-all jar so Robolectric does not download it at test runtime
+    // (its in-test fetcher is flaky on CI; Gradle's Maven Central resolution is reliable).
+    testImplementation("org.robolectric:android-all-instrumented:14-robolectric-10818077-i7")
     debugImplementation(libs.compose.ui.tooling)
 }
