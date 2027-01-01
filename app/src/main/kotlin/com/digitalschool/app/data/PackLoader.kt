@@ -41,7 +41,7 @@ object CatalogStore {
 object PackLoader {
 
     const val PACK_ASSET_PREFIX = "packs/core-en-ur-v"
-    const val PACK_COUNT = 13
+    const val PACK_COUNT = 15
 
     private val json = Json { ignoreUnknownKeys = true }
 
