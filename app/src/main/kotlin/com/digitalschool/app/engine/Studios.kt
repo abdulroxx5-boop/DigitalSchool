@@ -41,7 +41,7 @@ object TraceScorer {
 
         val outsideLimit = TOLERANCE * OUTSIDE_FACTOR
         val covered = guideSamples.count { sample ->
-            userPoints.any { ux, uy ->
+            userPoints.any { (ux, uy) ->
                 val dx = ux - sample.first
                 val dy = uy - sample.second
                 dx * dx + dy * dy <= TOLERANCE * TOLERANCE
