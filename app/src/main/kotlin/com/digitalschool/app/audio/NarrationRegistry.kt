@@ -54,7 +54,10 @@ object NarrationRegistry {
      *  assumed present when registered here; missing assets are reported by the player. */
     fun coverage(): Float {
         if (entries.isEmpty()) return 0f
-        return entries.size / entries.size // every registered entry has an asset by construction
+        // every registered entry has an asset by construction, so coverage of registered
+        // lines is 100%; the meaningful denominator (all lesson lines in the pack) is
+        // reported by the settings screen separately.
+        return 1f
     }
 
     fun syntheticCount(): Int = entries.count { it.synthetic }

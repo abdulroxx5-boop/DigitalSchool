@@ -37,6 +37,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import kotlinx.coroutines.flow.collectAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -401,10 +402,11 @@ fun ParentSettingsScreen(onBack: () -> Unit, onOpenMomo3d: () -> Unit = {}) {
         // offline MP3 clip. Captions always play regardless; nothing is synthesized at runtime
         // and nothing leaves the device.
         SectionHeader(text = stringResource(R.string.settings_voice_title), modifier = Modifier.padding(top = DsSpacing.s))
-        var voiceOn by remember { mutableStateOf(VoiceSettingsStore(context).current()) }
+        val voiceSettings = VoiceSettingsStore(context)
+        var voiceOn by voiceSettings.enabled.collectAsState(initial = true)
         LaunchedEffect(voiceOn) {
             com.digitalschool.app.audio.NarrationPlayer.setEnabled(voiceOn)
-            scope.launch { VoiceSettingsStore(context).setEnabled(voiceOn) }
+            scope.launch { voiceSettings.setEnabled(voiceOn) }
         }
         val reg = com.digitalschool.app.audio.NarrationRegistry
         val total = reg.totalCount()
