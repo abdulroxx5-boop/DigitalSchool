@@ -201,6 +201,53 @@ class Repository private constructor(private val context: Context) {
         dir.delete()
     }
 
+    /** Reads every table into a backup payload (IO thread). Media and PIN data are excluded. */
+    suspend fun exportBackup(): BackupPayload = withContext(Dispatchers.IO) {
+        val children = database.childDao().selectAll().map {
+            ChildDto(it.id, it.nickname, it.classLevel, it.avatarIndex, it.lessonLanguage, it.createdAtMillis)
+        }
+        BackupPayload(
+            schemaVersion = BackupCodec.SCHEMA_VERSION,
+            app = BackupCodec.APP_ID,
+            exportedAtMillis = System.currentTimeMillis(),
+            children = children,
+            events = database.sessionEventDao().selectAll().map { EventDto(it.childId, it.type, it.atMillis) },
+            bookmarks = database.storyBookmarkDao().selectAll().map { BookmarkDto(it.childId, it.storyId, it.pageIndex) },
+            attempts = database.attemptDao().selectAllAttempts().map { AttemptDto(it.childId, it.lessonId, it.stepId, it.kind, it.atMillis) },
+            progress = database.attemptDao().selectAllProgress().map { ProgressDto(it.childId, it.lessonId, it.completedAtMillis, it.attemptsCount, it.skipCount) },
+            completions = database.completionDao().selectAll().map {
+                CompletionDto(it.childId, it.lessonId, it.completedAtMillis, it.attemptsCount, it.skipCount, it.stepCount)
+            },
+        )
+    }
+
+    sealed interface ImportResult {
+        data class Invalid(val problems: List<String>) : ImportResult
+        data class Imported(val childrenCount: Int, val rowCount: Int) : ImportResult
+    }
+
+    /**
+     * Validate-then-commit import: the payload is validated and remapped to FRESH child ids,
+     * and everything is written in ONE Room transaction. Existing rows are never touched, so
+     * a failed import leaves the database exactly as it was (rollback by construction).
+     */
+    suspend fun importBackup(payload: BackupPayload): ImportResult = withContext(Dispatchers.IO) {
+        val plan = RestorePlan.build(payload)
+        if (plan == null) {
+            ImportResult.Invalid(BackupValidator.validate(payload).ifEmpty { listOf("unsupported backup") })
+        } else {
+            database.withTransaction {
+                database.childDao().insertAll(plan.children)
+                database.sessionEventDao().insertAll(plan.events)
+                database.storyBookmarkDao().insertAll(plan.bookmarks)
+                database.attemptDao().insertAttempts(plan.attempts)
+                database.attemptDao().insertAllProgress(plan.progress)
+                database.completionDao().insertAll(plan.completions)
+            }
+            ImportResult.Imported(plan.children.size, plan.rowCount)
+        }
+    }
+
     fun drawingsDir(childId: String): File =
         File(File(appContext.filesDir, "drawings"), childId)
 

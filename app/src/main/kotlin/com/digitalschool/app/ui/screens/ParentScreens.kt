@@ -1,7 +1,10 @@
 package com.digitalschool.app.ui.screens
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,6 +20,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.EmojiEvents
+import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -28,6 +33,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -37,6 +43,11 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.digitalschool.app.R
 import com.digitalschool.app.data.AppStore
+import com.digitalschool.app.data.BackupCodec
+import com.digitalschool.app.data.BackupPayload
+import com.digitalschool.app.data.CatalogStore
+import com.digitalschool.app.data.PdfWriters
+import com.digitalschool.app.engine.Certificates
 import com.digitalschool.app.model.Child
 import com.digitalschool.app.ui.components.AvatarGlyph
 import com.digitalschool.app.ui.components.BannerKind
@@ -50,6 +61,9 @@ import com.digitalschool.app.ui.components.StateBanner
 import com.digitalschool.app.ui.theme.DsColor
 import com.digitalschool.app.ui.theme.DsSpacing
 import com.digitalschool.app.ui.theme.DsTheme
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 @Composable
 fun ParentDashboardScreen(onBack: () -> Unit, onOpenSettings: () -> Unit) {
@@ -58,6 +72,38 @@ fun ParentDashboardScreen(onBack: () -> Unit, onOpenSettings: () -> Unit) {
     val drawings = AppStore.countOf(AppStore.SessionEventType.DRAWING_SAVED)
     val stories = AppStore.countOf(AppStore.SessionEventType.STORY_OPENED)
     val child = AppStore.currentChild
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var toolsBanner by remember { mutableStateOf<Pair<BannerKind, String>?>(null) }
+    var certToExport by remember { mutableStateOf<CertExport?>(null) }
+    val dateFormatter = remember { java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.Medium) }
+
+    val reportLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/pdf")) { uri ->
+        if (uri != null) {
+            scope.launch {
+                val content = buildReportContent(context)
+                val ok = PdfWriters.writeReport(context, uri, content, java.time.LocalDate.now().format(dateFormatter))
+                toolsBanner = if (ok) {
+                    BannerKind.SUCCESS to context.getString(R.string.report_generated)
+                } else {
+                    BannerKind.ERROR to context.getString(R.string.report_failed)
+                }
+            }
+        }
+    }
+    val certLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/pdf")) { uri ->
+        val export = certToExport
+        if (uri != null && export != null) {
+            scope.launch {
+                val ok = PdfWriters.writeCertificate(context, uri, export.childName, export.title, export.subtitle, export.earnedOn)
+                toolsBanner = if (ok) {
+                    BannerKind.SUCCESS to context.getString(R.string.cert_pdf_saved)
+                } else {
+                    BannerKind.ERROR to context.getString(R.string.cert_pdf_failed)
+                }
+            }
+        }
+    }
 
     Column(
         modifier = Modifier
@@ -101,6 +147,7 @@ fun ParentDashboardScreen(onBack: () -> Unit, onOpenSettings: () -> Unit) {
             kind = BannerKind.INFO,
             text = stringResource(R.string.parent_week_completed, weekCount.toString()),
         )
+        toolsBanner?.let { (kind, text) -> StateBanner(kind = kind, text = text) }
         if (flatHistory.isEmpty()) {
             Text(
                 text = stringResource(R.string.parent_no_mastery_yet),
@@ -138,6 +185,89 @@ fun ParentDashboardScreen(onBack: () -> Unit, onOpenSettings: () -> Unit) {
             }
         }
 
+        // Certificates: earned states come from real completion history; locked ones state their requirement.
+        SectionHeader(text = stringResource(R.string.tools_certificates_title), modifier = Modifier.padding(top = DsSpacing.s))
+        val subjects = CatalogStore.subjects
+        if (subjects == null) {
+            Text(
+                text = stringResource(R.string.cert_pack_note),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        } else {
+            val certificateResults = remember(subjects, history) {
+                val idsPerSubject = subjects.associate { s ->
+                    s.id to s.chapters.flatMap { c -> c.lessons }.map { it.id }.toSet()
+                }
+                val completed = history.keys
+                Certificates.evaluate(
+                    history = history.values.flatten(),
+                    today = today,
+                    completedPerSubject = idsPerSubject.mapValues { (_, ids) -> ids.count { it in completed } },
+                    totalPerSubject = idsPerSubject.mapValues { it.value.size },
+                    lessonIdsPerSubject = idsPerSubject,
+                )
+            }
+            Text(
+                text = stringResource(R.string.cert_save_hint),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            certificateResults.forEach { result ->
+                val earned = result.earnedOn != null
+                val titleText = stringResource(certTitleRes(result.certificateId))
+                val subtitleText = stringResource(R.string.cert_pdf_heading)
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .then(
+                            if (earned) {
+                                Modifier.clickable {
+                                    certToExport = CertExport(
+                                        childName = child?.nickname ?: "",
+                                        title = titleText,
+                                        subtitle = subtitleText,
+                                        earnedOn = result.earnedOn!!,
+                                    )
+                                    certLauncher.launch("digital-school-certificate-${result.certificateId}.pdf")
+                                }
+                            } else {
+                                Modifier
+                            },
+                        )
+                        .padding(vertical = DsSpacing.s),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(DsSpacing.m),
+                ) {
+                    Icon(
+                        imageVector = if (earned) Icons.Filled.EmojiEvents else Icons.Filled.Lock,
+                        contentDescription = null,
+                        tint = if (earned) DsColor.Primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(26.dp),
+                    )
+                    Column {
+                        Text(text = titleText, style = MaterialTheme.typography.bodyLarge)
+                        Text(
+                            text = if (earned) {
+                                stringResource(R.string.cert_earned_on, result.earnedOn!!.format(dateFormatter))
+                            } else {
+                                stringResource(R.string.cert_locked, stringResource(certRequirementRes(result.certificateId)))
+                            },
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+            }
+        }
+
+        // Printable learning report — the same honest numbers the dashboard shows, as a PDF.
+        SectionHeader(text = stringResource(R.string.report_title), modifier = Modifier.padding(top = DsSpacing.s))
+        QuietButton(
+            text = stringResource(R.string.report_export_pdf),
+            onClick = { reportLauncher.launch("digital-school-report.pdf") },
+        )
+
         SectionHeader(text = stringResource(R.string.parent_recent), modifier = Modifier.padding(top = DsSpacing.s))
         val events = AppStore.sessionLog.takeLast(8).asReversed()
         if (events.isEmpty()) {
@@ -167,14 +297,64 @@ fun ParentDashboardScreen(onBack: () -> Unit, onOpenSettings: () -> Unit) {
     }
 }
 
-/** Parent settings: interface language switch and per-child management with confirmed deletion. */
+/** Parent settings: interface language switch, per-child management, content health and backup/restore. */
 @Composable
 fun ParentSettingsScreen(onBack: () -> Unit) {
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     var banner by remember { mutableStateOf<Pair<BannerKind, String>?>(null) }
     var deleteTarget by remember { mutableStateOf<Child?>(null) }
     var confirmText by remember { mutableStateOf("") }
     var deleting by remember { mutableStateOf(false) }
+    var pendingRestore by remember { mutableStateOf<Pair<BackupPayload, String>?>(null) }
+
+    val backupLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+        if (uri != null) {
+            AppStore.exportBackup { json ->
+                if (json == null) {
+                    banner = BannerKind.ERROR to context.getString(R.string.backup_failed)
+                } else {
+                    scope.launch {
+                        val ok = withContext(Dispatchers.IO) {
+                            try {
+                                context.contentResolver.openOutputStream(uri, "wt")?.use { out ->
+                                    out.write(json.toByteArray(Charsets.UTF_8))
+                                } != null
+                            } catch (e: Exception) {
+                                false
+                            }
+                        }
+                        banner = if (ok) {
+                            BannerKind.SUCCESS to context.getString(R.string.backup_saved)
+                        } else {
+                            BannerKind.ERROR to context.getString(R.string.backup_failed)
+                        }
+                    }
+                }
+            }
+        }
+    }
+    val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) {
+            scope.launch {
+                val text = withContext(Dispatchers.IO) {
+                    try {
+                        context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
+                    } catch (e: Exception) {
+                        null
+                    }
+                }
+                when {
+                    text == null -> banner = BannerKind.ERROR to context.getString(R.string.backup_read_failed)
+                    else -> when (val decoded = BackupCodec.decode(text)) {
+                        is BackupCodec.DecodeResult.Malformed ->
+                            banner = BannerKind.ERROR to context.getString(R.string.backup_invalid, decoded.reason)
+                        is BackupCodec.DecodeResult.Success -> pendingRestore = decoded.payload to text
+                    }
+                }
+            }
+        }
+    }
 
     Column(
         modifier = Modifier
@@ -267,7 +447,73 @@ fun ParentSettingsScreen(onBack: () -> Unit) {
             }
         }
 
+        // Content health: the real pack state, shown honestly with retry — never a silent fallback.
+        SectionHeader(text = stringResource(R.string.health_title), modifier = Modifier.padding(top = DsSpacing.s))
+        val subjects = CatalogStore.subjects
+        if (subjects != null) {
+            val lessonCount = subjects.sumOf { s -> s.chapters.sumOf { c -> c.lessons.size } }
+            StateBanner(
+                kind = BannerKind.SUCCESS,
+                text = stringResource(R.string.health_ok, subjects.size.toString(), lessonCount.toString()),
+            )
+        } else if (CatalogStore.loadFailed) {
+            StateBanner(kind = BannerKind.ERROR, text = stringResource(R.string.health_failed))
+            QuietButton(text = stringResource(R.string.health_retry), onClick = { AppStore.retryCatalog() })
+        } else {
+            StateBanner(kind = BannerKind.INFO, text = stringResource(R.string.health_checking))
+        }
+
+        // Backup/restore: device-local JSON via SAF; restore always creates NEW profiles.
+        SectionHeader(text = stringResource(R.string.backup_title), modifier = Modifier.padding(top = DsSpacing.s))
+        StateBanner(kind = BannerKind.INFO, text = stringResource(R.string.backup_note))
+        Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.s)) {
+            QuietButton(
+                text = stringResource(R.string.backup_export),
+                onClick = { backupLauncher.launch("digital-school-backup.json") },
+                modifier = Modifier.weight(1f),
+            )
+            QuietButton(
+                text = stringResource(R.string.backup_import),
+                onClick = { importLauncher.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) },
+                modifier = Modifier.weight(1f),
+            )
+        }
+
         StateBanner(kind = BannerKind.INFO, text = stringResource(R.string.parent_records_note))
+    }
+
+    pendingRestore?.let { (payload, text) ->
+        AlertDialog(
+            onDismissRequest = { pendingRestore = null },
+            title = { Text(stringResource(R.string.backup_import_confirm_title)) },
+            text = {
+                Text(
+                    stringResource(
+                        R.string.backup_import_confirm_body,
+                        payload.children.size.toString(),
+                    ),
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        pendingRestore = null
+                        AppStore.importBackup(text) { outcome ->
+                            banner = when (outcome) {
+                                is AppStore.ImportOutcome.Imported -> BannerKind.SUCCESS to
+                                    context.getString(R.string.backup_imported, outcome.childrenCount.toString(), outcome.rowCount.toString())
+                                is AppStore.ImportOutcome.Invalid -> BannerKind.ERROR to
+                                    context.getString(R.string.backup_invalid, outcome.problems.take(2).joinToString("; "))
+                                AppStore.ImportOutcome.Failed -> BannerKind.ERROR to context.getString(R.string.backup_failed)
+                            }
+                        }
+                    },
+                ) { Text(stringResource(R.string.backup_confirm)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { pendingRestore = null }) { Text(stringResource(R.string.gallery_cancel)) }
+            },
+        )
     }
 
     deleteTarget?.let { target ->
@@ -326,6 +572,51 @@ private fun lessonTitle(lessonId: String): String =
     com.digitalschool.app.model.LessonCatalog.subjectOfLesson(lessonId)
         ?.let { subject -> com.digitalschool.app.model.LessonCatalog.lessonById(subject.id, lessonId) }
         ?.title?.en ?: lessonId
+
+/** Certificate chosen for PDF export, with display strings resolved ahead of the SAF launch. */
+private data class CertExport(val childName: String, val title: String, val subtitle: String, val earnedOn: java.time.LocalDate)
+
+private fun certTitleRes(id: String): Int = when (id) {
+    Certificates.FIRST_STEPS -> R.string.cert_first_steps
+    Certificates.TEN_LESSONS -> R.string.cert_ten_lessons
+    Certificates.WEEK_OF_LEARNING -> R.string.cert_week_of_learning
+    Certificates.SUBJECT_STAR -> R.string.cert_subject_star
+    else -> R.string.cert_first_steps
+}
+
+private fun certRequirementRes(id: String): Int = when (id) {
+    Certificates.FIRST_STEPS -> R.string.cert_first_steps_req
+    Certificates.TEN_LESSONS -> R.string.cert_ten_lessons_req
+    Certificates.WEEK_OF_LEARNING -> R.string.cert_week_of_learning_req
+    Certificates.SUBJECT_STAR -> R.string.cert_subject_star_req
+    else -> R.string.cert_first_steps_req
+}
+
+/** Builds the report from live state at export time — labels localized, data never invented. */
+private fun buildReportContent(context: android.content.Context): com.digitalschool.app.engine.ReportBuilder.Content {
+    val history = AppStore.completionHistoryForChild(AppStore.currentChildId)
+    val eventCounts = AppStore.sessionLog.groupingBy { it.type.name }.eachCount()
+    val labels = com.digitalschool.app.engine.ReportBuilder.Labels(
+        generated = context.getString(R.string.report_generated_label),
+        week = context.getString(R.string.report_week_label),
+        total = context.getString(R.string.report_total_label),
+        lessonsPlayed = context.getString(R.string.report_lessons_played),
+        gamesPlayed = context.getString(R.string.report_games_played),
+        storiesOpened = context.getString(R.string.report_stories_opened),
+        drawingsSaved = context.getString(R.string.report_drawings_saved),
+        needsPractice = context.getString(R.string.parent_needs_practice),
+        goingStrong = context.getString(R.string.parent_going_strong),
+        emptyNote = context.getString(R.string.report_empty_note),
+    )
+    return com.digitalschool.app.engine.ReportBuilder.build(
+        child = AppStore.currentChild,
+        today = java.time.LocalDate.now(),
+        historyByLesson = history,
+        eventCounts = eventCounts,
+        titlesFor = { lessonTitle(it) },
+        labels = labels,
+    )
+}
 
 @Preview(showBackground = true, name = "Parent dashboard", widthDp = 412)
 @Composable

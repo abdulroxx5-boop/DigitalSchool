@@ -149,4 +149,56 @@ object AppStore {
             }
         }
     }
+
+    // ---- Parent tools: backup / restore (device-local files, restore-as-new only) ----
+
+    sealed interface ImportOutcome {
+        data class Invalid(val problems: List<String>) : ImportOutcome
+        data class Imported(val childrenCount: Int, val rowCount: Int) : ImportOutcome
+        data object Failed : ImportOutcome
+    }
+
+    /** Builds the backup JSON off the main thread; onDone receives the document or null on failure. */
+    fun exportBackup(onDone: (String?) -> Unit) {
+        val repo = Repository.get()
+        if (repo == null) {
+            onDone(null)
+            return
+        }
+        CoroutineScope(Dispatchers.IO + SupervisorJob()).launch {
+            try {
+                val payload = repo.exportBackup()
+                withContext(Dispatchers.Main) { onDone(BackupCodec.encode(payload)) }
+            } catch (e: Exception) {
+                withContext(Dispatchers.Main) { onDone(null) }
+            }
+        }
+    }
+
+    /**
+     * Decodes + validates + imports the backup on the IO thread. Malformed or invalid files
+     * report exactly why and write NOTHING; a valid file is restored as NEW profiles only.
+     */
+    fun importBackup(jsonText: String, onDone: (ImportOutcome) -> Unit) {
+        val repo = Repository.get()
+        if (repo == null) {
+            onDone(ImportOutcome.Failed)
+            return
+        }
+        CoroutineScope(Dispatchers.IO + SupervisorJob()).launch {
+            val outcome = when (val decoded = BackupCodec.decode(jsonText)) {
+                is BackupCodec.DecodeResult.Malformed -> ImportOutcome.Invalid(listOf(decoded.reason))
+                is BackupCodec.DecodeResult.Success ->
+                    try {
+                        when (val result = repo.importBackup(decoded.payload)) {
+                            is Repository.ImportResult.Invalid -> ImportOutcome.Invalid(result.problems)
+                            is Repository.ImportResult.Imported -> ImportOutcome.Imported(result.childrenCount, result.rowCount)
+                        }
+                    } catch (e: Exception) {
+                        ImportOutcome.Failed
+                    }
+            }
+            withContext(Dispatchers.Main) { onDone(outcome) }
+        }
+    }
 }

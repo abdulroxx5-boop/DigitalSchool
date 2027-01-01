@@ -67,8 +67,14 @@ interface ChildDao {
     @Query("SELECT * FROM children ORDER BY createdAtMillis")
     fun observeAll(): Flow<List<ChildEntity>>
 
+    @Query("SELECT * FROM children ORDER BY createdAtMillis")
+    suspend fun selectAll(): List<ChildEntity>
+
     @Insert
     suspend fun insert(child: ChildEntity)
+
+    @Insert
+    suspend fun insertAll(children: List<ChildEntity>)
 
     @Query("DELETE FROM children WHERE id = :childId")
     suspend fun delete(childId: String)
@@ -82,11 +88,17 @@ interface SessionEventDao {
     @Query("SELECT * FROM session_events WHERE childId = :childId ORDER BY atMillis DESC LIMIT 100")
     fun observeForChild(childId: String): Flow<List<SessionEventEntity>>
 
+    @Query("SELECT * FROM session_events")
+    suspend fun selectAll(): List<SessionEventEntity>
+
     @Query("SELECT COUNT(*) FROM session_events WHERE childId = :childId AND type = :type")
     suspend fun countForChild(childId: String, type: String): Int
 
     @Insert
     suspend fun insert(event: SessionEventEntity)
+
+    @Insert
+    suspend fun insertAll(events: List<SessionEventEntity>)
 
     @Query("DELETE FROM session_events WHERE childId = :childId")
     suspend fun deleteForChild(childId: String)
@@ -155,6 +167,15 @@ interface AttemptDao {
     @androidx.room.Upsert
     suspend fun upsertProgress(progress: LessonProgressEntity)
 
+    @Query("SELECT * FROM attempts")
+    suspend fun selectAllAttempts(): List<AttemptEntity>
+
+    @Query("SELECT * FROM lesson_progress")
+    suspend fun selectAllProgress(): List<LessonProgressEntity>
+
+    @Insert
+    suspend fun insertAllProgress(rows: List<LessonProgressEntity>)
+
     @Query("SELECT lessonId FROM lesson_progress WHERE childId = :childId")
     fun observeCompletedLessonIds(childId: String): Flow<List<String>>
 
@@ -193,6 +214,12 @@ interface CompletionDao {
     @Insert
     suspend fun insert(completion: CompletionEntity)
 
+    @Insert
+    suspend fun insertAll(completions: List<CompletionEntity>)
+
+    @Query("SELECT * FROM lesson_completions")
+    suspend fun selectAll(): List<CompletionEntity>
+
     @Query("SELECT * FROM lesson_completions WHERE childId = :childId ORDER BY completedAtMillis")
     fun observeForChild(childId: String): Flow<List<CompletionEntity>>
 
@@ -204,6 +231,12 @@ interface CompletionDao {
 interface StoryBookmarkDao {
     @Query("SELECT * FROM story_bookmarks WHERE childId = :childId")
     fun observeForChild(childId: String): Flow<List<StoryBookmarkEntity>>
+
+    @Query("SELECT * FROM story_bookmarks")
+    suspend fun selectAll(): List<StoryBookmarkEntity>
+
+    @Insert
+    suspend fun insertAll(bookmarks: List<StoryBookmarkEntity>)
 
     @Upsert
     suspend fun upsert(bookmark: StoryBookmarkEntity)
