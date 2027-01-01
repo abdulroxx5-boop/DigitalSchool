@@ -71,7 +71,7 @@ object NarrationRegistry {
     fun totalCount(): Int = entries.size
 
     /**
-     * Seeds bundled narration clips (Batch B-G). Idempotent: safe to
+     * Seeds bundled narration clips (Batch B-G + UR-1). Idempotent: safe to
      * call from [AppStore.init] once and from every test.
      *
      * First 10 entries (Batch B): counting + letter A, EN + UR.
@@ -80,6 +80,7 @@ object NarrationRegistry {
      * Next 10 entries (Batch E): English teach captions, synthetic.
      * Next 10 entries (Batch F): Grade 1 maths captions, synthetic.
      * Next 10 entries (Batch G): high-frequency captions across worlds, synthetic.
+     * Next 10 entries (UR-1): Urdu teach captions, synthetic.
      */
     fun seedRegistry() {
         entries.clear()
@@ -564,6 +565,86 @@ object NarrationRegistry {
                 text = "La ilaha illallah.",
                 language = "en",
                 asset = "audio/narration/en/lesson_la_ilaha_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "۱۲ - ۳: socho ۳ + ? = ۱۲. Jawab ۹!",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_maths_12_minus_3.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "CPU computer ka dimagh hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_cpu_brain.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Kahani ka anjaam badlo: phir…",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_story_ending.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Khane se pehle haath dho lein.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_wash_hands.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Yeh safed rang hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_color_white.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Apna naam, apna guardian aur pata yaad rakho.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_safety_plan.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Bay ke saath pesh \"bu\" bola.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_ba_damma.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Bay ke saath zer \"bi\" bola.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_ba_kasra.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Chakoo, aag aur dawa baray ke kaam hain.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_safe_home.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Chamak chamak, chota sitara.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_twinkle.mp3",
                 synthetic = true,
             )
         )
