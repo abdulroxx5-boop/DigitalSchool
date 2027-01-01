@@ -71,7 +71,7 @@ object NarrationRegistry {
     fun totalCount(): Int = entries.size
 
     /**
-     * Seeds bundled narration clips (Batch B-F). Idempotent: safe to
+     * Seeds bundled narration clips (Batch B-G). Idempotent: safe to
      * call from [AppStore.init] once and from every test.
      *
      * First 10 entries (Batch B): counting + letter A, EN + UR.
@@ -79,6 +79,7 @@ object NarrationRegistry {
      * Next 10 entries (Batch D): English teach captions, synthetic.
      * Next 10 entries (Batch E): English teach captions, synthetic.
      * Next 10 entries (Batch F): Grade 1 maths captions, synthetic.
+     * Next 10 entries (Batch G): high-frequency captions across worlds, synthetic.
      */
     fun seedRegistry() {
         entries.clear()
@@ -483,6 +484,86 @@ object NarrationRegistry {
                 text = "8 + 2: put 8 in your head, count on: 9, 10!",
                 language = "en",
                 asset = "audio/narration/en/lesson_maths_count_on_8_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Change the story ending: and then…",
+                language = "en",
+                asset = "audio/narration/en/lesson_story_new_ending_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "The CPU is the brain of the computer.",
+                language = "en",
+                asset = "audio/narration/en/lesson_cpu_brain_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "This is white.",
+                language = "en",
+                asset = "audio/narration/en/lesson_color_white_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Wash your hands before eating.",
+                language = "en",
+                asset = "audio/narration/en/lesson_wash_hands_before_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Ba with damma sounds \"bu\".",
+                language = "en",
+                asset = "audio/narration/en/lesson_ba_damma_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Ba with kasra sounds \"bi\".",
+                language = "en",
+                asset = "audio/narration/en/lesson_ba_kasra_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Johnny, Johnny.",
+                language = "en",
+                asset = "audio/narration/en/lesson_johnny_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Knives, fire and medicine are for grown-ups.",
+                language = "en",
+                asset = "audio/narration/en/lesson_safe_home_knives_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Know your name, your guardian, and your address.",
+                language = "en",
+                asset = "audio/narration/en/lesson_safety_plan_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "La ilaha illallah.",
+                language = "en",
+                asset = "audio/narration/en/lesson_la_ilaha_teach.mp3",
                 synthetic = true,
             )
         )
