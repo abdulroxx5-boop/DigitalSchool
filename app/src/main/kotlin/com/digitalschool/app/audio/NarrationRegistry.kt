@@ -74,7 +74,7 @@ object NarrationRegistry {
     fun totalCount(): Int = entries.size
 
     /**
-     * Seeds bundled narration clips (Batch B-W + UR-1 to 14, deduplicated). Idempotent: safe to
+     * Seeds bundled narration clips (Batch B-X + UR-1 to 14, deduplicated). Idempotent: safe to
      * call from [AppStore.init] once and from every test.
      *
      * First 10 entries (Batch B): counting + letter A, EN + UR.
@@ -112,6 +112,7 @@ object NarrationRegistry {
      * Next 9 entries (Batch V): senses taste/touch, colors, national language, synthetic.
      * UR fix: "Hum school mein seekhte hain." now has its own clip (was sharing school_learn asset).
      * Next 10 entries (Batch W): teacher + capital letters B-J, synthetic.
+     * Next 10 entries (Batch X): capital letters K-T, synthetic.
      * Next 10 entries (UR-12): Urdu teach captions, synthetic.
      * Next 10 entries (UR-11): Urdu teach captions, synthetic.
      */
@@ -2974,6 +2975,86 @@ object NarrationRegistry {
                 text = "This is capital J.",
                 language = "en",
                 asset = "audio/narration/en/lesson_capital_j_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "This is capital K.",
+                language = "en",
+                asset = "audio/narration/en/lesson_capital_k_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "This is capital L.",
+                language = "en",
+                asset = "audio/narration/en/lesson_capital_l_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "This is capital M.",
+                language = "en",
+                asset = "audio/narration/en/lesson_capital_m_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "This is capital N.",
+                language = "en",
+                asset = "audio/narration/en/lesson_capital_n_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "This is capital O.",
+                language = "en",
+                asset = "audio/narration/en/lesson_capital_o_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "This is capital P.",
+                language = "en",
+                asset = "audio/narration/en/lesson_capital_p_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "This is capital Q.",
+                language = "en",
+                asset = "audio/narration/en/lesson_capital_q_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "This is capital R.",
+                language = "en",
+                asset = "audio/narration/en/lesson_capital_r_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "This is capital S.",
+                language = "en",
+                asset = "audio/narration/en/lesson_capital_s_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "This is capital T.",
+                language = "en",
+                asset = "audio/narration/en/lesson_capital_t_teach.mp3",
                 synthetic = true,
             )
         )
