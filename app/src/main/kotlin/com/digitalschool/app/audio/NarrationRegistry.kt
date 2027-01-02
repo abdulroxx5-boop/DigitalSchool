@@ -74,7 +74,7 @@ object NarrationRegistry {
     fun totalCount(): Int = entries.size
 
     /**
-     * Seeds bundled narration clips (Batch B-S + UR-1 to 13, deduplicated). Idempotent: safe to
+     * Seeds bundled narration clips (Batch B-T + UR-1 to 13, deduplicated). Idempotent: safe to
      * call from [AppStore.init] once and from every test.
      *
      * First 10 entries (Batch B): counting + letter A, EN + UR.
@@ -106,6 +106,7 @@ object NarrationRegistry {
      * Next 10 entries (Batch R): counting number captions 22-31, synthetic.
      * Next 10 entries (Batch S): counting number captions 32-41, synthetic.
      * Next 10 entries (UR-13): Urdu teach captions, synthetic.
+     * Next 10 entries (Batch T): counting numbers 42-50 complete + sorting, synthetic.
      * Next 10 entries (UR-12): Urdu teach captions, synthetic.
      * Next 10 entries (UR-11): Urdu teach captions, synthetic.
      */
@@ -2576,6 +2577,86 @@ object NarrationRegistry {
                 text = "Stretch, koodna, pakarna — roz dus minute.",
                 language = "ur",
                 asset = "audio/narration/ur/lesson_ur_daily_exercise.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "The number 42.",
+                language = "en",
+                asset = "audio/narration/en/lesson_number_42_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "The number 43.",
+                language = "en",
+                asset = "audio/narration/en/lesson_number_43_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "The number 44.",
+                language = "en",
+                asset = "audio/narration/en/lesson_number_44_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "The number 45.",
+                language = "en",
+                asset = "audio/narration/en/lesson_number_45_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "The number 46.",
+                language = "en",
+                asset = "audio/narration/en/lesson_number_46_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "The number 47.",
+                language = "en",
+                asset = "audio/narration/en/lesson_number_47_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "The number 48.",
+                language = "en",
+                asset = "audio/narration/en/lesson_number_48_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "The number 49.",
+                language = "en",
+                asset = "audio/narration/en/lesson_number_49_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "The number 50.",
+                language = "en",
+                asset = "audio/narration/en/lesson_number_50_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Sort foods by kind.",
+                language = "en",
+                asset = "audio/narration/en/lesson_sort_foods_teach.mp3",
                 synthetic = true,
             )
         )
