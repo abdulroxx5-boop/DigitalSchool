@@ -104,7 +104,7 @@ push remain part of the evidence discipline).
   bundled synthetic MP3s, **fallback status none**.
 - **Batch G ✅ DONE:** welcome/listen/match lesson step types end-to-end (model, pack DTO,
   validator, loader, flow engine, UI) and the screen-time tracker on the parent dashboard.
-- **Batch H / Phase 4 ✅ DONE (run 53271894980):** verification matrix (`docs/VERIFICATION.md`),
+- **Batch H / Phase 4 ✅ DONE (runs 53273116085 / 53273111144):** verification matrix (`docs/VERIFICATION.md`),
   narration verifier as a CI gate, generated coverage report (`docs/NARRATION_COVERAGE.md`),
   remaining-work ledger (`docs/REMAINING_WORK.md`), runtime TTS removed from the app source,
   ten stale pilot entries plus their orphan clips cleaned up, full test/lint/CI sweep with debug
