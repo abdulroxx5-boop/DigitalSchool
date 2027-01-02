@@ -414,174 +414,302 @@
                   }
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "id": "core-en-ur-v5-chapter-3",
+          "title": {
+            "en": "Transport Around Us",
+            "ur": "آنے جانے کے ذریعے"
+          },
+          "lessons": [
             {
-              "id": "core-en-ur-v5-review-5",
+              "id": "core-en-ur-v5-lesson-3-1",
               "title": {
-                "en": "Review: Winter",
-                "ur": "دہرائی: سرمیاں"
+                "en": "On the road",
+                "ur": "سڑک پر"
               },
               "classes": [
+                "KINDERGARTEN",
                 "ADVANCED",
                 "GRADE1"
               ],
               "steps": [
                 {
                   "type": "teach",
-                  "id": "core-en-ur-v5-review-5-t1",
+                  "id": "core-en-ur-v5-lesson-3-1-t1",
                   "caption": {
-                    "en": "Review: Winter is cold.",
-                    "ur": "دہرائی: Sardiyan sard hoti hain."
+                    "en": "A bus carries many people.",
+                    "ur": "Bus bohat se logon ko le jati hai."
                   }
                 },
                 {
                   "type": "pick",
-                  "id": "core-en-ur-v5-review-5-p1",
+                  "id": "core-en-ur-v5-lesson-3-1-p1",
                   "prompt": {
-                    "en": "Review: Tap the snow.",
-                    "ur": "دہرائی: Baraf chhuyein."
+                    "en": "Tap the road transport.",
+                    "ur": "Sadak ka sawari chhuyein."
                   },
                   "options": [
                     {
-                      "id": "core-en-ur-v5-review-5-p1-o0",
+                      "id": "core-en-ur-v5-lesson-3-1-p1-o0",
                       "label": {
-                        "en": "Snow",
-                        "ur": "برف"
+                        "en": "Bus",
+                        "ur": "Bus"
                       }
                     },
                     {
-                      "id": "core-en-ur-v5-review-5-p1-o1",
+                      "id": "core-en-ur-v5-lesson-3-1-p1-o1",
                       "label": {
-                        "en": "Sun",
-                        "ur": "سورج"
+                        "en": "Boat",
+                        "ur": "Nao"
                       }
                     },
                     {
-                      "id": "core-en-ur-v5-review-5-p1-o2",
+                      "id": "core-en-ur-v5-lesson-3-1-p1-o2",
                       "label": {
-                        "en": "Rain",
-                        "ur": "بارش"
+                        "en": "Plane",
+                        "ur": "Jahaz"
                       }
                     }
                   ],
                   "correctIndex": 0,
                   "hint": {
-                    "en": "Review again: Snow falls in winter.",
-                    "ur": "دہرائی پھر آزمائیں: Sardiyon mein baraf girti hai."
+                    "en": "Buses run on roads.",
+                    "ur": "Bus sadak par chalti hai."
                   }
                 }
               ]
             },
             {
-              "id": "core-en-ur-v5-review-20",
+              "id": "core-en-ur-v5-lesson-3-2",
               "title": {
-                "en": "Review: Review: Winter",
-                "ur": "دہرائی: دہرائی: سرمیاں"
+                "en": "On the water",
+                "ur": "پانی پر"
               },
               "classes": [
+                "KINDERGARTEN",
                 "ADVANCED",
                 "GRADE1"
               ],
               "steps": [
                 {
                   "type": "teach",
-                  "id": "core-en-ur-v5-review-20-t1",
+                  "id": "core-en-ur-v5-lesson-3-2-t1",
                   "caption": {
-                    "en": "Review: Review: Winter is cold.",
-                    "ur": "دہرائی: دہرائی: Sardiyan sard hoti hain."
+                    "en": "A boat moves on water.",
+                    "ur": "Nao paani par chalti hai."
                   }
                 },
                 {
                   "type": "pick",
-                  "id": "core-en-ur-v5-review-20-p1",
+                  "id": "core-en-ur-v5-lesson-3-2-p1",
                   "prompt": {
-                    "en": "Review: Review: Tap the snow.",
-                    "ur": "دہرائی: دہرائی: Baraf chhuyein."
+                    "en": "Tap what moves on water.",
+                    "ur": "Cheez chhuyein jo paani par chalti ho."
                   },
                   "options": [
                     {
-                      "id": "core-en-ur-v5-review-20-p1-o0",
+                      "id": "core-en-ur-v5-lesson-3-2-p1-o0",
                       "label": {
-                        "en": "Snow",
-                        "ur": "برف"
+                        "en": "Boat",
+                        "ur": "Nao"
                       }
                     },
                     {
-                      "id": "core-en-ur-v5-review-20-p1-o1",
+                      "id": "core-en-ur-v5-lesson-3-2-p1-o1",
                       "label": {
-                        "en": "Sun",
-                        "ur": "سورج"
+                        "en": "Cycle",
+                        "ur": "Cycle"
                       }
                     },
                     {
-                      "id": "core-en-ur-v5-review-20-p1-o2",
+                      "id": "core-en-ur-v5-lesson-3-2-p1-o2",
                       "label": {
-                        "en": "Rain",
-                        "ur": "بارش"
+                        "en": "Train",
+                        "ur": "Train"
                       }
                     }
                   ],
                   "correctIndex": 0,
                   "hint": {
-                    "en": "Review again: Review again: Snow falls in winter.",
-                    "ur": "دہرائی پھر آزمائیں: دہرائی پھر آزمائیں: Sardiyon mein baraf girti hai."
+                    "en": "Boats float and sail.",
+                    "ur": "Nao tairti aur chalti hai."
                   }
                 }
               ]
             },
             {
-              "id": "core-en-ur-v5-review-35",
+              "id": "core-en-ur-v5-lesson-3-3",
               "title": {
-                "en": "Review: Review: Review: Winter",
-                "ur": "دہرائی: دہرائی: دہرائی: سرمیاں"
+                "en": "In the sky",
+                "ur": "آسمان میں"
               },
               "classes": [
+                "KINDERGARTEN",
                 "ADVANCED",
                 "GRADE1"
               ],
               "steps": [
                 {
                   "type": "teach",
-                  "id": "core-en-ur-v5-review-35-t1",
+                  "id": "core-en-ur-v5-lesson-3-3-t1",
                   "caption": {
-                    "en": "Review: Review: Review: Winter is cold.",
-                    "ur": "دہرائی: دہرائی: دہرائی: Sardiyan sard hoti hain."
+                    "en": "A plane flies in the sky.",
+                    "ur": "Jahaz aasman mein urta hai."
                   }
                 },
                 {
                   "type": "pick",
-                  "id": "core-en-ur-v5-review-35-p1",
+                  "id": "core-en-ur-v5-lesson-3-3-p1",
                   "prompt": {
-                    "en": "Review: Review: Review: Tap the snow.",
-                    "ur": "دہرائی: دہرائی: دہرائی: Baraf chhuyein."
+                    "en": "Tap what flies.",
+                    "ur": "Cheez chhuyein jo urti ho."
                   },
                   "options": [
                     {
-                      "id": "core-en-ur-v5-review-35-p1-o0",
+                      "id": "core-en-ur-v5-lesson-3-3-p1-o0",
                       "label": {
-                        "en": "Snow",
-                        "ur": "برف"
+                        "en": "Plane",
+                        "ur": "Jahaz"
                       }
                     },
                     {
-                      "id": "core-en-ur-v5-review-35-p1-o1",
+                      "id": "core-en-ur-v5-lesson-3-3-p1-o1",
                       "label": {
-                        "en": "Sun",
-                        "ur": "سورج"
+                        "en": "Car",
+                        "ur": "Car"
                       }
                     },
                     {
-                      "id": "core-en-ur-v5-review-35-p1-o2",
+                      "id": "core-en-ur-v5-lesson-3-3-p1-o2",
                       "label": {
-                        "en": "Rain",
-                        "ur": "بارش"
+                        "en": "Rickshaw",
+                        "ur": "Rickshaw"
                       }
                     }
                   ],
                   "correctIndex": 0,
                   "hint": {
-                    "en": "Review again: Review again: Review again: Snow falls in winter.",
-                    "ur": "دہرائی پھر آزمائیں: دہرائی پھر آزمائیں: دہرائی پھر آزمائیں: Sardiyon mein baraf girti hai."
+                    "en": "Planes fly above the clouds.",
+                    "ur": "Jahaz badlon se oopar urta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v5-lesson-3-4",
+              "title": {
+                "en": "On the rails",
+                "ur": "پٹری پر"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v5-lesson-3-4-t1",
+                  "caption": {
+                    "en": "A train runs on rails.",
+                    "ur": "Train pattri par chalti hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v5-lesson-3-4-p1",
+                  "prompt": {
+                    "en": "Tap what runs on rails.",
+                    "ur": "Cheez chhuyein jo pattri par chale."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v5-lesson-3-4-p1-o0",
+                      "label": {
+                        "en": "Train",
+                        "ur": "Train"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v5-lesson-3-4-p1-o1",
+                      "label": {
+                        "en": "Boat",
+                        "ur": "Nao"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v5-lesson-3-4-p1-o2",
+                      "label": {
+                        "en": "Cycle",
+                        "ur": "Cycle"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Rails guide the wheels.",
+                    "ur": "Pattri pahiyo ko raah dikhati hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v5-lesson-3-5",
+              "title": {
+                "en": "Bicycle is clean travel",
+                "ur": "سائیکل: صاف سفر"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v5-lesson-3-5-t1",
+                  "caption": {
+                    "en": "A cycle needs no fuel.",
+                    "ur": "Cycle ko fuel nahi chahiye."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v5-lesson-3-5-p1",
+                  "prompt": {
+                    "en": "Tap the transport that needs no fuel.",
+                    "ur": "Sawari chhuyein jis ko fuel na chahiye."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v5-lesson-3-5-p1-o0",
+                      "label": {
+                        "en": "Cycle",
+                        "ur": "Cycle"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v5-lesson-3-5-p1-o1",
+                      "label": {
+                        "en": "Bus",
+                        "ur": "Bus"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v5-lesson-3-5-p1-o2",
+                      "label": {
+                        "en": "Motorbike",
+                        "ur": "Motorbike"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Pedalling uses your own energy.",
+                    "ur": "Pedal se apni taqat lagti hai."
                   }
                 }
               ]

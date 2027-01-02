@@ -350,12 +350,21 @@
                   }
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "id": "core-en-ur-v13-chapter-2",
+          "title": {
+            "en": "Action Rhymes",
+            "ur": "حرکت والی نظمیں"
+          },
+          "lessons": [
             {
-              "id": "core-en-ur-v13-review-13",
+              "id": "core-en-ur-v13-lesson-2-1",
               "title": {
-                "en": "Review: Twinkle Twinkle",
-                "ur": "دہرائی: چمک چمک"
+                "en": "Clap along",
+                "ur": "تالی کے ساتھ"
               },
               "classes": [
                 "PLAYGROUP",
@@ -364,55 +373,55 @@
               "steps": [
                 {
                   "type": "teach",
-                  "id": "core-en-ur-v13-review-13-t1",
+                  "id": "core-en-ur-v13-lesson-2-1-t1",
                   "caption": {
-                    "en": "Review: Twinkle, twinkle, little star.",
-                    "ur": "دہرائی: Chamak chamak, chota sitara."
+                    "en": "We clap when the rhyme says clap.",
+                    "ur": "Jab nazm kahe taali bajao, hum taali bajate hain."
                   }
                 },
                 {
                   "type": "pick",
-                  "id": "core-en-ur-v13-review-13-p1",
+                  "id": "core-en-ur-v13-lesson-2-1-p1",
                   "prompt": {
-                    "en": "Review: Tap the star.",
-                    "ur": "دہرائی: Sitara chhuyein."
+                    "en": "Tap what we do with our hands.",
+                    "ur": "Haath ka kaam chhuyein."
                   },
                   "options": [
                     {
-                      "id": "core-en-ur-v13-review-13-p1-o0",
+                      "id": "core-en-ur-v13-lesson-2-1-p1-o0",
                       "label": {
-                        "en": "Star",
-                        "ur": "ستارہ"
+                        "en": "Clap",
+                        "ur": "Taali"
                       }
                     },
                     {
-                      "id": "core-en-ur-v13-review-13-p1-o1",
+                      "id": "core-en-ur-v13-lesson-2-1-p1-o1",
                       "label": {
-                        "en": "Moon",
-                        "ur": "چاند"
+                        "en": "Sleep",
+                        "ur": "Sona"
                       }
                     },
                     {
-                      "id": "core-en-ur-v13-review-13-p1-o2",
+                      "id": "core-en-ur-v13-lesson-2-1-p1-o2",
                       "label": {
-                        "en": "Sun",
-                        "ur": "سورج"
+                        "en": "Write",
+                        "ur": "Likho"
                       }
                     }
                   ],
                   "correctIndex": 0,
                   "hint": {
-                    "en": "Review again: The star twinkles at night.",
-                    "ur": "دہرائی پھر آزمائیں: Raat ko sitara chamakta hai."
+                    "en": "Clapping keeps the beat.",
+                    "ur": "Taali se taal banti hai."
                   }
                 }
               ]
             },
             {
-              "id": "core-en-ur-v13-review-28",
+              "id": "core-en-ur-v13-lesson-2-2",
               "title": {
-                "en": "Review: Review: Twinkle Twinkle",
-                "ur": "دہرائی: دہرائی: چمک چمک"
+                "en": "Stomp like the elephant",
+                "ur": "ہاتھی جیسے پاؤں پٹکو"
               },
               "classes": [
                 "PLAYGROUP",
@@ -421,55 +430,55 @@
               "steps": [
                 {
                   "type": "teach",
-                  "id": "core-en-ur-v13-review-28-t1",
+                  "id": "core-en-ur-v13-lesson-2-2-t1",
                   "caption": {
-                    "en": "Review: Review: Twinkle, twinkle, little star.",
-                    "ur": "دہرائی: دہرائی: Chamak chamak, chota sitara."
+                    "en": "The elephant stomps on the ground.",
+                    "ur": "Hathi zameen par paon patta hai."
                   }
                 },
                 {
                   "type": "pick",
-                  "id": "core-en-ur-v13-review-28-p1",
+                  "id": "core-en-ur-v13-lesson-2-2-p1",
                   "prompt": {
-                    "en": "Review: Review: Tap the star.",
-                    "ur": "دہرائی: دہرائی: Sitara chhuyein."
+                    "en": "Tap the heavy animal.",
+                    "ur": "Bhaari janwar chhuyein."
                   },
                   "options": [
                     {
-                      "id": "core-en-ur-v13-review-28-p1-o0",
+                      "id": "core-en-ur-v13-lesson-2-2-p1-o0",
                       "label": {
-                        "en": "Star",
-                        "ur": "ستارہ"
+                        "en": "Elephant",
+                        "ur": "Hathi"
                       }
                     },
                     {
-                      "id": "core-en-ur-v13-review-28-p1-o1",
+                      "id": "core-en-ur-v13-lesson-2-2-p1-o1",
                       "label": {
-                        "en": "Moon",
-                        "ur": "چاند"
+                        "en": "Ant",
+                        "ur": "Chongi"
                       }
                     },
                     {
-                      "id": "core-en-ur-v13-review-28-p1-o2",
+                      "id": "core-en-ur-v13-lesson-2-2-p1-o2",
                       "label": {
-                        "en": "Sun",
-                        "ur": "سورج"
+                        "en": "Bird",
+                        "ur": "Parinda"
                       }
                     }
                   ],
                   "correctIndex": 0,
                   "hint": {
-                    "en": "Review again: Review again: The star twinkles at night.",
-                    "ur": "دہرائی پھر آزمائیں: دہرائی پھر آزمائیں: Raat ko sitara chamakta hai."
+                    "en": "An elephant is big and heavy.",
+                    "ur": "Hathi bara aur bhaari hota hai."
                   }
                 }
               ]
             },
             {
-              "id": "core-en-ur-v13-review-43",
+              "id": "core-en-ur-v13-lesson-2-3",
               "title": {
-                "en": "Review: Johnny Johnny",
-                "ur": "دہرائی: جانی جانی"
+                "en": "Jump like the frog",
+                "ur": "مینڈک جیسے اچھالو"
               },
               "classes": [
                 "PLAYGROUP",
@@ -478,46 +487,103 @@
               "steps": [
                 {
                   "type": "teach",
-                  "id": "core-en-ur-v13-review-43-t1",
+                  "id": "core-en-ur-v13-lesson-2-3-t1",
                   "caption": {
-                    "en": "Review: Johnny, Johnny.",
-                    "ur": "دہرائی: Johnny, Johnny."
+                    "en": "The frog jumps into the water.",
+                    "ur": "Mendak paani mein chhalang lagata hai."
                   }
                 },
                 {
                   "type": "pick",
-                  "id": "core-en-ur-v13-review-43-p1",
+                  "id": "core-en-ur-v13-lesson-2-3-p1",
                   "prompt": {
-                    "en": "Review: Tap Johnny.",
-                    "ur": "دہرائی: Johnny chhuyein."
+                    "en": "Tap where the frog jumps.",
+                    "ur": "Jagah chhuyein jahan mendak koodta hai."
                   },
                   "options": [
                     {
-                      "id": "core-en-ur-v13-review-43-p1-o0",
+                      "id": "core-en-ur-v13-lesson-2-3-p1-o0",
                       "label": {
-                        "en": "Johnny",
-                        "ur": "جانی"
+                        "en": "Into the water",
+                        "ur": "Paani mein"
                       }
                     },
                     {
-                      "id": "core-en-ur-v13-review-43-p1-o1",
+                      "id": "core-en-ur-v13-lesson-2-3-p1-o1",
                       "label": {
-                        "en": "Momo",
-                        "ur": "مومو"
+                        "en": "Into the oven",
+                        "ur": "Tandoor mein"
                       }
                     },
                     {
-                      "id": "core-en-ur-v13-review-43-p1-o2",
+                      "id": "core-en-ur-v13-lesson-2-3-p1-o2",
                       "label": {
-                        "en": "Alif",
-                        "ur": "الف"
+                        "en": "Into the shoe",
+                        "ur": "Jootay mein"
                       }
                     }
                   ],
                   "correctIndex": 0,
                   "hint": {
-                    "en": "Review again: Johnny is a little boy.",
-                    "ur": "دہرائی پھر آزمائیں: Johnny ek chota larka hai."
+                    "en": "Frogs jump and swim.",
+                    "ur": "Mendak koodta aur tairta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v13-lesson-2-4",
+              "title": {
+                "en": "Wave like the bird",
+                "ur": "پرندے جیسے پر پھڑپہڑاؤ"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v13-lesson-2-4-t1",
+                  "caption": {
+                    "en": "The bird waves its wings.",
+                    "ur": "Parinda apne par phadphadata hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v13-lesson-2-4-p1",
+                  "prompt": {
+                    "en": "Tap what a bird uses to fly.",
+                    "ur": "Cheez chhuyein jo parinda urne ke liye use karta hai."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v13-lesson-2-4-p1-o0",
+                      "label": {
+                        "en": "Wings",
+                        "ur": "Par"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v13-lesson-2-4-p1-o1",
+                      "label": {
+                        "en": "Fins",
+                        "ur": "Fin"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v13-lesson-2-4-p1-o2",
+                      "label": {
+                        "en": "Roots",
+                        "ur": "Jadein"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Wings lift a bird into the sky.",
+                    "ur": "Par parinday ko aasman le jate hain."
                   }
                 }
               ]

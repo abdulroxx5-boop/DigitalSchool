@@ -136,7 +136,8 @@ object NarrationRegistry {
      * Next 10 entries (UR-11): Urdu teach captions, synthetic.
      * Story batch (2027-01-02): the 8 bundled story pages (2 stories × 4 pages) in BOTH
      * languages — 16 more entries, one clip per page per language, so the story reader speaks
-     * every page it shows. Registry today: 266 EN + 266 UR = 532 entries.
+     * every page it shows. Registry today: 320 EN + 321 UR = 641 entries, kept in step with
+     * the shipped packs by tools/content-gen/sync_narration_registry.py.
      */
     fun seedRegistry() {
         entries.clear()
@@ -4403,5 +4404,881 @@ object NarrationRegistry {
                 synthetic = true,
             )
         )
+        // Batch R7 (content growth, 2 January 2027): teach captions of the newly authored
+// chapters, registered from the packs by tools/content-gen/sync_narration_registry.py.
+// Still synthetic placeholders — human recording remains ledger R4.
+        register(
+            Entry(
+                text = "A boat moves on water.",
+                language = "en",
+                asset = "audio/narration/en/lesson_on_the_water_p5_c3_l2_en_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "A bus carries many people.",
+                language = "en",
+                asset = "audio/narration/en/lesson_on_the_road_p5_c3_l1_en_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "A chick grows into a hen.",
+                language = "en",
+                asset = "audio/narration/en/lesson_babies_grow_into_grown_ups_p4_c3_l4_en_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "A circle is round like a ball.",
+                language = "en",
+                asset = "audio/narration/en/lesson_a_circle_and_a_ball_p8_c2_l3_en_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "A click chooses the picture on screen.",
+                language = "en",
+                asset = "audio/narration/en/lesson_one_click_chooses_p9_c2_l2_en_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "A curved line bends like a smile.",
+                language = "en",
+                asset = "audio/narration/en/lesson_curved_lines_p8_c2_l2_en_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "A cycle needs no fuel.",
+                language = "en",
+                asset = "audio/narration/en/lesson_bicycle_is_clean_travel_p5_c3_l5_en_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "A living thing grows and needs food.",
+                language = "en",
+                asset = "audio/narration/en/lesson_living_things_grow_p4_c3_l1_en_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "A pet needs water and food.",
+                language = "en",
+                asset = "audio/narration/en/lesson_pets_need_care_p10_c2_l5_en_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "A plane flies in the sky.",
+                language = "en",
+                asset = "audio/narration/en/lesson_in_the_sky_p5_c3_l3_en_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "A police officer helps lost children.",
+                language = "en",
+                asset = "audio/narration/en/lesson_the_police_officer_helps_p12_c2_l5_en_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "A stone does not eat or grow.",
+                language = "en",
+                asset = "audio/narration/en/lesson_non_living_things_do_not_eat_p4_c3_l2_en_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "A straight line goes without bending.",
+                language = "en",
+                asset = "audio/narration/en/lesson_straight_lines_p8_c2_l1_en_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "A train runs on rails.",
+                language = "en",
+                asset = "audio/narration/en/lesson_on_the_rails_p5_c3_l4_en_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Folded clothes stay tidy.",
+                language = "en",
+                asset = "audio/narration/en/lesson_folding_clothes_p11_c2_l2_en_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Living things make more of their own kind.",
+                language = "en",
+                asset = "audio/narration/en/lesson_living_things_have_babies_p4_c3_l5_en_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Living things need air, water and food.",
+                language = "en",
+                asset = "audio/narration/en/lesson_what_all_living_things_need_p4_c3_l3_en_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Look both ways before crossing.",
+                language = "en",
+                asset = "audio/narration/en/lesson_look_left_look_right_p11_c3_l2_en_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Plants need water to grow.",
+                language = "en",
+                asset = "audio/narration/en/lesson_watering_the_plants_p11_c2_l3_en_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Tanween is the same harakat with a second small letter above or below.",
+                language = "en",
+                asset = "audio/narration/en/lesson_tanween_comes_with_two_bars_p7_c3_l1_en_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "The bee makes honey.",
+                language = "en",
+                asset = "audio/narration/en/lesson_the_bee_and_honey_p10_c2_l4_en_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "The bird waves its wings.",
+                language = "en",
+                asset = "audio/narration/en/lesson_wave_like_the_bird_p13_c2_l4_en_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "The cleaner keeps our street clean.",
+                language = "en",
+                asset = "audio/narration/en/lesson_the_cleaner_sweeps_the_street_p12_c2_l4_en_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "The cow gives us milk.",
+                language = "en",
+                asset = "audio/narration/en/lesson_the_cow_gives_milk_p10_c2_l2_en_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "The doctor checks when we are sick.",
+                language = "en",
+                asset = "audio/narration/en/lesson_the_doctor_helps_us_p12_c2_l1_en_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "The elephant stomps on the ground.",
+                language = "en",
+                asset = "audio/narration/en/lesson_stomp_like_the_elephant_p13_c2_l2_en_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "The farmer grows wheat and rice.",
+                language = "en",
+                asset = "audio/narration/en/lesson_the_farmer_grows_food_p12_c2_l3_en_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "The frog jumps into the water.",
+                language = "en",
+                asset = "audio/narration/en/lesson_jump_like_the_frog_p13_c2_l3_en_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "The hen gives us eggs.",
+                language = "en",
+                asset = "audio/narration/en/lesson_the_hen_and_her_chicks_p10_c2_l1_en_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "The mouse moves the pointer on screen.",
+                language = "en",
+                asset = "audio/narration/en/lesson_the_mouse_moves_the_pointer_p9_c2_l1_en_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "The sheep gives us wool.",
+                language = "en",
+                asset = "audio/narration/en/lesson_the_sheep_gives_wool_p10_c2_l3_en_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "The space bar makes a gap between words.",
+                language = "en",
+                asset = "audio/narration/en/lesson_the_space_bar_makes_room_p9_c2_l4_en_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "The teacher reads with us.",
+                language = "en",
+                asset = "audio/narration/en/lesson_the_teacher_teaches_p12_c2_l2_en_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Toys go back in the box.",
+                language = "en",
+                asset = "audio/narration/en/lesson_tidying_the_toys_p11_c2_l4_en_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Trash goes in the bin.",
+                language = "en",
+                asset = "audio/narration/en/lesson_keeping_the_street_clean_p10_c3_l4_en_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Two bars above give the -an sound.",
+                language = "en",
+                asset = "audio/narration/en/lesson_fathatain_an_p7_c3_l2_en_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Two bars below give the -in sound.",
+                language = "en",
+                asset = "audio/narration/en/lesson_kasratain_in_p7_c3_l4_en_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Two bars below give the -un sound.",
+                language = "en",
+                asset = "audio/narration/en/lesson_dhammatain_un_p7_c3_l3_en_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "We ask Allah to keep us safe.",
+                language = "en",
+                asset = "audio/narration/en/lesson_before_we_leave_home_p6_c2_l4_en_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "We buy vegetables at the shop.",
+                language = "en",
+                asset = "audio/narration/en/lesson_the_shop_and_the_market_p10_c3_l2_en_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "We clap when the rhyme says clap.",
+                language = "en",
+                asset = "audio/narration/en/lesson_clap_along_p13_c2_l1_en_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "We cross at the zebra crossing.",
+                language = "en",
+                asset = "audio/narration/en/lesson_the_zebra_crossing_p11_c3_l3_en_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "We greet our family with salaam.",
+                language = "en",
+                asset = "audio/narration/en/lesson_when_we_enter_home_p6_c2_l5_en_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "We hold a hand to cross the road.",
+                language = "en",
+                asset = "audio/narration/en/lesson_hold_an_adult_hand_p11_c3_l1_en_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "We say Bismillah before food.",
+                language = "en",
+                asset = "audio/narration/en/lesson_before_we_eat_p6_c2_l1_en_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "We set the plates before food.",
+                language = "en",
+                asset = "audio/narration/en/lesson_setting_the_table_p11_c2_l1_en_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "We share the swing with others.",
+                language = "en",
+                asset = "audio/narration/en/lesson_the_park_is_shared_p10_c3_l3_en_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "We sit straight and rest our eyes.",
+                language = "en",
+                asset = "audio/narration/en/lesson_care_with_the_screen_p9_c2_l5_en_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "We thank Allah after food.",
+                language = "en",
+                asset = "audio/narration/en/lesson_after_we_eat_p6_c2_l2_en_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "We thank Allah for a new day.",
+                language = "en",
+                asset = "audio/narration/en/lesson_when_we_wake_up_p6_c2_l3_en_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "We thank the one who helps us.",
+                language = "en",
+                asset = "audio/narration/en/lesson_saying_thank_you_p11_c2_l5_en_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "We type letters on the keyboard.",
+                language = "en",
+                asset = "audio/narration/en/lesson_letters_live_on_the_keyboard_p9_c2_l3_en_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "We walk on the footpath.",
+                language = "en",
+                asset = "audio/narration/en/lesson_the_street_outside_p10_c3_l1_en_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "We wear the seat belt in a car.",
+                language = "en",
+                asset = "audio/narration/en/lesson_seat_belt_in_the_car_p11_c3_l4_en_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Bakri humein oon deti hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_the_sheep_gives_wool_p10_c2_l3_ur_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Bus bohat se logon ko le jati hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_on_the_road_p5_c3_l1_ur_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Car mein seat belt pehante hain.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_seat_belt_in_the_car_p11_c3_l4_ur_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Chhota bachcha barha hota hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_babies_grow_into_grown_ups_p4_c3_l4_ur_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Cycle ko fuel nahi chahiye.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_bicycle_is_clean_travel_p5_c3_l5_ur_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Doctor tab check karte hain jab bimari ho.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_the_doctor_helps_us_p12_c2_l1_ur_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Ek click screen ki tasveer select karta hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_one_click_chooses_p9_c2_l2_ur_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Gol gholai hai jaise ball.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_a_circle_and_a_ball_p8_c2_l3_ur_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Hathi zameen par paon patta hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_stomp_like_the_elephant_p13_c2_l2_ur_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Hum Allah se mehfoozi maangte hain.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_before_we_leave_home_p6_c2_l4_ur_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Hum ahel khana ko salaam kehte hain.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_when_we_enter_home_p6_c2_l5_ur_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Hum jhoola sabhi mein baant-te hain.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_the_park_is_shared_p10_c3_l3_ur_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Hum keyboard par harf likhte hain.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_letters_live_on_the_keyboard_p9_c2_l3_ur_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Hum madad karne wale ka shukriya adaa karte hain.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_saying_thank_you_p11_c2_l5_ur_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Hum paidal raft par chalte hain.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_the_street_outside_p10_c3_l1_ur_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Hum sabzi dukan se khareedte hain.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_the_shop_and_the_market_p10_c3_l2_ur_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Hum seedhe baithte hain aur aankhon ko aaram dete hain.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_care_with_the_screen_p9_c2_l5_ur_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Hum zebra crossing se paar karte hain.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_the_zebra_crossing_p11_c3_l3_ur_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Jab nazm kahe taali bajao, hum taali bajate hain.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_clap_along_p13_c2_l1_ur_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Jahaz aasman mein urta hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_in_the_sky_p5_c3_l3_ur_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Kachra dustbin mein daalta hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_keeping_the_street_clean_p10_c3_l4_ur_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Khanay ke baad Allah ka shukr karte hain.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_after_we_eat_p6_c2_l2_ur_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Khanay se pehle Bismillah kehte hain.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_before_we_eat_p6_c2_l1_ur_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Khanay se pehle plates rakhte hain.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_setting_the_table_p11_c2_l1_ur_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Khlonay dabbe mein wapas jaate hain.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_tidying_the_toys_p11_c2_l4_ur_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Ksan gehun aur chawal ugata hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_the_farmer_grows_food_p12_c2_l3_ur_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Makhi shahad banati hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_the_bee_and_honey_p10_c2_l4_ur_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Mendak paani mein chhalang lagata hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_jump_like_the_frog_p13_c2_l3_ur_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Mouse screen par pointer chalata hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_the_mouse_moves_the_pointer_p9_c2_l1_ur_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Mudi hui lakeer muskurahat jaisi murti hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_curved_lines_p8_c2_l2_ur_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Nao paani par chalti hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_on_the_water_p5_c3_l2_ur_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Naye din ke liye Allah ka shukr karte hain.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_when_we_wake_up_p6_c2_l3_ur_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Neeche do lakeerein -in ki awaaz deti hain.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_kasratain_in_p7_c3_l4_ur_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Neeche do lakeerein -un ki awaaz deti hain.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_dhammatain_un_p7_c3_l3_ur_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Paar karne se pehle dono taraf dekhein.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_look_left_look_right_p11_c3_l2_ur_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Palto janwar ko paani aur khana chahiye.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_pets_need_care_p10_c2_l5_ur_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Parinda apne par phadphadata hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_wave_like_the_bird_p13_c2_l4_ur_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Pathar na khata hai na barhta hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_non_living_things_do_not_eat_p4_c3_l2_ur_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Paudhon ko barhne ke liye paani chahiye.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_watering_the_plants_p11_c2_l3_ur_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Police wala gumshuda bachay ki madad karta hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_the_police_officer_helps_p12_c2_l5_ur_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Safai karne wala sadak saaf rakhta hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_the_cleaner_sweeps_the_street_p12_c2_l4_ur_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Samete kapray tarteeb se rehte hain.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_folding_clothes_p11_c2_l2_ur_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Sarak paar karte waqt haath pakadte hain.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_hold_an_adult_hand_p11_c3_l1_ur_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Seedhi lakeer bina mude chalti hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_straight_lines_p8_c2_l1_ur_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Space bar lafzon ke beech jagah banata hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_the_space_bar_makes_room_p9_c2_l4_ur_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Tanween wohi harakat hai, doosri chhoti letter ke saath.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_tanween_comes_with_two_bars_p7_c3_l1_ur_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Tikon ke teen rukh hote hain.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_a_triangle_has_three_sides_p8_c2_l4_ur_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Train pattri par chalti hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_on_the_rails_p5_c3_l4_ur_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Upar do lakeerein -an ki awaaz deti hain.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_fathatain_an_p7_c3_l2_ur_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Ustad humare saath parhte hain.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_the_teacher_teaches_p12_c2_l2_ur_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Zinda cheez barhti hai aur khanay ko chahiye.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_living_things_grow_p4_c3_l1_ur_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Zinda cheezein apni jins ke aur banti hain.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_living_things_have_babies_p4_c3_l5_ur_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Zinda cheezon ko hawa, paani aur khana chahiye.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_what_all_living_things_need_p4_c3_l3_ur_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "مرغی ہمیں انڈے دیتی ہے۔",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_the_hen_and_her_chicks_p10_c2_l1_ur_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "گائے ہمیں دودھ دیتی ہے۔",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_the_cow_gives_milk_p10_c2_l2_ur_teach.mp3",
+                synthetic = true,
+            )
+        )
+
     }
 }

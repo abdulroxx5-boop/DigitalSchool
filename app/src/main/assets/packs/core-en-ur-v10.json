@@ -179,171 +179,534 @@
                   }
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "id": "core-en-ur-v10-chapter-2",
+          "title": {
+            "en": "Animals Around Us",
+            "ur": "ہمارے ارد گرد جانور"
+          },
+          "lessons": [
             {
-              "id": "core-en-ur-v10-review-10",
+              "id": "core-en-ur-v10-lesson-2-1",
               "title": {
-                "en": "Review: Wash hands",
-                "ur": "دہرائی: ہاتھ دھونے"
+                "en": "The hen and her chicks",
+                "ur": "مرغی اور اس کے انڈے"
               },
               "classes": [
+                "ADVANCED",
                 "GRADE1"
               ],
               "steps": [
                 {
                   "type": "teach",
-                  "id": "core-en-ur-v10-review-10-t1",
+                  "id": "core-en-ur-v10-lesson-2-1-t1",
                   "caption": {
-                    "en": "Review: Wash your hands before eating.",
-                    "ur": "دہرائی: Khane se pehle haath dho lein."
+                    "en": "The hen gives us eggs.",
+                    "ur": "مرغی ہمیں انڈے دیتی ہے۔"
                   }
                 },
                 {
                   "type": "pick",
-                  "id": "core-en-ur-v10-review-10-p1",
+                  "id": "core-en-ur-v10-lesson-2-1-p1",
                   "prompt": {
-                    "en": "Review: Tap the soap.",
-                    "ur": "دہرائی: Sabun chhuyein."
+                    "en": "Tap the animal that gives eggs.",
+                    "ur": "Janwar chhuyein jo anday deti hai."
                   },
                   "options": [
                     {
-                      "id": "core-en-ur-v10-review-10-p1-o0",
+                      "id": "core-en-ur-v10-lesson-2-1-p1-o0",
                       "label": {
-                        "en": "Soap",
-                        "ur": "صابن"
+                        "en": "Hen",
+                        "ur": "مرغی"
                       }
                     },
                     {
-                      "id": "core-en-ur-v10-review-10-p1-o1",
+                      "id": "core-en-ur-v10-lesson-2-1-p1-o1",
                       "label": {
-                        "en": "Brush",
-                        "ur": "برش"
+                        "en": "Cow",
+                        "ur": "گائے"
                       }
                     },
                     {
-                      "id": "core-en-ur-v10-review-10-p1-o2",
+                      "id": "core-en-ur-v10-lesson-2-1-p1-o2",
                       "label": {
-                        "en": "Towel",
-                        "ur": "تویہ"
+                        "en": "Cat",
+                        "ur": "بلی"
                       }
                     }
                   ],
                   "correctIndex": 0,
                   "hint": {
-                    "en": "Review again: Soap cleans your hands.",
-                    "ur": "دہرائی پھر آزمائیں: Sabun haath saaf karta hai."
+                    "en": "Hens lay eggs in a coop.",
+                    "ur": "Murghi birki mein anday deti hai."
                   }
                 }
               ]
             },
             {
-              "id": "core-en-ur-v10-review-25",
+              "id": "core-en-ur-v10-lesson-2-2",
               "title": {
-                "en": "Review: Wash hands",
-                "ur": "دہرائی: ہاتھ دھونے"
+                "en": "The cow gives milk",
+                "ur": "گائے سے دودھ"
               },
               "classes": [
+                "ADVANCED",
                 "GRADE1"
               ],
               "steps": [
                 {
                   "type": "teach",
-                  "id": "core-en-ur-v10-review-25-t1",
+                  "id": "core-en-ur-v10-lesson-2-2-t1",
                   "caption": {
-                    "en": "Review: Wash your hands before eating.",
-                    "ur": "دہرائی: Khane se pehle haath dho lein."
+                    "en": "The cow gives us milk.",
+                    "ur": "گائے ہمیں دودھ دیتی ہے۔"
                   }
                 },
                 {
                   "type": "pick",
-                  "id": "core-en-ur-v10-review-25-p1",
+                  "id": "core-en-ur-v10-lesson-2-2-p1",
                   "prompt": {
-                    "en": "Review: Tap the soap.",
-                    "ur": "دہرائی: Sabun chhuyein."
+                    "en": "Tap the animal that gives milk.",
+                    "ur": "Janwar chhuyein jo doodh deti hai."
                   },
                   "options": [
                     {
-                      "id": "core-en-ur-v10-review-25-p1-o0",
+                      "id": "core-en-ur-v10-lesson-2-2-p1-o0",
                       "label": {
-                        "en": "Soap",
-                        "ur": "صابن"
+                        "en": "Cow",
+                        "ur": "گائے"
                       }
                     },
                     {
-                      "id": "core-en-ur-v10-review-25-p1-o1",
+                      "id": "core-en-ur-v10-lesson-2-2-p1-o1",
                       "label": {
-                        "en": "Brush",
-                        "ur": "برش"
+                        "en": "Goat",
+                        "ur": "بکری"
                       }
                     },
                     {
-                      "id": "core-en-ur-v10-review-25-p1-o2",
+                      "id": "core-en-ur-v10-lesson-2-2-p1-o2",
                       "label": {
-                        "en": "Towel",
-                        "ur": "تویہ"
+                        "en": "Hen",
+                        "ur": "مرغی"
                       }
                     }
                   ],
                   "correctIndex": 0,
                   "hint": {
-                    "en": "Review again: Soap cleans your hands.",
-                    "ur": "دہرائی پھر آزمائیں: Sabun haath saaf karta hai."
+                    "en": "We get milk from the cow.",
+                    "ur": "Hamein gae se doodh milta hai."
                   }
                 }
               ]
             },
             {
-              "id": "core-en-ur-v10-review-40",
+              "id": "core-en-ur-v10-lesson-2-3",
               "title": {
-                "en": "Review: Review: Wash hands",
-                "ur": "دہرائی: دہرائی: ہاتھ دھونے"
+                "en": "The sheep gives wool",
+                "ur": "بکری اور اون"
               },
               "classes": [
+                "ADVANCED",
                 "GRADE1"
               ],
               "steps": [
                 {
                   "type": "teach",
-                  "id": "core-en-ur-v10-review-40-t1",
+                  "id": "core-en-ur-v10-lesson-2-3-t1",
                   "caption": {
-                    "en": "Review: Review: Wash your hands before eating.",
-                    "ur": "دہرائی: دہرائی: Khane se pehle haath dho lein."
+                    "en": "The sheep gives us wool.",
+                    "ur": "Bakri humein oon deti hai."
                   }
                 },
                 {
                   "type": "pick",
-                  "id": "core-en-ur-v10-review-40-p1",
+                  "id": "core-en-ur-v10-lesson-2-3-p1",
                   "prompt": {
-                    "en": "Review: Review: Tap the soap.",
-                    "ur": "دہرائی: دہرائی: Sabun chhuyein."
+                    "en": "Tap the animal that gives wool.",
+                    "ur": "Janwar chhuyein jo oon deti hai."
                   },
                   "options": [
                     {
-                      "id": "core-en-ur-v10-review-40-p1-o0",
+                      "id": "core-en-ur-v10-lesson-2-3-p1-o0",
                       "label": {
-                        "en": "Soap",
-                        "ur": "صابن"
+                        "en": "Sheep",
+                        "ur": "بکری"
                       }
                     },
                     {
-                      "id": "core-en-ur-v10-review-40-p1-o1",
+                      "id": "core-en-ur-v10-lesson-2-3-p1-o1",
                       "label": {
-                        "en": "Brush",
-                        "ur": "برش"
+                        "en": "Hen",
+                        "ur": "مرغی"
                       }
                     },
                     {
-                      "id": "core-en-ur-v10-review-40-p1-o2",
+                      "id": "core-en-ur-v10-lesson-2-3-p1-o2",
                       "label": {
-                        "en": "Towel",
-                        "ur": "تویہ"
+                        "en": "Fish",
+                        "ur": "مچھلی"
                       }
                     }
                   ],
                   "correctIndex": 0,
                   "hint": {
-                    "en": "Review again: Review again: Soap cleans your hands.",
-                    "ur": "دہرائی پھر آزمائیں: دہرائی پھر آزمائیں: Sabun haath saaf karta hai."
+                    "en": "Wool keeps our sweaters warm.",
+                    "ur": "Oon se sweater garam rehta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v10-lesson-2-4",
+              "title": {
+                "en": "The bee and honey",
+                "ur": "شہد کی مکھی"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v10-lesson-2-4-t1",
+                  "caption": {
+                    "en": "The bee makes honey.",
+                    "ur": "Makhi shahad banati hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v10-lesson-2-4-p1",
+                  "prompt": {
+                    "en": "Tap the insect that makes honey.",
+                    "ur": "Keera chhuyein jo shahad banata hai."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v10-lesson-2-4-p1-o0",
+                      "label": {
+                        "en": "Bee",
+                        "ur": "مکھی"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v10-lesson-2-4-p1-o1",
+                      "label": {
+                        "en": "Ant",
+                        "ur": "چونگھی"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v10-lesson-2-4-p1-o2",
+                      "label": {
+                        "en": "Butterfly",
+                        "ur": "تیتلی"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Bees visit flowers to make honey.",
+                    "ur": "Makhi phoolon se shahad banati hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v10-lesson-2-5",
+              "title": {
+                "en": "Pets need care",
+                "ur": "پالتو جانوروں کی دیکھ بھال"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v10-lesson-2-5-t1",
+                  "caption": {
+                    "en": "A pet needs water and food.",
+                    "ur": "Palto janwar ko paani aur khana chahiye."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v10-lesson-2-5-p1",
+                  "prompt": {
+                    "en": "Tap what a pet needs every day.",
+                    "ur": "Roz ka zaroori cheez chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v10-lesson-2-5-p1-o0",
+                      "label": {
+                        "en": "Clean water",
+                        "ur": "Saaf paani"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v10-lesson-2-5-p1-o1",
+                      "label": {
+                        "en": "A loud radio",
+                        "ur": "Unchi awaaz"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v10-lesson-2-5-p1-o2",
+                      "label": {
+                        "en": "A locked cage",
+                        "ur": "Band pinjra"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Living things need water every day.",
+                    "ur": "Zinda cheezon ko roz paani chahiye."
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "core-en-ur-v10-chapter-3",
+          "title": {
+            "en": "Our Neighbourhood",
+            "ur": "ہمارا محلہ"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v10-lesson-3-1",
+              "title": {
+                "en": "The street outside",
+                "ur": "باہر کی سڑک"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v10-lesson-3-1-t1",
+                  "caption": {
+                    "en": "We walk on the footpath.",
+                    "ur": "Hum paidal raft par chalte hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v10-lesson-3-1-p1",
+                  "prompt": {
+                    "en": "Tap where people walk safely.",
+                    "ur": "Jagah chhuyein jahan mehfooz chala ja sake."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v10-lesson-3-1-p1-o0",
+                      "label": {
+                        "en": "Footpath",
+                        "ur": "Paidal raft"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v10-lesson-3-1-p1-o1",
+                      "label": {
+                        "en": "Road",
+                        "ur": "Sarak"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v10-lesson-3-1-p1-o2",
+                      "label": {
+                        "en": "Drain",
+                        "ur": "Nala"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "The footpath is for walking.",
+                    "ur": "Paidal raft paidal chalne ke liye hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v10-lesson-3-2",
+              "title": {
+                "en": "The shop and the market",
+                "ur": "دکان اور بازار"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v10-lesson-3-2-t1",
+                  "caption": {
+                    "en": "We buy vegetables at the shop.",
+                    "ur": "Hum sabzi dukan se khareedte hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v10-lesson-3-2-p1",
+                  "prompt": {
+                    "en": "Tap the place that sells vegetables.",
+                    "ur": "Jagah chhuyein jo sabzi bechti hai."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v10-lesson-3-2-p1-o0",
+                      "label": {
+                        "en": "Shop",
+                        "ur": "Dukan"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v10-lesson-3-2-p1-o1",
+                      "label": {
+                        "en": "Mosque",
+                        "ur": "Masjid"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v10-lesson-3-2-p1-o2",
+                      "label": {
+                        "en": "School",
+                        "ur": "School"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "A shop sells things we need.",
+                    "ur": "Dukan zaroori cheezein bechti hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v10-lesson-3-3",
+              "title": {
+                "en": "The park is shared",
+                "ur": "پارک سب کی ہے"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v10-lesson-3-3-t1",
+                  "caption": {
+                    "en": "We share the swing with others.",
+                    "ur": "Hum jhoola sabhi mein baant-te hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v10-lesson-3-3-p1",
+                  "prompt": {
+                    "en": "Tap the kind thing to do on a swing.",
+                    "ur": "Jhoolay par achha kaam chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v10-lesson-3-3-p1-o0",
+                      "label": {
+                        "en": "Take turns",
+                        "ur": "Baari baari"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v10-lesson-3-3-p1-o1",
+                      "label": {
+                        "en": "Push others",
+                        "ur": "Dusron ko dhakka"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v10-lesson-3-3-p1-o2",
+                      "label": {
+                        "en": "Shout loudly",
+                        "ur": "Uncha bolna"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Sharing makes play fair for all.",
+                    "ur": "Baantne se sab ko mauqa milta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v10-lesson-3-4",
+              "title": {
+                "en": "Keeping the street clean",
+                "ur": "صفائی رکھیں"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v10-lesson-3-4-t1",
+                  "caption": {
+                    "en": "Trash goes in the bin.",
+                    "ur": "Kachra dustbin mein daalta hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v10-lesson-3-4-p1",
+                  "prompt": {
+                    "en": "Tap where trash belongs.",
+                    "ur": "Jagah chhuyein jahan kachra daalna hai."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v10-lesson-3-4-p1-o0",
+                      "label": {
+                        "en": "Bin",
+                        "ur": "Dustbin"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v10-lesson-3-4-p1-o1",
+                      "label": {
+                        "en": "River",
+                        "ur": "Darya"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v10-lesson-3-4-p1-o2",
+                      "label": {
+                        "en": "Road",
+                        "ur": "Sarak"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "A bin keeps our street clean.",
+                    "ur": "Dustbin se sadak saaf rehti hai."
                   }
                 }
               ]

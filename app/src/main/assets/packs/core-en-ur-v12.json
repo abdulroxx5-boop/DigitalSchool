@@ -235,171 +235,297 @@
                   }
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "id": "core-en-ur-v12-chapter-2",
+          "title": {
+            "en": "Community Helpers",
+            "ur": "مدد کرنے والے"
+          },
+          "lessons": [
             {
-              "id": "core-en-ur-v12-review-12",
+              "id": "core-en-ur-v12-lesson-2-1",
               "title": {
-                "en": "Review: Friend",
-                "ur": "دہرائی: دوست"
+                "en": "The doctor helps us",
+                "ur": "ڈاکٹر"
               },
               "classes": [
+                "ADVANCED",
                 "GRADE1"
               ],
               "steps": [
                 {
                   "type": "teach",
-                  "id": "core-en-ur-v12-review-12-t1",
+                  "id": "core-en-ur-v12-lesson-2-1-t1",
                   "caption": {
-                    "en": "Review: A friend plays and shares.",
-                    "ur": "دہرائی: Dost khelta hai aur baant-ta hai."
+                    "en": "The doctor checks when we are sick.",
+                    "ur": "Doctor tab check karte hain jab bimari ho."
                   }
                 },
                 {
                   "type": "pick",
-                  "id": "core-en-ur-v12-review-12-p1",
+                  "id": "core-en-ur-v12-lesson-2-1-p1",
                   "prompt": {
-                    "en": "Review: Tap Friend.",
-                    "ur": "دہرائی: Dost chhuyein."
+                    "en": "Tap who checks a sick child.",
+                    "ur": "Shakhs chhuyein jo bimar bachay ko check karta hai."
                   },
                   "options": [
                     {
-                      "id": "core-en-ur-v12-review-12-p1-o0",
+                      "id": "core-en-ur-v12-lesson-2-1-p1-o0",
                       "label": {
-                        "en": "Friend",
-                        "ur": "دوست"
+                        "en": "Doctor",
+                        "ur": "Doctor"
                       }
                     },
                     {
-                      "id": "core-en-ur-v12-review-12-p1-o1",
+                      "id": "core-en-ur-v12-lesson-2-1-p1-o1",
+                      "label": {
+                        "en": "Painter",
+                        "ur": "Painter"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v12-lesson-2-1-p1-o2",
+                      "label": {
+                        "en": "Driver",
+                        "ur": "Driver"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Doctors help us get well.",
+                    "ur": "Doctor theek karne mein madad karte hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v12-lesson-2-2",
+              "title": {
+                "en": "The teacher teaches",
+                "ur": "استاد"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v12-lesson-2-2-t1",
+                  "caption": {
+                    "en": "The teacher reads with us.",
+                    "ur": "Ustad humare saath parhte hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v12-lesson-2-2-p1",
+                  "prompt": {
+                    "en": "Tap who teaches in school.",
+                    "ur": "Shakhs chhuyein jo school sikhata hai."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v12-lesson-2-2-p1-o0",
                       "label": {
                         "en": "Teacher",
-                        "ur": "استاد"
+                        "ur": "Ustad"
                       }
                     },
                     {
-                      "id": "core-en-ur-v12-review-12-p1-o2",
+                      "id": "core-en-ur-v12-lesson-2-2-p1-o1",
                       "label": {
-                        "en": "Family",
-                        "ur": "خانداں"
+                        "en": "Cook",
+                        "ur": "Pakwan wala"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v12-lesson-2-2-p1-o2",
+                      "label": {
+                        "en": "Tailor",
+                        "ur": "Darzi"
                       }
                     }
                   ],
                   "correctIndex": 0,
                   "hint": {
-                    "en": "Review again: Friends make us happy.",
-                    "ur": "دہرائی پھر آزمائیں: Dost humein khush rakhte hain."
+                    "en": "Teachers help us learn.",
+                    "ur": "Ustad sikhane mein madad karte hain."
                   }
                 }
               ]
             },
             {
-              "id": "core-en-ur-v12-review-27",
+              "id": "core-en-ur-v12-lesson-2-3",
               "title": {
-                "en": "Review: My school",
-                "ur": "دہرائی: میرا اسکول"
+                "en": "The farmer grows food",
+                "ur": "کسان"
               },
               "classes": [
+                "ADVANCED",
                 "GRADE1"
               ],
               "steps": [
                 {
                   "type": "teach",
-                  "id": "core-en-ur-v12-review-27-t1",
+                  "id": "core-en-ur-v12-lesson-2-3-t1",
                   "caption": {
-                    "en": "Review: We learn at school.",
-                    "ur": "دہرائی: Hum school mein seekhte hain."
+                    "en": "The farmer grows wheat and rice.",
+                    "ur": "Ksan gehun aur chawal ugata hai."
                   }
                 },
                 {
                   "type": "pick",
-                  "id": "core-en-ur-v12-review-27-p1",
+                  "id": "core-en-ur-v12-lesson-2-3-p1",
                   "prompt": {
-                    "en": "Review: Tap School.",
-                    "ur": "دہرائی: School chhuyein."
+                    "en": "Tap who grows our food.",
+                    "ur": "Shakhs chhuyein jo khana ugata hai."
                   },
                   "options": [
                     {
-                      "id": "core-en-ur-v12-review-27-p1-o0",
+                      "id": "core-en-ur-v12-lesson-2-3-p1-o0",
                       "label": {
-                        "en": "School",
-                        "ur": "اسکول"
+                        "en": "Farmer",
+                        "ur": "Kisan"
                       }
                     },
                     {
-                      "id": "core-en-ur-v12-review-27-p1-o1",
+                      "id": "core-en-ur-v12-lesson-2-3-p1-o1",
                       "label": {
-                        "en": "Hospital",
-                        "ur": "ہسپتال"
+                        "en": "Pilot",
+                        "ur": "Pilot"
                       }
                     },
                     {
-                      "id": "core-en-ur-v12-review-27-p1-o2",
+                      "id": "core-en-ur-v12-lesson-2-3-p1-o2",
                       "label": {
-                        "en": "Market",
-                        "ur": "مارکیٹ"
+                        "en": "Barber",
+                        "ur": "Nai"
                       }
                     }
                   ],
                   "correctIndex": 0,
                   "hint": {
-                    "en": "Review again: Teachers teach in school.",
-                    "ur": "دہرائی پھر آزمائیں: Ustad school mein sikhate hain."
+                    "en": "Food comes from the farm.",
+                    "ur": "Khana khet se aata hai."
                   }
                 }
               ]
             },
             {
-              "id": "core-en-ur-v12-review-42",
+              "id": "core-en-ur-v12-lesson-2-4",
               "title": {
-                "en": "Review: Review: My school",
-                "ur": "دہرائی: دہرائی: میرا اسکول"
+                "en": "The cleaner sweeps the street",
+                "ur": "صفائی کرنے والا"
               },
               "classes": [
+                "ADVANCED",
                 "GRADE1"
               ],
               "steps": [
                 {
                   "type": "teach",
-                  "id": "core-en-ur-v12-review-42-t1",
+                  "id": "core-en-ur-v12-lesson-2-4-t1",
                   "caption": {
-                    "en": "Review: Review: We learn at school.",
-                    "ur": "دہرائی: دہرائی: Hum school mein seekhte hain."
+                    "en": "The cleaner keeps our street clean.",
+                    "ur": "Safai karne wala sadak saaf rakhta hai."
                   }
                 },
                 {
                   "type": "pick",
-                  "id": "core-en-ur-v12-review-42-p1",
+                  "id": "core-en-ur-v12-lesson-2-4-p1",
                   "prompt": {
-                    "en": "Review: Review: Tap School.",
-                    "ur": "دہرائی: دہرائی: School chhuyein."
+                    "en": "Tap who sweeps the street.",
+                    "ur": "Shakhs chhuyein jo sadak saaf karta hai."
                   },
                   "options": [
                     {
-                      "id": "core-en-ur-v12-review-42-p1-o0",
+                      "id": "core-en-ur-v12-lesson-2-4-p1-o0",
                       "label": {
-                        "en": "School",
-                        "ur": "اسکول"
+                        "en": "Cleaner",
+                        "ur": "Safai worker"
                       }
                     },
                     {
-                      "id": "core-en-ur-v12-review-42-p1-o1",
+                      "id": "core-en-ur-v12-lesson-2-4-p1-o1",
                       "label": {
-                        "en": "Hospital",
-                        "ur": "ہسپتال"
+                        "en": "Doctor",
+                        "ur": "Doctor"
                       }
                     },
                     {
-                      "id": "core-en-ur-v12-review-42-p1-o2",
+                      "id": "core-en-ur-v12-lesson-2-4-p1-o2",
                       "label": {
-                        "en": "Market",
-                        "ur": "مارکیٹ"
+                        "en": "Pilot",
+                        "ur": "Pilot"
                       }
                     }
                   ],
                   "correctIndex": 0,
                   "hint": {
-                    "en": "Review again: Review again: Teachers teach in school.",
-                    "ur": "دہرائی پھر آزمائیں: دہرائی پھر آزمائیں: Ustad school mein sikhate hain."
+                    "en": "Cleaners work early in the morning.",
+                    "ur": "Safai wala subah jaldi kaam karta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v12-lesson-2-5",
+              "title": {
+                "en": "The police officer helps",
+                "ur": "پولیس والے"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v12-lesson-2-5-t1",
+                  "caption": {
+                    "en": "A police officer helps lost children.",
+                    "ur": "Police wala gumshuda bachay ki madad karta hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v12-lesson-2-5-p1",
+                  "prompt": {
+                    "en": "Tap who helps a lost child.",
+                    "ur": "Shakhs chhuyein jo gumshuda bachay ki madad karta hai."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v12-lesson-2-5-p1-o0",
+                      "label": {
+                        "en": "Police officer",
+                        "ur": "Police wala"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v12-lesson-2-5-p1-o1",
+                      "label": {
+                        "en": "Tailor",
+                        "ur": "Darzi"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v12-lesson-2-5-p1-o2",
+                      "label": {
+                        "en": "Farmer",
+                        "ur": "Kisan"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "A police officer keeps us safe.",
+                    "ur": "Police wala hamein mehfooz rakhta hai."
                   }
                 }
               ]

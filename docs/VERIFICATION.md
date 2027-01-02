@@ -12,7 +12,7 @@ checklist in `docs/RELEASE.md` §4 remains the acceptance gate and is still open
 
 | # | Check | Command | Result |
 | --- | --- | --- | --- |
-| V1 | Curriculum packs validate | `node tools/content-gen/build-content.mjs --check` | `Content OK: 15 packs, 303 lessons, 0 errors` |
+| V1 | Curriculum packs validate | `node tools/content-gen/build-content.mjs --check` | `Content OK: 15 packs, 313 lessons, 0 errors` (was 303, of which 45 were generated padding — see §8) |
 | V2 | Unit tests + lint + APKs | `./gradlew testDebugUnitTest lintDebug assembleDebug assembleRelease` (CI) | green — runs 53273843479 (push) and 53273839431 (PR); 125 JVM/Robolectric test methods across 18 test classes |
 | V3 | Narration contract | `python3 tools/content-gen/verify_narration.py` | `ALL CHECKS PASSED`, fallback status **none** |
 | V4 | Registry ↔ pack captions | same script (check CAP-1/CAP-2) | 258/258 EN and 258/258 UR captions covered, 0 stale entries |
@@ -150,3 +150,24 @@ how anything *looks* or *sounds*, RTL mirroring, TalkBack order, 200 % font scal
 physical low-end performance, airplane-mode behaviour, and the Urdu-interface walkthrough. The
 journey proves the functional path, not the experience — and per §7.1 it has not proved the
 functional path yet either.
+
+## 8 · Update — content growth, 2 January 2027 (ledger R7)
+
+| # | Check | Command | Result |
+| --- | --- | --- | --- |
+| V26 | Packs validate at the new size | `node tools/content-gen/build-content.mjs --check` | `Content OK: 15 packs, 313 lessons, 0 errors` — and the validator now rejects any `Review:` padding lesson |
+| V27 | No shipped lesson is generated padding | `./gradlew testDebugUnitTest` → `ContentGrowthTest` | 0 lessons with a `-review-` id / `Review:` title (45 shipped before this batch) |
+| V28 | All 12 new chapters ship, and every lesson pairs a teach step with a pick step | same | floor 313 authored lessons, 46 chapters |
+| V29 | Every growth lesson is narrated in both languages, with a real file behind the entry | same | every growth caption resolves to an entry whose asset exists and is non-empty |
+| V30 | Caption ↔ registry ↔ clip coverage after growth | `python3 tools/content-gen/verify_narration.py` | `registry entries: 641 (en 320 / ur 321)`, EN 320/320 and UR 321/321 covered, fallback **none**, `ALL CHECKS PASSED` |
+
+**What changed in the numbers, without spin:** lessons 303 → 313 while **removing 45 generated
+padding lessons** and adding 55 authored ones; registry 532 → 641 entries; bundled clips 532 → 641,
+all still labelled synthetic (R4 stays open). `tools/content-gen/sync_narration_registry.py` is what
+keeps caption ↔ entry ↔ file in agreement for future growth instead of hand-counted entries.
+
+**Not claimed:** the new lessons are unreviewed by a teacher — they follow the existing packs'
+level bands and pedagogy (one teach caption, one pick question, a hint), and the Qaida tanween
+chapter states the sounds the way the existing harakaat chapters do. Whether the wording suits a
+specific school curriculum is an owner/teacher judgement, and content review has never been a CI
+checkable property.

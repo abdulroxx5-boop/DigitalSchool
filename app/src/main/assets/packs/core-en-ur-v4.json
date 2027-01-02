@@ -470,171 +470,297 @@
                   }
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "id": "core-en-ur-v4-chapter-3",
+          "title": {
+            "en": "Living and Non-Living",
+            "ur": "زندہ اور غیر زندہ"
+          },
+          "lessons": [
             {
-              "id": "core-en-ur-v4-review-4",
+              "id": "core-en-ur-v4-lesson-3-1",
               "title": {
-                "en": "Review: Plants need water",
-                "ur": "دہرائی: پودوں کو پانی کی ضرورت"
+                "en": "Living things grow",
+                "ur": "زندہ چیزیں بڑھتی ہیں"
               },
               "classes": [
-                "KINDERGARTEN"
+                "KINDERGARTEN",
+                "ADVANCED"
               ],
               "steps": [
                 {
                   "type": "teach",
-                  "id": "core-en-ur-v4-review-4-t1",
+                  "id": "core-en-ur-v4-lesson-3-1-t1",
                   "caption": {
-                    "en": "Review: Water helps plants grow.",
-                    "ur": "دہرائی: Paani paudon ko barhne mein madad deta hai."
+                    "en": "A living thing grows and needs food.",
+                    "ur": "Zinda cheez barhti hai aur khanay ko chahiye."
                   }
                 },
                 {
                   "type": "pick",
-                  "id": "core-en-ur-v4-review-4-p1",
+                  "id": "core-en-ur-v4-lesson-3-1-p1",
                   "prompt": {
-                    "en": "Review: Tap the plant.",
-                    "ur": "دہرائی: Pauda chhuyein."
+                    "en": "Tap the living thing.",
+                    "ur": "Zinda cheez chhuyein."
                   },
                   "options": [
                     {
-                      "id": "core-en-ur-v4-review-4-p1-o0",
+                      "id": "core-en-ur-v4-lesson-3-1-p1-o0",
                       "label": {
-                        "en": "Plant",
-                        "ur": "پودا"
+                        "en": "Seedling",
+                        "ur": "Paudha"
                       }
                     },
                     {
-                      "id": "core-en-ur-v4-review-4-p1-o1",
+                      "id": "core-en-ur-v4-lesson-3-1-p1-o1",
                       "label": {
                         "en": "Stone",
-                        "ur": "پتھر"
+                        "ur": "Pathar"
                       }
                     },
                     {
-                      "id": "core-en-ur-v4-review-4-p1-o2",
+                      "id": "core-en-ur-v4-lesson-3-1-p1-o2",
                       "label": {
-                        "en": "Ball",
-                        "ur": "گند"
+                        "en": "Table",
+                        "ur": "Table"
                       }
                     }
                   ],
                   "correctIndex": 0,
                   "hint": {
-                    "en": "Review again: Green leaves belong to a plant.",
-                    "ur": "دہرائی پھر آزمائیں: Sabz patte paude ke hote hain."
+                    "en": "A seedling grows into a plant.",
+                    "ur": "Beej se paudha banta hai."
                   }
                 }
               ]
             },
             {
-              "id": "core-en-ur-v4-review-19",
+              "id": "core-en-ur-v4-lesson-3-2",
               "title": {
-                "en": "Review: Sunshine",
-                "ur": "دہرائی: دھوپ"
+                "en": "Non-living things do not eat",
+                "ur": "غیر زندہ چیزیں نہیں کھاتیں"
               },
               "classes": [
-                "GRADE1"
+                "KINDERGARTEN",
+                "ADVANCED"
               ],
               "steps": [
                 {
                   "type": "teach",
-                  "id": "core-en-ur-v4-review-19-t1",
+                  "id": "core-en-ur-v4-lesson-3-2-t1",
                   "caption": {
-                    "en": "Review: The sun gives light and heat.",
-                    "ur": "دہرائی: Suraj roshni aur garmi deta hai."
+                    "en": "A stone does not eat or grow.",
+                    "ur": "Pathar na khata hai na barhta hai."
                   }
                 },
                 {
                   "type": "pick",
-                  "id": "core-en-ur-v4-review-19-p1",
+                  "id": "core-en-ur-v4-lesson-3-2-p1",
                   "prompt": {
-                    "en": "Review: Tap the sun.",
-                    "ur": "دہرائی: Suraj chhuyein."
+                    "en": "Tap the non-living thing.",
+                    "ur": "Ghair zinda cheez chhuyein."
                   },
                   "options": [
                     {
-                      "id": "core-en-ur-v4-review-19-p1-o0",
+                      "id": "core-en-ur-v4-lesson-3-2-p1-o0",
                       "label": {
-                        "en": "Sun",
-                        "ur": "سورج"
+                        "en": "Stone",
+                        "ur": "Pathar"
                       }
                     },
                     {
-                      "id": "core-en-ur-v4-review-19-p1-o1",
+                      "id": "core-en-ur-v4-lesson-3-2-p1-o1",
                       "label": {
-                        "en": "Moon",
-                        "ur": "چاند"
+                        "en": "Kitten",
+                        "ur": "Billi ka bachcha"
                       }
                     },
                     {
-                      "id": "core-en-ur-v4-review-19-p1-o2",
+                      "id": "core-en-ur-v4-lesson-3-2-p1-o2",
                       "label": {
-                        "en": "Cloud",
-                        "ur": "بادل"
+                        "en": "Seedling",
+                        "ur": "Paudha"
                       }
                     }
                   ],
                   "correctIndex": 0,
                   "hint": {
-                    "en": "Review again: The sun rises in the morning.",
-                    "ur": "دہرائی پھر آزمائیں: Suraj subah nikalta hai."
+                    "en": "Stones stay the same size.",
+                    "ur": "Pathar ka size waisa hi rehta hai."
                   }
                 }
               ]
             },
             {
-              "id": "core-en-ur-v4-review-34",
+              "id": "core-en-ur-v4-lesson-3-3",
               "title": {
-                "en": "Review: Review: Plants need water",
-                "ur": "دہرائی: دہرائی: پودوں کو پانی کی ضرورت"
+                "en": "What all living things need",
+                "ur": "زندہ چیزوں کو کیا چاہیے"
               },
               "classes": [
-                "KINDERGARTEN"
+                "KINDERGARTEN",
+                "ADVANCED"
               ],
               "steps": [
                 {
                   "type": "teach",
-                  "id": "core-en-ur-v4-review-34-t1",
+                  "id": "core-en-ur-v4-lesson-3-3-t1",
                   "caption": {
-                    "en": "Review: Review: Water helps plants grow.",
-                    "ur": "دہرائی: دہرائی: Paani paudon ko barhne mein madad deta hai."
+                    "en": "Living things need air, water and food.",
+                    "ur": "Zinda cheezon ko hawa, paani aur khana chahiye."
                   }
                 },
                 {
                   "type": "pick",
-                  "id": "core-en-ur-v4-review-34-p1",
+                  "id": "core-en-ur-v4-lesson-3-3-p1",
                   "prompt": {
-                    "en": "Review: Review: Tap the plant.",
-                    "ur": "دہرائی: دہرائی: Pauda chhuyein."
+                    "en": "Tap what a living thing needs.",
+                    "ur": "Zaroori cheez chhuyein."
                   },
                   "options": [
                     {
-                      "id": "core-en-ur-v4-review-34-p1-o0",
+                      "id": "core-en-ur-v4-lesson-3-3-p1-o0",
                       "label": {
-                        "en": "Plant",
-                        "ur": "پودا"
+                        "en": "Water",
+                        "ur": "Paani"
                       }
                     },
                     {
-                      "id": "core-en-ur-v4-review-34-p1-o1",
+                      "id": "core-en-ur-v4-lesson-3-3-p1-o1",
                       "label": {
-                        "en": "Stone",
-                        "ur": "پتھر"
+                        "en": "Plastic",
+                        "ur": "Plastic"
                       }
                     },
                     {
-                      "id": "core-en-ur-v4-review-34-p1-o2",
+                      "id": "core-en-ur-v4-lesson-3-3-p1-o2",
                       "label": {
-                        "en": "Ball",
-                        "ur": "گند"
+                        "en": "Paint",
+                        "ur": "Paint"
                       }
                     }
                   ],
                   "correctIndex": 0,
                   "hint": {
-                    "en": "Review again: Review again: Green leaves belong to a plant.",
-                    "ur": "دہرائی پھر آزمائیں: دہرائی پھر آزمائیں: Sabz patte paude ke hote hain."
+                    "en": "Without water a plant dries.",
+                    "ur": "Paani ke bagair paudha sookh jata hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v4-lesson-3-4",
+              "title": {
+                "en": "Babies grow into grown-ups",
+                "ur": "بچے بڑے ہوتے ہیں"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v4-lesson-3-4-t1",
+                  "caption": {
+                    "en": "A chick grows into a hen.",
+                    "ur": "Chhota bachcha barha hota hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v4-lesson-3-4-p1",
+                  "prompt": {
+                    "en": "Tap the living thing that grows.",
+                    "ur": "Zinda cheez chhuyein jo barhti hai."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v4-lesson-3-4-p1-o0",
+                      "label": {
+                        "en": "Chick",
+                        "ur": "Chhota bachcha"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-lesson-3-4-p1-o1",
+                      "label": {
+                        "en": "Ball",
+                        "ur": "Ball"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-lesson-3-4-p1-o2",
+                      "label": {
+                        "en": "Spoon",
+                        "ur": "Chamach"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Growing is a sign of life.",
+                    "ur": "Barhna zindagi ki nishani hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v4-lesson-3-5",
+              "title": {
+                "en": "Living things have babies",
+                "ur": "زندہ چیزیں بچے دیتی ہیں"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v4-lesson-3-5-t1",
+                  "caption": {
+                    "en": "Living things make more of their own kind.",
+                    "ur": "Zinda cheezein apni jins ke aur banti hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v4-lesson-3-5-p1",
+                  "prompt": {
+                    "en": "Tap what a hen makes.",
+                    "ur": "Murghi ka product chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v4-lesson-3-5-p1-o0",
+                      "label": {
+                        "en": "Eggs",
+                        "ur": "Anday"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-lesson-3-5-p1-o1",
+                      "label": {
+                        "en": "Toys",
+                        "ur": "Khlonay"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-lesson-3-5-p1-o2",
+                      "label": {
+                        "en": "Bricks",
+                        "ur": "Eentein"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Eggs hatch into chicks.",
+                    "ur": "Andon se bachche nikalte hain."
                   }
                 }
               ]
