@@ -42,6 +42,7 @@ import com.digitalschool.app.ui.components.ChildActionButton
 import com.digitalschool.app.ui.components.CircleIconButton
 import com.digitalschool.app.ui.components.SectionHeader
 import com.digitalschool.app.ui.components.StateBanner
+import com.digitalschool.app.ui.layout.DsLandscapeFrame
 import com.digitalschool.app.ui.theme.DsColor
 import com.digitalschool.app.ui.theme.DsSpacing
 import com.digitalschool.app.ui.theme.DsTheme
@@ -63,106 +64,108 @@ private sealed interface GateUi {
  */
 @Composable
 fun ParentGateScreen(onBack: () -> Unit, onEnter: () -> Unit) {
-    val context = LocalContext.current
-    val store = remember { ParentSecurityStore(context) }
-    val scope = rememberCoroutineScope()
-    var ui by rememberSaveable { mutableStateOf<GateUi>(GateUi.Loading) }
-    var banner by remember { mutableStateOf<Pair<BannerKind, String>?>(null) }
+    DsLandscapeFrame {
+        val context = LocalContext.current
+        val store = remember { ParentSecurityStore(context) }
+        val scope = rememberCoroutineScope()
+        var ui by rememberSaveable { mutableStateOf<GateUi>(GateUi.Loading) }
+        var banner by remember { mutableStateOf<Pair<BannerKind, String>?>(null) }
 
-    LaunchedEffect(Unit) {
-        store.snapshot.collect { snap ->
-            if (ui is GateUi.Loading) {
-                ui = if (snap.hasPin) GateUi.Unlock else GateUi.Setup
-            }
-        }
-    }
-
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(DsSpacing.l),
-        verticalArrangement = Arrangement.spacedBy(DsSpacing.l),
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
-            CircleIconButton(icon = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.cd_back), onClick = onBack)
-            SectionHeader(text = stringResource(R.string.parent_gate_title))
-        }
-        Icon(
-            Icons.Filled.Shield,
-            contentDescription = null,
-            tint = DsColor.Secondary,
-            modifier = Modifier
-                .size(56.dp)
-                .align(Alignment.CenterHorizontally),
-        )
-
-        banner?.let { (kind, text) -> StateBanner(kind = kind, text = text) }
-
-        when (val gate = ui) {
-            GateUi.Loading -> {}
-
-            GateUi.Setup -> PinSetupSection(
-                onSaved = { recoveryCode -> ui = GateUi.RecoveryShown(recoveryCode) },
-            )
-
-            is GateUi.RecoveryShown -> {
-                Text(text = stringResource(R.string.recovery_title), style = MaterialTheme.typography.titleLarge)
-                Text(text = stringResource(R.string.recovery_body), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Text(
-                    text = gate.code,
-                    style = MaterialTheme.typography.displaySmall,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .align(Alignment.CenterHorizontally),
-                    color = DsColor.Secondary,
-                )
-                ChildActionButton(
-                    text = stringResource(R.string.recovery_saved),
-                    onClick = onEnter,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
-
-            GateUi.Unlock -> UnlockSection(
-                store = store,
-                onUnlocked = onEnter,
-                onForgot = { ui = GateUi.RecoveryEntry },
-            )
-
-            GateUi.RecoveryEntry -> {
-                var code by rememberSaveable { mutableStateOf("") }
-                var error by remember { mutableStateOf(false) }
-                Text(text = stringResource(R.string.recovery_enter_title), style = MaterialTheme.typography.titleLarge)
-                OutlinedTextField(
-                    value = code,
-                    onValueChange = { code = it.uppercase() },
-                    label = { Text(stringResource(R.string.recovery_code_hint)) },
-                    isError = error,
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                if (error) {
-                    Text(text = stringResource(R.string.recovery_invalid), color = DsColor.Error, style = MaterialTheme.typography.bodyMedium)
+        LaunchedEffect(Unit) {
+            store.snapshot.collect { snap ->
+                if (ui is GateUi.Loading) {
+                    ui = if (snap.hasPin) GateUi.Unlock else GateUi.Setup
                 }
-                Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
-                    ChildActionButton(
-                        text = stringResource(R.string.recovery_use),
-                        modifier = Modifier.weight(1f),
-                        onClick = {
-                            scope.launch {
-                                when (store.unlockWithRecoveryCode(code)) {
-                                    ParentSecurityStore.UnlockResult.Success -> {
-                                        banner = BannerKind.INFO to context.getString(R.string.recovery_success)
-                                        ui = GateUi.Setup
-                                    }
-                                    else -> error = true
-                                }
-                            }
-                        },
+            }
+        }
+
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(DsSpacing.l),
+            verticalArrangement = Arrangement.spacedBy(DsSpacing.l),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
+                CircleIconButton(icon = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.cd_back), onClick = onBack)
+                SectionHeader(text = stringResource(R.string.parent_gate_title))
+            }
+            Icon(
+                Icons.Filled.Shield,
+                contentDescription = null,
+                tint = DsColor.Secondary,
+                modifier = Modifier
+                    .size(56.dp)
+                    .align(Alignment.CenterHorizontally),
+            )
+
+            banner?.let { (kind, text) -> StateBanner(kind = kind, text = text) }
+
+            when (val gate = ui) {
+                GateUi.Loading -> {}
+
+                GateUi.Setup -> PinSetupSection(
+                    onSaved = { recoveryCode -> ui = GateUi.RecoveryShown(recoveryCode) },
+                )
+
+                is GateUi.RecoveryShown -> {
+                    Text(text = stringResource(R.string.recovery_title), style = MaterialTheme.typography.titleLarge)
+                    Text(text = stringResource(R.string.recovery_body), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(
+                        text = gate.code,
+                        style = MaterialTheme.typography.displaySmall,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .align(Alignment.CenterHorizontally),
+                        color = DsColor.Secondary,
                     )
-                    TextButton(onClick = { ui = GateUi.Unlock }, modifier = Modifier.weight(1f)) {
-                        Text(stringResource(R.string.gallery_cancel))
+                    ChildActionButton(
+                        text = stringResource(R.string.recovery_saved),
+                        onClick = onEnter,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+
+                GateUi.Unlock -> UnlockSection(
+                    store = store,
+                    onUnlocked = onEnter,
+                    onForgot = { ui = GateUi.RecoveryEntry },
+                )
+
+                GateUi.RecoveryEntry -> {
+                    var code by rememberSaveable { mutableStateOf("") }
+                    var error by remember { mutableStateOf(false) }
+                    Text(text = stringResource(R.string.recovery_enter_title), style = MaterialTheme.typography.titleLarge)
+                    OutlinedTextField(
+                        value = code,
+                        onValueChange = { code = it.uppercase() },
+                        label = { Text(stringResource(R.string.recovery_code_hint)) },
+                        isError = error,
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    if (error) {
+                        Text(text = stringResource(R.string.recovery_invalid), color = DsColor.Error, style = MaterialTheme.typography.bodyMedium)
+                    }
+                    Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
+                        ChildActionButton(
+                            text = stringResource(R.string.recovery_use),
+                            modifier = Modifier.weight(1f),
+                            onClick = {
+                                scope.launch {
+                                    when (store.unlockWithRecoveryCode(code)) {
+                                        ParentSecurityStore.UnlockResult.Success -> {
+                                            banner = BannerKind.INFO to context.getString(R.string.recovery_success)
+                                            ui = GateUi.Setup
+                                        }
+                                        else -> error = true
+                                    }
+                                }
+                            },
+                        )
+                        TextButton(onClick = { ui = GateUi.Unlock }, modifier = Modifier.weight(1f)) {
+                            Text(stringResource(R.string.gallery_cancel))
+                        }
                     }
                 }
             }

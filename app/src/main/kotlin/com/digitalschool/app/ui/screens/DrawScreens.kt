@@ -8,11 +8,10 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -70,6 +69,7 @@ import com.digitalschool.app.ui.components.DsChip
 import com.digitalschool.app.ui.components.EmptyState
 import com.digitalschool.app.ui.components.SectionHeader
 import com.digitalschool.app.ui.components.StateBanner
+import com.digitalschool.app.ui.layout.DsLandscapeFrame
 import com.digitalschool.app.ui.theme.DsColor
 import com.digitalschool.app.ui.theme.DsSpacing
 import com.digitalschool.app.ui.theme.DsTheme
@@ -93,150 +93,157 @@ private val palette = listOf(
     DsColor.Ink to R.string.color_ink,
 )
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun DrawScreen(onBack: () -> Unit, onOpenGallery: () -> Unit) {
-    val strokes = remember { mutableStateListOf<BrushStroke>() }
-    var current by remember { mutableStateOf<BrushStroke?>(null) }
-    var colorIndex by remember { mutableIntStateOf(0) }
-    var thickBrush by remember { mutableStateOf(false) }
-    var canvasSize by remember { mutableStateOf(IntSize.Zero) }
-    var savedBanner by remember { mutableStateOf<Pair<BannerKind, String>?>(null) }
-    val scope = rememberCoroutineScope()
-    val context = LocalContext.current
+    DsLandscapeFrame(showStage = false) {
+        val strokes = remember { mutableStateListOf<BrushStroke>() }
+        var current by remember { mutableStateOf<BrushStroke?>(null) }
+        var colorIndex by remember { mutableIntStateOf(0) }
+        var thickBrush by remember { mutableStateOf(false) }
+        var canvasSize by remember { mutableStateOf(IntSize.Zero) }
+        var savedBanner by remember { mutableStateOf<Pair<BannerKind, String>?>(null) }
+        val scope = rememberCoroutineScope()
+        val context = LocalContext.current
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(DsSpacing.l),
-        verticalArrangement = Arrangement.spacedBy(DsSpacing.m),
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
-            CircleIconButton(icon = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.cd_back), onClick = onBack)
-            SectionHeader(text = stringResource(R.string.draw_title), modifier = Modifier.weight(1f))
-            DsChip(text = stringResource(R.string.gallery_title), onClick = onOpenGallery)
-        }
-
-        Box(
+        Column(
             modifier = Modifier
-                .fillMaxWidth()
-                .weight(1f)
-                .onSizeChanged { canvasSize = it },
+                .fillMaxSize()
+                .padding(DsSpacing.l),
+            verticalArrangement = Arrangement.spacedBy(DsSpacing.m),
         ) {
-            Surface(
-                modifier = Modifier.fillMaxSize(),
-                shape = MaterialTheme.shapes.large,
-                color = Color.White,
-                border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
+                CircleIconButton(icon = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.cd_back), onClick = onBack)
+                SectionHeader(text = stringResource(R.string.draw_title), modifier = Modifier.weight(1f))
+                DsChip(text = stringResource(R.string.gallery_title), onClick = onOpenGallery)
+            }
+
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f)
+                    .onSizeChanged { canvasSize = it },
             ) {
-                Canvas(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .pointerInput(strokes.size, colorIndex, thickBrush) {
-                            detectDragGestures(
-                                onDragStart = { start ->
-                                    savedBanner = null
-                                    if (strokes.size < MAX_STROKES) {
-                                        current = BrushStroke(listOf(start), palette[colorIndex].first.toArgb(), if (thickBrush) 22f else 10f)
-                                    }
-                                },
-                                onDrag = { change, _ ->
-                                    change.consume()
-                                    val stroke = current ?: return@detectDragGestures
-                                    val last = stroke.points.last()
-                                    if ((change.position - last).getDistance() > 4f) {
-                                        current = stroke.copy(points = stroke.points + change.position)
-                                    }
-                                },
-                                onDragEnd = {
-                                    current?.let { if (it.points.size > 1) strokes.add(it) }
-                                    current = null
-                                },
-                                onDragCancel = { current = null },
-                            )
-                        },
+                Surface(
+                    modifier = Modifier.fillMaxSize(),
+                    shape = MaterialTheme.shapes.large,
+                    color = Color.White,
+                    border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                 ) {
-                    strokes.forEach { stroke -> drawStrokePath(stroke) }
-                    current?.let { drawStrokePath(it) }
+                    Canvas(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .pointerInput(strokes.size, colorIndex, thickBrush) {
+                                detectDragGestures(
+                                    onDragStart = { start ->
+                                        savedBanner = null
+                                        if (strokes.size < MAX_STROKES) {
+                                            current = BrushStroke(listOf(start), palette[colorIndex].first.toArgb(), if (thickBrush) 22f else 10f)
+                                        }
+                                    },
+                                    onDrag = { change, _ ->
+                                        change.consume()
+                                        val stroke = current ?: return@detectDragGestures
+                                        val last = stroke.points.last()
+                                        if ((change.position - last).getDistance() > 4f) {
+                                            current = stroke.copy(points = stroke.points + change.position)
+                                        }
+                                    },
+                                    onDragEnd = {
+                                        current?.let { if (it.points.size > 1) strokes.add(it) }
+                                        current = null
+                                    },
+                                    onDragCancel = { current = null },
+                                )
+                            },
+                    ) {
+                        strokes.forEach { stroke -> drawStrokePath(stroke) }
+                        current?.let { drawStrokePath(it) }
+                    }
+                }
+                if (strokes.isEmpty() && current == null) {
+                    Text(
+                        text = stringResource(R.string.draw_hint),
+                        style = MaterialTheme.typography.titleMedium,
+                        color = DsColor.Slate,
+                        modifier = Modifier.align(Alignment.Center),
+                    )
                 }
             }
-            if (strokes.isEmpty() && current == null) {
-                Text(
-                    text = stringResource(R.string.draw_hint),
-                    style = MaterialTheme.typography.titleMedium,
-                    color = DsColor.Slate,
-                    modifier = Modifier.align(Alignment.Center),
-                )
+
+            savedBanner?.let { (kind, text) ->
+                StateBanner(kind = kind, text = text)
             }
-        }
 
-        savedBanner?.let { (kind, text) ->
-            StateBanner(kind = kind, text = text)
-        }
-
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(DsSpacing.s), verticalArrangement = Arrangement.spacedBy(DsSpacing.xs)) {
-            palette.forEachIndexed { index, (color, labelRes) ->
-                val selected = colorIndex == index
-                Surface(
-                    onClick = { colorIndex = index },
-                    modifier = Modifier
-                        .size(44.dp)
-                        .border(
-                            width = if (selected) 3.dp else 1.dp,
-                            color = if (selected) DsColor.Ink else MaterialTheme.colorScheme.outlineVariant,
-                            shape = CircleShape,
-                        ),
-                    shape = CircleShape,
-                    color = color,
-                ) {}
-                Text(
-                    text = stringResource(labelRes),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = if (selected) DsColor.Ink else DsColor.Slate,
-                    modifier = Modifier.padding(start = DsSpacing.xs, end = DsSpacing.s),
-                )
+            // One scrolling line of colours: the palette must never eat the canvas height.
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(DsSpacing.s),
+            ) {
+                palette.forEachIndexed { index, (color, labelRes) ->
+                    val selected = colorIndex == index
+                    Surface(
+                        onClick = { colorIndex = index },
+                        modifier = Modifier
+                            .size(44.dp)
+                            .border(
+                                width = if (selected) 3.dp else 1.dp,
+                                color = if (selected) DsColor.Ink else MaterialTheme.colorScheme.outlineVariant,
+                                shape = CircleShape,
+                            ),
+                        shape = CircleShape,
+                        color = color,
+                    ) {}
+                    Text(
+                        text = stringResource(labelRes),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = if (selected) DsColor.Ink else DsColor.Slate,
+                        modifier = Modifier.padding(start = DsSpacing.xs, end = DsSpacing.s),
+                    )
+                }
             }
-        }
 
-        Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.s)) {
-            DsChip(text = stringResource(R.string.draw_brush_thin), selected = !thickBrush, onClick = { thickBrush = false })
-            DsChip(text = stringResource(R.string.draw_brush_thick), selected = thickBrush, onClick = { thickBrush = true })
-        }
+            Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.s)) {
+                DsChip(text = stringResource(R.string.draw_brush_thin), selected = !thickBrush, onClick = { thickBrush = false })
+                DsChip(text = stringResource(R.string.draw_brush_thick), selected = thickBrush, onClick = { thickBrush = true })
+            }
 
-        if (strokes.size >= MAX_STROKES) {
-            StateBanner(kind = BannerKind.INFO, text = stringResource(R.string.draw_limit_note))
-        }
+            if (strokes.size >= MAX_STROKES) {
+                StateBanner(kind = BannerKind.INFO, text = stringResource(R.string.draw_limit_note))
+            }
 
-        Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
-            androidx.compose.material3.OutlinedButton(
-                onClick = { if (strokes.isNotEmpty()) strokes.removeAt(strokes.lastIndex) },
-                enabled = strokes.isNotEmpty(),
-                modifier = Modifier.weight(1f).height(48.dp),
-            ) { Text(stringResource(R.string.draw_undo)) }
-            androidx.compose.material3.OutlinedButton(
-                onClick = { strokes.clear(); current = null },
-                enabled = strokes.isNotEmpty(),
-                modifier = Modifier.weight(1f).height(48.dp),
-            ) { Text(stringResource(R.string.draw_clear)) }
-            ChildActionButton(
-                text = stringResource(R.string.draw_save),
-                enabled = strokes.isNotEmpty() && canvasSize != IntSize.Zero,
-                modifier = Modifier.weight(1f),
-                onClick = {
-                    val snapshot = strokes.toList()
-                    val size = canvasSize
-                    val dir = File(File(context.filesDir, "drawings"), AppStore.currentChild?.id ?: "_unassigned")
-                    scope.launch {
-                        val ok = withContext(Dispatchers.IO) { saveStrokesToPng(snapshot, size, dir) }
-                        savedBanner = if (ok) {
-                            BannerKind.SUCCESS to context.getString(R.string.draw_saved)
-                        } else {
-                            BannerKind.ERROR to context.getString(R.string.draw_save_failed)
+            Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
+                androidx.compose.material3.OutlinedButton(
+                    onClick = { if (strokes.isNotEmpty()) strokes.removeAt(strokes.lastIndex) },
+                    enabled = strokes.isNotEmpty(),
+                    modifier = Modifier.weight(1f).height(48.dp),
+                ) { Text(stringResource(R.string.draw_undo)) }
+                androidx.compose.material3.OutlinedButton(
+                    onClick = { strokes.clear(); current = null },
+                    enabled = strokes.isNotEmpty(),
+                    modifier = Modifier.weight(1f).height(48.dp),
+                ) { Text(stringResource(R.string.draw_clear)) }
+                ChildActionButton(
+                    text = stringResource(R.string.draw_save),
+                    enabled = strokes.isNotEmpty() && canvasSize != IntSize.Zero,
+                    modifier = Modifier.weight(1f),
+                    onClick = {
+                        val snapshot = strokes.toList()
+                        val size = canvasSize
+                        val dir = File(File(context.filesDir, "drawings"), AppStore.currentChild?.id ?: "_unassigned")
+                        scope.launch {
+                            val ok = withContext(Dispatchers.IO) { saveStrokesToPng(snapshot, size, dir) }
+                            savedBanner = if (ok) {
+                                BannerKind.SUCCESS to context.getString(R.string.draw_saved)
+                            } else {
+                                BannerKind.ERROR to context.getString(R.string.draw_save_failed)
+                            }
+                            if (ok) AppStore.recordEvent(AppStore.SessionEventType.DRAWING_SAVED)
                         }
-                        if (ok) AppStore.recordEvent(AppStore.SessionEventType.DRAWING_SAVED)
-                    }
-                },
-            )
+                    },
+                )
+            }
         }
     }
 }
@@ -380,166 +387,168 @@ private fun DrawingThumb(file: File, modifier: Modifier = Modifier) {
 
 @Composable
 fun GalleryScreen(onBack: () -> Unit, onDraw: () -> Unit) {
-    val context = LocalContext.current
-    val scope = rememberCoroutineScope()
-    val childId = AppStore.currentChild?.id
-    val childDir = remember(childId) { File(File(context.filesDir, "drawings"), childId ?: "_unassigned") }
-    var refresh by remember { mutableIntStateOf(0) }
-    var previewFile by remember { mutableStateOf<File?>(null) }
-    var confirmDelete by remember { mutableStateOf<File?>(null) }
-    var banner by remember { mutableStateOf<Pair<BannerKind, String>?>(null) }
+    DsLandscapeFrame {
+        val context = LocalContext.current
+        val scope = rememberCoroutineScope()
+        val childId = AppStore.currentChild?.id
+        val childDir = remember(childId) { File(File(context.filesDir, "drawings"), childId ?: "_unassigned") }
+        var refresh by remember { mutableIntStateOf(0) }
+        var previewFile by remember { mutableStateOf<File?>(null) }
+        var confirmDelete by remember { mutableStateOf<File?>(null) }
+        var banner by remember { mutableStateOf<Pair<BannerKind, String>?>(null) }
 
-    var files by remember(refresh, childId) { mutableStateOf(emptyList<File>()) }
-    LaunchedEffect(refresh, childId) {
-        files = withContext(Dispatchers.IO) {
-            childDir.listFiles { f -> f.isFile && f.name.endsWith(".png") }
-                ?.sortedByDescending { it.lastModified() }
-                ?: emptyList()
+        var files by remember(refresh, childId) { mutableStateOf(emptyList<File>()) }
+        LaunchedEffect(refresh, childId) {
+            files = withContext(Dispatchers.IO) {
+                childDir.listFiles { f -> f.isFile && f.name.endsWith(".png") }
+                    ?.sortedByDescending { it.lastModified() }
+                    ?: emptyList()
+            }
         }
-    }
-    // Files saved by the earlier single-folder version: shown separately, never silently moved or deleted.
-    var legacyFiles by remember(refresh, childId) { mutableStateOf(emptyList<File>()) }
-    LaunchedEffect(refresh, childId) {
-        legacyFiles = withContext(Dispatchers.IO) {
-            val root = File(context.filesDir, "drawings")
-            val unassigned = File(root, "_unassigned")
-            (root.listFiles { f -> f.isFile && f.name.endsWith(".png") }?.toList() ?: emptyList()) +
-                (unassigned.listFiles { f -> f.isFile && f.name.endsWith(".png") }?.toList() ?: emptyList())
-        }
-    }
-
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(DsSpacing.l),
-        verticalArrangement = Arrangement.spacedBy(DsSpacing.m),
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
-            CircleIconButton(icon = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.cd_back), onClick = onBack)
-            SectionHeader(text = stringResource(R.string.gallery_title), modifier = Modifier.weight(1f))
+        // Files saved by the earlier single-folder version: shown separately, never silently moved or deleted.
+        var legacyFiles by remember(refresh, childId) { mutableStateOf(emptyList<File>()) }
+        LaunchedEffect(refresh, childId) {
+            legacyFiles = withContext(Dispatchers.IO) {
+                val root = File(context.filesDir, "drawings")
+                val unassigned = File(root, "_unassigned")
+                (root.listFiles { f -> f.isFile && f.name.endsWith(".png") }?.toList() ?: emptyList()) +
+                    (unassigned.listFiles { f -> f.isFile && f.name.endsWith(".png") }?.toList() ?: emptyList())
+            }
         }
 
-        banner?.let { (kind, text) -> StateBanner(kind = kind, text = text) }
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(DsSpacing.l),
+            verticalArrangement = Arrangement.spacedBy(DsSpacing.m),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
+                CircleIconButton(icon = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.cd_back), onClick = onBack)
+                SectionHeader(text = stringResource(R.string.gallery_title), modifier = Modifier.weight(1f))
+            }
 
-        if (files.isEmpty() && legacyFiles.isEmpty()) {
-            EmptyState(
-                title = stringResource(R.string.gallery_empty_title),
-                body = stringResource(R.string.gallery_empty_body),
-                actionText = stringResource(R.string.draw_title),
-                onAction = onDraw,
-            )
-        } else {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f)
-                    .verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(DsSpacing.m),
-            ) {
-                files.forEach { file ->
-                    GalleryRow(
-                        file = file,
-                        onOpen = { previewFile = file },
-                        onDelete = { confirmDelete = file },
-                        onMove = null,
-                    )
-                }
-                if (legacyFiles.isNotEmpty()) {
-                    SectionHeader(
-                        text = stringResource(R.string.gallery_legacy),
-                        modifier = Modifier.padding(top = DsSpacing.s),
-                    )
-                    legacyFiles.forEach { file ->
+            banner?.let { (kind, text) -> StateBanner(kind = kind, text = text) }
+
+            if (files.isEmpty() && legacyFiles.isEmpty()) {
+                EmptyState(
+                    title = stringResource(R.string.gallery_empty_title),
+                    body = stringResource(R.string.gallery_empty_body),
+                    actionText = stringResource(R.string.draw_title),
+                    onAction = onDraw,
+                )
+            } else {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f)
+                        .verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(DsSpacing.m),
+                ) {
+                    files.forEach { file ->
                         GalleryRow(
                             file = file,
                             onOpen = { previewFile = file },
                             onDelete = { confirmDelete = file },
-                            onMove = childId?.let { activeId ->
-                                {
-                                    scope.launch {
-                                        val ok = withContext(Dispatchers.IO) {
-                                            childDir.mkdirs()
-                                            file.renameTo(File(childDir, file.name))
-                                        }
-                                        banner = if (ok) {
-                                            BannerKind.SUCCESS to context.getString(
-                                                R.string.gallery_moved,
-                                                AppStore.children.firstOrNull { it.id == activeId }?.nickname ?: "",
-                                            )
-                                        } else {
-                                            BannerKind.ERROR to context.getString(R.string.gallery_delete_failed)
-                                        }
-                                        refresh++
-                                    }
-                                }
-                            },
+                            onMove = null,
                         )
                     }
+                    if (legacyFiles.isNotEmpty()) {
+                        SectionHeader(
+                            text = stringResource(R.string.gallery_legacy),
+                            modifier = Modifier.padding(top = DsSpacing.s),
+                        )
+                        legacyFiles.forEach { file ->
+                            GalleryRow(
+                                file = file,
+                                onOpen = { previewFile = file },
+                                onDelete = { confirmDelete = file },
+                                onMove = childId?.let { activeId ->
+                                    {
+                                        scope.launch {
+                                            val ok = withContext(Dispatchers.IO) {
+                                                childDir.mkdirs()
+                                                file.renameTo(File(childDir, file.name))
+                                            }
+                                            banner = if (ok) {
+                                                BannerKind.SUCCESS to context.getString(
+                                                    R.string.gallery_moved,
+                                                    AppStore.children.firstOrNull { it.id == activeId }?.nickname ?: "",
+                                                )
+                                            } else {
+                                                BannerKind.ERROR to context.getString(R.string.gallery_delete_failed)
+                                            }
+                                            refresh++
+                                        }
+                                    }
+                                },
+                            )
+                        }
+                    }
                 }
             }
         }
-    }
 
-    previewFile?.let { file ->
-        var bitmap by remember(file) { mutableStateOf<ImageBitmap?>(null) }
-        LaunchedEffect(file) {
-            bitmap = withContext(Dispatchers.IO) { decodeSampled(file, 1440) }
-        }
-        Dialog(onDismissRequest = { previewFile = null }) {
-            Surface(shape = MaterialTheme.shapes.extraLarge, color = MaterialTheme.colorScheme.surface) {
-                Column(
-                    modifier = Modifier
-                        .verticalScroll(rememberScrollState())
-                        .padding(DsSpacing.l),
-                    verticalArrangement = Arrangement.spacedBy(DsSpacing.m),
-                ) {
-                    Box(modifier = Modifier.fillMaxWidth().height(340.dp), contentAlignment = Alignment.Center) {
-                        bitmap?.let {
-                            Image(bitmap = it, contentDescription = null, modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
+        previewFile?.let { file ->
+            var bitmap by remember(file) { mutableStateOf<ImageBitmap?>(null) }
+            LaunchedEffect(file) {
+                bitmap = withContext(Dispatchers.IO) { decodeSampled(file, 1440) }
+            }
+            Dialog(onDismissRequest = { previewFile = null }) {
+                Surface(shape = MaterialTheme.shapes.extraLarge, color = MaterialTheme.colorScheme.surface) {
+                    Column(
+                        modifier = Modifier
+                            .verticalScroll(rememberScrollState())
+                            .padding(DsSpacing.l),
+                        verticalArrangement = Arrangement.spacedBy(DsSpacing.m),
+                    ) {
+                        Box(modifier = Modifier.fillMaxWidth().height(340.dp), contentAlignment = Alignment.Center) {
+                            bitmap?.let {
+                                Image(bitmap = it, contentDescription = null, modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
+                            }
                         }
-                    }
-                    Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
-                        androidx.compose.material3.OutlinedButton(
-                            onClick = { confirmDelete = file },
-                            modifier = Modifier.weight(1f).height(48.dp),
-                        ) { Text(stringResource(R.string.gallery_delete)) }
-                        androidx.compose.material3.OutlinedButton(
-                            onClick = { previewFile = null },
-                            modifier = Modifier.weight(1f).height(48.dp),
-                        ) { Text(stringResource(R.string.gallery_cancel)) }
+                        Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
+                            androidx.compose.material3.OutlinedButton(
+                                onClick = { confirmDelete = file },
+                                modifier = Modifier.weight(1f).height(48.dp),
+                            ) { Text(stringResource(R.string.gallery_delete)) }
+                            androidx.compose.material3.OutlinedButton(
+                                onClick = { previewFile = null },
+                                modifier = Modifier.weight(1f).height(48.dp),
+                            ) { Text(stringResource(R.string.gallery_cancel)) }
+                        }
                     }
                 }
             }
         }
-    }
 
-    confirmDelete?.let { file ->
-        AlertDialog(
-            onDismissRequest = { confirmDelete = null },
-            title = { Text(stringResource(R.string.gallery_delete_title)) },
-            text = { Text(stringResource(R.string.gallery_delete_body)) },
-            confirmButton = {
-                androidx.compose.material3.TextButton(onClick = {
-                    scope.launch {
-                        val ok = withContext(Dispatchers.IO) { file.delete() }
-                        banner = if (ok) {
-                            AppStore.recordEvent(AppStore.SessionEventType.DRAWING_DELETED)
-                            refresh++
-                            BannerKind.SUCCESS to context.getString(R.string.gallery_deleted)
-                        } else {
-                            BannerKind.ERROR to context.getString(R.string.gallery_delete_failed)
+        confirmDelete?.let { file ->
+            AlertDialog(
+                onDismissRequest = { confirmDelete = null },
+                title = { Text(stringResource(R.string.gallery_delete_title)) },
+                text = { Text(stringResource(R.string.gallery_delete_body)) },
+                confirmButton = {
+                    androidx.compose.material3.TextButton(onClick = {
+                        scope.launch {
+                            val ok = withContext(Dispatchers.IO) { file.delete() }
+                            banner = if (ok) {
+                                AppStore.recordEvent(AppStore.SessionEventType.DRAWING_DELETED)
+                                refresh++
+                                BannerKind.SUCCESS to context.getString(R.string.gallery_deleted)
+                            } else {
+                                BannerKind.ERROR to context.getString(R.string.gallery_delete_failed)
+                            }
+                            confirmDelete = null
+                            previewFile = null
                         }
-                        confirmDelete = null
-                        previewFile = null
+                    }) { Text(stringResource(R.string.gallery_delete_yes), color = DsColor.Error) }
+                },
+                dismissButton = {
+                    androidx.compose.material3.TextButton(onClick = { confirmDelete = null }) {
+                        Text(stringResource(R.string.gallery_cancel))
                     }
-                }) { Text(stringResource(R.string.gallery_delete_yes), color = DsColor.Error) }
-            },
-            dismissButton = {
-                androidx.compose.material3.TextButton(onClick = { confirmDelete = null }) {
-                    Text(stringResource(R.string.gallery_cancel))
-                }
-            },
-        )
+                },
+            )
+        }
     }
 }
 

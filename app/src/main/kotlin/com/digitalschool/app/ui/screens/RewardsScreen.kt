@@ -1,6 +1,5 @@
 package com.digitalschool.app.ui.screens
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -18,7 +17,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -30,6 +28,7 @@ import com.digitalschool.app.ui.components.CircleIconButton
 import com.digitalschool.app.ui.components.ClayListCard
 import com.digitalschool.app.ui.components.EmptyState
 import com.digitalschool.app.ui.components.SectionHeader
+import com.digitalschool.app.ui.layout.DsLandscapeFrame
 import com.digitalschool.app.ui.theme.DsColor
 import com.digitalschool.app.ui.theme.DsSpacing
 import com.digitalschool.app.ui.theme.DsTheme
@@ -37,45 +36,46 @@ import com.digitalschool.app.ui.theme.DsTheme
 /** Badges come only from real recorded lesson completions — criteria are always shown. */
 @Composable
 fun RewardsScreen(onBack: () -> Unit) {
-    val lessons = AppStore.countOf(AppStore.SessionEventType.LESSON_COMPLETED)
-    val earned = Rewards.earnedBadgeIds(lessons)
+    DsLandscapeFrame {
+        val lessons = AppStore.countOf(AppStore.SessionEventType.LESSON_COMPLETED)
+        val earned = Rewards.earnedBadgeIds(lessons)
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(DsColor.ClaySkyTop, DsColor.ClaySkyBottom)))
-            .verticalScroll(rememberScrollState())
-            .padding(DsSpacing.l),
-        verticalArrangement = Arrangement.spacedBy(DsSpacing.l),
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
-            CircleIconButton(icon = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.cd_back), onClick = onBack)
-            SectionHeader(text = stringResource(R.string.rewards_title))
-        }
-        if (lessons == 0) {
-            EmptyState(
-                title = stringResource(R.string.rewards_empty_title),
-                body = stringResource(R.string.rewards_empty_body),
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(DsSpacing.l),
+            verticalArrangement = Arrangement.spacedBy(DsSpacing.l),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
+                CircleIconButton(icon = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.cd_back), onClick = onBack)
+                SectionHeader(text = stringResource(R.string.rewards_title))
+            }
+            if (lessons == 0) {
+                EmptyState(
+                    title = stringResource(R.string.rewards_empty_title),
+                    body = stringResource(R.string.rewards_empty_body),
+                )
+            }
+            BadgeCard(
+                title = stringResource(R.string.badge_first),
+                criteria = stringResource(R.string.criteria_1),
+                earned = Rewards.FIRST_STEPS in earned,
+                note = null,
+            )
+            BadgeCard(
+                title = stringResource(R.string.badge_curious),
+                criteria = stringResource(R.string.criteria_2),
+                earned = Rewards.CURIOUS_LEARNER in earned,
+                note = null,
+            )
+            BadgeCard(
+                title = stringResource(R.string.badge_steady),
+                criteria = stringResource(R.string.criteria_3),
+                earned = false, // needs day-by-day history — never faked from session data
+                note = stringResource(R.string.badge_steady_note),
             )
         }
-        BadgeCard(
-            title = stringResource(R.string.badge_first),
-            criteria = stringResource(R.string.criteria_1),
-            earned = Rewards.FIRST_STEPS in earned,
-            note = null,
-        )
-        BadgeCard(
-            title = stringResource(R.string.badge_curious),
-            criteria = stringResource(R.string.criteria_2),
-            earned = Rewards.CURIOUS_LEARNER in earned,
-            note = null,
-        )
-        BadgeCard(
-            title = stringResource(R.string.badge_steady),
-            criteria = stringResource(R.string.criteria_3),
-            earned = false, // needs day-by-day history — never faked from session data
-            note = stringResource(R.string.badge_steady_note),
-        )
     }
 }
 

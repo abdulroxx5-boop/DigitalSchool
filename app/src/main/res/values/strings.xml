@@ -313,4 +313,6 @@
     <string name="momo3d_fallback_2d">2D Momo</string>
     <string name="momo3d_try_3d">Try 3D</string>
     <string name="momo3d_fallback_label">2D Momo &#8212; the same figure the child screens use.</string>
+    <string name="landscape_turn_title">Turn your device</string>
+    <string name="landscape_turn_body">Digital School is played in landscape. Turn your phone or tablet sideways to continue.</string>
 </resources>

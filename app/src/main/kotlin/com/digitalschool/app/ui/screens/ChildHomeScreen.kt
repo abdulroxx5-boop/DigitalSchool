@@ -55,6 +55,7 @@ import com.digitalschool.app.ui.components.ClayTileColors
 import com.digitalschool.app.ui.components.EmptyState
 import com.digitalschool.app.ui.components.StateBanner
 import com.digitalschool.app.ui.components.clayGradient
+import com.digitalschool.app.ui.layout.DsLandscapeFrame
 import com.digitalschool.app.ui.theme.DsColor
 import com.digitalschool.app.ui.theme.DsSpacing
 import com.digitalschool.app.ui.theme.DsTheme
@@ -78,252 +79,253 @@ fun ChildHomeScreen(
     onContinuePlan: () -> Unit,
     onOpenParent: () -> Unit,
 ) {
-    if (child == null) {
-        EmptyState(
-            title = stringResource(R.string.picker_empty_title),
-            body = stringResource(R.string.picker_empty_body),
-            modifier = Modifier.padding(DsSpacing.l),
-        )
-        return
-    }
-    val lang = child.lessonLanguage
-    val completed = AppStore.completedForCurrentChild
-    val today = remember { java.time.LocalDate.now() }
-    val activities = remember(child.classLevel, AppStore.completionHistory.size) {
-        com.digitalschool.app.model.TodayPlan.activitiesFor(
-            classLevel = child.classLevel,
-            completionsByLesson = AppStore.completionHistoryForChild(child.id),
-            today = today,
-        )
-    }
-    val firstActivity = activities.firstOrNull()
-    val firstLesson = firstActivity?.let { LessonCatalog.subjectOfLesson(it.lessonId)?.let { s -> LessonCatalog.lessonById(s.id, it.lessonId) } }
-    val planMinutes = activities.sumOf { it.estimatedMinutes }
-    val hasRevision = activities.any { it.kind == com.digitalschool.app.engine.PlanActivityKind.REVISION }
-    val (doneCount, totalCount) = LessonCatalog.progressFor(child.classLevel, completed)
-
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(DsColor.ClaySkyTop, DsColor.ClaySkyBottom)))
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = DsSpacing.l, vertical = DsSpacing.l),
-        verticalArrangement = Arrangement.spacedBy(DsSpacing.l),
-    ) {
-        // Header: big bubbly title + greeting + real-completion badge
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = stringResource(R.string.app_name),
-                    style = MaterialTheme.typography.displaySmall,
-                    fontWeight = FontWeight.ExtraBold,
-                    color = DsColor.HeaderBlue,
-                )
-                Text(
-                    text = stringResource(R.string.home_greeting, child.nickname),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = DsColor.InkSecondary,
-                )
-                Text(
-                    text = stringResource(child.classLevel.labelRes),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = DsColor.InkSecondary,
-                )
-            }
-            ClayCountBadge(
-                text = localizeNumber(doneCount, lang),
-                cd = stringResource(R.string.home_badge_cd, localizeNumber(doneCount, lang)),
+    DsLandscapeFrame {
+        if (child == null) {
+            EmptyState(
+                title = stringResource(R.string.picker_empty_title),
+                body = stringResource(R.string.picker_empty_body),
+                modifier = Modifier.padding(DsSpacing.l),
+            )
+            return@DsLandscapeFrame
+        }
+        val lang = child.lessonLanguage
+        val completed = AppStore.completedForCurrentChild
+        val today = remember { java.time.LocalDate.now() }
+        val activities = remember(child.classLevel, AppStore.completionHistory.size) {
+            com.digitalschool.app.model.TodayPlan.activitiesFor(
+                classLevel = child.classLevel,
+                completionsByLesson = AppStore.completionHistoryForChild(child.id),
+                today = today,
             )
         }
+        val firstActivity = activities.firstOrNull()
+        val firstLesson = firstActivity?.let { LessonCatalog.subjectOfLesson(it.lessonId)?.let { s -> LessonCatalog.lessonById(s.id, it.lessonId) } }
+        val planMinutes = activities.sumOf { it.estimatedMinutes }
+        val hasRevision = activities.any { it.kind == com.digitalschool.app.engine.PlanActivityKind.REVISION }
+        val (doneCount, totalCount) = LessonCatalog.progressFor(child.classLevel, completed)
 
-        // Character strip: four clay friends with a springy bounce on tap
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceEvenly,
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = DsSpacing.l, vertical = DsSpacing.l),
+            verticalArrangement = Arrangement.spacedBy(DsSpacing.l),
         ) {
-            ClayCharacterBounce(0, 72.dp, stringResource(R.string.char_name_abc), onClick = { })
-            ClayCharacterBounce(1, 72.dp, stringResource(R.string.char_name_alif), onClick = { })
-            ClayCharacterBounce(2, 72.dp, stringResource(R.string.char_name_bey), onClick = { })
-            ClayCharacterBounce(3, 72.dp, stringResource(R.string.char_name_jeem), onClick = { })
-        }
+            // Header: big bubbly title + greeting + real-completion badge
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = stringResource(R.string.app_name),
+                        style = MaterialTheme.typography.displaySmall,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = DsColor.HeaderBlue,
+                    )
+                    Text(
+                        text = stringResource(R.string.home_greeting, child.nickname),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = DsColor.InkSecondary,
+                    )
+                    Text(
+                        text = stringResource(child.classLevel.labelRes),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = DsColor.InkSecondary,
+                    )
+                }
+                ClayCountBadge(
+                    text = localizeNumber(doneCount, lang),
+                    cd = stringResource(R.string.home_badge_cd, localizeNumber(doneCount, lang)),
+                )
+            }
 
-        // Guide characters: Haroon, Zimal, Momo, Kiki, Bibi (approved originals)
-        ClayGuideStrip()
+            // Character strip: four clay friends with a springy bounce on tap
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceEvenly,
+            ) {
+                ClayCharacterBounce(0, 72.dp, stringResource(R.string.char_name_abc), onClick = { })
+                ClayCharacterBounce(1, 72.dp, stringResource(R.string.char_name_alif), onClick = { })
+                ClayCharacterBounce(2, 72.dp, stringResource(R.string.char_name_bey), onClick = { })
+                ClayCharacterBounce(3, 72.dp, stringResource(R.string.char_name_jeem), onClick = { })
+            }
 
-        if (firstActivity != null && firstLesson != null) {
+            // Guide characters: Haroon, Zimal, Momo, Kiki, Bibi (approved originals)
+            ClayGuideStrip()
+
+            if (firstActivity != null && firstLesson != null) {
+                Surface(
+                    onClick = onContinuePlan,
+                    shape = RoundedCornerShape(28.dp),
+                    color = Color.Transparent,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .background(clayGradient(DsColor.ClayBlueTop, DsColor.ClayBlueBottom), RoundedCornerShape(28.dp))
+                            .padding(DsSpacing.l),
+                        verticalArrangement = Arrangement.spacedBy(DsSpacing.s),
+                    ) {
+                        Text(
+                            text = stringResource(if (hasRevision) R.string.plan_revision_heading else R.string.plan_heading),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = DsColor.PrimarySubtleOnDark,
+                        )
+                        Text(
+                            text = firstLesson.title.forLanguage(lang),
+                            style = MaterialTheme.typography.titleLarge,
+                            color = DsColor.OnPrimary,
+                        )
+                        Text(
+                            text = stringResource(
+                                R.string.plan_activities_n,
+                                localizeNumber(activities.size, lang),
+                                localizeNumber(planMinutes, lang),
+                            ),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = DsColor.PrimarySubtleOnDark,
+                        )
+                        Text(
+                            text = stringResource(
+                                R.string.plan_completed_n,
+                                localizeNumber(doneCount, lang),
+                                localizeNumber(totalCount, lang),
+                            ),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = DsColor.PrimarySubtleOnDark,
+                        )
+                        ChildActionButton(
+                            text = stringResource(R.string.plan_cta),
+                            onClick = onContinuePlan,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(top = DsSpacing.s),
+                            containerColor = DsColor.OnPrimary,
+                            contentColor = DsColor.Primary,
+                        )
+                    }
+                }
+            } else if (LessonCatalog.isLoaded) {
+                StateBanner(kind = BannerKind.SUCCESS, text = stringResource(R.string.plan_all_done))
+            } else {
+                StateBanner(
+                    kind = if (LessonCatalog.loadFailed) BannerKind.ERROR else BannerKind.INFO,
+                    text = stringResource(if (LessonCatalog.loadFailed) R.string.content_error_body else R.string.content_loading),
+                )
+            }
+
+            Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
+                ClayTile(
+                    icon = Icons.AutoMirrored.Filled.MenuBook,
+                    title = stringResource(R.string.activity_lessons),
+                    subtitle = stringResource(
+                        R.string.lessons_ready,
+                        localizeNumber(LessonCatalog.totalLessons(child.classLevel), lang),
+                    ),
+                    colors = ClayTileColors(DsColor.ClayBlueTop, DsColor.ClayBlueBottom, Color.White, Color.White.copy(alpha = 0.8f)),
+                    onClick = onOpenLessons,
+                    modifier = Modifier.weight(1f),
+                )
+                ClayTile(
+                    icon = Icons.Filled.AutoStories,
+                    title = stringResource(R.string.activity_stories),
+                    subtitle = stringResource(R.string.stories_count, localizeNumber(StoryCatalog.stories.size, lang)),
+                    colors = ClayTileColors(DsColor.ClayCoralTop, DsColor.ClayCoralBottom, Color.White, Color.White.copy(alpha = 0.8f)),
+                    onClick = onOpenStories,
+                    modifier = Modifier.weight(1f),
+                )
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
+                ClayTile(
+                    icon = Icons.Filled.SportsEsports,
+                    title = stringResource(R.string.activity_play),
+                    subtitle = stringResource(R.string.games_count, localizeNumber(1, lang)),
+                    colors = ClayTileColors(DsColor.ClayMintTop, DsColor.ClayMintBottom, Color.White, Color.White.copy(alpha = 0.8f)),
+                    onClick = onOpenGames,
+                    modifier = Modifier.weight(1f),
+                )
+                ClayTile(
+                    icon = Icons.Filled.Brush,
+                    title = stringResource(R.string.activity_draw),
+                    subtitle = stringResource(R.string.draw_card_sub),
+                    colors = ClayTileColors(DsColor.ClayYellowTop, DsColor.ClayYellowBottom, DsColor.Ink, DsColor.Warning),
+                    onClick = onOpenDraw,
+                    modifier = Modifier.weight(1f),
+                )
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
+                ClayTile(
+                    icon = Icons.Filled.LocalLibrary,
+                    title = stringResource(R.string.activity_reading),
+                    subtitle = stringResource(R.string.reading_card_sub),
+                    colors = ClayTileColors(DsColor.ClayPurpleTop, DsColor.ClayPurpleBottom, Color.White, Color.White.copy(alpha = 0.8f)),
+                    onClick = onOpenReading,
+                    modifier = Modifier.weight(1f),
+                )
+                ClayTile(
+                    icon = Icons.Filled.Edit,
+                    title = stringResource(R.string.activity_writing),
+                    subtitle = stringResource(R.string.writing_card_sub),
+                    colors = ClayTileColors(DsColor.ClayTealTop, DsColor.ClayTealBottom, Color.White, Color.White.copy(alpha = 0.8f)),
+                    onClick = onOpenWriting,
+                    modifier = Modifier.weight(1f),
+                )
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
+                ClayTile(
+                    icon = Icons.Filled.RecordVoiceOver,
+                    title = stringResource(R.string.activity_speaking),
+                    subtitle = stringResource(R.string.speaking_card_sub),
+                    colors = ClayTileColors(Color.White, DsColor.Paper, DsColor.Ink, DsColor.InkSecondary),
+                    iconTint = DsColor.ClayBlueBottom,
+                    onClick = onOpenSpeaking,
+                    modifier = Modifier.weight(1f),
+                )
+                ClayTile(
+                    icon = Icons.Filled.Star,
+                    title = stringResource(R.string.activity_rewards),
+                    subtitle = stringResource(R.string.rewards_first_hint),
+                    colors = ClayTileColors(DsColor.ClayOrangeTop, DsColor.ClayOrangeBottom, Color.White, Color.White.copy(alpha = 0.85f)),
+                    onClick = onOpenRewards,
+                    modifier = Modifier.weight(1f),
+                )
+            }
+
+            // Parent corner: calm white clay tile (parent-facing, not child-facing)
             Surface(
-                onClick = onContinuePlan,
+                onClick = onOpenParent,
                 shape = RoundedCornerShape(28.dp),
                 color = Color.Transparent,
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                Column(
+                Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(clayGradient(DsColor.ClayBlueTop, DsColor.ClayBlueBottom), RoundedCornerShape(28.dp))
-                        .padding(DsSpacing.l),
-                    verticalArrangement = Arrangement.spacedBy(DsSpacing.s),
+                        .background(clayGradient(Color.White, DsColor.Paper), RoundedCornerShape(28.dp)),
                 ) {
-                    Text(
-                        text = stringResource(if (hasRevision) R.string.plan_revision_heading else R.string.plan_heading),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = DsColor.PrimarySubtleOnDark,
-                    )
-                    Text(
-                        text = firstLesson.title.forLanguage(lang),
-                        style = MaterialTheme.typography.titleLarge,
-                        color = DsColor.OnPrimary,
-                    )
-                    Text(
-                        text = stringResource(
-                            R.string.plan_activities_n,
-                            localizeNumber(activities.size, lang),
-                            localizeNumber(planMinutes, lang),
-                        ),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = DsColor.PrimarySubtleOnDark,
-                    )
-                    Text(
-                        text = stringResource(
-                            R.string.plan_completed_n,
-                            localizeNumber(doneCount, lang),
-                            localizeNumber(totalCount, lang),
-                        ),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = DsColor.PrimarySubtleOnDark,
-                    )
-                    ChildActionButton(
-                        text = stringResource(R.string.plan_cta),
-                        onClick = onContinuePlan,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(top = DsSpacing.s),
-                        containerColor = DsColor.OnPrimary,
-                        contentColor = DsColor.Primary,
-                    )
-                }
-            }
-        } else if (LessonCatalog.isLoaded) {
-            StateBanner(kind = BannerKind.SUCCESS, text = stringResource(R.string.plan_all_done))
-        } else {
-            StateBanner(
-                kind = if (LessonCatalog.loadFailed) BannerKind.ERROR else BannerKind.INFO,
-                text = stringResource(if (LessonCatalog.loadFailed) R.string.content_error_body else R.string.content_loading),
-            )
-        }
-
-        Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
-            ClayTile(
-                icon = Icons.AutoMirrored.Filled.MenuBook,
-                title = stringResource(R.string.activity_lessons),
-                subtitle = stringResource(
-                    R.string.lessons_ready,
-                    localizeNumber(LessonCatalog.totalLessons(child.classLevel), lang),
-                ),
-                colors = ClayTileColors(DsColor.ClayBlueTop, DsColor.ClayBlueBottom, Color.White, Color.White.copy(alpha = 0.8f)),
-                onClick = onOpenLessons,
-                modifier = Modifier.weight(1f),
-            )
-            ClayTile(
-                icon = Icons.Filled.AutoStories,
-                title = stringResource(R.string.activity_stories),
-                subtitle = stringResource(R.string.stories_count, localizeNumber(StoryCatalog.stories.size, lang)),
-                colors = ClayTileColors(DsColor.ClayCoralTop, DsColor.ClayCoralBottom, Color.White, Color.White.copy(alpha = 0.8f)),
-                onClick = onOpenStories,
-                modifier = Modifier.weight(1f),
-            )
-        }
-        Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
-            ClayTile(
-                icon = Icons.Filled.SportsEsports,
-                title = stringResource(R.string.activity_play),
-                subtitle = stringResource(R.string.games_count, localizeNumber(1, lang)),
-                colors = ClayTileColors(DsColor.ClayMintTop, DsColor.ClayMintBottom, Color.White, Color.White.copy(alpha = 0.8f)),
-                onClick = onOpenGames,
-                modifier = Modifier.weight(1f),
-            )
-            ClayTile(
-                icon = Icons.Filled.Brush,
-                title = stringResource(R.string.activity_draw),
-                subtitle = stringResource(R.string.draw_card_sub),
-                colors = ClayTileColors(DsColor.ClayYellowTop, DsColor.ClayYellowBottom, DsColor.Ink, DsColor.Warning),
-                onClick = onOpenDraw,
-                modifier = Modifier.weight(1f),
-            )
-        }
-        Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
-            ClayTile(
-                icon = Icons.Filled.LocalLibrary,
-                title = stringResource(R.string.activity_reading),
-                subtitle = stringResource(R.string.reading_card_sub),
-                colors = ClayTileColors(DsColor.ClayPurpleTop, DsColor.ClayPurpleBottom, Color.White, Color.White.copy(alpha = 0.8f)),
-                onClick = onOpenReading,
-                modifier = Modifier.weight(1f),
-            )
-            ClayTile(
-                icon = Icons.Filled.Edit,
-                title = stringResource(R.string.activity_writing),
-                subtitle = stringResource(R.string.writing_card_sub),
-                colors = ClayTileColors(DsColor.ClayTealTop, DsColor.ClayTealBottom, Color.White, Color.White.copy(alpha = 0.8f)),
-                onClick = onOpenWriting,
-                modifier = Modifier.weight(1f),
-            )
-        }
-        Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
-            ClayTile(
-                icon = Icons.Filled.RecordVoiceOver,
-                title = stringResource(R.string.activity_speaking),
-                subtitle = stringResource(R.string.speaking_card_sub),
-                colors = ClayTileColors(Color.White, DsColor.Paper, DsColor.Ink, DsColor.InkSecondary),
-                iconTint = DsColor.ClayBlueBottom,
-                onClick = onOpenSpeaking,
-                modifier = Modifier.weight(1f),
-            )
-            ClayTile(
-                icon = Icons.Filled.Star,
-                title = stringResource(R.string.activity_rewards),
-                subtitle = stringResource(R.string.rewards_first_hint),
-                colors = ClayTileColors(DsColor.ClayOrangeTop, DsColor.ClayOrangeBottom, Color.White, Color.White.copy(alpha = 0.85f)),
-                onClick = onOpenRewards,
-                modifier = Modifier.weight(1f),
-            )
-        }
-
-        // Parent corner: calm white clay tile (parent-facing, not child-facing)
-        Surface(
-            onClick = onOpenParent,
-            shape = RoundedCornerShape(28.dp),
-            color = Color.Transparent,
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(clayGradient(Color.White, DsColor.Paper), RoundedCornerShape(28.dp)),
-            ) {
-                Row(
-                    modifier = Modifier.padding(DsSpacing.l),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(DsSpacing.m),
-                ) {
-                    Icon(Icons.Filled.Shield, contentDescription = null, tint = DsColor.Secondary, modifier = Modifier.size(26.dp))
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(text = stringResource(R.string.parent_corner), style = MaterialTheme.typography.titleMedium)
-                        Text(
-                            text = stringResource(R.string.parent_locked_note),
-                            style = MaterialTheme.typography.labelMedium,
-                            color = DsColor.InkSecondary,
+                    Row(
+                        modifier = Modifier.padding(DsSpacing.l),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(DsSpacing.m),
+                    ) {
+                        Icon(Icons.Filled.Shield, contentDescription = null, tint = DsColor.Secondary, modifier = Modifier.size(26.dp))
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(text = stringResource(R.string.parent_corner), style = MaterialTheme.typography.titleMedium)
+                            Text(
+                                text = stringResource(R.string.parent_locked_note),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = DsColor.InkSecondary,
+                            )
+                        }
+                        Icon(
+                            Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                            contentDescription = null,
+                            tint = DsColor.InkSecondary,
                         )
                     }
-                    Icon(
-                        Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                        contentDescription = null,
-                        tint = DsColor.InkSecondary,
-                    )
                 }
             }
+            Spacer(Modifier.height(DsSpacing.s))
         }
-        Spacer(Modifier.height(DsSpacing.s))
     }
 }
 

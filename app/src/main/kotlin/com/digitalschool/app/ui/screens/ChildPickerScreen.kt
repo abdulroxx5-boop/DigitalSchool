@@ -26,32 +26,35 @@ import com.digitalschool.app.ui.components.DsCard
 import com.digitalschool.app.ui.components.EmptyState
 import com.digitalschool.app.ui.components.SectionHeader
 import com.digitalschool.app.ui.components.StateBanner
+import com.digitalschool.app.ui.layout.DsLandscapeFrame
 import com.digitalschool.app.ui.theme.DsSpacing
 import com.digitalschool.app.ui.theme.DsTheme
 
 /** Stateless picker: the caller supplies profiles, so previews never mutate app state. */
 @Composable
 fun ChildPickerScreen(children: List<Child>, onAddChild: () -> Unit, onEnterHome: () -> Unit) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(DsSpacing.l),
-        verticalArrangement = Arrangement.spacedBy(DsSpacing.l),
-    ) {
-        SectionHeader(text = stringResource(R.string.picker_title))
-        if (children.isEmpty()) {
-            EmptyState(
-                title = stringResource(R.string.picker_empty_title),
-                body = stringResource(R.string.picker_empty_body),
-            )
-        } else {
-            children.forEach { child ->
-                ChildRow(child = child, onEnterHome = onEnterHome)
+    DsLandscapeFrame {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(DsSpacing.l),
+            verticalArrangement = Arrangement.spacedBy(DsSpacing.l),
+        ) {
+            SectionHeader(text = stringResource(R.string.picker_title))
+            if (children.isEmpty()) {
+                EmptyState(
+                    title = stringResource(R.string.picker_empty_title),
+                    body = stringResource(R.string.picker_empty_body),
+                )
+            } else {
+                children.forEach { child ->
+                    ChildRow(child = child, onEnterHome = onEnterHome)
+                }
             }
+            ChildActionButton(text = stringResource(R.string.picker_add), onClick = onAddChild, modifier = Modifier.fillMaxWidth())
+            StateBanner(kind = BannerKind.INFO, text = stringResource(R.string.create_temp_note))
         }
-        ChildActionButton(text = stringResource(R.string.picker_add), onClick = onAddChild, modifier = Modifier.fillMaxWidth())
-        StateBanner(kind = BannerKind.INFO, text = stringResource(R.string.create_temp_note))
     }
 }
 

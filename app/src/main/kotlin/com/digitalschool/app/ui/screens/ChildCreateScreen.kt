@@ -32,76 +32,79 @@ import com.digitalschool.app.ui.components.ChildActionButton
 import com.digitalschool.app.ui.components.DsChip
 import com.digitalschool.app.ui.components.SectionHeader
 import com.digitalschool.app.ui.components.StateBanner
+import com.digitalschool.app.ui.layout.DsLandscapeFrame
 import com.digitalschool.app.ui.theme.DsSpacing
 import com.digitalschool.app.ui.theme.DsTheme
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ChildCreateScreen(onCreated: () -> Unit) {
-    var nickname by rememberSaveable { mutableStateOf("") }
-    var classLevel by rememberSaveable { mutableStateOf(ClassLevel.PLAYGROUP) }
-    var avatar by rememberSaveable { mutableIntStateOf(0) }
-    var language by rememberSaveable { mutableStateOf("en") }
+    DsLandscapeFrame {
+        var nickname by rememberSaveable { mutableStateOf("") }
+        var classLevel by rememberSaveable { mutableStateOf(ClassLevel.PLAYGROUP) }
+        var avatar by rememberSaveable { mutableIntStateOf(0) }
+        var language by rememberSaveable { mutableStateOf("en") }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(DsSpacing.l),
-        verticalArrangement = Arrangement.spacedBy(DsSpacing.l),
-    ) {
-        SectionHeader(text = stringResource(R.string.create_title))
-        OutlinedTextField(
-            value = nickname,
-            onValueChange = { nickname = it },
-            label = { Text(stringResource(R.string.create_nickname_label)) },
-            supportingText = {
-                if (nickname.isBlank()) {
-                    Text(stringResource(R.string.create_invalid_name))
-                }
-            },
-            isError = nickname.isBlank(),
-            singleLine = true,
-            modifier = Modifier.fillMaxWidth(),
-        )
-
-        Text(text = stringResource(R.string.create_avatar_label), style = MaterialTheme.typography.labelLarge)
-        Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
-            repeat(4) { variant ->
-                AvatarGlyph(variant = variant, selected = avatar == variant, onClick = { avatar = variant })
-            }
-        }
-
-        Text(text = stringResource(R.string.create_class_label), style = MaterialTheme.typography.labelLarge)
-        FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(DsSpacing.s),
-            verticalArrangement = Arrangement.spacedBy(DsSpacing.s),
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(DsSpacing.l),
+            verticalArrangement = Arrangement.spacedBy(DsSpacing.l),
         ) {
-            ClassLevel.entries.forEach { level ->
-                DsChip(
-                    text = stringResource(level.labelRes),
-                    selected = classLevel == level,
-                    onClick = { classLevel = level },
-                )
+            SectionHeader(text = stringResource(R.string.create_title))
+            OutlinedTextField(
+                value = nickname,
+                onValueChange = { nickname = it },
+                label = { Text(stringResource(R.string.create_nickname_label)) },
+                supportingText = {
+                    if (nickname.isBlank()) {
+                        Text(stringResource(R.string.create_invalid_name))
+                    }
+                },
+                isError = nickname.isBlank(),
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth(),
+            )
+
+            Text(text = stringResource(R.string.create_avatar_label), style = MaterialTheme.typography.labelLarge)
+            Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
+                repeat(4) { variant ->
+                    AvatarGlyph(variant = variant, selected = avatar == variant, onClick = { avatar = variant })
+                }
             }
-        }
 
-        Text(text = stringResource(R.string.create_language_label), style = MaterialTheme.typography.labelLarge)
-        Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.s), verticalAlignment = Alignment.CenterVertically) {
-            DsChip(text = stringResource(R.string.lang_english), selected = language == "en", onClick = { language = "en" })
-            DsChip(text = stringResource(R.string.lang_urdu), selected = language == "ur", onClick = { language = "ur" })
-        }
+            Text(text = stringResource(R.string.create_class_label), style = MaterialTheme.typography.labelLarge)
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(DsSpacing.s),
+                verticalArrangement = Arrangement.spacedBy(DsSpacing.s),
+            ) {
+                ClassLevel.entries.forEach { level ->
+                    DsChip(
+                        text = stringResource(level.labelRes),
+                        selected = classLevel == level,
+                        onClick = { classLevel = level },
+                    )
+                }
+            }
 
-        ChildActionButton(
-            text = stringResource(R.string.create_save),
-            enabled = nickname.isNotBlank(),
-            modifier = Modifier.fillMaxWidth(),
-            onClick = {
-                AppStore.addChild(nickname = nickname.trim(), classLevel = classLevel, avatarIndex = avatar, lessonLanguage = language)
-                onCreated()
-            },
-        )
-        StateBanner(kind = BannerKind.INFO, text = stringResource(R.string.create_temp_note))
+            Text(text = stringResource(R.string.create_language_label), style = MaterialTheme.typography.labelLarge)
+            Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.s), verticalAlignment = Alignment.CenterVertically) {
+                DsChip(text = stringResource(R.string.lang_english), selected = language == "en", onClick = { language = "en" })
+                DsChip(text = stringResource(R.string.lang_urdu), selected = language == "ur", onClick = { language = "ur" })
+            }
+
+            ChildActionButton(
+                text = stringResource(R.string.create_save),
+                enabled = nickname.isNotBlank(),
+                modifier = Modifier.fillMaxWidth(),
+                onClick = {
+                    AppStore.addChild(nickname = nickname.trim(), classLevel = classLevel, avatarIndex = avatar, lessonLanguage = language)
+                    onCreated()
+                },
+            )
+            StateBanner(kind = BannerKind.INFO, text = stringResource(R.string.create_temp_note))
+        }
     }
 }
 

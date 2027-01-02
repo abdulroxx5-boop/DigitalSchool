@@ -89,12 +89,19 @@ orientation lock, the deck/stage layout primitives, and the re-flow of every exi
 the landscape deck. **No new 3D content, no deleted functionality, no changed data, narration or
 curriculum.**
 
-## 6 · How the spec maps onto the code (no changes made yet)
+**P0 — as built (31 December 2026):** the landscape foundation is implemented. The manifest locks
+`sensorLandscape`, `MainActivity` requests the same orientation, `ui/layout/` holds the shell
+(`DsLandscapeFrame`, `DsWindowSize`, `DsLayoutPolicy`, `DsStage`, `DsDeck`, `DsActionBar`,
+`DsFeatureFlags`), and all 21 screen entry points compose inside the frame. The two deliberate
+differences from the target composition (slim stage band, full-width deck) are documented in
+`02_LANDSCAPE_SYSTEM.md` §3.1.
 
-| Spec area | Existing code it will touch (later, after approval) — paths are relative to `app/src/main/kotlin/com/digitalschool/app/` unless stated |
+## 6 · How the spec maps onto the code
+
+| Spec area | Existing code it touches — paths are relative to `app/src/main/kotlin/com/digitalschool/app/` unless stated |
 | --- | --- |
-| Landscape enforcement | `MainActivity.kt` (orientation), `AndroidManifest.xml`, `ui/DsApp.kt` (route shell) |
-| Stage & Deck composition | new `ui/components/stage/*`, `ui/components/deck/*`; re-layout of `ui/screens/*` |
+| Landscape enforcement | `MainActivity.kt` (orientation), `AndroidManifest.xml` (orientation, `resizeableActivity`, `configChanges`), `ui/DsApp.kt` (route shell) |
+| Stage & Deck composition | new `ui/layout/DsLandscapeFrame.kt`, `ui/layout/DsWindowSize.kt`, `ui/layout/DsLayoutPolicy.kt`, `ui/layout/DsStage.kt`, `ui/layout/DsDeck.kt`, `ui/layout/DsActionBar.kt`, `ui/layout/DsFeatureFlags.kt`; every screen in `ui/screens/*` composes inside the frame |
 | 3D engine | `render3d/MomoRenderer.kt`, `MomoMesh.kt`, `Momo3DMath.kt`, `ui/screens/Momo3DPocScreen.kt` |
 | Environments | new `render3d/environments/*`, new `assets/models/*` (format specified in `07_ACCESSIBILITY_AND_PERFORMANCE.md`) |
 | Characters | `ui/components/ClayComponents.kt` (guide strip), `ui/components/MomoFigure.kt`, `app/src/main/res/drawable-nodpi/char_*.png` |

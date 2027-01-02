@@ -28,6 +28,15 @@ How the approved blueprint becomes working software without deleting anything th
 | Tests | Manifest orientation assertion; `DsWindowSize` tier table test; portrait→landscape frame test (Robolectric) |
 | Gate | CI green; no clipped text at 640 × 320 and 1280 × 800, EN + UR |
 
+**P0 — implemented (31 December 2026).** The landscape shell is in the app: `ui/layout/` holds
+`DsLandscapeFrame`, `DsWindowSize`, `DsLayoutPolicy`, `DsStage`, `DsDeck`, `DsActionBar` and the
+`DsFeatureFlags` escape hatch; the manifest locks `sensorLandscape` with `resizeableActivity` and
+`configChanges`; `MainActivity` requests the same orientation; all 21 screen entry points compose
+inside the frame. The CI gate carries the tier-table, layout-policy, manifest and frame tests.
+**Still open:** the on-device half of the gate (no clipped text at 640 × 320 and 1280 × 800, EN +
+UR, with TalkBack and 200 % text) needs real hardware — see `docs/RELEASE.md` §4. P1 and the rest
+of the redesign stay unapproved.
+
 ### P1 · 3D engine hardening
 
 | Item | Detail |
