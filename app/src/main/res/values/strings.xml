@@ -158,6 +158,14 @@
     <string name="parent_stats_drawings">Drawings saved</string>
     <string name="parent_stats_stories">Stories opened</string>
     <string name="parent_stats_screen_time">Screen time</string>
+    <string name="settings_time_limit_title">Daily screen-time limit</string>
+    <string name="settings_time_limit_note">When today\'s screen time reaches the limit, the child areas pause until tomorrow. The parent corner always stays open.</string>
+    <string name="time_limit_off">No limit</string>
+    <string name="time_limit_minutes">%1$d min</string>
+    <string name="time_limit_today">Today: %1$d of %2$d minutes</string>
+    <string name="time_up_title">Time for a break</string>
+    <string name="time_up_body">Momo has finished for today. Come back tomorrow for more learning and play!</string>
+    <string name="time_up_switch_profile">Choose another profile</string>
     <string name="parent_recent">Recent activity</string>
     <string name="parent_no_activity">No activity recorded yet in this session.</string>
     <string name="parent_records_note">These counts come from real activity in this app session. Durable history and a PIN arrive in Stage 2.</string>

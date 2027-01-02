@@ -158,6 +158,14 @@
     <string name="parent_stats_drawings">محفوظ نقاشیاں</string>
     <string name="parent_stats_stories">کھولی گئی کہانیاں</string>
     <string name="parent_stats_screen_time">اسکرین ٹائم</string>
+    <string name="settings_time_limit_title">روزانہ اسکرین ٹائم کی حد</string>
+    <string name="settings_time_limit_note">جب آج کا اسکرین ٹائم حد تک پہنچ جائے تو بچوں کے حصے کل تک رک جاتے ہیں۔ والدین کا حصہ ہمیشہ کھلا رہتا ہے۔</string>
+    <string name="time_limit_off">کوئی حد نہیں</string>
+    <string name="time_limit_minutes">%1$d منٹ</string>
+    <string name="time_limit_today">آج: %2$d میں سے %1$d منٹ</string>
+    <string name="time_up_title">وقفے کا وقت</string>
+    <string name="time_up_body">مومو کا آج کا کام مکمل ہو گیا۔ مزید سیکھنے اور کھیل کے لیے کل واپس آئیے!</string>
+    <string name="time_up_switch_profile">دوسری پروفائل منتخب کریں</string>
     <string name="parent_recent">حالیہ سرگرمیاں</string>
     <string name="parent_no_activity">اس سیشن میں ابھی کوئی سرگرمی ریکارڈ نہیں ہوئی۔</string>
     <string name="parent_records_note">یہ گنتی اسی سیشن کی حقیقی سرگرمی سے ہے۔ مستقل ریکارڈ اور PIN مرحلہ ۲ میں آئیں گے۔</string>

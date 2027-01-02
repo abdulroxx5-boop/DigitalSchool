@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -140,11 +141,23 @@ fun ParentDashboardScreen(onBack: () -> Unit, onOpenSettings: () -> Unit) {
             Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.l)) {
                 StatCard(
                     label = stringResource(R.string.parent_stats_screen_time),
-                    value = screenTimeMinutes(AppStore.screenTimeMillis),
+                    value = screenTimeMinutes(AppStore.todayScreenTimeMillis()),
                     modifier = Modifier.weight(1f),
                 )
                 StatCard(label = stringResource(R.string.parent_stats_drawings), value = drawings.toString(), modifier = Modifier.weight(1f))
                 StatCard(label = stringResource(R.string.parent_stats_stories), value = stories.toString(), modifier = Modifier.weight(1f))
+            }
+            val todayLimitMinutes = AppStore.dailyLimitMinutes(AppStore.currentChildId)
+            if (todayLimitMinutes > 0 && child != null) {
+                Text(
+                    text = stringResource(
+                        R.string.time_limit_today,
+                        (AppStore.todayScreenTimeMillis() / 60_000L).toInt(),
+                        todayLimitMinutes,
+                    ),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
 
             // Real weekly aggregate + changing mastery signals, from the completion history only.
@@ -455,6 +468,11 @@ fun ParentSettingsScreen(onBack: () -> Unit, onOpenMomo3d: () -> Unit = {}) {
             QuietButton(text = stringResource(R.string.momo3d_parent_row), onClick = onOpenMomo3d)
 
             SectionHeader(text = stringResource(R.string.parent_children_title), modifier = Modifier.padding(top = DsSpacing.s))
+            Text(
+                text = stringResource(R.string.settings_time_limit_note),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
             val children = AppStore.children.toList()
             if (children.isEmpty()) {
                 Text(
@@ -465,8 +483,8 @@ fun ParentSettingsScreen(onBack: () -> Unit, onOpenMomo3d: () -> Unit = {}) {
             }
             children.forEach { child ->
                 DsCard(onClick = null, modifier = Modifier.fillMaxWidth()) {
+                    Column(modifier = Modifier.padding(DsSpacing.m)) {
                     Row(
-                        modifier = Modifier.padding(DsSpacing.m),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(DsSpacing.m),
                     ) {
@@ -502,6 +520,39 @@ fun ParentSettingsScreen(onBack: () -> Unit, onOpenMomo3d: () -> Unit = {}) {
                                 )
                             }
                         }
+                    }
+                    // Daily screen-time limit for this child (0 = no limit).
+                    Spacer(modifier = Modifier.height(DsSpacing.m))
+                    Text(
+                        text = stringResource(R.string.settings_time_limit_title),
+                        style = MaterialTheme.typography.labelLarge,
+                    )
+                    Spacer(modifier = Modifier.height(DsSpacing.s))
+                    Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.s)) {
+                        val currentLimit = AppStore.dailyLimitMinutes(child.id)
+                        listOf(0, 15, 30).forEach { minutes ->
+                            DsChip(
+                                text = if (minutes == 0) {
+                                    stringResource(R.string.time_limit_off)
+                                } else {
+                                    stringResource(R.string.time_limit_minutes, minutes)
+                                },
+                                selected = currentLimit == minutes,
+                                onClick = { AppStore.setDailyLimit(child.id, minutes) },
+                            )
+                        }
+                    }
+                    Spacer(modifier = Modifier.height(DsSpacing.s))
+                    Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.s)) {
+                        val currentLimit = AppStore.dailyLimitMinutes(child.id)
+                        listOf(60, 90, 120).forEach { minutes ->
+                            DsChip(
+                                text = stringResource(R.string.time_limit_minutes, minutes),
+                                selected = currentLimit == minutes,
+                                onClick = { AppStore.setDailyLimit(child.id, minutes) },
+                            )
+                        }
+                    }
                     }
                 }
             }

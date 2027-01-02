@@ -1,6 +1,11 @@
 *.iml
 .gradle/
 /local.properties
+# Release signing material — read from CI secrets, NEVER committed (docs/RELEASE.md §3)
+*.keystore
+*.jks
+/keystore.properties
+*.aab
 .idea/
 .DS_Store
 build/
