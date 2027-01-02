@@ -74,7 +74,7 @@ object NarrationRegistry {
     fun totalCount(): Int = entries.size
 
     /**
-     * Seeds bundled narration clips (Batch B-T + UR-1 to 13, deduplicated). Idempotent: safe to
+     * Seeds bundled narration clips (Batch B-T + UR-1 to 14, deduplicated). Idempotent: safe to
      * call from [AppStore.init] once and from every test.
      *
      * First 10 entries (Batch B): counting + letter A, EN + UR.
@@ -107,6 +107,7 @@ object NarrationRegistry {
      * Next 10 entries (Batch S): counting number captions 32-41, synthetic.
      * Next 10 entries (UR-13): Urdu teach captions, synthetic.
      * Next 10 entries (Batch T): counting numbers 42-50 complete + sorting, synthetic.
+     * Next 10 entries (UR-14): Urdu teach captions, synthetic.
      * Next 10 entries (UR-12): Urdu teach captions, synthetic.
      * Next 10 entries (UR-11): Urdu teach captions, synthetic.
      */
@@ -2657,6 +2658,86 @@ object NarrationRegistry {
                 text = "Sort foods by kind.",
                 language = "en",
                 asset = "audio/narration/en/lesson_sort_foods_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Subah aur raat daant brush karein.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_subah_raat_brush.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Ta fatha \"تَ\" bola jata hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_ta_fatha.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Tay ke saath zabar \"ta\" bola.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_ta_zabar.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Teen baar kudo, phir ruk jao.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_teen_kudo.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Teen baatein tarteeb se kaho.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_teen_baatein.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Tumhare paas ۵ gend, ۳ aur milein. ۵ + ۳ = ۸!",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_gend_jama.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Upar ungli uthao, phir paon chhoo.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_ungli_paon.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Urdu hamari qaumi zaban hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_qaumi_zaban.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Ustad humein seekhne mein madad karta hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_ustad_madad.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Wo joda dhoondo jo ۵ banaye.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_joda_paanch.mp3",
                 synthetic = true,
             )
         )
