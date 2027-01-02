@@ -25,7 +25,7 @@ the final release PR — nothing before it is a store artifact, and nothing wait
 | R8 | Minify + resource shrinking **on** for release (`app/proguard-rules.pro`), verified in CI |
 | Artifacts | `DigitalSchool-debug-apk` (**the QA build**, filed as `DigitalSchool-<version>-test-<commit>.apk`), plus `DigitalSchool-release-apk` and `DigitalSchool-release-aab` kept building so R8 + signing verification never rot |
 | QA loop | download the debug artifact → install → parent settings → Build info must show the commit of the run you downloaded |
-| CI gate | 228 JVM/Robolectric test methods + narration verifier (CAP/REG/MP3/ST/TTS) + lint (HardcodedText/MissingTranslation as errors) + debug APK, release APK and AAB must all build |
+| CI gate | 249 JVM/Robolectric test methods + narration verifier (CAP/REG/MP3/ST/TTS) + lint (HardcodedText/MissingTranslation as errors) + debug APK, release APK and AAB must all build |
 
 ## 2 · What the app contains (release notes draft, bilingual)
 

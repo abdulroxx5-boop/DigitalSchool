@@ -101,7 +101,7 @@ Closes ledger R2 (buddy art, placement and character sheet). Evidence:
 
 | # | Check | Command | Result |
 | --- | --- | --- | --- |
-| V15 | Buddy placement rules: English + Qaida only, plate lookup by letter, locked palette, 5 poses, bilingual strings | `./gradlew testDebugUnitTest` → `LetterBuddiesTest` | 11 tests, incl. "abba" must not claim the Ba plate and no buddy in the other 13 worlds |
+| V15 | Buddy placement rules: English + Qaida only, plate lookup by letter, locked palette, 5 poses, bilingual strings | `./gradlew testDebugUnitTest` → `LetterBuddiesTest` | 13 tests, incl. "abba" must not claim the Ba plate and no buddy in the other 13 worlds |
 | V16 | Buddies are drawn **only** by the approved screens (a source-level rule, not a visual one) | same, `buddies are only drawn by the approved screens` / `no other screen borrows a buddy` | allowed set = `LetterBuddyFigure.kt`, `LessonsScreens.kt`, `ClassroomScreen.kt` |
 | V17 | Lesson flow → pose mapping (welcome/teach/question/hint/success/summary; a wrong answer stays calm) | `./gradlew testDebugUnitTest` → `BuddyPoseTest` | 5 tests over every `FlowPhase` × hint state |
 | V18 | The Compose art composes, is tagged and announces itself to TalkBack | `./gradlew testDebugUnitTest` → `LetterBuddyFigureTest` | 3 tests: `buddy-<id>` tags, content description "Abc the letter buddy", plate glyphs and names as real text |
