@@ -29,6 +29,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -246,7 +247,7 @@ fun ClassroomScreen(
                     var selectedLeft by rememberSaveable(step.id) { mutableStateOf<Int?>(null) }
                     var matchedPairs by rememberSaveable(
                         step.id,
-                        stateSaver = listSaver(
+                        stateSaver = listSaver<Set<Int>, Int>(
                             save = { it.toList() },
                             restore = { saved -> saved.filterIsInstance<Int>().toSet() },
                         ),
