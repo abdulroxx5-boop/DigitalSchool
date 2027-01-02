@@ -42,7 +42,9 @@ android {
         versionName = "0.8.0-stage8"
         // QA identity stamped into BuildConfig (shown in parent settings, §1 of docs/RELEASE.md).
         buildConfigField("String", "BUILD_COMMIT", "\"$gitCommit\"")
-        buildConfigField("String", "BUILD_TIME", "\"$buildStamp\" UTC")
+        // The whole value, UTC suffix included, must sit inside the quotes — the field is
+        // written into BuildConfig.java literally (CI run 53298551203 caught this).
+        buildConfigField("String", "BUILD_TIME", "\"$buildStamp UTC\"")
     }
 
     // Release signing is read from CI secrets at build time — never committed (docs/RELEASE.md §3):
