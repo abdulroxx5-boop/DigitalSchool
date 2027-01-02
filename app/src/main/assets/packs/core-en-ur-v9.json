@@ -1062,6 +1062,300 @@
               ]
             }
           ]
+        },
+        {
+          "id": "core-en-ur-v9-chapter-5",
+          "title": {
+            "en": "First Words on the Keyboard",
+            "ur": "کی بورڈ پر پہلے لفظ"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v9-lesson-5-1",
+              "title": {
+                "en": "Find the letter A",
+                "ur": "A dhoondo"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v9-lesson-5-1-t1",
+                  "caption": {
+                    "en": "The letter A is on the left of the home row.",
+                    "ur": "Home row par A bayein taraf hota hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v9-lesson-5-1-p1",
+                  "prompt": {
+                    "en": "Tap the key that starts \"ammi\".",
+                    "ur": "Ammi ka pehla key chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v9-lesson-5-1-p1-o0",
+                      "label": {
+                        "en": "A",
+                        "ur": "A"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v9-lesson-5-1-p1-o1",
+                      "label": {
+                        "en": "Z",
+                        "ur": "Z"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v9-lesson-5-1-p1-o2",
+                      "label": {
+                        "en": "M",
+                        "ur": "M"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Ammi starts with A.",
+                    "ur": "Ammi A se shuru hoti hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v9-lesson-5-2",
+              "title": {
+                "en": "Space makes a gap",
+                "ur": "Space se jagah"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v9-lesson-5-2-t1",
+                  "caption": {
+                    "en": "The space bar makes a gap between words.",
+                    "ur": "Space bar do lafzon ke beech jagah banata hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v9-lesson-5-2-p1",
+                  "prompt": {
+                    "en": "What makes a gap between words?",
+                    "ur": "Lafzon ke beech jagah kaun banata hai?"
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v9-lesson-5-2-p1-o0",
+                      "label": {
+                        "en": "The space bar",
+                        "ur": "Space bar"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v9-lesson-5-2-p1-o1",
+                      "label": {
+                        "en": "Enter",
+                        "ur": "Enter"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v9-lesson-5-2-p1-o2",
+                      "label": {
+                        "en": "Shift",
+                        "ur": "Shift"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "One long bar makes the gap.",
+                    "ur": "Ek lambi patti jagah banati hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v9-lesson-5-3",
+              "title": {
+                "en": "Enter starts a new line",
+                "ur": "Enter nayi line"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v9-lesson-5-3-t1",
+                  "caption": {
+                    "en": "Enter moves the writing to the next line.",
+                    "ur": "Enter likhai agli line par le jata hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v9-lesson-5-3-p1",
+                  "prompt": {
+                    "en": "Which key starts a new line?",
+                    "ur": "Nayi line kaun sa key shuru karta hai?"
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v9-lesson-5-3-p1-o0",
+                      "label": {
+                        "en": "Shift",
+                        "ur": "Shift"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v9-lesson-5-3-p1-o1",
+                      "label": {
+                        "en": "Enter",
+                        "ur": "Enter"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v9-lesson-5-3-p1-o2",
+                      "label": {
+                        "en": "Backspace",
+                        "ur": "Backspace"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "Enter jumps to the next line.",
+                    "ur": "Enter agli line par bhej deta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v9-lesson-5-4",
+              "title": {
+                "en": "Fix one mistake",
+                "ur": "Ghalti theek karo"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v9-lesson-5-4-t1",
+                  "caption": {
+                    "en": "Backspace deletes the letter before the cursor.",
+                    "ur": "Backspace cursor se pehle ka harf mitata hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v9-lesson-5-4-p1",
+                  "prompt": {
+                    "en": "You wrote \"hosue\". Which key helps?",
+                    "ur": "Aap ne \"hosue\" likha. Kaun sa key madad karega?"
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v9-lesson-5-4-p1-o0",
+                      "label": {
+                        "en": "Backspace",
+                        "ur": "Backspace"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v9-lesson-5-4-p1-o1",
+                      "label": {
+                        "en": "Caps Lock",
+                        "ur": "Caps Lock"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v9-lesson-5-4-p1-o2",
+                      "label": {
+                        "en": "Volume",
+                        "ur": "Volume"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Mistakes are fixed, not feared.",
+                    "ur": "Ghalti theek ki jati hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v9-lesson-5-5",
+              "title": {
+                "en": "Caps makes big letters",
+                "ur": "Caps se baray harf"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v9-lesson-5-5-t1",
+                  "caption": {
+                    "en": "Caps Lock makes big letters like A, B, C.",
+                    "ur": "Caps Lock se baray harf A, B, C bante hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v9-lesson-5-5-p1",
+                  "prompt": {
+                    "en": "Which key makes the letter big?",
+                    "ur": "Bara harf kaun sa key banata hai?"
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v9-lesson-5-5-p1-o0",
+                      "label": {
+                        "en": "Caps Lock",
+                        "ur": "Caps Lock"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v9-lesson-5-5-p1-o1",
+                      "label": {
+                        "en": "Space bar",
+                        "ur": "Space bar"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v9-lesson-5-5-p1-o2",
+                      "label": {
+                        "en": "Tab",
+                        "ur": "Tab"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Our name starts with a big letter.",
+                    "ur": "Hamara naam bare harf se shuru hota hai."
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     }

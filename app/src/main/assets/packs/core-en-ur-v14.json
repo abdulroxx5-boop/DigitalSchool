@@ -1522,6 +1522,300 @@
               ]
             }
           ]
+        },
+        {
+          "id": "core-en-ur-v14-chapter-6",
+          "title": {
+            "en": "Food Groups",
+            "ur": "کھانے کے گروپ"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v14-lesson-6-1",
+              "title": {
+                "en": "Roti and rice give energy",
+                "ur": "روٹی چاول توانائی"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v14-lesson-6-1-t1",
+                  "caption": {
+                    "en": "Bread, roti, and rice give the body energy to run.",
+                    "ur": "Roti, naan aur chawal body ko daudne ki taqat dete hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v14-lesson-6-1-p1",
+                  "prompt": {
+                    "en": "Which food gives energy first?",
+                    "ur": "Taqat pehle kaun deta hai?"
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v14-lesson-6-1-p1-o0",
+                      "label": {
+                        "en": "Roti and rice",
+                        "ur": "Roti aur chawal"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-6-1-p1-o1",
+                      "label": {
+                        "en": "Ice cream",
+                        "ur": "Ice cream"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-6-1-p1-o2",
+                      "label": {
+                        "en": "Water",
+                        "ur": "Paani"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Energy means strength to play.",
+                    "ur": "Taqat se matlab khelne ki taqat."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v14-lesson-6-2",
+              "title": {
+                "en": "Daal and egg build body",
+                "ur": "دال انڈا جسم بناتے ہیں"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v14-lesson-6-2-t1",
+                  "caption": {
+                    "en": "Daal, egg, and meat help the body grow strong.",
+                    "ur": "Daal, anda aur gosht body ko taqatwar banate hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v14-lesson-6-2-p1",
+                  "prompt": {
+                    "en": "Which one builds muscle?",
+                    "ur": "Peshiyan kaun banata hai?"
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v14-lesson-6-2-p1-o0",
+                      "label": {
+                        "en": "Candy",
+                        "ur": "Chocolate"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-6-2-p1-o1",
+                      "label": {
+                        "en": "Daal and egg",
+                        "ur": "Daal aur anda"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-6-2-p1-o2",
+                      "label": {
+                        "en": "Chips",
+                        "ur": "Chips"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "Growth food has protein.",
+                    "ur": "Grow karne wala khana protein hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v14-lesson-6-3",
+              "title": {
+                "en": "Milk and yogurt",
+                "ur": "دودھ دہی"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v14-lesson-6-3-t1",
+                  "caption": {
+                    "en": "Milk and yogurt are good for bones and teeth.",
+                    "ur": "Doodh aur dahi haddiyon aur daanton ke liye acha hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v14-lesson-6-3-p1",
+                  "prompt": {
+                    "en": "Which makes bones strong?",
+                    "ur": "Haddiyan kaun mazboot karta hai?"
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v14-lesson-6-3-p1-o0",
+                      "label": {
+                        "en": "Soda",
+                        "ur": "Cold drink"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-6-3-p1-o1",
+                      "label": {
+                        "en": "Candy",
+                        "ur": "Toffee"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-6-3-p1-o2",
+                      "label": {
+                        "en": "Milk",
+                        "ur": "Doodh"
+                      }
+                    }
+                  ],
+                  "correctIndex": 2,
+                  "hint": {
+                    "en": "Drinking milk daily is good for bones.",
+                    "ur": "Roz doodh peene se haddiyan mazboot hoti hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v14-lesson-6-4",
+              "title": {
+                "en": "Fruit and sabzi",
+                "ur": "پھل اور سبزی"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v14-lesson-6-4-t1",
+                  "caption": {
+                    "en": "Fruit and vegetables keep us from falling sick often.",
+                    "ur": "Phal aur sabzi hamein kam bimar karte hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v14-lesson-6-4-p1",
+                  "prompt": {
+                    "en": "Tap the vitamin food.",
+                    "ur": "Vitamin wala khana chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v14-lesson-6-4-p1-o0",
+                      "label": {
+                        "en": "Aloo and salad",
+                        "ur": "Aloo aur salaad"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-6-4-p1-o1",
+                      "label": {
+                        "en": "Chips",
+                        "ur": "Chips"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-6-4-p1-o2",
+                      "label": {
+                        "en": "Candy",
+                        "ur": "Chocolate"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Rang baranga phal acha hai.",
+                    "ur": "Rang baranga phal behtar hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v14-lesson-6-5",
+              "title": {
+                "en": "Sweets sometimes",
+                "ur": "میٹھا کبھی کبھار"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v14-lesson-6-5-t1",
+                  "caption": {
+                    "en": "Sweets are a sometimes food, not an every meal food.",
+                    "ur": "Meetha kabhi kabhi khate hain, har waqt nahi."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v14-lesson-6-5-p1",
+                  "prompt": {
+                    "en": "When do we eat sweets?",
+                    "ur": "Meetha kab khate hain?"
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v14-lesson-6-5-p1-o0",
+                      "label": {
+                        "en": "On a special day",
+                        "ur": "Khaas din par"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-6-5-p1-o1",
+                      "label": {
+                        "en": "For every meal",
+                        "ur": "Har meal mein"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-6-5-p1-o2",
+                      "label": {
+                        "en": "Instead of water",
+                        "ur": "Paani ki jagah"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "A little is fine, a lot is not.",
+                    "ur": "Thora theek hai, zyada nuqsaan deh hai."
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     }

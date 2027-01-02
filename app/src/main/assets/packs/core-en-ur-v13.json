@@ -826,6 +826,243 @@
               ]
             }
           ]
+        },
+        {
+          "id": "core-en-ur-v13-chapter-4",
+          "title": {
+            "en": "Counting Rhymes",
+            "ur": "گننے کی نظمیں"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v13-lesson-4-1",
+              "title": {
+                "en": "One, two, three",
+                "ur": "ایک، دو، تین"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v13-lesson-4-1-t1",
+                  "caption": {
+                    "en": "Rhymes help us count: one, two, three, four.",
+                    "ur": "Nazamen ginne mein madad deti hain: ek, do, teen, chaar."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v13-lesson-4-1-p1",
+                  "prompt": {
+                    "en": "What comes after two?",
+                    "ur": "Do ke baad kya aata hai?"
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v13-lesson-4-1-p1-o0",
+                      "label": {
+                        "en": "Four",
+                        "ur": "Chaar"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v13-lesson-4-1-p1-o1",
+                      "label": {
+                        "en": "One",
+                        "ur": "Ek"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v13-lesson-4-1-p1-o2",
+                      "label": {
+                        "en": "Three",
+                        "ur": "Teen"
+                      }
+                    }
+                  ],
+                  "correctIndex": 2,
+                  "hint": {
+                    "en": "1, 2, 3 — clap on three.",
+                    "ur": "1, 2, 3 — teen par tali."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v13-lesson-4-2",
+              "title": {
+                "en": "Five little fingers",
+                "ur": "پانچ چھوٹی انگلیاں"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v13-lesson-4-2-t1",
+                  "caption": {
+                    "en": "Hold up one hand and count five fingers.",
+                    "ur": "Ek haath uthaiye aur panj ungliyan giniye."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v13-lesson-4-2-p1",
+                  "prompt": {
+                    "en": "How many fingers on one hand?",
+                    "ur": "Ek haath mein kitni ungliyan?"
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v13-lesson-4-2-p1-o0",
+                      "label": {
+                        "en": "5",
+                        "ur": "5"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v13-lesson-4-2-p1-o1",
+                      "label": {
+                        "en": "10",
+                        "ur": "10"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v13-lesson-4-2-p1-o2",
+                      "label": {
+                        "en": "4",
+                        "ur": "4"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Open your hand and count.",
+                    "ur": "Haath khol kar giniye."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v13-lesson-4-3",
+              "title": {
+                "en": "Ten in the bed",
+                "ur": "دس بستر میں"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v13-lesson-4-3-t1",
+                  "caption": {
+                    "en": "\"Ten in the bed\" counts down from ten to one.",
+                    "ur": "\"Ten in the bed\" das se ek tak ginata hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v13-lesson-4-3-p1",
+                  "prompt": {
+                    "en": "After ten comes what?",
+                    "ur": "Das ke baad kya aata hai?"
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v13-lesson-4-3-p1-o0",
+                      "label": {
+                        "en": "Nine",
+                        "ur": "Nawn"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v13-lesson-4-3-p1-o1",
+                      "label": {
+                        "en": "Two",
+                        "ur": "Do"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v13-lesson-4-3-p1-o2",
+                      "label": {
+                        "en": "Twenty",
+                        "ur": "Bais"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Counting down gets smaller and smaller.",
+                    "ur": "Neeche ginne par ginti chhoti hoti jati hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v13-lesson-4-4",
+              "title": {
+                "en": "Clap the beat",
+                "ur": "تالی کے ساتھ بولو"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v13-lesson-4-4-t1",
+                  "caption": {
+                    "en": "Every rhyme has a beat. Clap while you say it.",
+                    "ur": "Har nazm mein beat hoti hai. Bolte waqt tali bajaiye."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v13-lesson-4-4-p1",
+                  "prompt": {
+                    "en": "What does a rhyme have?",
+                    "ur": "Nazm mein kya hota hai?"
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v13-lesson-4-4-p1-o0",
+                      "label": {
+                        "en": "A quiet page",
+                        "ur": "Khamosh safha"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v13-lesson-4-4-p1-o1",
+                      "label": {
+                        "en": "A beat",
+                        "ur": "Beat"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v13-lesson-4-4-p1-o2",
+                      "label": {
+                        "en": "A picture only",
+                        "ur": "Sirf tasveer"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "The beat is the thump you clap to.",
+                    "ur": "Beat wahi dhak hai jis par tali bajti hai."
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     }

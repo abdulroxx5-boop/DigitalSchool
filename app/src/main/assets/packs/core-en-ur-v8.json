@@ -1190,6 +1190,189 @@
               ]
             }
           ]
+        },
+        {
+          "id": "core-en-ur-v8-chapter-5",
+          "title": {
+            "en": "Cut and Paste Craft",
+            "ur": "کاٹنے اور چپکانے کا کام"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v8-lesson-5-1",
+              "title": {
+                "en": "Safety first with scissors",
+                "ur": "قینچی سے احتیاط"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v8-lesson-5-1-t1",
+                  "caption": {
+                    "en": "Scissors are for paper only, and we walk with them closed.",
+                    "ur": "Qainchi sirf kaghaz ke liye hai, aur band kar ke chalte hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v8-lesson-5-1-p1",
+                  "prompt": {
+                    "en": "What is safe with scissors?",
+                    "ur": "Qainchi ke saath kya mehfooz hai?"
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v8-lesson-5-1-p1-o0",
+                      "label": {
+                        "en": "Running with them open",
+                        "ur": "Khuli qainchi se daudna"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v8-lesson-5-1-p1-o1",
+                      "label": {
+                        "en": "Cutting paper while sitting",
+                        "ur": "Baithe baithe kaghaz katna"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v8-lesson-5-1-p1-o2",
+                      "label": {
+                        "en": "Cutting hair",
+                        "ur": "Baal katna"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "Grown-ups help with scissors.",
+                    "ur": "Qainchi mein bara madad karta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v8-lesson-5-2",
+              "title": {
+                "en": "Glue in small dots",
+                "ur": "گوند کی چھوٹی bindiyan"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v8-lesson-5-2-t1",
+                  "caption": {
+                    "en": "A little glue makes a flat, clean paste.",
+                    "ur": "Thora sa gond se kaam saaf aur flat rehta hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v8-lesson-5-2-p1",
+                  "prompt": {
+                    "en": "How much glue do we need?",
+                    "ur": "Gond kitna chahiye?"
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v8-lesson-5-2-p1-o0",
+                      "label": {
+                        "en": "A small amount",
+                        "ur": "Thora sa"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v8-lesson-5-2-p1-o1",
+                      "label": {
+                        "en": "A whole bottle",
+                        "ur": "Poori bottle"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v8-lesson-5-2-p1-o2",
+                      "label": {
+                        "en": "None ever",
+                        "ur": "Bilkul nahi"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Too much glue makes paper wet and torn.",
+                    "ur": "Zyada gond se kaghaz geela aur phat jata hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v8-lesson-5-3",
+              "title": {
+                "en": "Collage of leaves",
+                "ur": "پتّوں کی کولاج"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v8-lesson-5-3-t1",
+                  "caption": {
+                    "en": "Fallen leaves can be pasted into a picture.",
+                    "ur": "Gire hue pattay chhap kar tasveer banate hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v8-lesson-5-3-p1",
+                  "prompt": {
+                    "en": "Where do we get leaves for a collage?",
+                    "ur": "Kolaaj ke liye pattay kahan se?"
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v8-lesson-5-3-p1-o0",
+                      "label": {
+                        "en": "From the ground under a tree",
+                        "ur": "Darakht ke neeche zameen se"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v8-lesson-5-3-p1-o1",
+                      "label": {
+                        "en": "From a shop only",
+                        "ur": "Sirf dokan se"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v8-lesson-5-3-p1-o2",
+                      "label": {
+                        "en": "From the dinner plate",
+                        "ur": "Khaane ki plate se"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Pick fallen leaves, not fresh ones.",
+                    "ur": "Gire pattay uthayein, toray nahi."
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     }

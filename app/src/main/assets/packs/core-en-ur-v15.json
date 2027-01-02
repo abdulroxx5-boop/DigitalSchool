@@ -1472,6 +1472,300 @@
               ]
             }
           ]
+        },
+        {
+          "id": "core-en-ur-v15-chapter-7",
+          "title": {
+            "en": "Please, Sorry, Thank You",
+            "ur": "براہ کرم، معاف کیجیے، شکریہ"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v15-lesson-7-1",
+              "title": {
+                "en": "Please opens doors",
+                "ur": "براہ کرم"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v15-lesson-7-1-t1",
+                  "caption": {
+                    "en": "\"Please\" makes a request kind instead of a demand.",
+                    "ur": "\"Please\" se baat hukm nahi, guzarish ban jati hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v15-lesson-7-1-p1",
+                  "prompt": {
+                    "en": "How do you ask for water kindly?",
+                    "ur": "Paani narm tariqe se kaise mangein?"
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v15-lesson-7-1-p1-o0",
+                      "label": {
+                        "en": "Paani do ab",
+                        "ur": "Give water now"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-7-1-p1-o1",
+                      "label": {
+                        "en": "Please give me water",
+                        "ur": "Please paani de dein"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-7-1-p1-o2",
+                      "label": {
+                        "en": "Paani kahan hai",
+                        "ur": "Where is water"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "Please = soft request.",
+                    "ur": "Please = narm guzarish."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v15-lesson-7-2",
+              "title": {
+                "en": "Sorry mends things",
+                "ur": "معاف کیجیے"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v15-lesson-7-2-t1",
+                  "caption": {
+                    "en": "If we bump someone, we say sorry and check on them.",
+                    "ur": "Takkar ho to sorry kehte hain aur poochte hain theek to ho."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v15-lesson-7-2-p1",
+                  "prompt": {
+                    "en": "You knocked the glass. What do you say?",
+                    "ur": "Giras gira di. Kya kahenge?"
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v15-lesson-7-2-p1-o0",
+                      "label": {
+                        "en": "Sorry, are you okay?",
+                        "ur": "Sorry, aap theek to hain?"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-7-2-p1-o1",
+                      "label": {
+                        "en": "Nothing at all",
+                        "ur": "Kuch nahi"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-7-2-p1-o2",
+                      "label": {
+                        "en": "It is your fault",
+                        "ur": "Aap ki ghalti hai"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Sorry first, then help clean up.",
+                    "ur": "Pehle sorry, phir saaf karne mein madad."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v15-lesson-7-3",
+              "title": {
+                "en": "Thank you thanks the helper",
+                "ur": "شکریہ"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v15-lesson-7-3-t1",
+                  "caption": {
+                    "en": "We thank the person who helped us.",
+                    "ur": "Madad karne wale ka shukriya ada karte hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v15-lesson-7-3-p1",
+                  "prompt": {
+                    "en": "Ammi gave you a tiffin. What do you say?",
+                    "ur": "Ammi ne tiffin diya. Aap kya kahenge?"
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v15-lesson-7-3-p1-o0",
+                      "label": {
+                        "en": "Jazakallah, ammi",
+                        "ur": "Jazakallah ammi"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-7-3-p1-o1",
+                      "label": {
+                        "en": "Kuch nahi",
+                        "ur": "Nothing"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-7-3-p1-o2",
+                      "label": {
+                        "en": "Baad mein",
+                        "ur": "Later"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Thanking makes the helper feel good.",
+                    "ur": "Shukriya se madad karne wala khush hota hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v15-lesson-7-4",
+              "title": {
+                "en": "Wait for your turn",
+                "ur": "باری کا انتظار"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v15-lesson-7-4-t1",
+                  "caption": {
+                    "en": "Waiting for a turn keeps the line calm.",
+                    "ur": "Bari ka intezaar line shant rakhta hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v15-lesson-7-4-p1",
+                  "prompt": {
+                    "en": "Friend is speaking. What do you do?",
+                    "ur": "Dost baat kar raha hai. Aap kya karenge?"
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v15-lesson-7-4-p1-o0",
+                      "label": {
+                        "en": "Wait and then speak",
+                        "ur": "Intezaar phir bolna"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-7-4-p1-o1",
+                      "label": {
+                        "en": "Shout louder",
+                        "ur": "Zyada cheekhna"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-7-4-p1-o2",
+                      "label": {
+                        "en": "Walk away always",
+                        "ur": "Hamesha chala jana"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "One voice at a time.",
+                    "ur": "Ek waqt par ek awaaz."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v15-lesson-7-5",
+              "title": {
+                "en": "Ask a clear question",
+                "ur": "Saaf sawal"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v15-lesson-7-5-t1",
+                  "caption": {
+                    "en": "A clear question gets a useful answer.",
+                    "ur": "Saaf sawal ka theek jawab milta hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v15-lesson-7-5-p1",
+                  "prompt": {
+                    "en": "Which asks best for help?",
+                    "ur": "Madad ke liye kaun sa behtar?"
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v15-lesson-7-5-p1-o0",
+                      "label": {
+                        "en": "Hmm",
+                        "ur": "Hmm"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-7-5-p1-o1",
+                      "label": {
+                        "en": "Mujhe yeh samajh nahi aaya",
+                        "ur": "I do not understand this"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-7-5-p1-o2",
+                      "label": {
+                        "en": "Nahi",
+                        "ur": "No"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "Say what you do not understand.",
+                    "ur": "Bataiye kya samajh nahi aaya."
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     }

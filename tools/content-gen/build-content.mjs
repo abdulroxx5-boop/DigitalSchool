@@ -15,7 +15,7 @@
  *   node tools/content-gen/build-content.mjs --check      # validate committed packs
  *
  * In --check mode it prints exactly:
- *   Content OK: 15 packs, 425 lessons, 0 errors
+ *   Content OK: 15 packs, 484 lessons, 0 errors
  *   when every pack passes the same conformance rules the Android PackValidator
  *   enforces at runtime (schemaVersion 1, unique ids, valid class levels,
  *   bilingual text on every step, valid pick steps).
@@ -26,15 +26,16 @@ import path from 'path';
 import { EXTRA_CHAPTERS } from './extra-content.mjs';
 import { EXTRA_CHAPTERS_BATCH_2 } from './extra-content-batch2.mjs';
 import { EXTRA_CHAPTERS_BATCH_3 } from './extra-content-batch3.mjs';
+import { EXTRA_CHAPTERS_BATCH_4 } from './extra-content-batch4.mjs';
 
 const ROOT = process.cwd();
 const OUT_DIR = path.join(ROOT, 'app/src/main/assets/packs');
 const EXPECTED_PACKS = 15;
-// 258 authored lessons (earlier batches) + 55 (`extra-content.mjs`) + 56 (batch 2) + 56 (batch 3)
-// = 425, every one of them written by hand.
+// 258 authored lessons (earlier batches) + 55 (batch 1) + 56 (batch 2) + 56 (batch 3) + 59 (batch 4)
+// = 484, every one of them written by hand.
 // This number is a *floor of real content*, never a padding target any more: the review-padding
 // loop that used to invent "Review: …" lessons to reach it is gone (ledger R7).
-const EXPECTED_LESSONS = 425;
+const EXPECTED_LESSONS = 484;
 const SEED = 0xC0DE1AB1;
 
 const CLASSES = ['PLAYGROUP', 'NURSERY', 'KINDERGARTEN', 'ADVANCED', 'GRADE1'];
@@ -1243,7 +1244,7 @@ function validatePack(pack) {
  */
 function applyExtraChapters() {
   // Batch order is the chapter order in the pack: batch 1 first, then batch 2.
-  const batches = [EXTRA_CHAPTERS, EXTRA_CHAPTERS_BATCH_2, EXTRA_CHAPTERS_BATCH_3];
+  const batches = [EXTRA_CHAPTERS, EXTRA_CHAPTERS_BATCH_2, EXTRA_CHAPTERS_BATCH_3, EXTRA_CHAPTERS_BATCH_4];
   for (const subject of SUBJECTS) {
     for (const batch of batches) {
       for (const chapter of batch[subject.packId] || []) subject.chapters.push(chapter);

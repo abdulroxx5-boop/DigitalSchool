@@ -1243,6 +1243,300 @@
               ]
             }
           ]
+        },
+        {
+          "id": "core-en-ur-v10-chapter-6",
+          "title": {
+            "en": "My Country Pakistan",
+            "ur": "میرا ملک پاکستان"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v10-lesson-6-1",
+              "title": {
+                "en": "The capital city",
+                "ur": "دارالحکومت"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v10-lesson-6-1-t1",
+                  "caption": {
+                    "en": "Islamabad is the capital of Pakistan.",
+                    "ur": "Islamabad Pakistan ka darul hukoomat hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v10-lesson-6-1-p1",
+                  "prompt": {
+                    "en": "Tap the capital of Pakistan.",
+                    "ur": "Pakistan ka darul hukoomat chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v10-lesson-6-1-p1-o0",
+                      "label": {
+                        "en": "Lahore",
+                        "ur": "Lahore"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v10-lesson-6-1-p1-o1",
+                      "label": {
+                        "en": "Islamabad",
+                        "ur": "Islamabad"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v10-lesson-6-1-p1-o2",
+                      "label": {
+                        "en": "Karachi",
+                        "ur": "Karachi"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "The capital is where the country works.",
+                    "ur": "Darul hukoomat mulk ka kaam chalta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v10-lesson-6-2",
+              "title": {
+                "en": "The flag",
+                "ur": "پرچم"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v10-lesson-6-2-t1",
+                  "caption": {
+                    "en": "Pakistan’s flag is green and white with a crescent and a star.",
+                    "ur": "Pakistan ka parcham sabz aur safed hai, chaand aur taare ke saath."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v10-lesson-6-2-p1",
+                  "prompt": {
+                    "en": "Which colours are on our flag?",
+                    "ur": "Hamare parcham par kaun se rang hain?"
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v10-lesson-6-2-p1-o0",
+                      "label": {
+                        "en": "Green and white",
+                        "ur": "Sabz aur safed"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v10-lesson-6-2-p1-o1",
+                      "label": {
+                        "en": "Red and yellow",
+                        "ur": "Surkh aur peer"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v10-lesson-6-2-p1-o2",
+                      "label": {
+                        "en": "Blue and orange",
+                        "ur": "Neela aur narangi"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "The white band stands for the minorities of Pakistan.",
+                    "ur": "Safed patti Pakistan ki aqaliyat ke liye hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v10-lesson-6-3",
+              "title": {
+                "en": "Provinces",
+                "ur": "صوبے"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v10-lesson-6-3-t1",
+                  "caption": {
+                    "en": "Pakistan has provinces, and Punjab is one of them.",
+                    "ur": "Pakistan mein kai soobay hain, aur Punjab un mein se ek hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v10-lesson-6-3-p1",
+                  "prompt": {
+                    "en": "Which one is a province of Pakistan?",
+                    "ur": "Pakistan ka sooba kaun sa hai?"
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v10-lesson-6-3-p1-o0",
+                      "label": {
+                        "en": "Punjab",
+                        "ur": "Punjab"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v10-lesson-6-3-p1-o1",
+                      "label": {
+                        "en": "Delhi",
+                        "ur": "Delhi"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v10-lesson-6-3-p1-o2",
+                      "label": {
+                        "en": "Dubai",
+                        "ur": "Dubai"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Our province has five rivers.",
+                    "ur": "Hamare soobe mein panj darya hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v10-lesson-6-4",
+              "title": {
+                "en": "The national animal",
+                "ur": "قومی حیوان"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v10-lesson-6-4-t1",
+                  "caption": {
+                    "en": "The markhor is the national animal of Pakistan.",
+                    "ur": "Markhor Pakistan ka qomi janwar hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v10-lesson-6-4-p1",
+                  "prompt": {
+                    "en": "Tap the national animal.",
+                    "ur": "Qomi janwar chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v10-lesson-6-4-p1-o0",
+                      "label": {
+                        "en": "Lion",
+                        "ur": "Sher"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v10-lesson-6-4-p1-o1",
+                      "label": {
+                        "en": "Markhor",
+                        "ur": "Markhor"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v10-lesson-6-4-p1-o2",
+                      "label": {
+                        "en": "Camel",
+                        "ur": "Oont"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "Markhor has long twisted horns.",
+                    "ur": "Markhor ke sing lambay aur ghumav daar hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v10-lesson-6-5",
+              "title": {
+                "en": "Urdu is national language",
+                "ur": "اردو قومی زبان"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v10-lesson-6-5-t1",
+                  "caption": {
+                    "en": "Urdu is the national language of Pakistan, and many languages are spoken here too.",
+                    "ur": "Urdu Pakistan ki qomi zaban hai, aur yahan aur zabanen bhi boli jati hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v10-lesson-6-5-p1",
+                  "prompt": {
+                    "en": "Which is the national language?",
+                    "ur": "Qomi zaban kaun si hai?"
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v10-lesson-6-5-p1-o0",
+                      "label": {
+                        "en": "Urdu",
+                        "ur": "Urdu"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v10-lesson-6-5-p1-o1",
+                      "label": {
+                        "en": "Only English",
+                        "ur": "Sirf English"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v10-lesson-6-5-p1-o2",
+                      "label": {
+                        "en": "No language",
+                        "ur": "Koi zaban nahi"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Many languages are spoken, one is national.",
+                    "ur": "Bohat zabanen boli jati hain, ek qomi hai."
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     }
