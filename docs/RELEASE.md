@@ -33,6 +33,7 @@ the final release PR — nothing before it is a store artifact, and nothing wait
 - Daily plan: due revisions first, bounded by per-class time budgets; mastery shown as a changing signal, never a label.
 - Studios: story reader with per-child bookmarks and a bundled clip for **every** page in both
   languages, reading word-match, writing trace with real geometric scoring, speaking practice (device-only recordings), drawing + gallery, count-and-tap game.
+- Letter buddies in their two worlds only: Abc in the English lane, Alif/Bey/Jeem at their Qaida plates — drawn in-app from the locked clay palettes, posing with the lesson (wave → point → think → cheer), never speaking and never grading.
 - Parent area: PIN (PBKDF2, persisted lockout, one-time recovery code), dashboard with real session stats and weekly aggregates, per-child daily screen-time limits (parent-set; child areas pause at the limit, parent corner always open), learning-report PDF, milestone certificates PDF, backup/restore (restore-as-new only), content health, voice toggle with honest availability matrix, 3D pilot behind settings.
 - Captions are always visible regardless of voice availability; no ads, no tracking, no accounts, no web views, no chat.
 
@@ -71,6 +72,7 @@ No release is claimed on CI alone. Run every row on real hardware (at least one 
 | 11 | Backup round | Export backup → change data → restore | New profiles added, existing untouched; invalid file writes nothing | ☐ |
 | 12 | Deletion | Delete a child (type nickname) | Cascade delete incl. drawings; honest result banner | ☐ |
 | 13 | Low-end perf | Repeat 1–2 on the slowest device | No ANR; drawing and classroom fluid; record FPS for the 3D pilot | ☐ |
+| 14 | Letter buddies | Open the English and Qaida subjects; start a Qaida lesson (e.g. "Alif with fatha"), answer, get one wrong, take a hint, finish | Buddies appear **only** in those two worlds; the plate letter matches the lesson; the pose follows the step (wave → point → think → cheer) and stays calm on a wrong answer; drawn art reads as the same characters as the approved bitmaps; no buddy ever appears to speak | ☐ |
 
 ## 5 · Privacy / store review notes
 
