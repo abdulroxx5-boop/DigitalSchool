@@ -75,7 +75,7 @@ class ClassroomMatchTest {
 
     private fun tap(text: String) {
         val node = compose.onNodeWithText(text).fetchSemanticsNode()
-        val clicked = node.config[SemanticsActions.OnClick].action.invoke()
+        val clicked = node.config[SemanticsActions.OnClick].action?.invoke() ?: false
         assertTrue("no click action for '$text'", clicked)
         compose.waitForIdle()
     }
