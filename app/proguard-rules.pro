@@ -7,7 +7,8 @@
 
 # --- kotlinx.serialization: generated serializers are found by class name ---
 -keepclassmembernames class **$serializer {
-    ***;
+    <fields>;
+    <methods>;
 }
 -keepclasseswithmembers class * implements kotlinx.serialization.KSerializer {
     public static *** serializer(...);
