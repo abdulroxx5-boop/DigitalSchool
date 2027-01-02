@@ -74,7 +74,7 @@ object NarrationRegistry {
     fun totalCount(): Int = entries.size
 
     /**
-     * Seeds bundled narration clips (Batch B-AA + UR-1 to 14, deduplicated). Idempotent: safe to
+     * Seeds bundled narration clips (Batch B-AB + UR-1 to 14, deduplicated). Idempotent: safe to
      * call from [AppStore.init] once and from every test.
      *
      * First 10 entries (Batch B): counting + letter A, EN + UR.
@@ -116,6 +116,7 @@ object NarrationRegistry {
      * Next 10 entries (Batch Y): capitals U-Z complete + digraph blends ch/sh/th/ng, synthetic.
      * Next 10 entries (Batch Z): Urdu letter names in English captions (alif-ray), synthetic.
      * Next 10 entries (Batch AA): Urdu letter names EN part 2 (seen-fay) + printer, synthetic.
+     * Next 10 entries (Batch AB): Urdu letter zay EN + misc rhymes, PE, hygiene, keyboard, story, synthetic.
      * Next 10 entries (UR-12): Urdu teach captions, synthetic.
      * Next 10 entries (UR-11): Urdu teach captions, synthetic.
      */
@@ -3298,6 +3299,86 @@ object NarrationRegistry {
                 text = "The printer prints paper.",
                 language = "en",
                 asset = "audio/narration/en/lesson_printer_prints_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "This is the Urdu letter ز.",
+                language = "en",
+                asset = "audio/narration/en/lesson_urdu_letter_zay_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "The wheels on the bus go round and round.",
+                language = "en",
+                asset = "audio/narration/en/lesson_wheels_bus_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Throw the ball, then catch it.",
+                language = "en",
+                asset = "audio/narration/en/lesson_throw_catch_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Use a tissue when you sneeze.",
+                language = "en",
+                asset = "audio/narration/en/lesson_tissue_sneeze_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Vegetables make your body strong.",
+                language = "en",
+                asset = "audio/narration/en/lesson_veggies_strong_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Walk on the line, arms out, steady.",
+                language = "en",
+                asset = "audio/narration/en/lesson_walk_line_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Wash, brush, bath, clean nails — every day.",
+                language = "en",
+                asset = "audio/narration/en/lesson_hygiene_daily_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "We type on the keyboard.",
+                language = "en",
+                asset = "audio/narration/en/lesson_keyboard_type_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Wet hands, soap, scrub, rinse, dry — five steps.",
+                language = "en",
+                asset = "audio/narration/en/lesson_handwash_steps_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "You have 5 balls and get 3 more. 5 + 3 = 8!",
+                language = "en",
+                asset = "audio/narration/en/lesson_five_balls_story_teach.mp3",
                 synthetic = true,
             )
         )
