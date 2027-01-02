@@ -74,7 +74,7 @@ object NarrationRegistry {
     fun totalCount(): Int = entries.size
 
     /**
-     * Seeds bundled narration clips (Batch B-AC + UR-1 to 24, deduplicated). Idempotent: safe to
+     * Seeds bundled narration clips (Batch B-AC + UR-1 to 25, deduplicated). Idempotent: safe to
      * call from [AppStore.init] once and from every test.
      *
      * First 10 entries (Batch B): counting + letter A, EN + UR.
@@ -128,6 +128,7 @@ object NarrationRegistry {
      * Next 10 entries (UR-22): bada harf capitals J-S, synthetic.
      * Next 10 entries (UR-23): bada harf capitals T-Z COMPLETE + rang colors jamni/neela/peela, synthetic.
      * Next 10 entries (UR-24): rang colors sabz/siyah/surkh + Zabar rule + ch/ng/sh/th blends + maths add 2+3 and doubles 6, synthetic.
+     * Next 9 entries (UR-25): remaining maths captions — UR narration coverage COMPLETE (263 EN + 263 UR), synthetic.
      * Next 10 entries (UR-12): Urdu teach captions, synthetic.
      * Next 10 entries (UR-11): Urdu teach captions, synthetic.
      */
@@ -4270,6 +4271,78 @@ object NarrationRegistry {
                 text = "۶ + ۶ = ۱۲. Dugne yaad rakhna asaan!",
                 language = "ur",
                 asset = "audio/narration/ur/lesson_ur_maths_doubles_6.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "۰ اور ۵ مل کر ۵ بنے!",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_maths_add_0_5.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "۱ اور ۴ مل کر ۵ بنے!",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_maths_add_1_4.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "۱۰ ikai milkar ۱ dhai banti hain!",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_maths_make_ten.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "۱۴ mein angka ۴ ka matlab ۴ ikai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_maths_14_ones.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "۲ dhai + ۳ ikai = ۲۳.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_maths_2_tens_3_ones.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "۲ seb + ۳ seb = ۵ seb.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_maths_apples.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "۴۵ aur ۵۴: pehle dhai dekho. ۵۴ bara hai!",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_maths_compare_45_54.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "۸ + ۲: 8 yaad rakho, ginti: ۹, ۱۰!",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_maths_count_on_8_2.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "۹ ko ۱ aur chahiye das ke liye. Pehle das banao!",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_maths_make_ten_9.mp3",
                 synthetic = true,
             )
         )
