@@ -74,7 +74,7 @@ object NarrationRegistry {
     fun totalCount(): Int = entries.size
 
     /**
-     * Seeds bundled narration clips (Batch B-AC + UR-1 to 23, deduplicated). Idempotent: safe to
+     * Seeds bundled narration clips (Batch B-AC + UR-1 to 24, deduplicated). Idempotent: safe to
      * call from [AppStore.init] once and from every test.
      *
      * First 10 entries (Batch B): counting + letter A, EN + UR.
@@ -127,6 +127,7 @@ object NarrationRegistry {
      * Next 10 entries (UR-21): adad 9 — UR numbers COMPLETE + bada harf capitals A-I, synthetic.
      * Next 10 entries (UR-22): bada harf capitals J-S, synthetic.
      * Next 10 entries (UR-23): bada harf capitals T-Z COMPLETE + rang colors jamni/neela/peela, synthetic.
+     * Next 10 entries (UR-24): rang colors sabz/siyah/surkh + Zabar rule + ch/ng/sh/th blends + maths add 2+3 and doubles 6, synthetic.
      * Next 10 entries (UR-12): Urdu teach captions, synthetic.
      * Next 10 entries (UR-11): Urdu teach captions, synthetic.
      */
@@ -4189,6 +4190,86 @@ object NarrationRegistry {
                 text = "Yeh peela rang hai.",
                 language = "ur",
                 asset = "audio/narration/ur/lesson_ur_rang_peela.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Yeh sabz rang hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_rang_sabz.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Yeh siyah rang hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_rang_siyah.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Yeh surkh rang hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_rang_surkh.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Zabar harf ke upar hota hai aur \"a\" awaz deta hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_zabar_rule.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "c aur h milte hain: ch \"ch\" bola. Chair ch se shuru.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_blend_chair.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "n aur g milte hain: ng alfaz ke aakhir. Ring ng pe khatam.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_blend_ring.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "s aur h milte hain: sh \"shhh\" bola. Ship sh se shuru.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_blend_ship.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "t aur h milte hain: th \"th\" bola. Thumb th se shuru.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_blend_thumb.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "۲ اور ۳ مل کر ۵ بنے!",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_maths_add_2_3.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "۶ + ۶ = ۱۲. Dugne yaad rakhna asaan!",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_maths_doubles_6.mp3",
                 synthetic = true,
             )
         )
