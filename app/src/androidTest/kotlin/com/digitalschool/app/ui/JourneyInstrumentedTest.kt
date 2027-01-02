@@ -24,7 +24,7 @@ import org.junit.runner.RunWith
  * The QA journey of `docs/RELEASE.md` §4, driven on a real device (CI's `instrumented-journey`
  * job): first launch -> profile -> courtyard -> lesson -> a correct answer -> the earned badge.
  *
- * Why this exists next to 250 JVM tests: Robolectric composes one screen at a time, so nothing
+ * Why this exists next to the 250+ JVM tests: Robolectric composes one screen at a time, so nothing
  * proved that the real navigation graph, the real curriculum pack and the real persistence agree
  * with each other end to end. This test asserts the promise a parent cares about: a child can
  * actually finish a lesson and see the reward they earned.

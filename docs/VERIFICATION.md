@@ -111,3 +111,30 @@ Closes ledger R2 (buddy art, placement and character sheet). Evidence:
 bitmaps — that is a visual judgement for the owner device checklist (`docs/RELEASE.md` §4, new
 row 14); TalkBack wording is verified only as a semantics property; buddy animation clips do not
 exist yet (static poses only).
+
+## 7 · Update — instrumented journey on a real device, 2 January 2027
+
+Closes ledger **R8**. Until now every test composed one screen at a time; nothing proved that the
+navigation graph, the shipped curriculum pack and the real persistence agree with each other on a
+device. This batch adds that half.
+
+| # | Check | Command | Result |
+| --- | --- | --- | --- |
+| V20 | The QA journey on a real device: first launch → profile → courtyard → subject → lesson → the option **the pack itself marks correct** → summary → rewards shows the earned badge | `./gradlew connectedDebugAndroidTest` (CI job `instrumented-journey`, API 34 emulator) | `JourneyInstrumentedTest.childJourney_firstLaunch_toEarnedBadge` — the run log of the first passing CI run is the record; nothing is claimed before it |
+| V21 | The reward screen stays honest on its own: Steady Star is never awarded from session data | same, `rewardsScreen_isReachableAndHonestOnItsOwn` | asserts `badge-earned-steady` is absent |
+| V22 | The journey cannot pass by tapping every option, and cannot reach the summary through a wrong answer | same | the correct index is read from the loaded pack; a `try again` state fails the run |
+| V23 | Assertions never depend on a label: every assertion is a `testTag` | test design | the same journey passes in the English and the Urdu interface |
+| V24 | Tag contract: every tag the journey taps is still applied by the screen that owns it, and the journey taps nothing undeclared | `./gradlew testDebugUnitTest` → `JourneyTagContractTest` | 3 JVM tests — this is the cheap half that runs on every PR in seconds |
+| V25 | The instrumented sources stay wired: runner declared, `androidTestImplementation` deps present, at least one `@Test` in the journey file | same | guards against a **green emulator job that ran zero tests** |
+
+**How the gate is arranged, honestly:** an emulator job takes tens of minutes and can be flaky on a
+shared runner. So `instrumented-journey` needs `build-test` first (a branch that does not compile
+never burns an emulator), is **advisory on pull requests** (`continue-on-error`) and **hard on push
+and manual runs**. If the runner has no `/dev/kvm` the job fails with an explicit error instead of
+reporting a journey it never ran. `assembleDebugAndroidTest` joins the unit job, so instrumented
+code that does not compile is caught by the cheap gate.
+
+**Deliberately not verified by this** (still the owner's device checklist, `docs/RELEASE.md` §4):
+how anything *looks* or *sounds*, RTL mirroring, TalkBack order, 200 % font scale, audio focus,
+physical low-end performance, airplane-mode behaviour, and the Urdu-interface walkthrough. The
+journey proves the functional path, not the experience.
