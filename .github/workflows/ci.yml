@@ -270,8 +270,10 @@ jobs:
           arch: x86_64
           profile: pixel_tablet
           disable-animations: true
-          # A shared runner is busy; the default 600 s boot budget was not enough once.
-          boot-timeout: 1800
+          # A shared runner is busy; the default 600 s boot budget was not enough twice
+          # (runs 53305433810, 53307873753). The action calls this input emulator-boot-timeout —
+          # 'boot-timeout' is not an input at all and was silently ignored (run 53307873753).
+          emulator-boot-timeout: 1800
           emulator-options: -no-snapshot-save -no-window -no-snapshot-load -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: |
             adb shell pm clear com.digitalschool.app || true
