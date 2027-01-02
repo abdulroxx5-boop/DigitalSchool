@@ -78,7 +78,7 @@ push remain part of the evidence discipline).
 | Full flow screens | Stages 1d–6 cover onboarding → profiles → class → home → lessons/classroom → stories/reader → games → studios (reading/writing/speaking/drawing/gallery) → rewards → parent gate/dashboard/settings/certificates/backup | Preserve; story-page questions and "welcome/listen/match" step types are NEW where missing (see §D) |
 | Step types | teach/pick shipped; trace = writing studio; speak = speaking studio; welcome/listen/match/summary: summary exists (classroom SUMMARY), welcome/listen/match are NEW step types | **NEW work:** extend Lesson schema + reducer + content for welcome/listen/match where content requires |
 | Content 13 packs / 233 lessons | 1 pack / 11 lessons | **NEW work (Batch A):** `tools/content-gen/build-content.mjs` builds the packs deterministically; `--check` prints `Content OK: 15 packs, 303 lessons, 0 errors` (13 packs / 233 lessons original target raised on owner curriculum directive 2027-01-01 to add Health & PE + Communication worlds); CI gates it |
-| Bundled MP3 narration, no runtime TTS | Stage 7a pilot uses on-device TTS (honestly disclosed) — now superseded | **NEW work:** `NarrationRegistry` (exact-text, exact-language) + bundled synthetic MP3s (generated in batches, labeled synthetic) + sequence player (line-start callbacks, stop, isSpeaking); **runtime TTS removed from the release path** when the registry player lands; honest missing-audio state + documented skip; coverage + remaining count reported per batch; final target fallback status none |
+| Bundled MP3 narration, no runtime TTS | **DONE (Phase 4):** `NarrationRegistry` = 516 entries (258 EN + 258 UR), one per shipped caption in both languages; 516 bundled synthetic MP3s; runtime `TextToSpeech` deleted from `app/src/main`; fallback status **none**; verifier `tools/content-gen/verify_narration.py` is a CI gate | Maintain only — new captions need new clips (story-page source is still open, ledger R3) |
 | Legacy 150 cues / 160 root MP3s | Do not exist in this repo (fresh start; recorded in Stage 0a audit) | Nothing to preserve — registry built fresh; documented |
 | Screen-time parent data | Not built yet | **NEW work:** honest per-session duration tracking shown on the parent dashboard |
 | Content-gen tool `tools/content-gen` | Did not exist | **NEW work (Batch A):** tool created; Node 22 available in sandbox; CI runs `--check` |
@@ -97,22 +97,31 @@ push remain part of the evidence discipline).
   runtime TTS removed from narration; **first 10 synthetic MP3 clips** registered under
   `assets/audio/narration/{en,ur}/`; parent settings shows real coverage %; unit tests
   (NarrationRegistryTest 10 + NarrationPlayerTest 5); CI green with all 3 artifacts.
-- **Batch C–E (in progress):** narration clip batches (10/turn via
-  `tools/content-gen/gen_narration_mp3.py`), each registered in `NarrationRegistry.seedRegistry()`
-  with registry + tests + docs updated together; exact remaining count reported each batch;
-  coverage target = every registered narration line has a bundled clip (fallback status none).
-- **Batch F:** 3D avatar upgrade — bundled model asset + idle/talk/celebrate animations;
-  letter-buddy visuals in Qaida/lessons.
-- **Batch G:** story-page questions + welcome/listen/match step types; screen-time tracker on
-  the parent dashboard.
-- **Batch H:** full test/lint/CI sweep, coverage docs, remaining-work ledger, **final APK
-  delivery** (only now, per directive).
+- **Batch C–E ✅ DONE (runs 53121068585 → 53271894980):** narration clip batches (10/turn), each
+  registered in `NarrationRegistry.seedRegistry()` with registry + tests + docs updated together.
+  EN reached 100 % in Batch AC (run 53262552198), UR reached 100 % in UR batch 25 (run
+  53271894980). Final state: **516 entries = 258 EN + 258 UR**, one per shipped caption, 516
+  bundled synthetic MP3s, **fallback status none**.
+- **Batch G ✅ DONE:** welcome/listen/match lesson step types end-to-end (model, pack DTO,
+  validator, loader, flow engine, UI) and the screen-time tracker on the parent dashboard.
+- **Batch H / Phase 4 ✅ DONE (run 53271894980):** verification matrix (`docs/VERIFICATION.md`),
+  narration verifier as a CI gate, generated coverage report (`docs/NARRATION_COVERAGE.md`),
+  remaining-work ledger (`docs/REMAINING_WORK.md`), runtime TTS removed from the app source,
+  ten stale pilot entries plus their orphan clips cleaned up, full test/lint/CI sweep with debug
+  and release APKs.
+- **Batch F ⬜ OPEN:** 3D avatar upgrade — bundled model asset + idle/talk/celebrate animations;
+  letter-buddy visuals in Qaida/lessons (ledger items R1/R2).
+- **Story-page narration ⬜ OPEN:** the 8 story pages (16 lines) are a separate narration source
+  and still have no bundled clips — the reader shows the truthful missing-audio banner (R3).
+- **Device acceptance ⬜ OWNER-RUN:** `docs/RELEASE.md` §4 (visual, audio, 3D, TalkBack, RTL) and
+  production signing remain physical work (R5/R6).
 
 ## D · Honest constraints recorded up front
 
-- The sandbox speech tool synthesizes **up to 10 clips per turn** — the narration workload is
-  therefore batched and the exact remaining count is reported after every batch until the
-  target (`fallback status: none` for every registered line) is reached.
+- The sandbox speech tool synthesizes **up to 10 clips per turn** — the narration workload was
+  therefore batched and the exact remaining count was reported after every batch. The target is
+  reached: every caption in the shipped packs has a bundled clip in both languages
+  (`fallback status: none`).
 - Device/emulator acceptance (visual, audio, 3D, TalkBack) stays with the owner checklist; CI
   evidence is explicitly not acceptance.
 - The directive's reference-project artifacts (abcadventure code, legacy cues/MP3s,

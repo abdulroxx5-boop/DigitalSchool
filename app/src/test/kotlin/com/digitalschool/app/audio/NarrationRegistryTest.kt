@@ -10,12 +10,12 @@ import org.junit.Test
 class NarrationRegistryTest {
 
     @Test
-    fun `seed registry registers five hundred twenty-six entries after UR batch 25`() {
+    fun `seed registry registers five hundred sixteen entries after the phase 4 cleanup`() {
         NarrationRegistry.seedRegistry()
         val entries = NarrationRegistry.allEntries()
-        assertEquals(526, entries.size)
-        assertEquals(263, entries.count { it.language == "en" })
-        assertEquals(263, entries.count { it.language == "ur" })
+        assertEquals(516, entries.size)
+        assertEquals(258, entries.count { it.language == "en" })
+        assertEquals(258, entries.count { it.language == "ur" })
         // every entry flagged synthetic (build-time placeholders pending real recording)
         assertTrue(entries.all { it.synthetic })
         // registry must stay deduplicated: (text, language) pairs are unique
@@ -29,31 +29,31 @@ class NarrationRegistryTest {
     @Test
     fun `exact text and language match returns the asset`() {
         NarrationRegistry.seedRegistry()
-        val entry = NarrationRegistry.entryFor("Let\u2019s count with Momo: one, two, three!", "en")
+        val entry = NarrationRegistry.entryFor("This is capital A.", "en")
         assertNotNull(entry)
-        assertEquals("audio/narration/en/lesson_counting_1_10_teach_1.mp3", entry!!.asset)
+        assertEquals("audio/narration/en/lesson_letter_a_teach.mp3", entry!!.asset)
     }
 
     @Test
     fun `urdu exact match returns the urdu asset`() {
         NarrationRegistry.seedRegistry()
-        val entry = NarrationRegistry.entryFor("آئیے مومو کے ساتھ گنیں: ایک، دو، تین!", "ur")
+        val entry = NarrationRegistry.entryFor("Yeh bada harf A hai.", "ur")
         assertNotNull(entry)
-        assertTrue(entry!!.asset.contains("audio/narration/ur/"))
+        assertEquals("audio/narration/ur/lesson_ur_bada_harf_a.mp3", entry!!.asset)
     }
 
     @Test
     fun `matching is exact — missing punctuation does not match`() {
         NarrationRegistry.seedRegistry()
-        assertTrue(NarrationRegistry.hasClip("Let\u2019s count with Momo: one, two, three!", "en"))
-        assertFalse(NarrationRegistry.hasClip("Let\u2019s count with Momo: one, two, three", "en")) // missing !
-        assertFalse(NarrationRegistry.hasClip("lets count with momo: one, two, three!", "en")) // case differs
+        assertTrue(NarrationRegistry.hasClip("This is capital A.", "en"))
+        assertFalse(NarrationRegistry.hasClip("This is capital A", "en")) // missing !
+        assertFalse(NarrationRegistry.hasClip("this is capital a.", "en")) // case differs
     }
 
     @Test
     fun `wrong language does not match`() {
         NarrationRegistry.seedRegistry()
-        assertFalse(NarrationRegistry.hasClip("Let\u2019s count with Momo: one, two, three!", "ur"))
+        assertFalse(NarrationRegistry.hasClip("This is capital A.", "ur"))
         assertFalse(NarrationRegistry.hasClip("\u0622\u06cc\u0644\u064a\u0626 \u0645\u0648\u0645\u0648", "en"))
     }
 
@@ -66,8 +66,8 @@ class NarrationRegistryTest {
     @Test
     fun `coverage and counters are honest`() {
         NarrationRegistry.seedRegistry()
-        assertEquals(526, NarrationRegistry.totalCount())
-        assertEquals(526, NarrationRegistry.syntheticCount())
+        assertEquals(516, NarrationRegistry.totalCount())
+        assertEquals(516, NarrationRegistry.syntheticCount())
         assertEquals(0, NarrationRegistry.recordedCount())
     }
 

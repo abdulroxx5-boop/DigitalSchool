@@ -1,0 +1,76 @@
+# Verification & evidence matrix — Phase 4 (31 December 2026)
+
+This document records what Phase 4 actually verified, with the command that produced each
+piece of evidence. Green CI is **not** visual, audio or device acceptance: the hardware
+checklist in `docs/RELEASE.md` §4 remains the acceptance gate and is still open.
+
+- Branch: `arena/3d581537-digitalschool` (PR #1 → `main`)
+- Scope: the bundled-narration contract (directive §8/§9), release-path honesty (§11), and the
+  remaining-work ledger (§12).
+
+## 1 · Automated evidence (runs on every push)
+
+| # | Check | Command | Result |
+| --- | --- | --- | --- |
+| V1 | Curriculum packs validate | `node tools/content-gen/build-content.mjs --check` | `Content OK: 15 packs, 303 lessons, 0 errors` |
+| V2 | Unit tests + lint + APKs | `./gradlew testDebugUnitTest lintDebug assembleDebug assembleRelease` (CI) | green on the run id in `README.md` §21 |
+| V3 | Narration contract | `python3 tools/content-gen/verify_narration.py` | `ALL CHECKS PASSED`, fallback status **none** |
+| V4 | Registry ↔ pack captions | same script (check CAP-1/CAP-2) | 258/258 EN and 258/258 UR captions covered, 0 stale entries |
+| V5 | Assets exist and are real MP3s | same script (check REG-1/MP3-1) | 516/516 assets present, every file starts with an ID3/MPEG header |
+| V6 | One clip per caption | same script (check REG-3) | no duplicate asset path, no duplicate (text, language) pair |
+| V7 | No orphan clips | same script (check MP3-2) | every MP3 on disk is referenced by the registry |
+| V8 | No runtime speech synthesis | same script (check TTS-1) | no `TextToSpeech` / `android.speech.tts` in `app/src/main` |
+| V9 | Strings parity | resource review (both locales) | 306 strings in `values/` and `values-ur/` |
+
+V3 runs in CI as the gate **Verify narration coverage, assets and MP3 headers** and its report
+is uploaded as the `DigitalSchool-narration-coverage` artifact. The generated report lives in
+`docs/NARRATION_COVERAGE.md`.
+
+## 2 · Directive-by-directive state
+
+| Directive item | State | Evidence |
+| --- | --- | --- |
+| §1 safety/architecture | done | mainline `MainActivity → ui.DsApp` untouched; branch-only work |
+| §2 identity/theme/UI/RTL/bilingual | done (device check open) | tokens + 306 strings/locale + `supportsRtl` + `localeConfig`; visual check in `docs/RELEASE.md` §4 |
+| §3 app icon | done | launcher icon set with characters + 123; rendering inspected on PNG |
+| §4 3D avatars | **partial** | real GLES2 renderer + measured FPS, but no bundled model asset and no idle/talk/celebrate animations yet — see `docs/REMAINING_WORK.md` |
+| §5 navigation and flow | done | onboarding → profiles → class → home → lessons → stories → games → studios → rewards → parent tools; narration stops on screen exit |
+| §6 lessons/questions/scoring/data | done | welcome/listen/match/teach/pick/trace/speak/summary step types; attempts written through Room in one transaction; no content deleted to ease narration |
+| §7 content audit | done | 15 packs / 303 lessons, validator-clean, all five class levels |
+| §8 bundled MP3 narration, no runtime TTS | done | 516 bundled clips, 100 % of shipped captions in both languages, runtime TTS removed from the app source (V8) |
+| §9 registry/assets/tests/docs | done | `NarrationRegistry` 516 entries, `NarrationRegistryTest` 516-count + dedup + asset-uniqueness guards, coverage report, remaining-work ledger |
+| §10 implementation order | done | Batches A–E and the Phase 4 batch shipped in order; ledger below |
+| §11 verification and acceptance | **partly done** | everything automatable is automated (V1–V9); device/emulator acceptance is still open by design |
+| §12 final delivery | pending the open items | final APK is produced by CI on every green run; the release build is debug-signed (honest note in `docs/RELEASE.md`) |
+
+## 3 · Findings Phase 4 raised and fixed
+
+1. **Ten stale narration entries.** The first pilot clips (Batch B) still pointed at captions
+   from the pre-Batch-A curriculum ("Let's count with Momo: one, two, three!", "Tap the number
+   three.", the Urdu equivalents, "Sort foods by kind.", the old Urdu letter-A line). Those
+   captions no longer exist in the shipped packs, so the registry was not a 1:1 map of the
+   content. The ten entries and their ten now-orphan MP3 files were removed; the registry is
+   now exactly 258 EN + 258 UR = 516 entries, one per shipped caption. No pack content was
+   touched.
+2. **Runtime `TextToSpeech` still in the app source.** `VoiceNarrator`/`CharacterVoices` were
+   already unwired from the lesson/story flow, but the engine code still shipped in the APK and
+   `AppStore.init` still called into it. Both files, their unit test and six unused
+   availability strings were deleted; the persisted narration toggle now drives
+   `NarrationPlayer` (bundled clips) instead. The release path can no longer synthesize speech.
+3. **Verifier fidelity.** The first version of the verification script compared the registry
+   *source* against pack captions without decoding Kotlin string-literal escapes (`\u2019`),
+   which produced false "missing caption" reports. The script now decodes escapes exactly the
+   way the compiler does, and it treats stale registry entries as a failure instead of a note.
+
+## 4 · Explicitly NOT verified (owner checklist)
+
+- Real-device playback of the bundled clips, audio focus, interruption and background stop.
+- Visual check of every screen in EN and UR, RTL mirroring, TalkBack traversal, 200 % font
+  scale, small-screen layout.
+- 3D avatar performance and animation on real GLES2 hardware.
+- Whether the *synthetic* voice is acceptable to a child audience (all 516 clips are
+  build-time placeholders, labelled as such in the registry and in parent settings).
+- Play Store listing, production signing and rollout.
+
+These are the rows of `docs/RELEASE.md` §4 and they need a real device or a device farm;
+nothing in this repository can substitute for them.

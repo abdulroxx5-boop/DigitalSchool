@@ -63,8 +63,9 @@ object AppStore {
             repo.loadCatalog()
         }
         kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO + kotlinx.coroutines.SupervisorJob()).launch {
-            // Voice toggle persists across restarts; the engine itself warms up lazily on first use.
-            com.digitalschool.app.audio.VoiceNarrator.setPersisted(VoiceSettingsStore(context).current())
+            // Narration toggle persists across restarts. Runtime TTS is gone from the release
+            // path: narration is played only from bundled offline MP3 clips.
+            com.digitalschool.app.audio.NarrationPlayer.setEnabled(VoiceSettingsStore(context).current())
         // Seed the exact-text narration registry (bundled MP3 clips, build-time synthetic).
         com.digitalschool.app.audio.NarrationRegistry.seedRegistry()
         }

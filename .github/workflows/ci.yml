@@ -77,6 +77,19 @@ jobs:
       - name: Validate curriculum content packs
         run: node tools/content-gen/build-content.mjs --check
 
+      # Narration contract: every shipped pack caption has a bundled offline MP3 in the
+      # exact language, every registry asset exists and is a real MP3, no orphan clips,
+      # no stale entries and no runtime Android TTS left in the app source.
+      - name: Verify narration coverage, assets and MP3 headers
+        run: python3 tools/content-gen/verify_narration.py --report docs/NARRATION_COVERAGE.md
+
+      - name: Upload narration coverage report
+        uses: actions/upload-artifact@v4
+        with:
+          name: DigitalSchool-narration-coverage
+          path: docs/NARRATION_COVERAGE.md
+          if-no-files-found: error
+
       - name: Unit tests, lint, debug + release APKs
         run: set -o pipefail && ./gradlew --no-daemon --stacktrace testDebugUnitTest lintDebug assembleDebug assembleRelease 2>&1 | tee /tmp/gradle.log
 

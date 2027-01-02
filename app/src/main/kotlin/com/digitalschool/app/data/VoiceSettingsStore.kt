@@ -10,7 +10,7 @@ import kotlinx.coroutines.flow.map
 
 private val Context.voiceSettingsDataStore by preferencesDataStore(name = "voice_settings")
 
-/** Persisted parent toggle for character-voice narration (device speech engine only). */
+/** Persisted parent toggle for narration playback (bundled offline MP3 clips only). */
 class VoiceSettingsStore(private val context: Context) {
 
     private object Keys {
@@ -18,7 +18,7 @@ class VoiceSettingsStore(private val context: Context) {
     }
 
     val enabled: Flow<Boolean> = context.voiceSettingsDataStore.data.map { prefs ->
-        prefs[Keys.ENABLED] ?: true // captions-first app: gentle default voice ON, captions always regardless
+        prefs[Keys.ENABLED] ?: true // captions-first app: default narration ON, captions always regardless
     }
 
     suspend fun current(): Boolean = enabled.first()

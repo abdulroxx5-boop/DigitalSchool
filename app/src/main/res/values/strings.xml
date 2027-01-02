@@ -296,12 +296,6 @@
     <string name="settings_voice_title">Narration</string>
     <string name="voice_on">Voice on</string>
     <string name="voice_off">Voice off</string>
-    <string name="voice_en_label">English voice</string>
-    <string name="voice_ur_label">Urdu voice</string>
-    <string name="voice_available">available on this device</string>
-    <string name="voice_not_available">not on this device &#8212; captions stay visible</string>
-    <string name="voice_checking">checking&#8230;</string>
-    <string name="voice_character_note">Momo speaks the lessons; the storyteller reads the stories. Captions are always shown with or without voice.</string>
     <string name="voice_note">Narration uses bundled offline MP3 clips. Digital School sends nothing anywhere, records nothing while speaking, and never synthesizes at runtime.</string>
     <string name="narration_coverage_summary">%1$d narration lines registered (%2$d build-time synthetic); captions play regardless of clip availability.</string>
     <string name="narration_offline_note">All narration clips are bundled with the app and work offline. No internet, no accounts, no tracking.</string>

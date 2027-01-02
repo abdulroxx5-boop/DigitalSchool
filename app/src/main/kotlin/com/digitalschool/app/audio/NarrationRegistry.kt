@@ -128,7 +128,10 @@ object NarrationRegistry {
      * Next 10 entries (UR-22): bada harf capitals J-S, synthetic.
      * Next 10 entries (UR-23): bada harf capitals T-Z COMPLETE + rang colors jamni/neela/peela, synthetic.
      * Next 10 entries (UR-24): rang colors sabz/siyah/surkh + Zabar rule + ch/ng/sh/th blends + maths add 2+3 and doubles 6, synthetic.
-     * Next 9 entries (UR-25): remaining maths captions — UR narration coverage COMPLETE (263 EN + 263 UR), synthetic.
+     * Next 9 entries (UR-25): remaining maths captions — UR narration coverage COMPLETE, synthetic.
+     * Phase 4 cleanup: dropped 10 pilot entries whose captions no longer exist in the shipped
+     * packs (curriculum was regenerated in Batch A) together with their orphan clips. Every
+     * remaining entry maps 1:1 to a current pack caption — 258 EN + 258 UR = 516 entries.
      * Next 10 entries (UR-12): Urdu teach captions, synthetic.
      * Next 10 entries (UR-11): Urdu teach captions, synthetic.
      */
@@ -137,81 +140,9 @@ object NarrationRegistry {
         index.clear()
         register(
             Entry(
-                text = "Let\u2019s count with Momo: one, two, three!",
-                language = "en",
-                asset = "audio/narration/en/lesson_counting_1_10_teach_1.mp3",
-                synthetic = true,
-            )
-        )
-        register(
-            Entry(
-                text = "آئیے مومو کے ساتھ گنیں: ایک، دو، تین!",
-                language = "ur",
-                asset = "audio/narration/ur/lesson_counting_1_10_teach_1.mp3",
-                synthetic = true,
-            )
-        )
-        register(
-            Entry(
-                text = "Tap the number three.",
-                language = "en",
-                asset = "audio/narration/en/lesson_counting_1_10_pick_1.mp3",
-                synthetic = true,
-            )
-        )
-        register(
-            Entry(
-                text = "\u062a\u06cc\u0646 \u062f\u062f\u062f \u062e\u062f\u0648\u06cc\u0629.",
-                language = "ur",
-                asset = "audio/narration/ur/lesson_counting_1_10_pick_1.mp3",
-                synthetic = true,
-            )
-        )
-        register(
-            Entry(
-                text = "Three dots together make a small group.",
-                language = "en",
-                asset = "audio/narration/en/lesson_counting_1_10_teach_2.mp3",
-                synthetic = true,
-            )
-        )
-        register(
-            Entry(
-                text = "\u062a\u06cc\u0646 \u0646\u0642\u062a\u0629 \u0645\u0644 \u0643\u0631 \u0627\u06cc\u06a9 \u062e\u0648\u062a\u0647 \u0628\u0646\u0627\u062a\u0647 \u062d\u06cc\u0647.",
-                language = "ur",
-                asset = "audio/narration/ur/lesson_counting_1_10_teach_2.mp3",
-                synthetic = true,
-            )
-        )
-        register(
-            Entry(
-                text = "Tap the card with three dots.",
-                language = "en",
-                asset = "audio/narration/en/lesson_counting_1_10_pick_2.mp3",
-                synthetic = true,
-            )
-        )
-        register(
-            Entry(
-                text = "\u062a\u06cc\u0646 \u0646\u0642\u062a\u0627\u0646 \u0648\u0627\u0644\u0627 \u0643\u0627\u0631\u062f \u062e\u0648\u062f\u0648\u06cc\u0629.",
-                language = "ur",
-                asset = "audio/narration/ur/lesson_counting_1_10_pick_2.mp3",
-                synthetic = true,
-            )
-        )
-        register(
-            Entry(
                 text = "This is capital A.",
                 language = "en",
                 asset = "audio/narration/en/lesson_letter_a_teach.mp3",
-                synthetic = true,
-            )
-        )
-        register(
-            Entry(
-                text = "\u064a\u0647 \u0628\u0631\u062f\u0627 \u062d\u0631\u0641 A \u0647\u06cc\u0647.",
-                language = "ur",
-                asset = "audio/narration/ur/lesson_letter_a_teach.mp3",
                 synthetic = true,
             )
         )
@@ -2671,14 +2602,6 @@ object NarrationRegistry {
                 text = "The number 50.",
                 language = "en",
                 asset = "audio/narration/en/lesson_number_50_teach.mp3",
-                synthetic = true,
-            )
-        )
-        register(
-            Entry(
-                text = "Sort foods by kind.",
-                language = "en",
-                asset = "audio/narration/en/lesson_sort_foods_teach.mp3",
                 synthetic = true,
             )
         )
