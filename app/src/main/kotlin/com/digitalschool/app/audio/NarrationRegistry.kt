@@ -74,7 +74,7 @@ object NarrationRegistry {
     fun totalCount(): Int = entries.size
 
     /**
-     * Seeds bundled narration clips (Batch B-AC + UR-1 to 14, deduplicated). Idempotent: safe to
+     * Seeds bundled narration clips (Batch B-AC + UR-1 to 15, deduplicated). Idempotent: safe to
      * call from [AppStore.init] once and from every test.
      *
      * First 10 entries (Batch B): counting + letter A, EN + UR.
@@ -118,6 +118,7 @@ object NarrationRegistry {
      * Next 10 entries (Batch AA): Urdu letter names EN part 2 (seen-fay) + printer, synthetic.
      * Next 10 entries (Batch AB): Urdu letter zay EN + misc rhymes, PE, hygiene, keyboard, story, synthetic.
      * Next 10 entries (Batch AC): EN Zabar rule (EN captions COMPLETE) + Urdu harf letters alif-zaal, synthetic.
+     * Next 10 entries (UR-15): Urdu harf letters ray-ghain, synthetic.
      * Next 10 entries (UR-12): Urdu teach captions, synthetic.
      * Next 10 entries (UR-11): Urdu teach captions, synthetic.
      */
@@ -3460,6 +3461,86 @@ object NarrationRegistry {
                 text = "Yeh Urdu ka harf ذ hai.",
                 language = "ur",
                 asset = "audio/narration/ur/lesson_ur_harf_zaal.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Yeh Urdu ka harf ر hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_harf_ray.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Yeh Urdu ka harf ز hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_harf_zay.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Yeh Urdu ka harf س hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_harf_seen.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Yeh Urdu ka harf ش hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_harf_sheen.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Yeh Urdu ka harf ص hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_harf_saad.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Yeh Urdu ka harf ض hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_harf_zaad.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Yeh Urdu ka harf ط hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_harf_toay.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Yeh Urdu ka harf ظ hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_harf_zoay.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Yeh Urdu ka harf ع hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_harf_ain.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Yeh Urdu ka harf غ hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_harf_ghain.mp3",
                 synthetic = true,
             )
         )
