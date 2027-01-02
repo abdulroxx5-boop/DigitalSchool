@@ -41,6 +41,7 @@ import com.digitalschool.app.ui.components.QuietButton
 import com.digitalschool.app.ui.components.SectionHeader
 import com.digitalschool.app.ui.components.StateBanner
 import com.digitalschool.app.ui.components.StatCard
+import com.digitalschool.app.ui.layout.DsLandscapeFrame
 import com.digitalschool.app.ui.theme.DsColor
 import com.digitalschool.app.ui.theme.DsSpacing
 import com.digitalschool.app.ui.theme.DsTheme
@@ -51,103 +52,105 @@ private const val READING_ROUNDS = 6
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ReadingScreen(onExit: () -> Unit) {
-    val lang = AppStore.currentChild?.lessonLanguage ?: "en"
-    val words = WordCatalog.words
-    var roundIndex by rememberSaveable { mutableIntStateOf(0) }
-    var firstTryHits by rememberSaveable { mutableIntStateOf(0) }
-    var totalTaps by rememberSaveable { mutableIntStateOf(0) }
-    var wrongTaps by rememberSaveable { mutableStateOf(setOf<Int>()) }
-    var finished by rememberSaveable { mutableStateOf(false) }
+    DsLandscapeFrame {
+        val lang = AppStore.currentChild?.lessonLanguage ?: "en"
+        val words = WordCatalog.words
+        var roundIndex by rememberSaveable { mutableIntStateOf(0) }
+        var firstTryHits by rememberSaveable { mutableIntStateOf(0) }
+        var totalTaps by rememberSaveable { mutableIntStateOf(0) }
+        var wrongTaps by rememberSaveable { mutableStateOf(setOf<Int>()) }
+        var finished by rememberSaveable { mutableStateOf(false) }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(DsSpacing.l),
-        verticalArrangement = Arrangement.spacedBy(DsSpacing.l),
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
-            CircleIconButton(icon = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.cd_back), onClick = onExit)
-            SectionHeader(text = stringResource(R.string.activity_reading))
-        }
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(DsSpacing.l),
+            verticalArrangement = Arrangement.spacedBy(DsSpacing.l),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
+                CircleIconButton(icon = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.cd_back), onClick = onExit)
+                SectionHeader(text = stringResource(R.string.activity_reading))
+            }
 
-        if (finished) {
-            MomoFigure(pose = MomoPose.CELEBRATE, size = 110.dp)
-            Text(text = stringResource(R.string.reading_complete_title), style = MaterialTheme.typography.titleLarge)
-            Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.l)) {
-                StatCard(label = stringResource(R.string.game_first_try, ""), value = firstTryHits.toString(), modifier = Modifier.weight(1f))
-                StatCard(label = stringResource(R.string.game_taps, ""), value = totalTaps.toString(), modifier = Modifier.weight(1f))
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
-                QuietButton(
-                    text = stringResource(R.string.game_play_again),
-                    onClick = {
-                        roundIndex = 0
-                        firstTryHits = 0
-                        totalTaps = 0
-                        wrongTaps = emptySet()
-                        finished = false
-                    },
-                    modifier = Modifier.weight(1f),
-                )
-                QuietButton(text = stringResource(R.string.back), onClick = onExit, modifier = Modifier.weight(1f))
-            }
-        } else {
-            val round = generateWordRound(roundIndex, words.size)
-            Text(
-                text = stringResource(R.string.game_round_of, (roundIndex + 1).toString(), READING_ROUNDS.toString()),
-                style = MaterialTheme.typography.labelLarge,
-                color = DsColor.Secondary,
-            )
-            ProgressDots(total = READING_ROUNDS, current = roundIndex + 1, progressDescription = stringResource(R.string.cd_step_progress))
-            Text(text = stringResource(R.string.reading_instruction), style = MaterialTheme.typography.bodyLarge)
-            Surface(
-                modifier = Modifier.fillMaxWidth(),
-                shape = MaterialTheme.shapes.extraLarge,
-                color = DsColor.PrimaryContainer,
-            ) {
-                Text(
-                    text = WordCatalog.display(words[round.targetIndex], lang),
-                    style = MaterialTheme.typography.displaySmall,
-                    modifier = Modifier.padding(DsSpacing.xl),
-                )
-            }
-            if (wrongTaps.isNotEmpty()) {
-                StateBanner(kind = BannerKind.WARNING, text = stringResource(R.string.game_wrong_nudge))
-            }
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(DsSpacing.m),
-                verticalArrangement = Arrangement.spacedBy(DsSpacing.m),
-            ) {
-                round.optionIndices.forEachIndexed { position, wordIndex ->
-                    val disabled = wordIndex in wrongTaps
-                    Surface(
+            if (finished) {
+                MomoFigure(pose = MomoPose.CELEBRATE, size = 110.dp)
+                Text(text = stringResource(R.string.reading_complete_title), style = MaterialTheme.typography.titleLarge)
+                Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.l)) {
+                    StatCard(label = stringResource(R.string.game_first_try, ""), value = firstTryHits.toString(), modifier = Modifier.weight(1f))
+                    StatCard(label = stringResource(R.string.game_taps, ""), value = totalTaps.toString(), modifier = Modifier.weight(1f))
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
+                    QuietButton(
+                        text = stringResource(R.string.game_play_again),
                         onClick = {
-                            totalTaps++
-                            if (wordIndex == round.targetIndex) {
-                                if (wrongTaps.isEmpty()) firstTryHits++
-                                if (roundIndex + 1 >= READING_ROUNDS) {
-                                    AppStore.recordEvent(AppStore.SessionEventType.READING_COMPLETED)
-                                    finished = true
-                                } else {
-                                    roundIndex++
-                                    wrongTaps = emptySet()
-                                }
-                            } else {
-                                wrongTaps = wrongTaps + wordIndex
-                            }
+                            roundIndex = 0
+                            firstTryHits = 0
+                            totalTaps = 0
+                            wrongTaps = emptySet()
+                            finished = false
                         },
-                        enabled = !disabled,
-                        modifier = Modifier.heightIn(min = 64.dp),
-                        shape = MaterialTheme.shapes.large,
-                        color = if (disabled) MaterialTheme.colorScheme.outlineVariant else MaterialTheme.colorScheme.surface,
-                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                    ) {
-                        Text(
-                            text = WordCatalog.display(words[wordIndex], lang),
-                            style = MaterialTheme.typography.titleMedium,
-                            modifier = Modifier.padding(horizontal = DsSpacing.l, vertical = DsSpacing.m),
-                        )
+                        modifier = Modifier.weight(1f),
+                    )
+                    QuietButton(text = stringResource(R.string.back), onClick = onExit, modifier = Modifier.weight(1f))
+                }
+            } else {
+                val round = generateWordRound(roundIndex, words.size)
+                Text(
+                    text = stringResource(R.string.game_round_of, (roundIndex + 1).toString(), READING_ROUNDS.toString()),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = DsColor.Secondary,
+                )
+                ProgressDots(total = READING_ROUNDS, current = roundIndex + 1, progressDescription = stringResource(R.string.cd_step_progress))
+                Text(text = stringResource(R.string.reading_instruction), style = MaterialTheme.typography.bodyLarge)
+                Surface(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = MaterialTheme.shapes.extraLarge,
+                    color = DsColor.PrimaryContainer,
+                ) {
+                    Text(
+                        text = WordCatalog.display(words[round.targetIndex], lang),
+                        style = MaterialTheme.typography.displaySmall,
+                        modifier = Modifier.padding(DsSpacing.xl),
+                    )
+                }
+                if (wrongTaps.isNotEmpty()) {
+                    StateBanner(kind = BannerKind.WARNING, text = stringResource(R.string.game_wrong_nudge))
+                }
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(DsSpacing.m),
+                    verticalArrangement = Arrangement.spacedBy(DsSpacing.m),
+                ) {
+                    round.optionIndices.forEachIndexed { position, wordIndex ->
+                        val disabled = wordIndex in wrongTaps
+                        Surface(
+                            onClick = {
+                                totalTaps++
+                                if (wordIndex == round.targetIndex) {
+                                    if (wrongTaps.isEmpty()) firstTryHits++
+                                    if (roundIndex + 1 >= READING_ROUNDS) {
+                                        AppStore.recordEvent(AppStore.SessionEventType.READING_COMPLETED)
+                                        finished = true
+                                    } else {
+                                        roundIndex++
+                                        wrongTaps = emptySet()
+                                    }
+                                } else {
+                                    wrongTaps = wrongTaps + wordIndex
+                                }
+                            },
+                            enabled = !disabled,
+                            modifier = Modifier.heightIn(min = 64.dp),
+                            shape = MaterialTheme.shapes.large,
+                            color = if (disabled) MaterialTheme.colorScheme.outlineVariant else MaterialTheme.colorScheme.surface,
+                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                        ) {
+                            Text(
+                                text = WordCatalog.display(words[wordIndex], lang),
+                                style = MaterialTheme.typography.titleMedium,
+                                modifier = Modifier.padding(horizontal = DsSpacing.l, vertical = DsSpacing.m),
+                            )
+                        }
                     }
                 }
             }

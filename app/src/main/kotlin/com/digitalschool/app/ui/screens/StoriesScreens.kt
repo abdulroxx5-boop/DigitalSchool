@@ -1,7 +1,6 @@
 package com.digitalschool.app.ui.screens
 
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -26,7 +25,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -53,6 +51,7 @@ import com.digitalschool.app.ui.components.QuietButton
 import com.digitalschool.app.ui.components.SectionHeader
 import com.digitalschool.app.ui.components.StateBanner
 import com.digitalschool.app.ui.components.BannerKind
+import com.digitalschool.app.ui.layout.DsLandscapeFrame
 import com.digitalschool.app.ui.theme.DsColor
 import com.digitalschool.app.ui.theme.DsSpacing
 import com.digitalschool.app.ui.theme.DsTheme
@@ -61,157 +60,159 @@ import androidx.compose.ui.platform.LocalContext
 
 @Composable
 fun StoriesShelfScreen(onOpenStory: (String) -> Unit, onBack: () -> Unit) {
-    val lang = AppStore.currentChild?.lessonLanguage ?: "en"
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(DsColor.ClaySkyTop, DsColor.ClaySkyBottom)))
-            .verticalScroll(rememberScrollState())
-            .padding(DsSpacing.l),
-        verticalArrangement = Arrangement.spacedBy(DsSpacing.l),
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
-            CircleIconButton(icon = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.cd_back), onClick = onBack)
-            SectionHeader(text = stringResource(R.string.stories_title))
-        }
-        StoryCatalog.stories.forEach { story ->
-            ClayListCard(onClick = { onOpenStory(story.id) }, modifier = Modifier.fillMaxWidth()) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
-                    StoryArtFigure(art = story.pages.first().art, modifier = Modifier.size(64.dp))
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(text = story.title.forLanguage(lang), style = MaterialTheme.typography.titleMedium)
-                        Text(
-                            text = stringResource(R.string.story_page_of, localizeNumber(story.pages.size, lang), localizeNumber(story.pages.size, lang)),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
+    DsLandscapeFrame {
+        val lang = AppStore.currentChild?.lessonLanguage ?: "en"
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(DsSpacing.l),
+            verticalArrangement = Arrangement.spacedBy(DsSpacing.l),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
+                CircleIconButton(icon = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.cd_back), onClick = onBack)
+                SectionHeader(text = stringResource(R.string.stories_title))
+            }
+            StoryCatalog.stories.forEach { story ->
+                ClayListCard(onClick = { onOpenStory(story.id) }, modifier = Modifier.fillMaxWidth()) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
+                        StoryArtFigure(art = story.pages.first().art, modifier = Modifier.size(64.dp))
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(text = story.title.forLanguage(lang), style = MaterialTheme.typography.titleMedium)
+                            Text(
+                                text = stringResource(R.string.story_page_of, localizeNumber(story.pages.size, lang), localizeNumber(story.pages.size, lang)),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
                     }
                 }
             }
+            StateBanner(kind = BannerKind.INFO, text = stringResource(R.string.story_resume_note))
         }
-        StateBanner(kind = BannerKind.INFO, text = stringResource(R.string.story_resume_note))
     }
 }
 
 @Composable
 fun StoryReaderScreen(storyId: String, onBack: () -> Unit) {
-    val lang = AppStore.currentChild?.lessonLanguage ?: "en"
-    val story: Story? = StoryCatalog.byId(storyId)
+    DsLandscapeFrame {
+        val lang = AppStore.currentChild?.lessonLanguage ?: "en"
+        val story: Story? = StoryCatalog.byId(storyId)
 
-    var recorded by rememberSaveable { mutableStateOf(false) }
-    LaunchedEffect(Unit) {
-        if (!recorded) {
-            AppStore.recordEvent(AppStore.SessionEventType.STORY_OPENED)
-            recorded = true
-        }
-    }
-
-    if (story == null) {
-        LessonMissingScreen(onBack = onBack)
-        return
-    }
-
-    var page by rememberSaveable(storyId) { mutableIntStateOf(AppStore.bookmarkFor(AppStore.currentChild?.id, storyId)) }
-    val totalPages = story.pages.size
-    val safePage = page.coerceIn(0, totalPages - 1)
-    if (page != safePage) page = safePage
-
-    LaunchedEffect(safePage) { AppStore.setBookmark(AppStore.currentChild?.id, storyId, safePage) }
-
-    // Bundled-clip narration: the storyteller reads the page; captions always remain.
-    // Focus releases on pause or exit so nothing plays over other apps or in background.
-    val context = LocalContext.current
-    val lifecycleOwner = context as? androidx.lifecycle.LifecycleOwner
-    val narrationKey = "story-$storyId"
-    var narrationMissing by rememberSaveable { mutableStateOf(false) }
-    var narrationPlaying by rememberSaveable { mutableStateOf(false) }
-
-    DisposableEffect(lifecycleOwner, narrationKey) {
-        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
-            if (event == androidx.lifecycle.Lifecycle.Event.ON_PAUSE) {
-                NarrationPlayer.stop(narrationKey)
-                narrationPlaying = false
+        var recorded by rememberSaveable { mutableStateOf(false) }
+        LaunchedEffect(Unit) {
+            if (!recorded) {
+                AppStore.recordEvent(AppStore.SessionEventType.STORY_OPENED)
+                recorded = true
             }
         }
-        lifecycleOwner?.lifecycle?.addObserver(observer)
-        onDispose {
-            lifecycleOwner?.lifecycle?.removeObserver(observer)
-            NarrationPlayer.stop(narrationKey)
-        }
-    }
 
-    val pageText = story.pages[safePage].text.forLanguage(lang)
-    LaunchedEffect(safePage, lang) {
-        narrationPlaying = false
-        narrationMissing = false
-        val result = NarrationPlayer.play(
-            context = context,
-            key = narrationKey,
-            text = pageText,
-            language = lang,
-            onLineStart = { narrationPlaying = true },
-            onComplete = { narrationPlaying = false },
-            onError = { narrationMissing = true; narrationPlaying = false },
-        )
-        narrationMissing = narrationMissing || result.missing
-    }
-    if (narrationMissing) {
-        StateBanner(kind = BannerKind.INFO, text = stringResource(R.string.audio_missing_note))
-    } else {
-        StateBanner(kind = BannerKind.INFO, text = stringResource(R.string.audio_note))
-    }
-
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(DsColor.ClaySkyTop, DsColor.ClaySkyBottom)))
-            .verticalScroll(rememberScrollState())
-            .padding(DsSpacing.l),
-        verticalArrangement = Arrangement.spacedBy(DsSpacing.l),
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
-            CircleIconButton(icon = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.cd_back), onClick = onBack)
-            Text(
-                text = story.title.forLanguage(lang),
-                style = MaterialTheme.typography.titleMedium,
-                modifier = Modifier.weight(1f),
-            )
+        if (story == null) {
+            LessonMissingContent(onBack = onBack)
+            return@DsLandscapeFrame
         }
-        ProgressDots(
-            total = totalPages,
-            current = safePage + 1,
-            progressDescription = stringResource(R.string.story_page_of, localizeNumber(safePage + 1, lang), localizeNumber(totalPages, lang)),
-        )
-        StoryArtFigure(art = story.pages[safePage].art, modifier = Modifier.fillMaxWidth().height(160.dp))
-        CaptionBubble(
-            speaker = stringResource(R.string.caption_speaker),
-            text = story.pages[safePage].text.forLanguage(lang),
-        )
-        if (safePage == totalPages - 1) {
-            MomoFigure(pose = MomoPose.CELEBRATE, size = 96.dp, modifier = Modifier.align(Alignment.CenterHorizontally))
-            Text(
-                text = stringResource(R.string.story_the_end),
-                style = MaterialTheme.typography.titleLarge,
-                modifier = Modifier.fillMaxWidth(),
+
+        var page by rememberSaveable(storyId) { mutableIntStateOf(AppStore.bookmarkFor(AppStore.currentChild?.id, storyId)) }
+        val totalPages = story.pages.size
+        val safePage = page.coerceIn(0, totalPages - 1)
+        if (page != safePage) page = safePage
+
+        LaunchedEffect(safePage) { AppStore.setBookmark(AppStore.currentChild?.id, storyId, safePage) }
+
+        // Bundled-clip narration: the storyteller reads the page; captions always remain.
+        // Focus releases on pause or exit so nothing plays over other apps or in background.
+        val context = LocalContext.current
+        val lifecycleOwner = context as? androidx.lifecycle.LifecycleOwner
+        val narrationKey = "story-$storyId"
+        var narrationMissing by rememberSaveable { mutableStateOf(false) }
+        var narrationPlaying by rememberSaveable { mutableStateOf(false) }
+
+        DisposableEffect(lifecycleOwner, narrationKey) {
+            val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+                if (event == androidx.lifecycle.Lifecycle.Event.ON_PAUSE) {
+                    NarrationPlayer.stop(narrationKey)
+                    narrationPlaying = false
+                }
+            }
+            lifecycleOwner?.lifecycle?.addObserver(observer)
+            onDispose {
+                lifecycleOwner?.lifecycle?.removeObserver(observer)
+                NarrationPlayer.stop(narrationKey)
+            }
+        }
+
+        val pageText = story.pages[safePage].text.forLanguage(lang)
+        LaunchedEffect(safePage, lang) {
+            narrationPlaying = false
+            narrationMissing = false
+            val result = NarrationPlayer.play(
+                context = context,
+                key = narrationKey,
+                text = pageText,
+                language = lang,
+                onLineStart = { narrationPlaying = true },
+                onComplete = { narrationPlaying = false },
+                onError = { narrationMissing = true; narrationPlaying = false },
             )
-            ChildActionButton(
-                text = stringResource(R.string.story_read_again),
-                onClick = { page = 0 },
-                modifier = Modifier.fillMaxWidth(),
-            )
+            narrationMissing = narrationMissing || result.missing
+        }
+        if (narrationMissing) {
+            StateBanner(kind = BannerKind.INFO, text = stringResource(R.string.audio_missing_note))
         } else {
-            Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
-                QuietButton(
-                    text = stringResource(R.string.story_prev),
-                    onClick = { if (safePage > 0) page = safePage - 1 },
-                    enabled = safePage > 0,
+            StateBanner(kind = BannerKind.INFO, text = stringResource(R.string.audio_note))
+        }
+
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(DsSpacing.l),
+            verticalArrangement = Arrangement.spacedBy(DsSpacing.l),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
+                CircleIconButton(icon = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.cd_back), onClick = onBack)
+                Text(
+                    text = story.title.forLanguage(lang),
+                    style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.weight(1f),
+                )
+            }
+            ProgressDots(
+                total = totalPages,
+                current = safePage + 1,
+                progressDescription = stringResource(R.string.story_page_of, localizeNumber(safePage + 1, lang), localizeNumber(totalPages, lang)),
+            )
+            StoryArtFigure(art = story.pages[safePage].art, modifier = Modifier.fillMaxWidth().height(160.dp))
+            CaptionBubble(
+                speaker = stringResource(R.string.caption_speaker),
+                text = story.pages[safePage].text.forLanguage(lang),
+            )
+            if (safePage == totalPages - 1) {
+                MomoFigure(pose = MomoPose.CELEBRATE, size = 96.dp, modifier = Modifier.align(Alignment.CenterHorizontally))
+                Text(
+                    text = stringResource(R.string.story_the_end),
+                    style = MaterialTheme.typography.titleLarge,
+                    modifier = Modifier.fillMaxWidth(),
                 )
                 ChildActionButton(
-                    text = stringResource(R.string.story_next),
-                    onClick = { page = (safePage + 1).coerceAtMost(totalPages - 1) },
-                    modifier = Modifier.weight(1f),
+                    text = stringResource(R.string.story_read_again),
+                    onClick = { page = 0 },
+                    modifier = Modifier.fillMaxWidth(),
                 )
+            } else {
+                Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
+                    QuietButton(
+                        text = stringResource(R.string.story_prev),
+                        onClick = { if (safePage > 0) page = safePage - 1 },
+                        enabled = safePage > 0,
+                        modifier = Modifier.weight(1f),
+                    )
+                    ChildActionButton(
+                        text = stringResource(R.string.story_next),
+                        onClick = { page = (safePage + 1).coerceAtMost(totalPages - 1) },
+                        modifier = Modifier.weight(1f),
+                    )
+                }
             }
         }
     }

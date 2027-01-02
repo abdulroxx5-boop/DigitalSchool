@@ -78,5 +78,10 @@ dependencies {
     testImplementation(libs.robolectric)
     testImplementation(libs.androidx.test.core)
     testImplementation(libs.androidx.test.junit)
+    // The landscape frame is verified on a real composition: Robolectric + the Compose test rule.
+    testImplementation(platform(libs.compose.bom))
+    testImplementation(libs.compose.ui.test.junit4)
     debugImplementation(libs.compose.ui.tooling)
+    // Supplies the ComponentActivity that the Compose test rule launches (debug variant only).
+    debugImplementation(libs.compose.ui.test.manifest)
 }

@@ -31,7 +31,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -52,6 +51,7 @@ import com.digitalschool.app.ui.components.QuietButton
 import com.digitalschool.app.ui.components.SectionHeader
 import com.digitalschool.app.ui.components.StateBanner
 import com.digitalschool.app.ui.components.StatCard
+import com.digitalschool.app.ui.layout.DsLandscapeFrame
 import com.digitalschool.app.ui.theme.DsColor
 import com.digitalschool.app.ui.theme.DsSpacing
 import com.digitalschool.app.ui.theme.DsTheme
@@ -61,126 +61,128 @@ private const val TOTAL_ROUNDS = 5
 
 @Composable
 fun GamesHubScreen(onOpenGame: () -> Unit, onBack: () -> Unit) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(DsColor.ClaySkyTop, DsColor.ClaySkyBottom)))
-            .verticalScroll(rememberScrollState())
-            .padding(DsSpacing.l),
-        verticalArrangement = Arrangement.spacedBy(DsSpacing.l),
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
-            CircleIconButton(icon = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.cd_back), onClick = onBack)
-            SectionHeader(text = stringResource(R.string.games_title))
-        }
-        ClayListCard(onClick = onOpenGame, modifier = Modifier.fillMaxWidth()) {
+    DsLandscapeFrame {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(DsSpacing.l),
+            verticalArrangement = Arrangement.spacedBy(DsSpacing.l),
+        ) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
-                Box(
-                    modifier = Modifier.size(48.dp).background(DsColor.MangoLight, CircleShape),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Icon(Icons.Filled.SportsEsports, contentDescription = null, tint = DsColor.Ink, modifier = Modifier.size(24.dp))
-                }
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(text = stringResource(R.string.game_count_title), style = MaterialTheme.typography.titleMedium)
-                    Text(
-                        text = stringResource(R.string.game_instruction),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+                CircleIconButton(icon = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.cd_back), onClick = onBack)
+                SectionHeader(text = stringResource(R.string.games_title))
+            }
+            ClayListCard(onClick = onOpenGame, modifier = Modifier.fillMaxWidth()) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
+                    Box(
+                        modifier = Modifier.size(48.dp).background(DsColor.MangoLight, CircleShape),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(Icons.Filled.SportsEsports, contentDescription = null, tint = DsColor.Ink, modifier = Modifier.size(24.dp))
+                    }
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(text = stringResource(R.string.game_count_title), style = MaterialTheme.typography.titleMedium)
+                        Text(
+                            text = stringResource(R.string.game_instruction),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                 }
             }
+            StateBanner(kind = BannerKind.INFO, text = stringResource(R.string.parent_locked_note))
         }
-        StateBanner(kind = BannerKind.INFO, text = stringResource(R.string.parent_locked_note))
     }
 }
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun CountTapGameScreen(onExit: () -> Unit) {
-    var roundIndex by rememberSaveable { mutableIntStateOf(0) }
-    var firstTryHits by rememberSaveable { mutableIntStateOf(0) }
-    var totalTaps by rememberSaveable { mutableIntStateOf(0) }
-    var wrongThisRound by rememberSaveable { mutableIntStateOf(0) }
-    var wrongPicks by rememberSaveable { mutableStateOf(setOf<Int>()) }
-    var finished by rememberSaveable { mutableStateOf(false) }
+    DsLandscapeFrame {
+        var roundIndex by rememberSaveable { mutableIntStateOf(0) }
+        var firstTryHits by rememberSaveable { mutableIntStateOf(0) }
+        var totalTaps by rememberSaveable { mutableIntStateOf(0) }
+        var wrongThisRound by rememberSaveable { mutableIntStateOf(0) }
+        var wrongPicks by rememberSaveable { mutableStateOf(setOf<Int>()) }
+        var finished by rememberSaveable { mutableStateOf(false) }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(DsColor.ClaySkyTop, DsColor.ClaySkyBottom)))
-            .verticalScroll(rememberScrollState())
-            .padding(DsSpacing.l),
-        verticalArrangement = Arrangement.spacedBy(DsSpacing.l),
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
-            CircleIconButton(icon = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.cd_back), onClick = onExit)
-            SectionHeader(text = stringResource(R.string.game_count_title))
-        }
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(DsSpacing.l),
+            verticalArrangement = Arrangement.spacedBy(DsSpacing.l),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
+                CircleIconButton(icon = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.cd_back), onClick = onExit)
+                SectionHeader(text = stringResource(R.string.game_count_title))
+            }
 
-        if (finished) {
-            MomoFigure(pose = MomoPose.CELEBRATE, size = 110.dp)
-            Text(text = stringResource(R.string.game_summary_title), style = MaterialTheme.typography.titleLarge)
-            Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.l)) {
-                StatCard(label = stringResource(R.string.game_first_try, ""), value = localizeNumber(firstTryHits, "en"), modifier = Modifier.weight(1f))
-                StatCard(label = stringResource(R.string.game_taps, ""), value = localizeNumber(totalTaps, "en"), modifier = Modifier.weight(1f))
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
-                QuietButton(
-                    text = stringResource(R.string.game_play_again),
-                    onClick = {
-                        roundIndex = 0
-                        firstTryHits = 0
-                        totalTaps = 0
-                        wrongThisRound = 0
-                        wrongPicks = emptySet()
-                        finished = false
-                    },
-                    modifier = Modifier.weight(1f),
-                )
-                QuietButton(text = stringResource(R.string.back), onClick = onExit, modifier = Modifier.weight(1f))
-            }
-        } else {
-            val round = generateCountRound(roundIndex)
-            Text(
-                text = stringResource(R.string.game_round_of, localizeNumber(roundIndex + 1, "en"), localizeNumber(TOTAL_ROUNDS, "en")),
-                style = MaterialTheme.typography.labelLarge,
-                color = DsColor.Secondary,
-            )
-            ProgressDots(total = TOTAL_ROUNDS, current = roundIndex + 1, progressDescription = stringResource(R.string.cd_step_progress))
-            Text(text = stringResource(R.string.game_instruction), style = MaterialTheme.typography.titleMedium)
-            MomoFigure(pose = if (wrongThisRound > 0) MomoPose.LISTEN else MomoPose.TALK, size = 72.dp)
-            if (wrongThisRound > 0) {
-                StateBanner(kind = BannerKind.WARNING, text = stringResource(R.string.game_wrong_nudge))
-            }
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(DsSpacing.m),
-                verticalArrangement = Arrangement.spacedBy(DsSpacing.m),
-            ) {
-                round.optionCounts.forEachIndexed { index, count ->
-                    val isWrongPick = index in wrongPicks
-                    DotCard(
-                        count = count,
-                        enabled = !isWrongPick,
+            if (finished) {
+                MomoFigure(pose = MomoPose.CELEBRATE, size = 110.dp)
+                Text(text = stringResource(R.string.game_summary_title), style = MaterialTheme.typography.titleLarge)
+                Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.l)) {
+                    StatCard(label = stringResource(R.string.game_first_try, ""), value = localizeNumber(firstTryHits, "en"), modifier = Modifier.weight(1f))
+                    StatCard(label = stringResource(R.string.game_taps, ""), value = localizeNumber(totalTaps, "en"), modifier = Modifier.weight(1f))
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
+                    QuietButton(
+                        text = stringResource(R.string.game_play_again),
                         onClick = {
-                            totalTaps++
-                            if (count == round.targetCount) {
-                                if (wrongThisRound == 0) firstTryHits++
-                                if (roundIndex + 1 >= TOTAL_ROUNDS) {
-                                    AppStore.recordEvent(AppStore.SessionEventType.GAME_PLAYED)
-                                    finished = true
-                                } else {
-                                    roundIndex++
-                                    wrongThisRound = 0
-                                    wrongPicks = emptySet()
-                                }
-                            } else {
-                                wrongThisRound++
-                                wrongPicks = wrongPicks + index
-                            }
+                            roundIndex = 0
+                            firstTryHits = 0
+                            totalTaps = 0
+                            wrongThisRound = 0
+                            wrongPicks = emptySet()
+                            finished = false
                         },
-                        modifier = Modifier.widthIn(min = 104.dp),
+                        modifier = Modifier.weight(1f),
                     )
+                    QuietButton(text = stringResource(R.string.back), onClick = onExit, modifier = Modifier.weight(1f))
+                }
+            } else {
+                val round = generateCountRound(roundIndex)
+                Text(
+                    text = stringResource(R.string.game_round_of, localizeNumber(roundIndex + 1, "en"), localizeNumber(TOTAL_ROUNDS, "en")),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = DsColor.Secondary,
+                )
+                ProgressDots(total = TOTAL_ROUNDS, current = roundIndex + 1, progressDescription = stringResource(R.string.cd_step_progress))
+                Text(text = stringResource(R.string.game_instruction), style = MaterialTheme.typography.titleMedium)
+                MomoFigure(pose = if (wrongThisRound > 0) MomoPose.LISTEN else MomoPose.TALK, size = 72.dp)
+                if (wrongThisRound > 0) {
+                    StateBanner(kind = BannerKind.WARNING, text = stringResource(R.string.game_wrong_nudge))
+                }
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(DsSpacing.m),
+                    verticalArrangement = Arrangement.spacedBy(DsSpacing.m),
+                ) {
+                    round.optionCounts.forEachIndexed { index, count ->
+                        val isWrongPick = index in wrongPicks
+                        DotCard(
+                            count = count,
+                            enabled = !isWrongPick,
+                            onClick = {
+                                totalTaps++
+                                if (count == round.targetCount) {
+                                    if (wrongThisRound == 0) firstTryHits++
+                                    if (roundIndex + 1 >= TOTAL_ROUNDS) {
+                                        AppStore.recordEvent(AppStore.SessionEventType.GAME_PLAYED)
+                                        finished = true
+                                    } else {
+                                        roundIndex++
+                                        wrongThisRound = 0
+                                        wrongPicks = emptySet()
+                                    }
+                                } else {
+                                    wrongThisRound++
+                                    wrongPicks = wrongPicks + index
+                                }
+                            },
+                            modifier = Modifier.widthIn(min = 104.dp),
+                        )
+                    }
                 }
             }
         }

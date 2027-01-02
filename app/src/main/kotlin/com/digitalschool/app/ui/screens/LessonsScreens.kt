@@ -27,7 +27,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
@@ -47,6 +46,7 @@ import com.digitalschool.app.ui.components.clayGradient
 import com.digitalschool.app.ui.components.EmptyState
 import com.digitalschool.app.ui.components.SectionHeader
 import com.digitalschool.app.ui.components.StateBanner
+import com.digitalschool.app.ui.layout.DsLandscapeFrame
 import com.digitalschool.app.ui.theme.DsColor
 import com.digitalschool.app.ui.theme.DsSpacing
 import com.digitalschool.app.ui.theme.DsTheme
@@ -75,69 +75,134 @@ private fun subjectGrad(id: String): ClayTileColors = when (id) {
 
 @Composable
 fun LessonsHubScreen(onOpenSubject: (String) -> Unit, onBack: () -> Unit) {
-    val lang = AppStore.currentChild?.lessonLanguage ?: "en"
-    val classLevel = AppStore.currentChild?.classLevel
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(DsColor.ClaySkyTop, DsColor.ClaySkyBottom)))
-            .verticalScroll(rememberScrollState())
-            .padding(DsSpacing.l),
-        verticalArrangement = Arrangement.spacedBy(DsSpacing.l),
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
-            CircleIconButton(icon = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.cd_back), onClick = onBack)
-            SectionHeader(text = stringResource(R.string.lessons_title))
-        }
+    DsLandscapeFrame {
+        val lang = AppStore.currentChild?.lessonLanguage ?: "en"
+        val classLevel = AppStore.currentChild?.classLevel
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(DsSpacing.l),
+            verticalArrangement = Arrangement.spacedBy(DsSpacing.l),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
+                CircleIconButton(icon = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.cd_back), onClick = onBack)
+                SectionHeader(text = stringResource(R.string.lessons_title))
+            }
 
-        when {
-            LessonCatalog.loadFailed -> {
-                StateBanner(kind = BannerKind.ERROR, text = stringResource(R.string.content_error_body))
-                EmptyState(
-                    title = stringResource(R.string.content_error_title),
-                    body = stringResource(R.string.content_error_body),
-                )
-                ChildActionButton(
-                    text = stringResource(R.string.content_retry),
-                    onClick = { AppStore.retryCatalog() },
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
-            !LessonCatalog.isLoaded -> {
-                Text(
-                    text = stringResource(R.string.content_loading),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            else -> {
-                val subjects = if (classLevel != null) LessonCatalog.subjectsFor(classLevel) else LessonCatalog.subjects
-                if (subjects.isEmpty()) {
+            when {
+                LessonCatalog.loadFailed -> {
+                    StateBanner(kind = BannerKind.ERROR, text = stringResource(R.string.content_error_body))
                     EmptyState(
                         title = stringResource(R.string.content_error_title),
                         body = stringResource(R.string.content_error_body),
                     )
+                    ChildActionButton(
+                        text = stringResource(R.string.content_retry),
+                        onClick = { AppStore.retryCatalog() },
+                        modifier = Modifier.fillMaxWidth(),
+                    )
                 }
-                subjects.forEach { subject ->
-                    ClayListCard(onClick = { onOpenSubject(subject.id) }, modifier = Modifier.fillMaxWidth()) {
-                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
-                            Box(
-                                modifier = Modifier
-                                    .size(52.dp)
-                                    .background(clayGradient(subjectGrad(subject.id).top, subjectGrad(subject.id).bottom), RoundedCornerShape(18.dp)),
-                                contentAlignment = Alignment.Center,
-                            ) {
-                                Icon(subjectIcon(subject.id), contentDescription = null, tint = Color.White, modifier = Modifier.size(26.dp))
+                !LessonCatalog.isLoaded -> {
+                    Text(
+                        text = stringResource(R.string.content_loading),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                else -> {
+                    val subjects = if (classLevel != null) LessonCatalog.subjectsFor(classLevel) else LessonCatalog.subjects
+                    if (subjects.isEmpty()) {
+                        EmptyState(
+                            title = stringResource(R.string.content_error_title),
+                            body = stringResource(R.string.content_error_body),
+                        )
+                    }
+                    subjects.forEach { subject ->
+                        ClayListCard(onClick = { onOpenSubject(subject.id) }, modifier = Modifier.fillMaxWidth()) {
+                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(52.dp)
+                                        .background(clayGradient(subjectGrad(subject.id).top, subjectGrad(subject.id).bottom), RoundedCornerShape(18.dp)),
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    Icon(subjectIcon(subject.id), contentDescription = null, tint = Color.White, modifier = Modifier.size(26.dp))
+                                }
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(text = stringResource(subjectNameRes(subject.id)), style = MaterialTheme.typography.titleMedium)
+                                    Text(
+                                        text = stringResource(
+                                            R.string.lessons_count,
+                                            localizeNumber(LessonCatalog.lessonsIn(subject, classLevel), lang),
+                                        ),
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                }
+                                Icon(
+                                    Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
                             }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun SubjectLessonsScreen(subjectId: String, onOpenLesson: (String) -> Unit, onBack: () -> Unit) {
+    DsLandscapeFrame {
+        val lang = AppStore.currentChild?.lessonLanguage ?: "en"
+        val classLevel = AppStore.currentChild?.classLevel
+        val completed = AppStore.completedForCurrentChild
+        val subject: Subject? = LessonCatalog.subjectById(subjectId)
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(DsSpacing.l),
+            verticalArrangement = Arrangement.spacedBy(DsSpacing.l),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
+                CircleIconButton(icon = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.cd_back), onClick = onBack)
+                if (subject != null) {
+                    SectionHeader(text = stringResource(subjectNameRes(subject.id)))
+                }
+            }
+            if (subject == null) {
+                EmptyState(
+                    title = stringResource(R.string.lesson_missing_title),
+                    body = stringResource(R.string.lesson_missing_body),
+                )
+                return@Column
+            }
+            subject.chapters.forEach { chapter ->
+                val lessons = chapter.lessons.filter { classLevel == null || classLevel in it.classes }
+                if (lessons.isEmpty()) return@forEach
+                SectionHeader(text = chapter.title.forLanguage(lang), modifier = Modifier.padding(top = DsSpacing.s))
+                lessons.forEach { lesson ->
+                    val isCompleted = lesson.id in completed
+                    ClayListCard(onClick = { onOpenLesson(lesson.id) }, modifier = Modifier.fillMaxWidth()) {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
                             Column(modifier = Modifier.weight(1f)) {
-                                Text(text = stringResource(subjectNameRes(subject.id)), style = MaterialTheme.typography.titleMedium)
+                                Text(text = lesson.title.forLanguage(lang), style = MaterialTheme.typography.titleMedium)
                                 Text(
-                                    text = stringResource(
-                                        R.string.lessons_count,
-                                        localizeNumber(LessonCatalog.lessonsIn(subject, classLevel), lang),
-                                    ),
+                                    text = stringResource(R.string.steps_count, localizeNumber(lesson.steps.size, lang)),
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                            if (isCompleted) {
+                                Icon(
+                                    Icons.Filled.CheckCircle,
+                                    contentDescription = stringResource(R.string.completed_label),
+                                    tint = DsColor.Success,
+                                    modifier = Modifier.size(24.dp),
                                 )
                             }
                             Icon(
@@ -154,73 +219,24 @@ fun LessonsHubScreen(onOpenSubject: (String) -> Unit, onBack: () -> Unit) {
 }
 
 @Composable
-fun SubjectLessonsScreen(subjectId: String, onOpenLesson: (String) -> Unit, onBack: () -> Unit) {
-    val lang = AppStore.currentChild?.lessonLanguage ?: "en"
-    val classLevel = AppStore.currentChild?.classLevel
-    val completed = AppStore.completedForCurrentChild
-    val subject: Subject? = LessonCatalog.subjectById(subjectId)
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(DsColor.ClaySkyTop, DsColor.ClaySkyBottom)))
-            .verticalScroll(rememberScrollState())
-            .padding(DsSpacing.l),
-        verticalArrangement = Arrangement.spacedBy(DsSpacing.l),
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
-            CircleIconButton(icon = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.cd_back), onClick = onBack)
-            if (subject != null) {
-                SectionHeader(text = stringResource(subjectNameRes(subject.id)))
-            }
-        }
-        if (subject == null) {
-            EmptyState(
-                title = stringResource(R.string.lesson_missing_title),
-                body = stringResource(R.string.lesson_missing_body),
-            )
-            return@Column
-        }
-        subject.chapters.forEach { chapter ->
-            val lessons = chapter.lessons.filter { classLevel == null || classLevel in it.classes }
-            if (lessons.isEmpty()) return@forEach
-            SectionHeader(text = chapter.title.forLanguage(lang), modifier = Modifier.padding(top = DsSpacing.s))
-            lessons.forEach { lesson ->
-                val isCompleted = lesson.id in completed
-                ClayListCard(onClick = { onOpenLesson(lesson.id) }, modifier = Modifier.fillMaxWidth()) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(text = lesson.title.forLanguage(lang), style = MaterialTheme.typography.titleMedium)
-                            Text(
-                                text = stringResource(R.string.steps_count, localizeNumber(lesson.steps.size, lang)),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                        if (isCompleted) {
-                            Icon(
-                                Icons.Filled.CheckCircle,
-                                contentDescription = stringResource(R.string.completed_label),
-                                tint = DsColor.Success,
-                                modifier = Modifier.size(24.dp),
-                            )
-                        }
-                        Icon(
-                            Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                }
-            }
-        }
+fun LessonMissingScreen(onBack: () -> Unit) {
+    DsLandscapeFrame {
+        LessonMissingContent(onBack = onBack)
     }
 }
 
+/**
+ * The missing-lesson state on its own, without the landscape shell.
+ *
+ * A screen that already sits inside a frame (the story reader) reuses this instead of nesting a
+ * second deck inside the first.
+ */
 @Composable
-fun LessonMissingScreen(onBack: () -> Unit) {
+internal fun LessonMissingContent(onBack: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .verticalScroll(rememberScrollState())
             .padding(DsSpacing.l),
         verticalArrangement = Arrangement.spacedBy(DsSpacing.l),
     ) {

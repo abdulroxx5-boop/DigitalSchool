@@ -38,6 +38,24 @@ Tier is computed from `BoxWithConstraints` at runtime, so a foldable unfolding m
 live. No width-based ternaries scattered in screens — a single `DsWindowSize` value object is
 injected.
 
+### 3.1 · Phase P0, as built (31 December 2026)
+
+The table above is the **target** composition of the finished campus. Phase P0 ships the
+landscape foundation without any 3D art, so it lands two deliberate differences:
+
+| Item | Target (§3) | Phase P0, as built | Why |
+| --- | --- | --- | --- |
+| Stage share | 42–60 % of the height | a **slim band of 64–96 dp** (`DsLayoutPolicy.p0StageBandDp`), capped at 34 % of the window | P0 adds no 3D content: a 60 % band of empty sky would take the working area away from the screens that already work. The band shrinks further (to a 24 dp minimum) when the child enlarges the text. P2 replaces it with `DsWindowSize.stageHeightFraction`. |
+| Deck width | centred 720 dp sheet on L/XL (§6.1) | full width minus the grid margin | the parent area keeps dense tables and reports; narrowing the deck to 720 dp would cut them before P6 re-lays them out. |
+| Deck content | 12-column grid inside the deck | the existing screens keep their own layout, the shell only owns the sheet, the insets and the scroll | P0 re-flows, it does not redesign. The tier metrics are already available to every screen through `LocalDsWindowSize`. |
+
+Everything else in this document is implemented as written: the manifest lock, the portrait
+"turn your device" card, the safe-area padding, the tier table, the RTL rule (only the deck
+mirrors) and the 200 % text-scale rule (the deck scrolls, the stage shrinks).
+
+The pure rules live in `app/src/main/kotlin/com/digitalschool/app/ui/layout/DsLayoutPolicy.kt`
+(tiers, insets, mirroring, text scale) and are unit-tested without Android or Compose.
+
 ## 4 · Grid, spacing and safe areas
 
 - **Grid:** 12 columns, 24 dp gutter, outer margin 32 dp (L/XL), 24 dp (M), 16 dp (S/XS).

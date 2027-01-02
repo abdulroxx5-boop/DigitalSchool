@@ -1,5 +1,6 @@
 package com.digitalschool.app
 
+import android.content.pm.ActivityInfo
 import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -11,6 +12,9 @@ import com.digitalschool.app.ui.theme.DsTheme
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Phase P0: the whole app is a landscape experience; the manifest already locks it, and
+        // this keeps the same promise if the activity is ever started programmatically.
+        requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
         enableEdgeToEdge()
         AppStore.init(applicationContext)
         setContent {

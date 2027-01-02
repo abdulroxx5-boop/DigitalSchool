@@ -12,9 +12,17 @@
         android:localeConfig="@xml/locales_config"
         android:supportsRtl="true"
         android:theme="@style/Theme.DigitalSchool">
+        <!--
+            Landscape-only experience (Premium 3D School Universe, phase P0).
+            configChanges keeps the activity alive across folds and resizes so the deck never
+            restarts a lesson; the Compose shell re-composes from the new size itself.
+        -->
         <activity
             android:name=".MainActivity"
-            android:exported="true">
+            android:exported="true"
+            android:screenOrientation="sensorLandscape"
+            android:resizeableActivity="true"
+            android:configChanges="keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|density">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />

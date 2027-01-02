@@ -48,6 +48,7 @@ import com.digitalschool.app.ui.components.CircleIconButton
 import com.digitalschool.app.ui.components.DsChip
 import com.digitalschool.app.ui.components.SectionHeader
 import com.digitalschool.app.ui.components.StateBanner
+import com.digitalschool.app.ui.layout.DsLandscapeFrame
 import com.digitalschool.app.ui.theme.DsColor
 import com.digitalschool.app.ui.theme.DsSpacing
 import com.digitalschool.app.ui.theme.DsTheme
@@ -61,239 +62,241 @@ import java.io.File
  */
 @Composable
 fun SpeakScreen(onExit: () -> Unit) {
-    val context = LocalContext.current
-    val lang = AppStore.currentChild?.lessonLanguage ?: "en"
-    val childId = AppStore.currentChild?.id
+    DsLandscapeFrame {
+        val context = LocalContext.current
+        val lang = AppStore.currentChild?.lessonLanguage ?: "en"
+        val childId = AppStore.currentChild?.id
 
-    var consented by rememberSaveable { mutableStateOf(false) }
-    var micGranted by rememberSaveable { mutableStateOf(false) }
-    var wordIndex by rememberSaveable { mutableIntStateOf(0) }
-    var recording by remember { mutableStateOf(false) }
-    var recordedFile by remember { mutableStateOf<File?>(null) }
-    var playing by remember { mutableStateOf(false) }
-    var banner by remember { mutableStateOf<Pair<BannerKind, String>?>(null) }
+        var consented by rememberSaveable { mutableStateOf(false) }
+        var micGranted by rememberSaveable { mutableStateOf(false) }
+        var wordIndex by rememberSaveable { mutableIntStateOf(0) }
+        var recording by remember { mutableStateOf(false) }
+        var recordedFile by remember { mutableStateOf<File?>(null) }
+        var playing by remember { mutableStateOf(false) }
+        var banner by remember { mutableStateOf<Pair<BannerKind, String>?>(null) }
 
-    val recorder = remember { mutableStateOf<MediaRecorder?>(null) }
-    val player = remember { mutableStateOf<MediaPlayer?>(null) }
+        val recorder = remember { mutableStateOf<MediaRecorder?>(null) }
+        val player = remember { mutableStateOf<MediaPlayer?>(null) }
 
-    val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        micGranted = granted
-        if (!granted) {
-            banner = BannerKind.INFO to context.getString(R.string.speak_denied)
-        }
-    }
-
-    fun stopRecording() {
-        try {
-            recorder.value?.stop()
-            recordedFile?.let { if (it.length() > 0) AppStore.recordEvent(AppStore.SessionEventType.SPEAKING_PRACTICED) }
-        } catch (e: Exception) {
-            banner = BannerKind.ERROR to context.getString(R.string.speak_error)
-        }
-        recorder.value?.release()
-        recorder.value = null
-        recording = false
-    }
-
-    fun stopPlayback() {
-        player.value?.stop()
-        player.value?.release()
-        player.value = null
-        playing = false
-    }
-
-    // Capture stops the moment this screen leaves composition (navigation or background).
-    DisposableEffect(Unit) {
-        onDispose {
-            if (recording) {
-                try { recorder.value?.stop() } catch (e: Exception) { /* nothing recorded */ }
-                recorder.value?.release()
-                recorder.value = null
+        val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            micGranted = granted
+            if (!granted) {
+                banner = BannerKind.INFO to context.getString(R.string.speak_denied)
             }
+        }
+
+        fun stopRecording() {
+            try {
+                recorder.value?.stop()
+                recordedFile?.let { if (it.length() > 0) AppStore.recordEvent(AppStore.SessionEventType.SPEAKING_PRACTICED) }
+            } catch (e: Exception) {
+                banner = BannerKind.ERROR to context.getString(R.string.speak_error)
+            }
+            recorder.value?.release()
+            recorder.value = null
+            recording = false
+        }
+
+        fun stopPlayback() {
+            player.value?.stop()
             player.value?.release()
             player.value = null
-        }
-    }
-
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(DsSpacing.l),
-        verticalArrangement = Arrangement.spacedBy(DsSpacing.m),
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
-            CircleIconButton(icon = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.cd_back), onClick = {
-                if (recording) stopRecording()
-                if (playing) stopPlayback()
-                onExit()
-            })
-            SectionHeader(text = stringResource(R.string.activity_speaking))
+            playing = false
         }
 
-        banner?.let { (kind, text) -> StateBanner(kind = kind, text = text) }
-
-        if (!consented) {
-            StateBanner(kind = BannerKind.INFO, text = stringResource(R.string.speak_consent_body))
-            Text(
-                text = stringResource(R.string.speak_consent_note),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            ChildActionButton(
-                text = stringResource(R.string.speak_consent_allow),
-                onClick = { consented = true },
-                modifier = Modifier.fillMaxWidth(),
-            )
-        } else if (!micGranted) {
-            StateBanner(kind = BannerKind.INFO, text = stringResource(R.string.speak_perm_note))
-            Text(
-                text = stringResource(R.string.speak_denied),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            ChildActionButton(
-                text = stringResource(R.string.speak_perm_allow),
-                onClick = {
-                    if (childId != null) {
-                        permissionLauncher.launch(android.Manifest.permission.RECORD_AUDIO)
-                    }
-                },
-                modifier = Modifier.fillMaxWidth(),
-            )
-        } else {
-            val word = WordCatalog.words[wordIndex % WordCatalog.words.size]
-            Text(text = stringResource(R.string.speak_words_label), style = MaterialTheme.typography.labelLarge)
-            Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.s)) {
-                WordCatalog.words.forEachIndexed { index, item ->
-                    DsChip(
-                        text = WordCatalog.display(item, lang),
-                        selected = index == wordIndex % WordCatalog.words.size,
-                        onClick = {
-                            if (!recording) {
-                                wordIndex = index
-                                recordedFile = null
-                            }
-                        },
-                    )
+        // Capture stops the moment this screen leaves composition (navigation or background).
+        DisposableEffect(Unit) {
+            onDispose {
+                if (recording) {
+                    try { recorder.value?.stop() } catch (e: Exception) { /* nothing recorded */ }
+                    recorder.value?.release()
+                    recorder.value = null
                 }
+                player.value?.release()
+                player.value = null
+            }
+        }
+
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(DsSpacing.l),
+            verticalArrangement = Arrangement.spacedBy(DsSpacing.m),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
+                CircleIconButton(icon = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.cd_back), onClick = {
+                    if (recording) stopRecording()
+                    if (playing) stopPlayback()
+                    onExit()
+                })
+                SectionHeader(text = stringResource(R.string.activity_speaking))
             }
 
-            Surface(
-                modifier = Modifier.fillMaxWidth(),
-                shape = MaterialTheme.shapes.extraLarge,
-                color = DsColor.PrimaryContainer,
-            ) {
+            banner?.let { (kind, text) -> StateBanner(kind = kind, text = text) }
+
+            if (!consented) {
+                StateBanner(kind = BannerKind.INFO, text = stringResource(R.string.speak_consent_body))
                 Text(
-                    text = WordCatalog.display(word, lang),
-                    style = MaterialTheme.typography.displaySmall,
-                    modifier = Modifier.padding(DsSpacing.xl),
+                    text = stringResource(R.string.speak_consent_note),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-            }
-
-            StateBanner(kind = BannerKind.INFO, text = stringResource(R.string.speak_practice_note))
-
-            if (!recording) {
                 ChildActionButton(
-                    text = stringResource(R.string.speak_record),
+                    text = stringResource(R.string.speak_consent_allow),
+                    onClick = { consented = true },
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            } else if (!micGranted) {
+                StateBanner(kind = BannerKind.INFO, text = stringResource(R.string.speak_perm_note))
+                Text(
+                    text = stringResource(R.string.speak_denied),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                ChildActionButton(
+                    text = stringResource(R.string.speak_perm_allow),
                     onClick = {
-                        if (playing) stopPlayback()
-                        val dir = File(File(context.filesDir, "speaks"), childId ?: "_unassigned")
-                        dir.mkdirs()
-                        val file = File(dir, "speak-${word.id}-${System.currentTimeMillis()}.m4a")
-                        try {
-                            recorder.value = newRecorder(context, file)
-                            recorder.value?.start()
-                            recordedFile = file
-                            recording = true
-                        } catch (e: Exception) {
-                            banner = BannerKind.ERROR to context.getString(R.string.speak_error)
+                        if (childId != null) {
+                            permissionLauncher.launch(android.Manifest.permission.RECORD_AUDIO)
                         }
                     },
                     modifier = Modifier.fillMaxWidth(),
                 )
             } else {
-                Surface(
-                    onClick = { stopRecording() },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(56.dp),
-                    shape = MaterialTheme.shapes.medium,
-                    color = DsColor.Error,
-                ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth().padding(DsSpacing.m),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(DsSpacing.s),
-                    ) {
-                        Icon(Icons.Filled.Pause, contentDescription = null, tint = DsColor.OnPrimary, modifier = Modifier.size(22.dp))
-                        Text(
-                            text = stringResource(R.string.speak_stop),
-                            style = MaterialTheme.typography.labelLarge,
-                            color = DsColor.OnPrimary,
+                val word = WordCatalog.words[wordIndex % WordCatalog.words.size]
+                Text(text = stringResource(R.string.speak_words_label), style = MaterialTheme.typography.labelLarge)
+                Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.s)) {
+                    WordCatalog.words.forEachIndexed { index, item ->
+                        DsChip(
+                            text = WordCatalog.display(item, lang),
+                            selected = index == wordIndex % WordCatalog.words.size,
+                            onClick = {
+                                if (!recording) {
+                                    wordIndex = index
+                                    recordedFile = null
+                                }
+                            },
                         )
                     }
                 }
-            }
 
-            recordedFile?.let { file ->
-                Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
-                    Surface(
+                Surface(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = MaterialTheme.shapes.extraLarge,
+                    color = DsColor.PrimaryContainer,
+                ) {
+                    Text(
+                        text = WordCatalog.display(word, lang),
+                        style = MaterialTheme.typography.displaySmall,
+                        modifier = Modifier.padding(DsSpacing.xl),
+                    )
+                }
+
+                StateBanner(kind = BannerKind.INFO, text = stringResource(R.string.speak_practice_note))
+
+                if (!recording) {
+                    ChildActionButton(
+                        text = stringResource(R.string.speak_record),
                         onClick = {
-                            if (playing) {
-                                stopPlayback()
-                            } else {
-                                try {
-                                    player.value = MediaPlayer().apply {
-                                        setDataSource(file.absolutePath)
-                                        prepare()
-                                        start()
-                                    }
-                                    playing = true
-                                } catch (e: Exception) {
-                                    banner = BannerKind.ERROR to context.getString(R.string.speak_error)
-                                }
+                            if (playing) stopPlayback()
+                            val dir = File(File(context.filesDir, "speaks"), childId ?: "_unassigned")
+                            dir.mkdirs()
+                            val file = File(dir, "speak-${word.id}-${System.currentTimeMillis()}.m4a")
+                            try {
+                                recorder.value = newRecorder(context, file)
+                                recorder.value?.start()
+                                recordedFile = file
+                                recording = true
+                            } catch (e: Exception) {
+                                banner = BannerKind.ERROR to context.getString(R.string.speak_error)
                             }
                         },
-                        modifier = Modifier.weight(1f).height(48.dp),
-                        shape = MaterialTheme.shapes.medium,
-                        color = MaterialTheme.colorScheme.surface,
-                    ) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.Center,
-                        ) {
-                            Icon(
-                                Icons.Filled.Mic,
-                                contentDescription = null,
-                                modifier = Modifier.size(18.dp),
-                                tint = DsColor.Primary,
-                            )
-                            Text(
-                                text = stringResource(if (playing) R.string.speak_stop else R.string.speak_play),
-                                style = MaterialTheme.typography.labelLarge,
-                                color = DsColor.Primary,
-                            )
-                        }
-                    }
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                } else {
                     Surface(
-                        onClick = {
-                            stopPlayback()
-                            file.delete()
-                            recordedFile = null
-                        },
-                        modifier = Modifier.height(48.dp),
+                        onClick = { stopRecording() },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(56.dp),
                         shape = MaterialTheme.shapes.medium,
-                        color = MaterialTheme.colorScheme.errorContainer,
+                        color = DsColor.Error,
                     ) {
                         Row(
-                            modifier = Modifier.padding(horizontal = DsSpacing.m),
+                            modifier = Modifier.fillMaxWidth().padding(DsSpacing.m),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(DsSpacing.s),
                         ) {
-                            Icon(Icons.Filled.Delete, contentDescription = stringResource(R.string.gallery_delete), tint = DsColor.Error, modifier = Modifier.size(18.dp))
-                            Text(stringResource(R.string.gallery_delete), style = MaterialTheme.typography.labelLarge, color = DsColor.Error)
+                            Icon(Icons.Filled.Pause, contentDescription = null, tint = DsColor.OnPrimary, modifier = Modifier.size(22.dp))
+                            Text(
+                                text = stringResource(R.string.speak_stop),
+                                style = MaterialTheme.typography.labelLarge,
+                                color = DsColor.OnPrimary,
+                            )
+                        }
+                    }
+                }
+
+                recordedFile?.let { file ->
+                    Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
+                        Surface(
+                            onClick = {
+                                if (playing) {
+                                    stopPlayback()
+                                } else {
+                                    try {
+                                        player.value = MediaPlayer().apply {
+                                            setDataSource(file.absolutePath)
+                                            prepare()
+                                            start()
+                                        }
+                                        playing = true
+                                    } catch (e: Exception) {
+                                        banner = BannerKind.ERROR to context.getString(R.string.speak_error)
+                                    }
+                                }
+                            },
+                            modifier = Modifier.weight(1f).height(48.dp),
+                            shape = MaterialTheme.shapes.medium,
+                            color = MaterialTheme.colorScheme.surface,
+                        ) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.Center,
+                            ) {
+                                Icon(
+                                    Icons.Filled.Mic,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(18.dp),
+                                    tint = DsColor.Primary,
+                                )
+                                Text(
+                                    text = stringResource(if (playing) R.string.speak_stop else R.string.speak_play),
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = DsColor.Primary,
+                                )
+                            }
+                        }
+                        Surface(
+                            onClick = {
+                                stopPlayback()
+                                file.delete()
+                                recordedFile = null
+                            },
+                            modifier = Modifier.height(48.dp),
+                            shape = MaterialTheme.shapes.medium,
+                            color = MaterialTheme.colorScheme.errorContainer,
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = DsSpacing.m),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(DsSpacing.s),
+                            ) {
+                                Icon(Icons.Filled.Delete, contentDescription = stringResource(R.string.gallery_delete), tint = DsColor.Error, modifier = Modifier.size(18.dp))
+                                Text(stringResource(R.string.gallery_delete), style = MaterialTheme.typography.labelLarge, color = DsColor.Error)
+                            }
                         }
                     }
                 }

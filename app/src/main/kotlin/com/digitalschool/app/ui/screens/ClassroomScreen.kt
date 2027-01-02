@@ -65,6 +65,7 @@ import com.digitalschool.app.ui.components.ProgressDots
 import com.digitalschool.app.ui.components.QuietButton
 import com.digitalschool.app.ui.components.StatCard
 import com.digitalschool.app.ui.components.StateBanner
+import com.digitalschool.app.ui.layout.DsLandscapeFrame
 import com.digitalschool.app.ui.theme.DsColor
 import com.digitalschool.app.ui.theme.DsSpacing
 import com.digitalschool.app.ui.theme.DsTheme
@@ -106,329 +107,331 @@ fun ClassroomScreen(
     onExit: () -> Unit,
     initialState: FlowState? = null,
 ) {
-    var state by rememberSaveable(lesson.id, stateSaver = flowSaver(lesson)) {
-        mutableStateOf(initialState ?: initialFlowState(lesson))
-    }
-    val view = LocalView.current
-    var summaryRecorded by rememberSaveable { mutableStateOf(false) }
-    LaunchedEffect(state.phase) {
-        if (state.phase == FlowPhase.SUMMARY && !summaryRecorded) {
-            // Durable attempt transaction: attempts + progress + completion history persist per child.
-            AppStore.recordLessonCompletion(lesson.id, state.attempts, lesson.steps.size)
-            summaryRecorded = true
+    DsLandscapeFrame {
+        var state by rememberSaveable(lesson.id, stateSaver = flowSaver(lesson)) {
+            mutableStateOf(initialState ?: initialFlowState(lesson))
         }
-    }
-
-    // Bundled-clip narration: Momo speaks lesson captions; captions stay visible regardless.
-    // Audio focus releases on pause or exit so nothing plays over other apps or in background.
-    val context = LocalContext.current
-    val lifecycleOwner = context as? androidx.lifecycle.LifecycleOwner
-    val narrationKey = "classroom-${lesson.id}"
-    var narrationMissing by rememberSaveable { mutableStateOf(false) }
-    var narrationPlaying by rememberSaveable { mutableStateOf(false) }
-
-    DisposableEffect(lifecycleOwner, narrationKey) {
-        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
-            if (event == androidx.lifecycle.Lifecycle.Event.ON_PAUSE) {
-                NarrationPlayer.stop(narrationKey)
-                narrationPlaying = false
+        val view = LocalView.current
+        var summaryRecorded by rememberSaveable { mutableStateOf(false) }
+        LaunchedEffect(state.phase) {
+            if (state.phase == FlowPhase.SUMMARY && !summaryRecorded) {
+                // Durable attempt transaction: attempts + progress + completion history persist per child.
+                AppStore.recordLessonCompletion(lesson.id, state.attempts, lesson.steps.size)
+                summaryRecorded = true
             }
         }
-        lifecycleOwner?.lifecycle?.addObserver(observer)
-        onDispose {
-            lifecycleOwner?.lifecycle?.removeObserver(observer)
-            NarrationPlayer.stop(narrationKey)
-        }
-    }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(DsSpacing.l),
-        verticalArrangement = Arrangement.spacedBy(DsSpacing.l),
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
-            CircleIconButton(
-                icon = Icons.AutoMirrored.Filled.ArrowBack,
-                contentDescription = stringResource(R.string.cd_back),
-                onClick = onExit,
-            )
-            Text(
-                text = lesson.title.forLanguage(lessonLanguage),
-                style = MaterialTheme.typography.titleMedium,
-                modifier = Modifier.weight(1f),
-            )
-        }
+        // Bundled-clip narration: Momo speaks lesson captions; captions stay visible regardless.
+        // Audio focus releases on pause or exit so nothing plays over other apps or in background.
+        val context = LocalContext.current
+        val lifecycleOwner = context as? androidx.lifecycle.LifecycleOwner
+        val narrationKey = "classroom-${lesson.id}"
+        var narrationMissing by rememberSaveable { mutableStateOf(false) }
+        var narrationPlaying by rememberSaveable { mutableStateOf(false) }
 
-        ProgressDots(
-            total = lesson.steps.size,
-            current = if (state.phase == FlowPhase.SUMMARY) lesson.steps.size else state.stepIndex + 1,
-            progressDescription = stringResource(R.string.cd_step_progress),
-        )
-
-        when (state.phase) {
-            FlowPhase.WELCOME -> {
-                val step = state.currentStep as Step.Welcome
-                Text(
-                    text = stringResource(R.string.welcome_label),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = DsColor.Secondary,
-                )
-                CaptionBubble(
-                    speaker = stringResource(R.string.caption_speaker),
-                    text = step.message.forLanguage(lessonLanguage),
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                ChildActionButton(
-                    text = stringResource(R.string.next),
-                    onClick = { state = reduceLessonFlow(state, FlowEvent.Next) },
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
-
-            FlowPhase.LISTEN -> {
-                val step = state.currentStep as Step.Listen
-                Text(
-                    text = stringResource(R.string.listen_label),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = DsColor.Secondary,
-                )
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
-                    Text(
-                        text = step.instruction.forLanguage(lessonLanguage),
-                        style = MaterialTheme.typography.titleMedium,
-                        modifier = Modifier.weight(1f),
-                    )
-                }
-                CaptionBubble(
-                    speaker = stringResource(R.string.caption_speaker),
-                    text = step.line.forLanguage(lessonLanguage),
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                // Play the bundled clip for this exact line; captions remain visible either way.
-                val line = step.line.forLanguage(lessonLanguage)
-                LaunchedEffect(step.id, lessonLanguage) {
+        DisposableEffect(lifecycleOwner, narrationKey) {
+            val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+                if (event == androidx.lifecycle.Lifecycle.Event.ON_PAUSE) {
+                    NarrationPlayer.stop(narrationKey)
                     narrationPlaying = false
-                    narrationMissing = false
-                    val result = NarrationPlayer.play(
-                        context = context,
-                        key = narrationKey,
-                        text = line,
-                        language = lessonLanguage,
-                        onLineStart = { narrationPlaying = true },
-                        onComplete = { narrationPlaying = false },
-                        onError = { narrationMissing = true; narrationPlaying = false },
-                    )
-                    narrationMissing = narrationMissing || result.missing
                 }
-                if (narrationMissing) {
-                    StateBanner(kind = BannerKind.INFO, text = stringResource(R.string.audio_missing_note))
-                } else {
-                    StateBanner(kind = BannerKind.INFO, text = stringResource(R.string.audio_note))
-                }
-                ChildActionButton(
-                    text = stringResource(R.string.next),
-                    onClick = { state = reduceLessonFlow(state, FlowEvent.Next) },
-                    modifier = Modifier.fillMaxWidth(),
+            }
+            lifecycleOwner?.lifecycle?.addObserver(observer)
+            onDispose {
+                lifecycleOwner?.lifecycle?.removeObserver(observer)
+                NarrationPlayer.stop(narrationKey)
+            }
+        }
+
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(DsSpacing.l),
+            verticalArrangement = Arrangement.spacedBy(DsSpacing.l),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
+                CircleIconButton(
+                    icon = Icons.AutoMirrored.Filled.ArrowBack,
+                    contentDescription = stringResource(R.string.cd_back),
+                    onClick = onExit,
+                )
+                Text(
+                    text = lesson.title.forLanguage(lessonLanguage),
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.weight(1f),
                 )
             }
 
-            FlowPhase.MATCH -> {
-                val step = state.currentStep as Step.Match
-                Text(
-                    text = stringResource(R.string.match_label),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = DsColor.Secondary,
-                )
-                Text(text = step.instruction.forLanguage(lessonLanguage), style = MaterialTheme.typography.titleMedium)
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(DsSpacing.m),
-                    verticalArrangement = Arrangement.spacedBy(DsSpacing.m),
-                ) {
-                    step.pairs.forEachIndexed { index, (left, right) ->
-                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.s)) {
+            ProgressDots(
+                total = lesson.steps.size,
+                current = if (state.phase == FlowPhase.SUMMARY) lesson.steps.size else state.stepIndex + 1,
+                progressDescription = stringResource(R.string.cd_step_progress),
+            )
+
+            when (state.phase) {
+                FlowPhase.WELCOME -> {
+                    val step = state.currentStep as Step.Welcome
+                    Text(
+                        text = stringResource(R.string.welcome_label),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = DsColor.Secondary,
+                    )
+                    CaptionBubble(
+                        speaker = stringResource(R.string.caption_speaker),
+                        text = step.message.forLanguage(lessonLanguage),
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    ChildActionButton(
+                        text = stringResource(R.string.next),
+                        onClick = { state = reduceLessonFlow(state, FlowEvent.Next) },
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+
+                FlowPhase.LISTEN -> {
+                    val step = state.currentStep as Step.Listen
+                    Text(
+                        text = stringResource(R.string.listen_label),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = DsColor.Secondary,
+                    )
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
+                        Text(
+                            text = step.instruction.forLanguage(lessonLanguage),
+                            style = MaterialTheme.typography.titleMedium,
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
+                    CaptionBubble(
+                        speaker = stringResource(R.string.caption_speaker),
+                        text = step.line.forLanguage(lessonLanguage),
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    // Play the bundled clip for this exact line; captions remain visible either way.
+                    val line = step.line.forLanguage(lessonLanguage)
+                    LaunchedEffect(step.id, lessonLanguage) {
+                        narrationPlaying = false
+                        narrationMissing = false
+                        val result = NarrationPlayer.play(
+                            context = context,
+                            key = narrationKey,
+                            text = line,
+                            language = lessonLanguage,
+                            onLineStart = { narrationPlaying = true },
+                            onComplete = { narrationPlaying = false },
+                            onError = { narrationMissing = true; narrationPlaying = false },
+                        )
+                        narrationMissing = narrationMissing || result.missing
+                    }
+                    if (narrationMissing) {
+                        StateBanner(kind = BannerKind.INFO, text = stringResource(R.string.audio_missing_note))
+                    } else {
+                        StateBanner(kind = BannerKind.INFO, text = stringResource(R.string.audio_note))
+                    }
+                    ChildActionButton(
+                        text = stringResource(R.string.next),
+                        onClick = { state = reduceLessonFlow(state, FlowEvent.Next) },
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+
+                FlowPhase.MATCH -> {
+                    val step = state.currentStep as Step.Match
+                    Text(
+                        text = stringResource(R.string.match_label),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = DsColor.Secondary,
+                    )
+                    Text(text = step.instruction.forLanguage(lessonLanguage), style = MaterialTheme.typography.titleMedium)
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(DsSpacing.m),
+                        verticalArrangement = Arrangement.spacedBy(DsSpacing.m),
+                    ) {
+                        step.pairs.forEachIndexed { index, (left, right) ->
+                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.s)) {
+                                AnswerCard(
+                                    label = left.forLanguage(lessonLanguage),
+                                    onClick = { /* pair acknowledged — recorded implicitly by advancing */ },
+                                    modifier = Modifier.weight(1f),
+                                )
+                                Text(text = stringResource(R.string.match_to), style = MaterialTheme.typography.bodyMedium)
+                                AnswerCard(
+                                    label = right.forLanguage(lessonLanguage),
+                                    onClick = { /* pair acknowledged — recorded implicitly by advancing */ },
+                                    modifier = Modifier.weight(1f),
+                                )
+                            }
+                        }
+                    }
+                    ChildActionButton(
+                        text = stringResource(R.string.next),
+                        onClick = { state = reduceLessonFlow(state, FlowEvent.Next) },
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+
+                FlowPhase.TEACHING -> {
+                    val step = state.currentStep as Step.Teach
+                    Text(
+                        text = stringResource(R.string.learn_label),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = DsColor.Secondary,
+                    )
+                    Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
+                        MomoFigure(pose = MomoPose.TALK, size = 88.dp, description = stringResource(R.string.cd_momo))
+                        CaptionBubble(
+                            speaker = stringResource(R.string.caption_speaker),
+                            text = step.caption.forLanguage(lessonLanguage),
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
+                    // Bundled-clip narration: plays the registered MP3 for this exact caption.
+                    // Captions always stay visible; a missing clip is shown honestly, never faked.
+                    val caption = step.caption.forLanguage(lessonLanguage)
+                    LaunchedEffect(step.id, lessonLanguage) {
+                        narrationPlaying = false
+                        narrationMissing = false
+                        val result = NarrationPlayer.play(
+                            context = context,
+                            key = narrationKey,
+                            text = caption,
+                            language = lessonLanguage,
+                            onLineStart = { narrationPlaying = true },
+                            onComplete = { narrationPlaying = false },
+                            onError = { narrationMissing = true; narrationPlaying = false },
+                        )
+                        narrationMissing = narrationMissing || result.missing
+                    }
+                    if (narrationMissing) {
+                        StateBanner(kind = BannerKind.INFO, text = stringResource(R.string.audio_missing_note))
+                    } else {
+                        StateBanner(kind = BannerKind.INFO, text = stringResource(R.string.audio_note))
+                    }
+                    Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
+                        QuietButton(
+                            text = stringResource(R.string.replay),
+                            onClick = {
+                                // Re-reads the caption for screen readers AND replays the bundled clip.
+                                view.announceForAccessibility(caption)
+                                val result = NarrationPlayer.play(
+                                    context = context,
+                                    key = narrationKey,
+                                    text = caption,
+                                    language = lessonLanguage,
+                                    onLineStart = { narrationPlaying = true },
+                                    onComplete = { narrationPlaying = false },
+                                    onError = { narrationMissing = true; narrationPlaying = false },
+                                )
+                                narrationMissing = narrationMissing || result.missing
+                            },
+                            modifier = Modifier.weight(1f),
+                        )
+                        QuietButton(
+                            text = stringResource(R.string.skip),
+                            onClick = { state = reduceLessonFlow(state, FlowEvent.Skip) },
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
+                    ChildActionButton(
+                        text = stringResource(R.string.next),
+                        onClick = { state = reduceLessonFlow(state, FlowEvent.Next) },
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+
+                FlowPhase.AWAITING_ANSWER -> {
+                    val step = state.currentStep as Step.Pick
+                    Text(
+                        text = stringResource(R.string.practice_label),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = DsColor.Secondary,
+                    )
+                    Text(text = step.prompt.forLanguage(lessonLanguage), style = MaterialTheme.typography.titleMedium)
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(DsSpacing.m),
+                        verticalArrangement = Arrangement.spacedBy(DsSpacing.m),
+                    ) {
+                        step.options.forEachIndexed { index, option ->
                             AnswerCard(
-                                label = left.forLanguage(lessonLanguage),
-                                onClick = { /* pair acknowledged — recorded implicitly by advancing */ },
-                                modifier = Modifier.weight(1f),
-                            )
-                            Text(text = stringResource(R.string.match_to), style = MaterialTheme.typography.bodyMedium)
-                            AnswerCard(
-                                label = right.forLanguage(lessonLanguage),
-                                onClick = { /* pair acknowledged — recorded implicitly by advancing */ },
-                                modifier = Modifier.weight(1f),
+                                label = option.label.forLanguage(lessonLanguage),
+                                onClick = { state = reduceLessonFlow(state, FlowEvent.Answer(index)) },
+                                modifier = Modifier.widthIn(min = 96.dp),
                             )
                         }
                     }
-                }
-                ChildActionButton(
-                    text = stringResource(R.string.next),
-                    onClick = { state = reduceLessonFlow(state, FlowEvent.Next) },
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
-
-            FlowPhase.TEACHING -> {
-                val step = state.currentStep as Step.Teach
-                Text(
-                    text = stringResource(R.string.learn_label),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = DsColor.Secondary,
-                )
-                Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
-                    MomoFigure(pose = MomoPose.TALK, size = 88.dp, description = stringResource(R.string.cd_momo))
-                    CaptionBubble(
-                        speaker = stringResource(R.string.caption_speaker),
-                        text = step.caption.forLanguage(lessonLanguage),
-                        modifier = Modifier.weight(1f),
-                    )
-                }
-                // Bundled-clip narration: plays the registered MP3 for this exact caption.
-                // Captions always stay visible; a missing clip is shown honestly, never faked.
-                val caption = step.caption.forLanguage(lessonLanguage)
-                LaunchedEffect(step.id, lessonLanguage) {
-                    narrationPlaying = false
-                    narrationMissing = false
-                    val result = NarrationPlayer.play(
-                        context = context,
-                        key = narrationKey,
-                        text = caption,
-                        language = lessonLanguage,
-                        onLineStart = { narrationPlaying = true },
-                        onComplete = { narrationPlaying = false },
-                        onError = { narrationMissing = true; narrationPlaying = false },
-                    )
-                    narrationMissing = narrationMissing || result.missing
-                }
-                if (narrationMissing) {
-                    StateBanner(kind = BannerKind.INFO, text = stringResource(R.string.audio_missing_note))
-                } else {
-                    StateBanner(kind = BannerKind.INFO, text = stringResource(R.string.audio_note))
-                }
-                Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
-                    QuietButton(
-                        text = stringResource(R.string.replay),
-                        onClick = {
-                            // Re-reads the caption for screen readers AND replays the bundled clip.
-                            view.announceForAccessibility(caption)
-                            val result = NarrationPlayer.play(
-                                context = context,
-                                key = narrationKey,
-                                text = caption,
-                                language = lessonLanguage,
-                                onLineStart = { narrationPlaying = true },
-                                onComplete = { narrationPlaying = false },
-                                onError = { narrationMissing = true; narrationPlaying = false },
-                            )
-                            narrationMissing = narrationMissing || result.missing
-                        },
-                        modifier = Modifier.weight(1f),
-                    )
+                    if (state.hintVisible) {
+                        HintCard(hint = step.hint.forLanguage(lessonLanguage))
+                    }
                     QuietButton(
                         text = stringResource(R.string.skip),
                         onClick = { state = reduceLessonFlow(state, FlowEvent.Skip) },
-                        modifier = Modifier.weight(1f),
                     )
                 }
-                ChildActionButton(
-                    text = stringResource(R.string.next),
-                    onClick = { state = reduceLessonFlow(state, FlowEvent.Next) },
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
 
-            FlowPhase.AWAITING_ANSWER -> {
-                val step = state.currentStep as Step.Pick
-                Text(
-                    text = stringResource(R.string.practice_label),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = DsColor.Secondary,
-                )
-                Text(text = step.prompt.forLanguage(lessonLanguage), style = MaterialTheme.typography.titleMedium)
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(DsSpacing.m),
-                    verticalArrangement = Arrangement.spacedBy(DsSpacing.m),
-                ) {
-                    step.options.forEachIndexed { index, option ->
-                        AnswerCard(
-                            label = option.label.forLanguage(lessonLanguage),
-                            onClick = { state = reduceLessonFlow(state, FlowEvent.Answer(index)) },
-                            modifier = Modifier.widthIn(min = 96.dp),
+                FlowPhase.FEEDBACK_CORRECT -> {
+                    StateBanner(kind = BannerKind.SUCCESS, text = stringResource(R.string.correct_title))
+                    MomoFigure(pose = MomoPose.CELEBRATE, size = 110.dp)
+                    ChildActionButton(
+                        text = stringResource(R.string.next),
+                        onClick = { state = reduceLessonFlow(state, FlowEvent.Next) },
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+
+                FlowPhase.FEEDBACK_WRONG -> {
+                    val step = state.currentStep as Step.Pick
+                    StateBanner(kind = BannerKind.WARNING, text = stringResource(R.string.wrong_title))
+                    if (state.hintVisible) {
+                        HintCard(hint = step.hint.forLanguage(lessonLanguage))
+                    }
+                    Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
+                        QuietButton(
+                            text = stringResource(R.string.try_again),
+                            onClick = { state = reduceLessonFlow(state, FlowEvent.Retry) },
+                            modifier = Modifier.weight(1f),
+                        )
+                        QuietButton(
+                            text = stringResource(R.string.skip),
+                            onClick = { state = reduceLessonFlow(state, FlowEvent.Skip) },
+                            modifier = Modifier.weight(1f),
                         )
                     }
                 }
-                if (state.hintVisible) {
-                    HintCard(hint = step.hint.forLanguage(lessonLanguage))
-                }
-                QuietButton(
-                    text = stringResource(R.string.skip),
-                    onClick = { state = reduceLessonFlow(state, FlowEvent.Skip) },
-                )
-            }
 
-            FlowPhase.FEEDBACK_CORRECT -> {
-                StateBanner(kind = BannerKind.SUCCESS, text = stringResource(R.string.correct_title))
-                MomoFigure(pose = MomoPose.CELEBRATE, size = 110.dp)
-                ChildActionButton(
-                    text = stringResource(R.string.next),
-                    onClick = { state = reduceLessonFlow(state, FlowEvent.Next) },
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
-
-            FlowPhase.FEEDBACK_WRONG -> {
-                val step = state.currentStep as Step.Pick
-                StateBanner(kind = BannerKind.WARNING, text = stringResource(R.string.wrong_title))
-                if (state.hintVisible) {
-                    HintCard(hint = step.hint.forLanguage(lessonLanguage))
-                }
-                Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
-                    QuietButton(
-                        text = stringResource(R.string.try_again),
-                        onClick = { state = reduceLessonFlow(state, FlowEvent.Retry) },
-                        modifier = Modifier.weight(1f),
+                FlowPhase.SUMMARY -> {
+                    MomoFigure(pose = MomoPose.CELEBRATE, size = 120.dp)
+                    Text(
+                        text = stringResource(R.string.summary_title),
+                        style = MaterialTheme.typography.titleLarge,
+                        modifier = Modifier.fillMaxWidth(),
                     )
-                    QuietButton(
-                        text = stringResource(R.string.skip),
-                        onClick = { state = reduceLessonFlow(state, FlowEvent.Skip) },
-                        modifier = Modifier.weight(1f),
+                    Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.l)) {
+                        StatCard(
+                            label = stringResource(R.string.summary_attempts, ""),
+                            value = localizeNumber(state.attempts.size, lessonLanguage),
+                            modifier = Modifier.weight(1f),
+                        )
+                        StatCard(
+                            label = stringResource(R.string.summary_skipped, ""),
+                            value = localizeNumber(state.skipCount, lessonLanguage),
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
+                    Text(
+                        text = stringResource(R.string.summary_note),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                }
-            }
-
-            FlowPhase.SUMMARY -> {
-                MomoFigure(pose = MomoPose.CELEBRATE, size = 120.dp)
-                Text(
-                    text = stringResource(R.string.summary_title),
-                    style = MaterialTheme.typography.titleLarge,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.l)) {
-                    StatCard(
-                        label = stringResource(R.string.summary_attempts, ""),
-                        value = localizeNumber(state.attempts.size, lessonLanguage),
-                        modifier = Modifier.weight(1f),
-                    )
-                    StatCard(
-                        label = stringResource(R.string.summary_skipped, ""),
-                        value = localizeNumber(state.skipCount, lessonLanguage),
-                        modifier = Modifier.weight(1f),
+                    ChildActionButton(
+                        text = stringResource(R.string.summary_done),
+                        onClick = onExit,
+                        modifier = Modifier.fillMaxWidth(),
                     )
                 }
-                Text(
-                    text = stringResource(R.string.summary_note),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                ChildActionButton(
-                    text = stringResource(R.string.summary_done),
-                    onClick = onExit,
-                    modifier = Modifier.fillMaxWidth(),
-                )
             }
+            Spacer(Modifier.height(DsSpacing.s))
         }
-        Spacer(Modifier.height(DsSpacing.s))
     }
 }
 
