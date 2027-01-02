@@ -190,12 +190,14 @@ thank you — and put the install-size question on record:
 | --- | --- | --- | --- |
 | V36 | Packs validate at the batch-4 size | `node tools/content-gen/build-content.mjs --check` | `Content OK: 15 packs, 484 lessons, 0 errors`, still zero padding lessons |
 | V37 | Batch-4 captions registered and on disk | `python3 tools/content-gen/verify_narration.py` | `registry entries: 981 (en 489 / ur 492)`, 100 % both languages, fallback **none**, `ALL CHECKS PASSED` |
-| V38 | Bundled assets stay inside a declared budget | `./gradlew testDebugUnitTest` → `AssetBudgetTest` | narration 17.0 MiB + packs 0.9 MiB under the 26 MiB budget; every referenced clip exists and is > 512 B; CI at batch-3 head shipped a **15.9 MB** release APK / **18.6 MB** AAB |
+| V38 | Bundled assets stay inside a declared budget | `./gradlew testDebugUnitTest` → `AssetBudgetTest` | narration 17.0 MiB + packs 0.9 MiB under the 26 MiB budget; every referenced clip exists and is > 512 B; CI shipped **17.55 MB** release APK / **20.36 MB** AAB at this head vs 15.88 / 18.65 MB at batch-3 head (run 53321243222) — ≈ **+1.7 MB per content batch** |
 
 **What changed in the numbers, without spin:** lessons 303 → 484 while **removing 45 generated
 padding lessons** and adding 226 authored ones; registry 532 → 981 entries; bundled clips 532 → 981,
-all still labelled synthetic (R4 stays open). Bundled audio is now the dominant share of the APK, so
-further growth is an install-size decision, not a free win. `tools/content-gen/sync_narration_registry.py` is what
+all still labelled synthetic (R4 stays open). Bundled audio is the dominant share of the shipped
+artifacts, so further growth is an install-size decision, not a free win: batch 4 measured
+**+1.67 MB** on the release APK artifact (15.88 → 17.55 MB) and **+1.71 MB** on the AAB
+(18.65 → 20.36 MB) for 59 lessons and 116 clips. `tools/content-gen/sync_narration_registry.py` is what
 keeps caption ↔ entry ↔ file in agreement for future growth instead of hand-counted entries.
 
 **Not claimed:** the new lessons are unreviewed by a teacher — they follow the existing packs'
