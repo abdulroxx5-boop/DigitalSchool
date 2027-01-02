@@ -13,7 +13,7 @@ checklist in `docs/RELEASE.md` §4 remains the acceptance gate and is still open
 | # | Check | Command | Result |
 | --- | --- | --- | --- |
 | V1 | Curriculum packs validate | `node tools/content-gen/build-content.mjs --check` | `Content OK: 15 packs, 303 lessons, 0 errors` |
-| V2 | Unit tests + lint + APKs | `./gradlew testDebugUnitTest lintDebug assembleDebug assembleRelease` (CI) | green — runs 53273116085 (push) and 53273111144 (PR); 120 JVM/Robolectric test methods across 17 test classes |
+| V2 | Unit tests + lint + APKs | `./gradlew testDebugUnitTest lintDebug assembleDebug assembleRelease` (CI) | green — runs 53273843479 (push) and 53273839431 (PR); 125 JVM/Robolectric test methods across 18 test classes |
 | V3 | Narration contract | `python3 tools/content-gen/verify_narration.py` | `ALL CHECKS PASSED`, fallback status **none** |
 | V4 | Registry ↔ pack captions | same script (check CAP-1/CAP-2) | 258/258 EN and 258/258 UR captions covered, 0 stale entries |
 | V5 | Assets exist and are real MP3s | same script (check REG-1/MP3-1) | 516/516 assets present, every file starts with an ID3/MPEG header |
