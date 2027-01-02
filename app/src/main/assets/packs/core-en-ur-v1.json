@@ -3399,6 +3399,300 @@
               ]
             }
           ]
+        },
+        {
+          "id": "core-en-ur-v1-chapter-7",
+          "title": {
+            "en": "Rhyming Words",
+            "ur": "قافیہ"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v1-lesson-7-1",
+              "title": {
+                "en": "Cat and hat",
+                "ur": "بلی اور ٹوپی"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-7-1-t1",
+                  "caption": {
+                    "en": "Cat and hat rhyme — they end with the same sound.",
+                    "ur": "Cat aur hat ka aakhir same sound pe milte hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-7-1-p1",
+                  "prompt": {
+                    "en": "Tap the word that rhymes with cat.",
+                    "ur": "Cat se tol milne wala lafz chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-7-1-p1-o0",
+                      "label": {
+                        "en": "Hat",
+                        "ur": "Hat"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-7-1-p1-o1",
+                      "label": {
+                        "en": "Dog",
+                        "ur": "Dog"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-7-1-p1-o2",
+                      "label": {
+                        "en": "Cup",
+                        "ur": "Cup"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Both end with the -at sound.",
+                    "ur": "Dono -at sound pe khatam hote hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-7-2",
+              "title": {
+                "en": "Pen and ten",
+                "ur": "قلم اور دس"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-7-2-t1",
+                  "caption": {
+                    "en": "Pen and ten rhyme.",
+                    "ur": "Pen aur ten ka aakhir milta hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-7-2-p1",
+                  "prompt": {
+                    "en": "Tap the word that rhymes with pen.",
+                    "ur": "Pen se rhyme karne wala lafz chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-7-2-p1-o0",
+                      "label": {
+                        "en": "Book",
+                        "ur": "Book"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-7-2-p1-o1",
+                      "label": {
+                        "en": "Ten",
+                        "ur": "Ten"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-7-2-p1-o2",
+                      "label": {
+                        "en": "Red",
+                        "ur": "Red"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "-en is the matching ending.",
+                    "ur": "-en milta hua aakhir hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-7-3",
+              "title": {
+                "en": "Ball and wall",
+                "ur": "گیند اور دیوار"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-7-3-t1",
+                  "caption": {
+                    "en": "Ball and wall rhyme.",
+                    "ur": "Ball aur wall tol milte hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-7-3-p1",
+                  "prompt": {
+                    "en": "Tap the word that rhymes with ball.",
+                    "ur": "Ball se rhyme wala lafz chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-7-3-p1-o0",
+                      "label": {
+                        "en": "Wall",
+                        "ur": "Wall"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-7-3-p1-o1",
+                      "label": {
+                        "en": "Bus",
+                        "ur": "Bus"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-7-3-p1-o2",
+                      "label": {
+                        "en": "Star",
+                        "ur": "Star"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "-all is the same ending sound.",
+                    "ur": "-all same aawaz pe khatam hota hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-7-4",
+              "title": {
+                "en": "Frog and log",
+                "ur": "مینڈک اور لکڑی"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-7-4-t1",
+                  "caption": {
+                    "en": "A frog sits on a log — and the words rhyme.",
+                    "ur": "Frog log par baithta hai, aur lafz rhyme karte hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-7-4-p1",
+                  "prompt": {
+                    "en": "Tap the word that rhymes with frog.",
+                    "ur": "Frog se rhyme wala lafz chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-7-4-p1-o0",
+                      "label": {
+                        "en": "Frog",
+                        "ur": "Frog"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-7-4-p1-o1",
+                      "label": {
+                        "en": "Log",
+                        "ur": "Log"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-7-4-p1-o2",
+                      "label": {
+                        "en": "Bag",
+                        "ur": "Bag"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "-og matches.",
+                    "ur": "-og aakhir milta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-7-5",
+              "title": {
+                "en": "Star and car",
+                "ur": "تارہ اور گاڑی"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-7-5-t1",
+                  "caption": {
+                    "en": "Star and car rhyme at the end.",
+                    "ur": "Star aur car ka aakhir milta hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-7-5-p1",
+                  "prompt": {
+                    "en": "Tap the word that rhymes with car.",
+                    "ur": "Car se rhyme wala lafz chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-7-5-p1-o0",
+                      "label": {
+                        "en": "Fish",
+                        "ur": "Fish"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-7-5-p1-o1",
+                      "label": {
+                        "en": "Moon",
+                        "ur": "Moon"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-7-5-p1-o2",
+                      "label": {
+                        "en": "Star",
+                        "ur": "Star"
+                      }
+                    }
+                  ],
+                  "correctIndex": 2,
+                  "hint": {
+                    "en": "-ar is the matching ending.",
+                    "ur": "-ar milta hua aakhir hai."
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     }

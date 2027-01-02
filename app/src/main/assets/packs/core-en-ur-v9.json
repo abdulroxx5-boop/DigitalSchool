@@ -825,6 +825,243 @@
               ]
             }
           ]
+        },
+        {
+          "id": "core-en-ur-v9-chapter-4",
+          "title": {
+            "en": "Computer Care and Safety",
+            "ur": "کمپیوٹر کا خیال"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v9-lesson-4-1",
+              "title": {
+                "en": "Clean dry hands",
+                "ur": "صاف خشک ہاتھ"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v9-lesson-4-1-t1",
+                  "caption": {
+                    "en": "We touch the keyboard with clean, dry hands.",
+                    "ur": "Hum keyboard ko saaf sookhe haathon se chhute hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v9-lesson-4-1-p1",
+                  "prompt": {
+                    "en": "Tap the right hands for a keyboard.",
+                    "ur": "Keyboard ke liye sahi haath chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v9-lesson-4-1-p1-o0",
+                      "label": {
+                        "en": "Clean and dry",
+                        "ur": "Saaf aur sookhay"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v9-lesson-4-1-p1-o1",
+                      "label": {
+                        "en": "Juicy sticky",
+                        "ur": "Geelay chipchipay"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v9-lesson-4-1-p1-o2",
+                      "label": {
+                        "en": "Muddy",
+                        "ur": "Mittilay"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Liquids and crumbs harm the keys.",
+                    "ur": "Geelay aur crumbs keys ko nuqsaan dete hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v9-lesson-4-2",
+              "title": {
+                "en": "No food or drink on it",
+                "ur": "کھانا پینا نہ رکھیں"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v9-lesson-4-2-t1",
+                  "caption": {
+                    "en": "Food and drink stay away from the computer.",
+                    "ur": "Khana peena computer se door rakhte hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v9-lesson-4-2-p1",
+                  "prompt": {
+                    "en": "Tap where the juice belongs.",
+                    "ur": "Juice ki jagah chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v9-lesson-4-2-p1-o0",
+                      "label": {
+                        "en": "On the keyboard",
+                        "ur": "Keyboard par"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v9-lesson-4-2-p1-o1",
+                      "label": {
+                        "en": "On the table away",
+                        "ur": "Door mez par"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v9-lesson-4-2-p1-o2",
+                      "label": {
+                        "en": "On the screen",
+                        "ur": "Screen par"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "A spill can break the computer.",
+                    "ur": "Girne se computer kharab ho sakta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v9-lesson-4-3",
+              "title": {
+                "en": "Ask before you tap",
+                "ur": "ٹپ کرنے سے پہلے پوچھیں"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v9-lesson-4-3-t1",
+                  "caption": {
+                    "en": "Anything new or confusing — ask a grown-up first.",
+                    "ur": "Naya ya ajeeb cheez — pehle bade se poochein."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v9-lesson-4-3-p1",
+                  "prompt": {
+                    "en": "Tap what to do with a strange message.",
+                    "ur": "Ajeeb sandesh par kaam chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v9-lesson-4-3-p1-o0",
+                      "label": {
+                        "en": "Ask a grown-up",
+                        "ur": "Bade se poochein"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v9-lesson-4-3-p1-o1",
+                      "label": {
+                        "en": "Tap quickly",
+                        "ur": "Jaldi se dabao"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v9-lesson-4-3-p1-o2",
+                      "label": {
+                        "en": "Close eyes and tap",
+                        "ur": "Aankhein band karke dabao"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "A grown-up helps us choose.",
+                    "ur": "Bada sahi choice mein madad karta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v9-lesson-4-4",
+              "title": {
+                "en": "Our PIN stays secret",
+                "ur": "ہمارا پن خفیہ"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v9-lesson-4-4-t1",
+                  "caption": {
+                    "en": "A parent PIN is not shared with friends.",
+                    "ur": "Parent PIN doston ke saath share nahi karte."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v9-lesson-4-4-p1",
+                  "prompt": {
+                    "en": "Tap the true rule for a PIN.",
+                    "ur": "PIN ka sahi usool chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v9-lesson-4-4-p1-o0",
+                      "label": {
+                        "en": "Tell it to a friend",
+                        "ur": "Dost ko batao"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v9-lesson-4-4-p1-o1",
+                      "label": {
+                        "en": "Write it on the wall",
+                        "ur": "Deewar par likho"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v9-lesson-4-4-p1-o2",
+                      "label": {
+                        "en": "Keep it secret",
+                        "ur": "Khufiya rakho"
+                      }
+                    }
+                  ],
+                  "correctIndex": 2,
+                  "hint": {
+                    "en": "Secrets keep the parent area safe.",
+                    "ur": "Khufiya rakhne se parent area mehfooz rehta hai."
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     }

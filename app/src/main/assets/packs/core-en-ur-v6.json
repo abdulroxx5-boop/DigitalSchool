@@ -838,6 +838,305 @@
               ]
             }
           ]
+        },
+        {
+          "id": "core-en-ur-v6-chapter-4",
+          "title": {
+            "en": "Wuzu Step by Step",
+            "ur": "وضو قدم بہ قدم"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v6-lesson-4-1",
+              "title": {
+                "en": "Begin with bismillah",
+                "ur": "بسم اللہ سے شروع"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v6-lesson-4-1-t1",
+                  "caption": {
+                    "en": "We start wuzu with bismillah and wash our hands.",
+                    "ur": "Wuzu bismillah se shuru karte hain aur haath dhote hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v6-lesson-4-1-p1",
+                  "prompt": {
+                    "en": "Tap the first thing in wuzu.",
+                    "ur": "Wuzu ka pehla kaam chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v6-lesson-4-1-p1-o0",
+                      "label": {
+                        "en": "Wash the feet",
+                        "ur": "Paer dhona"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v6-lesson-4-1-p1-o1",
+                      "label": {
+                        "en": "Say bismillah and wash hands",
+                        "ur": "Bismillah aur haath dhona"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v6-lesson-4-1-p1-o2",
+                      "label": {
+                        "en": "Wipe the head",
+                        "ur": "Sar ka masah"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "Wuzu starts in the name of Allah.",
+                    "ur": "Wuzu Allah ke nam se shuru hota hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v6-lesson-4-2",
+              "title": {
+                "en": "Mouth and nose",
+                "ur": "کلی اور ناک"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v6-lesson-4-2-t1",
+                  "caption": {
+                    "en": "We rinse the mouth and the nose.",
+                    "ur": "Hum munh mein kulli aur naak mein paani dalte hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v6-lesson-4-2-p1",
+                  "prompt": {
+                    "en": "Tap what comes after washing hands.",
+                    "ur": "Haath dhonay ke baad ka kaam chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v6-lesson-4-2-p1-o0",
+                      "label": {
+                        "en": "Rinse mouth and nose",
+                        "ur": "Kulli aur naak"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v6-lesson-4-2-p1-o1",
+                      "label": {
+                        "en": "Wash the feet",
+                        "ur": "Paer"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v6-lesson-4-2-p1-o2",
+                      "label": {
+                        "en": "Wipe the head",
+                        "ur": "Masah"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Mouth and nose are cleaned next.",
+                    "ur": "Uske baad munh aur naak saaf hote hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v6-lesson-4-3",
+              "title": {
+                "en": "Wash the face",
+                "ur": "چہرہ دھونا"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v6-lesson-4-3-t1",
+                  "caption": {
+                    "en": "Next we wash the face.",
+                    "ur": "Phir hum chehra dhotay hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v6-lesson-4-3-p1",
+                  "prompt": {
+                    "en": "Tap the face step.",
+                    "ur": "Chehra dhonay wala step chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v6-lesson-4-3-p1-o0",
+                      "label": {
+                        "en": "Wash the face",
+                        "ur": "Chehra dhona"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v6-lesson-4-3-p1-o1",
+                      "label": {
+                        "en": "Wash the arms",
+                        "ur": "Baazu dhona"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v6-lesson-4-3-p1-o2",
+                      "label": {
+                        "en": "Rinse the nose",
+                        "ur": "Naak"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "The face is washed once, twice or three times.",
+                    "ur": "Chehra ek do teen bar dhoya jata hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v6-lesson-4-4",
+              "title": {
+                "en": "Arms up to the elbows",
+                "ur": "کہنیوں تک بازو"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v6-lesson-4-4-t1",
+                  "caption": {
+                    "en": "We wash the arms up to the elbows.",
+                    "ur": "Hum baazu kohnee tak dhotay hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v6-lesson-4-4-p1",
+                  "prompt": {
+                    "en": "Tap how far the arms are washed.",
+                    "ur": "Baazu ki had chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v6-lesson-4-4-p1-o0",
+                      "label": {
+                        "en": "To the wrist",
+                        "ur": "Kalai tak"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v6-lesson-4-4-p1-o1",
+                      "label": {
+                        "en": "To the elbow",
+                        "ur": "Kohni tak"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v6-lesson-4-4-p1-o2",
+                      "label": {
+                        "en": "To the shoulder",
+                        "ur": "Kandhay tak"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "Elbows are inside the wash.",
+                    "ur": "Kohniyan dhonay mein shamil hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v6-lesson-4-5",
+              "title": {
+                "en": "Head wipe and feet",
+                "ur": "سر کا مسح اور پاؤں"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v6-lesson-4-5-t1",
+                  "caption": {
+                    "en": "We wipe the head, then wash the feet up to the ankles.",
+                    "ur": "Sar ka masah karte hain, phir paer takhfyon tak dhotay hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v6-lesson-4-5-p1",
+                  "prompt": {
+                    "en": "Tap what comes last.",
+                    "ur": "Aakhri kaam chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v6-lesson-4-5-p1-o0",
+                      "label": {
+                        "en": "Wash the feet",
+                        "ur": "Paer dhona"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v6-lesson-4-5-p1-o1",
+                      "label": {
+                        "en": "Rinse the mouth",
+                        "ur": "Kulli"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v6-lesson-4-5-p1-o2",
+                      "label": {
+                        "en": "Wash the face",
+                        "ur": "Chehra"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "A grown-up teaches the exact wuzu.",
+                    "ur": "Sahi wuzu bada sikhaata hai."
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     }

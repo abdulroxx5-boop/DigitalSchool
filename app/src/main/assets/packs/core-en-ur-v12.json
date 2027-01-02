@@ -531,6 +531,243 @@
               ]
             }
           ]
+        },
+        {
+          "id": "core-en-ur-v12-chapter-3",
+          "title": {
+            "en": "Town and Village",
+            "ur": "قصبہ اور گاؤں"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v12-lesson-3-1",
+              "title": {
+                "en": "The village has fields",
+                "ur": "گاؤں میں کھیت"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v12-lesson-3-1-t1",
+                  "caption": {
+                    "en": "In a village there are fields, animals and fewer houses.",
+                    "ur": "Gaon mein khet, janwar aur kam ghar hote hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v12-lesson-3-1-p1",
+                  "prompt": {
+                    "en": "Tap what a village has.",
+                    "ur": "Gaon ki cheez chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v12-lesson-3-1-p1-o0",
+                      "label": {
+                        "en": "Wheat fields",
+                        "ur": "Gehun ke khet"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v12-lesson-3-1-p1-o1",
+                      "label": {
+                        "en": "Flying planes",
+                        "ur": "Urtay jahaz"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v12-lesson-3-1-p1-o2",
+                      "label": {
+                        "en": "Tall towers",
+                        "ur": "Oonchi imartein"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Fields grow the food we eat.",
+                    "ur": "Khet hamara khana ugatay hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v12-lesson-3-2",
+              "title": {
+                "en": "The city has many shops",
+                "ur": "شہر میں دکانیں"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v12-lesson-3-2-t1",
+                  "caption": {
+                    "en": "A city has many houses, shops and busy roads.",
+                    "ur": "Sheher mein bohat ghar, dukanen aur sarken hoti hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v12-lesson-3-2-p1",
+                  "prompt": {
+                    "en": "Tap what a city has.",
+                    "ur": "Sheher ki cheez chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v12-lesson-3-2-p1-o0",
+                      "label": {
+                        "en": "Sheep in every lane",
+                        "ur": "Har gali mein baken"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v12-lesson-3-2-p1-o1",
+                      "label": {
+                        "en": "Many shops and roads",
+                        "ur": "Bohat dukanen aur sarken"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v12-lesson-3-2-p1-o2",
+                      "label": {
+                        "en": "Only farms",
+                        "ur": "Sirf khet"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "Cities have many kinds of work.",
+                    "ur": "Sheher mein kaam ke kai qism hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v12-lesson-3-3",
+              "title": {
+                "en": "Both have schools",
+                "ur": "دونوں میں اسکول"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v12-lesson-3-3-t1",
+                  "caption": {
+                    "en": "Villages and cities both have schools and clinics.",
+                    "ur": "Gaon aur sheher dono mein school aur clinic hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v12-lesson-3-3-p1",
+                  "prompt": {
+                    "en": "Tap the true sentence.",
+                    "ur": "Sahi baat chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v12-lesson-3-3-p1-o0",
+                      "label": {
+                        "en": "Only cities have schools",
+                        "ur": "Sirf sheher mein school"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v12-lesson-3-3-p1-o1",
+                      "label": {
+                        "en": "Neither has a school",
+                        "ur": "Kisi mein school nahi"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v12-lesson-3-3-p1-o2",
+                      "label": {
+                        "en": "Both have schools",
+                        "ur": "Dono mein school hain"
+                      }
+                    }
+                  ],
+                  "correctIndex": 2,
+                  "hint": {
+                    "en": "Children learn in both places.",
+                    "ur": "Bachay dono jagah parhte hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v12-lesson-3-4",
+              "title": {
+                "en": "Different work, same respect",
+                "ur": "کام مختلف، عزت ایک"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v12-lesson-3-4-t1",
+                  "caption": {
+                    "en": "A farmer, a shopkeeper and a driver all help us.",
+                    "ur": "Kisan, dukandar aur driver sab hamari madad karte hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v12-lesson-3-4-p1",
+                  "prompt": {
+                    "en": "Tap the respectful thought.",
+                    "ur": "Izzat wala khial chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v12-lesson-3-4-p1-o0",
+                      "label": {
+                        "en": "All work deserves respect",
+                        "ur": "Har kaam ki izzat"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v12-lesson-3-4-p1-o1",
+                      "label": {
+                        "en": "Only office work matters",
+                        "ur": "Sirf office ka kaam"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v12-lesson-3-4-p1-o2",
+                      "label": {
+                        "en": "Work at home is nothing",
+                        "ur": "Ghar ka kaam kuch nahi"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "We thank everyone who helps.",
+                    "ur": "Madad karne wale sab ka shukriya."
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     }

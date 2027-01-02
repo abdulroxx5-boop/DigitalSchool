@@ -589,6 +589,243 @@
               ]
             }
           ]
+        },
+        {
+          "id": "core-en-ur-v13-chapter-3",
+          "title": {
+            "en": "Bedtime Rhymes",
+            "ur": "سونے کی نظمیں"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v13-lesson-3-1",
+              "title": {
+                "en": "Moon comes at night",
+                "ur": "رات کو چاند"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v13-lesson-3-1-t1",
+                  "caption": {
+                    "en": "The rhyme says the moon comes when day is done.",
+                    "ur": "Nazm kehti hai chand tab aata hai jab din khatam."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v13-lesson-3-1-p1",
+                  "prompt": {
+                    "en": "Tap what we see at night.",
+                    "ur": "Raat ko dikhne wali cheez chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v13-lesson-3-1-p1-o0",
+                      "label": {
+                        "en": "Moon",
+                        "ur": "Chand"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v13-lesson-3-1-p1-o1",
+                      "label": {
+                        "en": "Sun",
+                        "ur": "Suraj"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v13-lesson-3-1-p1-o2",
+                      "label": {
+                        "en": "Rainbow",
+                        "ur": "Qaws-e-qazaa"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "The moon shines at night.",
+                    "ur": "Chand raat ko chamakta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v13-lesson-3-2",
+              "title": {
+                "en": "Twinkle, twinkle",
+                "ur": "چمک چمک"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v13-lesson-3-2-t1",
+                  "caption": {
+                    "en": "Stars twinkle in the dark sky.",
+                    "ur": "Sitare andhere aasman mein chamakte hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v13-lesson-3-2-p1",
+                  "prompt": {
+                    "en": "Tap where the stars twinkle.",
+                    "ur": "Jagah chhuyein jahan sitare chamaken."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v13-lesson-3-2-p1-o0",
+                      "label": {
+                        "en": "In the dark sky",
+                        "ur": "Andhere aasman mein"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v13-lesson-3-2-p1-o1",
+                      "label": {
+                        "en": "Under the bed",
+                        "ur": "Bistar ke neeche"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v13-lesson-3-2-p1-o2",
+                      "label": {
+                        "en": "In the pot",
+                        "ur": "Degh mein"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Stars are far above us.",
+                    "ur": "Sitare hamare oopar door hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v13-lesson-3-3",
+              "title": {
+                "en": "Quiet time",
+                "ur": "خاموش وقت"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v13-lesson-3-3-t1",
+                  "caption": {
+                    "en": "The rhyme says: soft voice, small light, sleep.",
+                    "ur": "Nazm kehti hai: awaaz kam, roshni kam, neend."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v13-lesson-3-3-p1",
+                  "prompt": {
+                    "en": "Tap the bedtime sound.",
+                    "ur": "Sone ki awaaz chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v13-lesson-3-3-p1-o0",
+                      "label": {
+                        "en": "Loud drum",
+                        "ur": "Tez dhol"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v13-lesson-3-3-p1-o1",
+                      "label": {
+                        "en": "Soft whisper",
+                        "ur": "Halki sarsarahat"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v13-lesson-3-3-p1-o2",
+                      "label": {
+                        "en": "Horn",
+                        "ur": "Horn"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "Soft sounds help us sleep.",
+                    "ur": "Halki awaazen neend deti hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v13-lesson-3-4",
+              "title": {
+                "en": "Sleep, little one",
+                "ur": "سو جا چنوں"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v13-lesson-3-4-t1",
+                  "caption": {
+                    "en": "A lullaby is sung slowly so a child sleeps.",
+                    "ur": "Lori ahista gayi jati hai ke bachcha so jaye."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v13-lesson-3-4-p1",
+                  "prompt": {
+                    "en": "Tap who sings a lullaby.",
+                    "ur": "Lori ganay wala chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v13-lesson-3-4-p1-o0",
+                      "label": {
+                        "en": "Ammi or Abba",
+                        "ur": "Ammi ya Abba"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v13-lesson-3-4-p1-o1",
+                      "label": {
+                        "en": "The postman",
+                        "ur": "Chuparasi"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v13-lesson-3-4-p1-o2",
+                      "label": {
+                        "en": "The cow",
+                        "ur": "Gaye"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "A lullaby is a gentle song.",
+                    "ur": "Lori naram gana hai."
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     }

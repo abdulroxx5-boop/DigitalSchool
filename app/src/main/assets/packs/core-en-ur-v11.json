@@ -1062,6 +1062,243 @@
               ]
             }
           ]
+        },
+        {
+          "id": "core-en-ur-v11-chapter-5",
+          "title": {
+            "en": "Trying Again",
+            "ur": "دوبارہ کوشش"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v11-lesson-5-1",
+              "title": {
+                "en": "Hard things take practice",
+                "ur": "مشکل کام مشق مانگتے ہیں"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v11-lesson-5-1-t1",
+                  "caption": {
+                    "en": "Something new is hard at first; practice makes it easier.",
+                    "ur": "Naya kaam pehle mushkil hota hai; mashq se asaan hota hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v11-lesson-5-1-p1",
+                  "prompt": {
+                    "en": "Tap what helps a hard task.",
+                    "ur": "Mushkil kaam ki madad chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v11-lesson-5-1-p1-o0",
+                      "label": {
+                        "en": "Practice a little often",
+                        "ur": "Thori thori mashq"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v11-lesson-5-1-p1-o1",
+                      "label": {
+                        "en": "Never try again",
+                        "ur": "Dobara mat karo"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v11-lesson-5-1-p1-o2",
+                      "label": {
+                        "en": "Hide the book",
+                        "ur": "Kitab chhupao"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "A little practice every day works.",
+                    "ur": "Roz thori mashq kaam karti hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v11-lesson-5-2",
+              "title": {
+                "en": "A mistake is learning",
+                "ur": "غلطی سیکھنا ہے"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v11-lesson-5-2-t1",
+                  "caption": {
+                    "en": "A mistake shows what to try next time.",
+                    "ur": "Ghalti batati hai ke agli bar kya karna hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v11-lesson-5-2-p1",
+                  "prompt": {
+                    "en": "Tap the good thing to do after a mistake.",
+                    "ur": "Ghalti ke baad acha kaam chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v11-lesson-5-2-p1-o0",
+                      "label": {
+                        "en": "Give up",
+                        "ur": "Chhod do"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v11-lesson-5-2-p1-o1",
+                      "label": {
+                        "en": "Try another way",
+                        "ur": "Doosra tareeqa azmao"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v11-lesson-5-2-p1-o2",
+                      "label": {
+                        "en": "Cry only",
+                        "ur": "Sirro royein"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "Another try teaches another step.",
+                    "ur": "Dobara koshish naya sabaq deti hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v11-lesson-5-3",
+              "title": {
+                "en": "Asking for help is strong",
+                "ur": "مدد مانگنا بہادری ہے"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v11-lesson-5-3-t1",
+                  "caption": {
+                    "en": "Asking for help is a good way to learn.",
+                    "ur": "Madad maangna seekhne ka acha tareeqa hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v11-lesson-5-3-p1",
+                  "prompt": {
+                    "en": "Tap the strong choice.",
+                    "ur": "Bahadur choice chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v11-lesson-5-3-p1-o0",
+                      "label": {
+                        "en": "Ask a grown-up",
+                        "ur": "Bade se poochein"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v11-lesson-5-3-p1-o1",
+                      "label": {
+                        "en": "Break the toy",
+                        "ur": "Khilonay toro"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v11-lesson-5-3-p1-o2",
+                      "label": {
+                        "en": "Throw it away",
+                        "ur": "Phenkn do"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Everyone asks for help sometimes.",
+                    "ur": "Sab kabhi madad maangte hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v11-lesson-5-4",
+              "title": {
+                "en": "Finish what you start",
+                "ur": "شروع کیا ختم کریں"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v11-lesson-5-4-t1",
+                  "caption": {
+                    "en": "When we finish a small task, we feel proud.",
+                    "ur": "Chota kaam khatam karne par garv hota hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v11-lesson-5-4-p1",
+                  "prompt": {
+                    "en": "Tap the finished task.",
+                    "ur": "Khatam shuda kaam chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v11-lesson-5-4-p1-o0",
+                      "label": {
+                        "en": "Half a colour page, three pages started",
+                        "ur": "Aadha rangeen, teen shuru"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v11-lesson-5-4-p1-o1",
+                      "label": {
+                        "en": "One colour page coloured and put away",
+                        "ur": "Ek page rang kar rakha"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v11-lesson-5-4-p1-o2",
+                      "label": {
+                        "en": "Nothing tried",
+                        "ur": "Kuch na kiya"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "One finished thing is real progress.",
+                    "ur": "Ek khatam kiya kaam asli barhna hai."
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     }
