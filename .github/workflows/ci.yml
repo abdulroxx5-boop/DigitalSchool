@@ -5,6 +5,11 @@ on:
     branches: ["**"]
   pull_request:
   workflow_dispatch:
+    inputs:
+      journey:
+        description: "Drive the instrumented QA journey on an emulator (needs a KVM-capable runner)"
+        type: boolean
+        default: false
 
 # Schema-baseline auto-commit needs write access to the repository contents.
 permissions:
@@ -217,22 +222,28 @@ jobs:
   # R8: the QA journey on a real device (docs/VERIFICATION.md §7). One landscape journey —
   # first launch -> profile -> courtyard -> lesson -> the option the pack marks correct ->
   # the earned badge — driven through the real navigation graph, the real curriculum pack and
-  # the real persistence. Nothing here is Robolectric: it is the promise that the screens agree
-  # with each other on hardware.
+  # the real persistence. Nothing here is Robolectric.
   #
-  # Emulator jobs are slow (tens of minutes) and can be flaky on shared runners, so the gate is
-  # explicit rather than accidental:
-  #   * it needs build-test, so a branch that does not even compile never burns an emulator;
-  #   * on a pull_request it is ADVISORY (continue-on-error) — the merge gate stays the unit
-  #     suite plus JourneyTagContractTest, which guards the very tags this journey taps;
-  #   * on push and manual runs it is a hard gate.
-  # If the runner has no KVM the job fails loudly instead of reporting a journey it never ran.
+  # THE HONEST STATE OF THIS JOB: it has never run. The journey compiles on every push
+  # (`assembleDebugAndroidTest` in build-test) and its tag contract is guarded by
+  # JourneyTagContractTest, but three attempts to boot an emulator on github-hosted
+  # ubuntu-latest all timed out — runs 53305433810 and 53307873753 (600 s budget) and
+  # 53310337893 (30 min budget) — even though /dev/kvm exists there, so hardware acceleration
+  # is not actually usable on these runners. Burned CI minutes are not evidence, so this job is
+  # opt-in and advisory until a KVM-capable runner exists:
+  #
+  #   gh workflow run ci.yml -f journey=true          # still needs a runner that can boot one
+  #   ./gradlew connectedDebugAndroidTest             # or run it on a device/emulator at all
+  #
+  # Nothing may claim the device journey passed until a run of this job (or a local run whose
+  # report is attached to the PR) says so. docs/REMAINING_WORK.md R5/R8 stay open because of it.
   instrumented-journey:
     name: Instrumented journey (emulator)
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 60
     needs: build-test
-    continue-on-error: ${{ github.event_name == 'pull_request' }}
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.journey }}
+    continue-on-error: true
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -250,12 +261,13 @@ jobs:
       # say so as an error rather than pretending the journey passed.
       - name: Check emulator acceleration
         run: |
-          if [ -e /dev/kvm ]; then
-            echo "KVM available — the journey will run on a hardware-accelerated emulator."
-          else
+          if [ ! -e /dev/kvm ]; then
             echo "::error::/dev/kvm is missing on this runner: the instrumented journey cannot run (docs/VERIFICATION.md §7). Do not treat this run as a pass."
             exit 1
           fi
+          # /dev/kvm existing is NOT sufficient — run 53310337893 had it and still never booted.
+          echo "KVM node present; whether an emulator can actually use it is proven only by the boot below."
+          ls -l /dev/kvm
 
       - name: Assemble app + instrumented APKs
         run: set -o pipefail && ./gradlew --no-daemon --stacktrace assembleDebug assembleDebugAndroidTest 2>&1 | tee /tmp/instrumented-build.log

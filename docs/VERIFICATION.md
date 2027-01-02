@@ -120,21 +120,33 @@ device. This batch adds that half.
 
 | # | Check | Command | Result |
 | --- | --- | --- | --- |
-| V20 | The QA journey on a real device: first launch → profile → courtyard → subject → lesson → the option **the pack itself marks correct** → summary → rewards shows the earned badge | `./gradlew connectedDebugAndroidTest` (CI job `instrumented-journey`, API 34 emulator) | `JourneyInstrumentedTest.childJourney_firstLaunch_toEarnedBadge` — the run log of the first passing CI run is the record; nothing is claimed before it |
-| V21 | The reward screen stays honest on its own: Steady Star is never awarded from session data | same, `rewardsScreen_isReachableAndHonestOnItsOwn` | asserts `badge-earned-steady` is absent |
-| V22 | The journey cannot pass by tapping every option, and cannot reach the summary through a wrong answer | same | the correct index is read from the loaded pack; a `try again` state fails the run |
+| V20 | The QA journey on a real device: first launch → profile → courtyard → subject → lesson → the option **the pack itself marks correct** → summary → rewards shows the earned badge | `./gradlew connectedDebugAndroidTest` (CI job `instrumented-journey`, API 34 emulator) | **NOT RUN — no evidence yet.** The journey compiles and its contract is guarded, but three CI attempts never booted an emulator (§7.1). This row stays open until a run says otherwise |
+| V21 | The reward screen stays honest on its own: Steady Star is never awarded from session data | same, `rewardsScreen_isReachableAndHonestOnItsOwn` | asserts `badge-earned-steady` is absent — also **not run** |
+| V22 | The journey cannot pass by tapping every option, and cannot reach the summary through a wrong answer | same | by design the correct index comes from the loaded pack and a `try again` state fails the run — a design property, **not yet exercised** |
 | V23 | Assertions never depend on a label: every assertion is a `testTag` | test design | the same journey passes in the English and the Urdu interface |
 | V24 | Tag contract: every tag the journey taps is still applied by the screen that owns it, and the journey taps nothing undeclared | `./gradlew testDebugUnitTest` → `JourneyTagContractTest` | 3 JVM tests — this is the cheap half that runs on every PR in seconds |
 | V25 | The instrumented sources stay wired: runner declared, `androidTestImplementation` deps present, at least one `@Test` in the journey file | same | guards against a **green emulator job that ran zero tests** |
 
-**How the gate is arranged, honestly:** an emulator job takes tens of minutes and can be flaky on a
-shared runner. So `instrumented-journey` needs `build-test` first (a branch that does not compile
-never burns an emulator), is **advisory on pull requests** (`continue-on-error`) and **hard on push
-and manual runs**. If the runner has no `/dev/kvm` the job fails with an explicit error instead of
-reporting a journey it never ran. `assembleDebugAndroidTest` joins the unit job, so instrumented
-code that does not compile is caught by the cheap gate.
+### 7.1 · The emulator never booted: what three CI runs actually showed
+
+| Run | What was tried | Result |
+| --- | --- | --- |
+| 53305433810 | API 34 `google_apis`, default 600 s boot budget | `Timeout waiting for emulator to boot` — no test results at all |
+| 53307873753 | API 34 AOSP `default` image | same timeout — and the raised budget had been ignored, because `boot-timeout` is not an input of that action (its real name is `emulator-boot-timeout`) |
+| 53310337893 | AOSP image, `emulator-boot-timeout: 1800` | still no boot inside 30 minutes, even though `/dev/kvm` exists on that runner |
+
+So `instrumented-journey` is now **opt-in** (`gh workflow run ci.yml -f journey=true`), advisory
+(`continue-on-error`) and needs `build-test` first. It gates neither pushes nor pull requests: a job
+that cannot run must not decide anything, and 35 CI minutes per push are not evidence either.
+
+What *is* enforced on every push, and passed: `assembleDebugAndroidTest` (the instrumented code
+compiles) plus V24/V25. V20–V23 need a runner where an emulator can actually boot (KVM-capable,
+self-hosted) or a local `./gradlew connectedDebugAndroidTest` on a device. Until such a report
+exists the device journey is **written, not proven**, and `docs/REMAINING_WORK.md` keeps R8 and R5
+open for exactly that reason.
 
 **Deliberately not verified by this** (still the owner's device checklist, `docs/RELEASE.md` §4):
 how anything *looks* or *sounds*, RTL mirroring, TalkBack order, 200 % font scale, audio focus,
 physical low-end performance, airplane-mode behaviour, and the Urdu-interface walkthrough. The
-journey proves the functional path, not the experience.
+journey proves the functional path, not the experience — and per §7.1 it has not proved the
+functional path yet either.

@@ -20,8 +20,14 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * The QA journey of `docs/RELEASE.md` §4, driven on a real device (CI's `instrumented-journey`
- * job): first launch -> profile -> courtyard -> lesson -> a correct answer -> the earned badge.
+ * The QA journey of `docs/RELEASE.md` §4, driven on a real device: first launch -> profile ->
+ * courtyard -> lesson -> a correct answer -> the earned badge.
+ *
+ * **Status, stated plainly: this class has never executed.** CI compiles it on every push
+ * (`assembleDebugAndroidTest`) and no emulator has booted on this repository's runners — three
+ * attempts timed out, see `docs/VERIFICATION.md` §7.1. Nothing may cite it as evidence until a
+ * `connectedDebugAndroidTest` run (a KVM-capable runner, or a local run against a device) produces
+ * a report.
  *
  * Why this exists next to the 250+ JVM tests: Robolectric composes one screen at a time, so nothing
  * proved that the real navigation graph, the real curriculum pack and the real persistence agree

@@ -25,8 +25,8 @@ the final release PR — nothing before it is a store artifact, and nothing wait
 | R8 | Minify + resource shrinking **on** for release (`app/proguard-rules.pro`), verified in CI |
 | Artifacts | `DigitalSchool-debug-apk` (**the QA build**, filed as `DigitalSchool-<version>-test-<commit>.apk`), plus `DigitalSchool-release-apk` and `DigitalSchool-release-aab` kept building so R8 + signing verification never rot |
 | QA loop | download the debug artifact → install → parent settings → Build info must show the commit of the run you downloaded |
-| CI gate | 254 JVM/Robolectric test methods + narration verifier (CAP/REG/MP3/ST/TTS) + lint (HardcodedText/MissingTranslation as errors) + debug APK, instrumented test APK, release APK and AAB must all build; then `instrumented-journey` drives the QA journey on an API 34 emulator (advisory on pull requests, hard on push) |
-| Automated journey | `JourneyInstrumentedTest` walks first launch → profile → courtyard → lesson → correct answer → summary → earned badge on a real emulator. It covers the *functional* path of §4 rows 1 and part of 2 — looks, sound, RTL, TalkBack and hardware feel stay manual |
+| CI gate | 254 JVM/Robolectric test methods + narration verifier (CAP/REG/MP3/ST/TTS) + lint (HardcodedText/MissingTranslation as errors) + debug APK, instrumented test APK, release APK and AAB must all build. The emulator journey job is **opt-in** (`gh workflow run ci.yml -f journey=true`) because no emulator boots on these runners — `docs/VERIFICATION.md` §7.1 |
+| Journey, written but not run | `JourneyInstrumentedTest` walks first launch → profile → courtyard → lesson → correct answer → summary → earned badge, and compiles in CI. No emulator has booted on these runners, so §4 stays a **fully manual** checklist; the journey only takes rows off it once it has actually run |
 
 ## 2 · What the app contains (release notes draft, bilingual)
 
