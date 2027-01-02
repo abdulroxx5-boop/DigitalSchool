@@ -53,6 +53,17 @@
     <string name="subject_urdu">اردو</string>
     <string name="subject_maths">ریاضی</string>
     <string name="subject_science">سائنس</string>
+    <string name="subject_gk">عام معلومات</string>
+    <string name="subject_islamiyat">اسلامیات</string>
+    <string name="subject_qaida">نورانی قاعدہ</string>
+    <string name="subject_art">آرٹ</string>
+    <string name="subject_computer">کمپیوٹر</string>
+    <string name="subject_evs">ماحولیاتی مطالعہ</string>
+    <string name="subject_life">زندگی کی مہارتیں</string>
+    <string name="subject_social">سماجی مطالعہ</string>
+    <string name="subject_rhymes">نظمیں</string>
+    <string name="subject_health">صحت</string>
+    <string name="subject_communication">مواصلات</string>
     <string name="step_of">قدم %1$s از %2$s</string>
     <string name="steps_count">%1$s قدم</string>
     <string name="caption_speaker">کیپشن · مومو</string>

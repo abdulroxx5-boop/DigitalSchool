@@ -156,11 +156,6 @@ fun StoryReaderScreen(storyId: String, onBack: () -> Unit) {
             )
             narrationMissing = narrationMissing || result.missing
         }
-        if (narrationMissing) {
-            StateBanner(kind = BannerKind.INFO, text = stringResource(R.string.audio_missing_note))
-        } else {
-            StateBanner(kind = BannerKind.INFO, text = stringResource(R.string.audio_note))
-        }
 
         Column(
             modifier = Modifier
@@ -176,6 +171,13 @@ fun StoryReaderScreen(storyId: String, onBack: () -> Unit) {
                     style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.weight(1f),
                 )
+            }
+            // Inside the Column: the banner scrolls and pads with the page like every other
+            // element, instead of sitting as a sibling the deck overlays at the top.
+            if (narrationMissing) {
+                StateBanner(kind = BannerKind.INFO, text = stringResource(R.string.audio_missing_note))
+            } else {
+                StateBanner(kind = BannerKind.INFO, text = stringResource(R.string.audio_note))
             }
             ProgressDots(
                 total = totalPages,

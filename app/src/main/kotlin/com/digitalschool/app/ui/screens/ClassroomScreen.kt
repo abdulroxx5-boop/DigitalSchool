@@ -18,6 +18,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -238,37 +239,102 @@ fun ClassroomScreen(
 
                 FlowPhase.MATCH -> {
                     val step = state.currentStep as Step.Match
+                    // Real matching: pick a left item, then tap its partner on the right.
+                    // Right items are shuffled (deterministically per step), a correct pairing
+                    // locks in, a wrong one is a recorded retry, and Next unlocks only when
+                    // every pair is matched — Skip stays available, as in practice steps.
+                    var selectedLeft by rememberSaveable(step.id) { mutableStateOf<Int?>(null) }
+                    var matchedPairs by rememberSaveable(
+                        step.id,
+                        stateSaver = listSaver(
+                            save = { it.toList() },
+                            restore = { saved -> saved.filterIsInstance<Int>().toSet() },
+                        ),
+                    ) { mutableStateOf<Set<Int>>(emptySet()) }
+                    var wrongPairing by rememberSaveable(step.id) { mutableStateOf(false) }
+                    val rightOrder = remember(step.id) {
+                        com.digitalschool.app.engine.shuffledMatchOrder(step.pairs.size, step.id.hashCode())
+                    }
+                    val allMatched = step.pairs.isNotEmpty() && matchedPairs.size >= step.pairs.size
+
                     Text(
                         text = stringResource(R.string.match_label),
                         style = MaterialTheme.typography.labelLarge,
                         color = DsColor.Secondary,
                     )
                     Text(text = step.instruction.forLanguage(lessonLanguage), style = MaterialTheme.typography.titleMedium)
-                    FlowRow(
+                    Row(
                         horizontalArrangement = Arrangement.spacedBy(DsSpacing.m),
-                        verticalArrangement = Arrangement.spacedBy(DsSpacing.m),
+                        verticalAlignment = Alignment.Top,
                     ) {
-                        step.pairs.forEachIndexed { index, (left, right) ->
-                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.s)) {
+                        Column(
+                            modifier = Modifier.weight(1f),
+                            verticalArrangement = Arrangement.spacedBy(DsSpacing.m),
+                        ) {
+                            step.pairs.forEachIndexed { index, (left, _) ->
+                                val isMatched = index in matchedPairs
                                 AnswerCard(
                                     label = left.forLanguage(lessonLanguage),
-                                    onClick = { /* pair acknowledged — recorded implicitly by advancing */ },
-                                    modifier = Modifier.weight(1f),
+                                    selected = selectedLeft == index && !isMatched,
+                                    matched = isMatched,
+                                    onClick = {
+                                        if (!isMatched) {
+                                            selectedLeft = index
+                                            wrongPairing = false
+                                        }
+                                    },
+                                    modifier = Modifier.fillMaxWidth(),
                                 )
-                                Text(text = stringResource(R.string.match_to), style = MaterialTheme.typography.bodyMedium)
+                            }
+                        }
+                        Column(
+                            modifier = Modifier.weight(1f),
+                            verticalArrangement = Arrangement.spacedBy(DsSpacing.m),
+                        ) {
+                            rightOrder.forEach { pairIndex ->
+                                val isMatched = pairIndex in matchedPairs
                                 AnswerCard(
-                                    label = right.forLanguage(lessonLanguage),
-                                    onClick = { /* pair acknowledged — recorded implicitly by advancing */ },
-                                    modifier = Modifier.weight(1f),
+                                    label = step.pairs[pairIndex].second.forLanguage(lessonLanguage),
+                                    matched = isMatched,
+                                    onClick = {
+                                        val chosen = selectedLeft
+                                        if (!isMatched && chosen != null) {
+                                            if (chosen == pairIndex) {
+                                                val nowMatched = matchedPairs + pairIndex
+                                                matchedPairs = nowMatched
+                                                selectedLeft = null
+                                                wrongPairing = false
+                                                if (step.pairs.isNotEmpty() && nowMatched.size >= step.pairs.size) {
+                                                    state = reduceLessonFlow(state, FlowEvent.MatchAttempt(correct = true))
+                                                }
+                                            } else {
+                                                selectedLeft = null
+                                                wrongPairing = true
+                                                state = reduceLessonFlow(state, FlowEvent.MatchAttempt(correct = false))
+                                            }
+                                        }
+                                    },
+                                    modifier = Modifier.fillMaxWidth(),
                                 )
                             }
                         }
                     }
-                    ChildActionButton(
-                        text = stringResource(R.string.next),
-                        onClick = { state = reduceLessonFlow(state, FlowEvent.Next) },
-                        modifier = Modifier.fillMaxWidth(),
-                    )
+                    if (wrongPairing) {
+                        StateBanner(kind = BannerKind.WARNING, text = stringResource(R.string.wrong_title))
+                    }
+                    Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
+                        QuietButton(
+                            text = stringResource(R.string.skip),
+                            onClick = { state = reduceLessonFlow(state, FlowEvent.Skip) },
+                            modifier = Modifier.weight(1f),
+                        )
+                        ChildActionButton(
+                            text = stringResource(R.string.next),
+                            enabled = step.pairs.isEmpty() || allMatched,
+                            onClick = { state = reduceLessonFlow(state, FlowEvent.Next) },
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
                 }
 
                 FlowPhase.TEACHING -> {
@@ -449,13 +515,30 @@ private fun HintCard(hint: String) {
 }
 
 @Composable
-private fun AnswerCard(label: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
+private fun AnswerCard(
+    label: String,
+    modifier: Modifier = Modifier,
+    selected: Boolean = false,
+    matched: Boolean = false,
+    onClick: () -> Unit,
+) {
     Surface(
         onClick = onClick,
         modifier = modifier,
         shape = MaterialTheme.shapes.large,
-        color = MaterialTheme.colorScheme.surface,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        color = when {
+            matched -> MaterialTheme.colorScheme.primaryContainer
+            selected -> DsColor.SecondaryContainer
+            else -> MaterialTheme.colorScheme.surface
+        },
+        border = BorderStroke(
+            width = if (selected || matched) 3.dp else 1.dp,
+            color = when {
+                matched -> DsColor.Success
+                selected -> DsColor.Secondary
+                else -> MaterialTheme.colorScheme.outlineVariant
+            },
+        ),
     ) {
         Box(
             modifier = Modifier
@@ -464,7 +547,12 @@ private fun AnswerCard(label: String, modifier: Modifier = Modifier, onClick: ()
                 .padding(DsSpacing.l),
             contentAlignment = Alignment.Center,
         ) {
-            Text(text = label, style = MaterialTheme.typography.titleLarge)
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.s)) {
+                if (matched) {
+                    Icon(Icons.Filled.CheckCircle, contentDescription = stringResource(R.string.completed_label), tint = DsColor.Success)
+                }
+                Text(text = label, style = MaterialTheme.typography.titleLarge)
+            }
         }
     }
 }

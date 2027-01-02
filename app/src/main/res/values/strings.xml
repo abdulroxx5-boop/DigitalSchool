@@ -53,6 +53,17 @@
     <string name="subject_urdu">Urdu</string>
     <string name="subject_maths">Mathematics</string>
     <string name="subject_science">Science</string>
+    <string name="subject_gk">General Knowledge</string>
+    <string name="subject_islamiyat">Islamiyat</string>
+    <string name="subject_qaida">Noorani Qaida</string>
+    <string name="subject_art">Art</string>
+    <string name="subject_computer">Computer</string>
+    <string name="subject_evs">Environmental Studies</string>
+    <string name="subject_life">Life Skills</string>
+    <string name="subject_social">Social Studies</string>
+    <string name="subject_rhymes">Rhymes</string>
+    <string name="subject_health">Health</string>
+    <string name="subject_communication">Communication</string>
     <string name="step_of">Step %1$s of %2$s</string>
     <string name="steps_count">%1$s steps</string>
     <string name="caption_speaker">Caption &#183; Momo</string>

@@ -25,7 +25,6 @@ import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -68,7 +67,11 @@ fun ParentGateScreen(onBack: () -> Unit, onEnter: () -> Unit) {
         val context = LocalContext.current
         val store = remember { ParentSecurityStore(context) }
         val scope = rememberCoroutineScope()
-        var ui by rememberSaveable { mutableStateOf<GateUi>(GateUi.Loading) }
+        // Deliberately NOT rememberSaveable: GateUi has no Saver (a sealed hierarchy with data
+        // objects cannot be written to the saved-state Bundle), and RecoveryShown carries the
+        // one-time recovery code, which must never be persisted into saved state. On recreation
+        // the gate re-reads the stored PIN state and lands on Setup/Unlock again.
+        var ui by remember { mutableStateOf<GateUi>(GateUi.Loading) }
         var banner by remember { mutableStateOf<Pair<BannerKind, String>?>(null) }
 
         LaunchedEffect(Unit) {
@@ -133,7 +136,8 @@ fun ParentGateScreen(onBack: () -> Unit, onEnter: () -> Unit) {
                 )
 
                 GateUi.RecoveryEntry -> {
-                    var code by rememberSaveable { mutableStateOf("") }
+                    // Typed recovery code is a secret: memory only, never saved state.
+                    var code by remember { mutableStateOf("") }
                     var error by remember { mutableStateOf(false) }
                     Text(text = stringResource(R.string.recovery_enter_title), style = MaterialTheme.typography.titleLarge)
                     OutlinedTextField(
@@ -178,8 +182,9 @@ private fun PinSetupSection(onSaved: (String) -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val store = remember { ParentSecurityStore(context) }
-    var pin by rememberSaveable { mutableStateOf("") }
-    var confirm by rememberSaveable { mutableStateOf("") }
+    // PIN entry is never written to saved state.
+    var pin by remember { mutableStateOf("") }
+    var confirm by remember { mutableStateOf("") }
     var showInvalid by remember { mutableStateOf(false) }
 
     Text(text = stringResource(R.string.pin_setup_title), style = MaterialTheme.typography.titleLarge)
@@ -232,7 +237,8 @@ private fun UnlockSection(
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    var pin by rememberSaveable { mutableStateOf("") }
+    // PIN entry is never written to saved state.
+    var pin by remember { mutableStateOf("") }
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
     var snap by remember { mutableStateOf(ParentSecurityStore.PinSnapshot(hasPin = true, failedAttempts = 0, lockoutUntilMillis = 0L)) }
     var errorText by remember { mutableStateOf<String?>(null) }

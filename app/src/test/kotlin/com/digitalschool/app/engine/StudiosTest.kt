@@ -86,6 +86,59 @@ class StudiosTest {
         assertFalse(result.passes)
     }
 
+    // ---- S2: separate pen strokes ----
+
+    @Test
+    fun `strokes stay separate across finger lifts`() {
+        val pad = StrokeAccumulator()
+        pad.beginStroke(Pair(0.1f, 0.5f))
+        pad.addPoint(Pair(0.2f, 0.5f))
+        pad.addPoint(Pair(0.3f, 0.5f))
+        pad.beginStroke(Pair(0.8f, 0.9f)) // new touch anywhere: must NOT join the first stroke
+        pad.addPoint(Pair(0.9f, 0.9f))
+        assertEquals(2, pad.strokes.size)
+        assertEquals(listOf(Pair(0.1f, 0.5f), Pair(0.2f, 0.5f), Pair(0.3f, 0.5f)), pad.strokes[0])
+        assertEquals(listOf(Pair(0.8f, 0.9f), Pair(0.9f, 0.9f)), pad.strokes[1])
+        // Flattened scoring input keeps every point, in stroke order.
+        assertEquals(5, pad.flatten().size)
+        assertEquals(Pair(0.1f, 0.5f), pad.flatten().first())
+        assertEquals(Pair(0.9f, 0.9f), pad.flatten().last())
+    }
+
+    @Test
+    fun `points before any stroke and too-close points are dropped`() {
+        val pad = StrokeAccumulator()
+        assertFalse(pad.addPoint(Pair(0.5f, 0.5f)))
+        assertTrue(pad.isEmpty)
+        pad.beginStroke(Pair(0.5f, 0.5f))
+        assertFalse(pad.addPoint(Pair(0.501f, 0.5f))) // within min distance
+        assertTrue(pad.addPoint(Pair(0.52f, 0.5f)))
+        assertEquals(2, pad.flatten().size)
+    }
+
+    @Test
+    fun `clearing empties every stroke`() {
+        val pad = StrokeAccumulator()
+        pad.beginStroke(Pair(0.1f, 0.1f))
+        pad.beginStroke(Pair(0.9f, 0.9f))
+        pad.clear()
+        assertTrue(pad.isEmpty)
+        assertTrue(pad.strokes.isEmpty())
+        assertTrue(pad.flatten().isEmpty())
+    }
+
+    @Test
+    fun `a two-stroke trace still scores by coverage of all its points`() {
+        val g = guide(Pair(0.1f, 0.5f), Pair(0.5f, 0.5f), Pair(0.9f, 0.5f))
+        val pad = StrokeAccumulator()
+        pad.beginStroke(Pair(0.1f, 0.5f))
+        traceAlong(Pair(0.12f, 0.5f), Pair(0.28f, 0.5f)).forEach { pad.addPoint(it) }
+        pad.beginStroke(Pair(0.6f, 0.5f))
+        traceAlong(Pair(0.62f, 0.5f), Pair(0.9f, 0.5f)).forEach { pad.addPoint(it) }
+        val result = TraceScorer.score(g, pad.flatten())
+        assertTrue("coverage=${result.coverage}", result.coverage >= 0.7f)
+    }
+
     @Test
     fun `closed shape guide can be covered by a circular trace`() {
         val circle: List<List<Pair<Float, Float>>> = listOf(

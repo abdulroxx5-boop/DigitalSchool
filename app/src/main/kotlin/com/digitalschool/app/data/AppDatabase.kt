@@ -83,10 +83,22 @@ interface ChildDao {
     suspend fun count(): Int
 }
 
+/** One row of a GROUP BY type count over session_events. */
+data class SessionEventTypeCount(val type: String, val count: Int)
+
 @Dao
 interface SessionEventDao {
-    @Query("SELECT * FROM session_events WHERE childId = :childId ORDER BY atMillis DESC LIMIT 100")
+    /**
+     * Recent-activity window: the newest 100 events, newest first. This window feeds the
+     * "recent" list and the in-memory session log ONLY — totals must come from
+     * [observeCountsForChild], never from counting this capped list.
+     */
+    @Query("SELECT * FROM session_events WHERE childId = :childId ORDER BY atMillis DESC, id DESC LIMIT 100")
     fun observeForChild(childId: String): Flow<List<SessionEventEntity>>
+
+    /** True per-type totals for a child, over ALL rows (no LIMIT). Feeds dashboard counts. */
+    @Query("SELECT type AS type, COUNT(*) AS count FROM session_events WHERE childId = :childId GROUP BY type")
+    fun observeCountsForChild(childId: String): Flow<List<SessionEventTypeCount>>
 
     @Query("SELECT * FROM session_events")
     suspend fun selectAll(): List<SessionEventEntity>

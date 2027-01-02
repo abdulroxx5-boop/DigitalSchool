@@ -25,7 +25,15 @@ object AppStore {
     data class SessionEvent(val type: SessionEventType, val atMillis: Long)
 
     val children = mutableStateListOf<Child>()
+
+    /**
+     * Recent-activity window (newest first, capped by the DAO query). Display only — never
+     * scrape totals out of this list; [eventCounts] carries the true per-type totals.
+     */
     val sessionLog = mutableStateListOf<SessionEvent>()
+
+    /** True per-type event totals for the current child, from `GROUP BY type` over all rows. */
+    val eventCounts = mutableStateMapOf<SessionEventType, Int>()
     /** Keyed by "$childId|$storyId" so bookmarks are isolated per child. */
     val storyBookmarks = mutableStateMapOf<String, Int>()
     /** Keyed by childId — lesson IDs completed with a real recorded attempt transaction. */
@@ -126,6 +134,19 @@ object AppStore {
         sessionLog.addAll(updated)
     }
 
+    fun replaceEventCounts(updated: Map<SessionEventType, Int>) {
+        eventCounts.clear()
+        eventCounts.putAll(updated)
+    }
+
+    /**
+     * The newest events, newest first. The session log arrives newest-first from the DAO,
+     * but this sorts explicitly so callers can never silently show the oldest activity
+     * (taking the tail of a descending list) regardless of the log's current order.
+     */
+    fun recentEvents(limit: Int = 8): List<SessionEvent> =
+        sessionLog.sortedByDescending { it.atMillis }.take(limit)
+
     fun replaceBookmarks(childId: String, marks: Map<String, Int>) {
         val prefix = "$childId|"
         storyBookmarks.keys.filter { it.startsWith(prefix) }.forEach { storyBookmarks.remove(it) }
@@ -179,6 +200,7 @@ object AppStore {
         persistChildId(id)
         Repository.get()?.setCurrentChild(id)
         sessionLog.clear()
+        eventCounts.clear()
         startSession()
         // Load this child's persisted screen-time total for today.
         loadScreenTime(id)
@@ -241,10 +263,13 @@ object AppStore {
     fun recordEvent(type: SessionEventType) {
         val childId = currentChildId ?: return // activity always belongs to a child profile
         sessionLog.add(SessionEvent(type, System.currentTimeMillis()))
+        // Optimistic total; the Room counts flow replaces it with the true persisted total.
+        eventCounts[type] = (eventCounts[type] ?: 0) + 1
         Repository.get()?.recordEvent(type, childId)
     }
 
-    fun countOf(type: SessionEventType): Int = sessionLog.count { it.type == type }
+    /** True total for a type, from the DB counts — not capped by the recent-activity window. */
+    fun countOf(type: SessionEventType): Int = eventCounts[type] ?: 0
 
     fun bookmarkFor(childId: String?, storyId: String): Int =
         childId?.let { storyBookmarks["$it|$storyId"] } ?: 0

@@ -17,10 +17,21 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.MenuBook
+import androidx.compose.material.icons.filled.AutoStories
 import androidx.compose.material.icons.filled.Calculate
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Chat
+import androidx.compose.material.icons.filled.Computer
+import androidx.compose.material.icons.filled.Eco
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.Forum
+import androidx.compose.material.icons.filled.Mosque
+import androidx.compose.material.icons.filled.MusicNote
+import androidx.compose.material.icons.filled.Palette
+import androidx.compose.material.icons.filled.People
+import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.Science
+import androidx.compose.material.icons.filled.VolunteerActivism
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -52,25 +63,75 @@ import com.digitalschool.app.ui.theme.DsSpacing
 import com.digitalschool.app.ui.theme.DsTheme
 import com.digitalschool.app.util.localizeNumber
 
-private fun subjectNameRes(id: String) = when (id) {
+/**
+ * Subject identity for pack subject ids. Packs ship ids like `subject-english-p1`,
+ * `subject-islamiyat-p6`, …, so the token is normalized first (strip `subject-` and the
+ * `-pN` pack suffix) and only then mapped — matching the raw id against bare tokens made
+ * every pack subject fall through to Science. Legacy bare ids (`english`, …) still work.
+ * All 15 shipped pack subjects are covered explicitly; only a truly unknown token falls
+ * back to Science.
+ */
+internal fun subjectToken(id: String): String =
+    id.removePrefix("subject-").replace(Regex("-p\\d+$"), "")
+
+internal fun subjectNameRes(id: String) = when (subjectToken(id)) {
     "english" -> R.string.subject_english
     "urdu" -> R.string.subject_urdu
     "maths" -> R.string.subject_maths
+    "science" -> R.string.subject_science
+    "gk" -> R.string.subject_gk
+    "islamiyat" -> R.string.subject_islamiyat
+    "qaida", "qada" -> R.string.subject_qaida
+    "art" -> R.string.subject_art
+    "computer" -> R.string.subject_computer
+    "evs" -> R.string.subject_evs
+    "life" -> R.string.subject_life
+    "social" -> R.string.subject_social
+    "rhymes" -> R.string.subject_rhymes
+    "health" -> R.string.subject_health
+    "communication" -> R.string.subject_communication
     else -> R.string.subject_science
 }
 
-private fun subjectIcon(id: String): ImageVector = when (id) {
+internal fun subjectIcon(id: String): ImageVector = when (subjectToken(id)) {
     "english" -> Icons.AutoMirrored.Filled.MenuBook
     "urdu" -> Icons.Filled.Chat
     "maths" -> Icons.Filled.Calculate
+    "science" -> Icons.Filled.Science
+    "gk" -> Icons.Filled.Public
+    "islamiyat" -> Icons.Filled.Mosque
+    "qaida", "qada" -> Icons.Filled.AutoStories
+    "art" -> Icons.Filled.Palette
+    "computer" -> Icons.Filled.Computer
+    "evs" -> Icons.Filled.Eco
+    "life" -> Icons.Filled.VolunteerActivism
+    "social" -> Icons.Filled.People
+    "rhymes" -> Icons.Filled.MusicNote
+    "health" -> Icons.Filled.Favorite
+    "communication" -> Icons.Filled.Forum
     else -> Icons.Filled.Science
 }
 
-private fun subjectGrad(id: String): ClayTileColors = when (id) {
-    "english" -> ClayTileColors(DsColor.ClayBlueTop, DsColor.ClayBlueBottom, Color.White, Color.White.copy(alpha = 0.8f))
-    "urdu" -> ClayTileColors(DsColor.ClayCoralTop, DsColor.ClayCoralBottom, Color.White, Color.White.copy(alpha = 0.8f))
-    "maths" -> ClayTileColors(DsColor.ClayYellowTop, DsColor.ClayYellowBottom, DsColor.Ink, DsColor.Warning)
-    else -> ClayTileColors(DsColor.ClayMintTop, DsColor.ClayMintBottom, Color.White, Color.White.copy(alpha = 0.8f))
+internal fun subjectGrad(id: String): ClayTileColors {
+    fun clay(top: Color, bottom: Color) = ClayTileColors(top, bottom, Color.White, Color.White.copy(alpha = 0.8f))
+    return when (subjectToken(id)) {
+        "english" -> clay(DsColor.ClayBlueTop, DsColor.ClayBlueBottom)
+        "urdu" -> clay(DsColor.ClayCoralTop, DsColor.ClayCoralBottom)
+        "maths" -> ClayTileColors(DsColor.ClayYellowTop, DsColor.ClayYellowBottom, DsColor.Ink, DsColor.Warning)
+        "science" -> clay(DsColor.ClayMintTop, DsColor.ClayMintBottom)
+        "gk" -> clay(DsColor.ClayTealTop, DsColor.ClayTealBottom)
+        "islamiyat" -> clay(DsColor.ClayPurpleTop, DsColor.ClayPurpleBottom)
+        "qaida", "qada" -> clay(DsColor.ClayOrangeTop, DsColor.ClayOrangeBottom)
+        "art" -> clay(DsColor.ClayBlueTop, DsColor.ClayBlueBottom)
+        "computer" -> clay(DsColor.ClayCoralTop, DsColor.ClayCoralBottom)
+        "evs" -> clay(DsColor.ClayYellowTop, DsColor.ClayYellowBottom)
+        "life" -> clay(DsColor.ClayMintTop, DsColor.ClayMintBottom)
+        "social" -> clay(DsColor.ClayTealTop, DsColor.ClayTealBottom)
+        "rhymes" -> clay(DsColor.ClayPurpleTop, DsColor.ClayPurpleBottom)
+        "health" -> clay(DsColor.ClayOrangeTop, DsColor.ClayOrangeBottom)
+        "communication" -> clay(DsColor.ClayBlueTop, DsColor.ClayBlueBottom)
+        else -> clay(DsColor.ClayMintTop, DsColor.ClayMintBottom)
+    }
 }
 
 @Composable

@@ -114,6 +114,71 @@ class LessonFlowTest {
         assertEquals(lesson.steps.size, state.skipCount)
     }
 
+    // ---- S2: real MATCH step ----
+
+    private val matchStep = Step.Match(
+        "m1",
+        instruction = LessonText("Match each word.", "ہر لفظ ملائیے۔"),
+        pairs = listOf(
+            LessonText("Cat", "بلی") to LessonText("Meow", "میاؤں"),
+            LessonText("Dog", "کتا") to LessonText("Woof", "بھونک"),
+            LessonText("Cow", "گائے") to LessonText("Moo", "موں"),
+        ),
+    )
+    private val matchLesson = Lesson("lm", LessonText("Match demo", "ڈیمو"), listOf(teach1, matchStep, teach2))
+
+    @Test
+    fun `match attempt wrong records a retry and stays on the match step`() {
+        var state = reduceLessonFlow(initialFlowState(matchLesson), FlowEvent.Next)
+        assertEquals(FlowPhase.MATCH, state.phase)
+        state = reduceLessonFlow(state, FlowEvent.MatchAttempt(correct = false))
+        assertEquals(FlowPhase.MATCH, state.phase)
+        assertEquals(1, state.retryCount)
+        assertEquals(0, state.correctCount)
+    }
+
+    @Test
+    fun `match attempt correct records one correct and stays until next`() {
+        var state = reduceLessonFlow(initialFlowState(matchLesson), FlowEvent.Next)
+        state = reduceLessonFlow(state, FlowEvent.MatchAttempt(correct = true))
+        assertEquals(FlowPhase.MATCH, state.phase)
+        assertEquals(1, state.correctCount)
+        state = reduceLessonFlow(state, FlowEvent.Next)
+        assertEquals(FlowPhase.TEACHING, state.phase)
+    }
+
+    @Test
+    fun `match attempts outside the match phase are ignored`() {
+        var state = initialFlowState(matchLesson) // TEACHING at t1
+        val before = state
+        state = reduceLessonFlow(state, FlowEvent.MatchAttempt(correct = true))
+        assertEquals(before, state)
+        state = reduceLessonFlow(state, FlowEvent.MatchAttempt(correct = false))
+        assertEquals(before, state)
+    }
+
+    @Test
+    fun `skip from match records the skip and advances`() {
+        var state = reduceLessonFlow(initialFlowState(matchLesson), FlowEvent.Next)
+        state = reduceLessonFlow(state, FlowEvent.Skip)
+        assertEquals(1, state.skipCount)
+        assertEquals(FlowPhase.TEACHING, state.phase)
+    }
+
+    @Test
+    fun `shuffled match order is a deranged permutation and deterministic`() {
+        for (n in 2..8) {
+            for (seed in 0..25) {
+                val order = shuffledMatchOrder(n, seed)
+                assertEquals((0 until n).toList(), order.sorted())
+                assertTrue("n=$n seed=$seed must be deranged, was $order", order.indices.all { order[it] != it })
+                assertEquals(order, shuffledMatchOrder(n, seed))
+            }
+        }
+        assertEquals(emptyList<Int>(), shuffledMatchOrder(0, 7))
+        assertEquals(listOf(0), shuffledMatchOrder(1, 7))
+    }
+
     @Test
     fun `answer outside option range is ignored`() {
         var state = reduceLessonFlow(initialFlowState(lesson), FlowEvent.Next)

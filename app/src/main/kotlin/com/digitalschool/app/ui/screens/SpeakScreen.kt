@@ -98,13 +98,24 @@ fun SpeakScreen(onExit: () -> Unit) {
         }
 
         fun stopPlayback() {
-            player.value?.stop()
+            try { player.value?.stop() } catch (e: Exception) { /* already stopped */ }
             player.value?.release()
             player.value = null
             playing = false
         }
 
-        // Capture stops the moment this screen leaves composition (navigation or background).
+        // Backgrounding must stop capture and playback immediately — not only when the screen
+        // leaves composition. (MainActivity stops narration audio; these are the mic and the
+        // child's own recording, which nothing else stops.)
+        val lifecycleOwner = context as? androidx.lifecycle.LifecycleOwner
+        StopOnPauseEffect(lifecycleOwner) {
+            if (recording) {
+                try { stopRecording() } catch (e: Exception) { /* recorder already released */ }
+            }
+            if (playing) stopPlayback()
+        }
+
+        // Capture stops the moment this screen leaves composition (navigation).
         DisposableEffect(Unit) {
             onDispose {
                 if (recording) {
@@ -320,6 +331,22 @@ private fun newRecorder(context: Context, file: File): MediaRecorder {
     recorder.setOutputFile(file.absolutePath)
     recorder.prepare()
     return recorder
+}
+
+/**
+ * Runs [onPause] the moment the lifecycle reaches `ON_PAUSE` (app backgrounded, permission
+ * dialog, …) and removes the observer on dispose. Extracted so the wiring is composable-testable
+ * with a plain [androidx.lifecycle.LifecycleRegistry] owner.
+ */
+@Composable
+internal fun StopOnPauseEffect(lifecycleOwner: androidx.lifecycle.LifecycleOwner?, onPause: () -> Unit) {
+    DisposableEffect(lifecycleOwner) {
+        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+            if (event == androidx.lifecycle.Lifecycle.Event.ON_PAUSE) onPause()
+        }
+        lifecycleOwner?.lifecycle?.addObserver(observer)
+        onDispose { lifecycleOwner?.lifecycle?.removeObserver(observer) }
+    }
 }
 
 @Preview(showBackground = true, name = "Speaking consent", widthDp = 412)
