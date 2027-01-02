@@ -18,6 +18,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -44,7 +45,8 @@ fun RewardsScreen(onBack: () -> Unit) {
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
-                .padding(DsSpacing.l),
+                .padding(DsSpacing.l)
+                .testTag("rewards-screen"),
             verticalArrangement = Arrangement.spacedBy(DsSpacing.l),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
@@ -62,26 +64,34 @@ fun RewardsScreen(onBack: () -> Unit) {
                 criteria = stringResource(R.string.criteria_1),
                 earned = Rewards.FIRST_STEPS in earned,
                 note = null,
+                tag = "first",
             )
             BadgeCard(
                 title = stringResource(R.string.badge_curious),
                 criteria = stringResource(R.string.criteria_2),
                 earned = Rewards.CURIOUS_LEARNER in earned,
                 note = null,
+                tag = "curious",
             )
             BadgeCard(
                 title = stringResource(R.string.badge_steady),
                 criteria = stringResource(R.string.criteria_3),
                 earned = false, // needs day-by-day history — never faked from session data
                 note = stringResource(R.string.badge_steady_note),
+                tag = "steady",
             )
         }
     }
 }
 
 @Composable
-private fun BadgeCard(title: String, criteria: String, earned: Boolean, note: String?) {
-    ClayListCard(onClick = {}, modifier = Modifier.fillMaxWidth()) {
+private fun BadgeCard(title: String, criteria: String, earned: Boolean, note: String?, tag: String) {
+    // The tag carries the earned state: an instrumented journey asserts `badge-earned-first`
+    // instead of matching a localized label, so a translation change can never fake a pass.
+    ClayListCard(
+        onClick = {},
+        modifier = Modifier.fillMaxWidth().testTag(if (earned) "badge-earned-$tag" else "badge-locked-$tag"),
+    ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
             Icon(
                 Icons.Filled.Star,

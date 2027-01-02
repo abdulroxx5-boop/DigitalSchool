@@ -21,6 +21,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.digitalschool.app.R
@@ -62,7 +63,7 @@ fun ChildCreateScreen(onCreated: () -> Unit) {
                 },
                 isError = nickname.isBlank(),
                 singleLine = true,
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().testTag("create-name"),
             )
 
             Text(text = stringResource(R.string.create_avatar_label), style = MaterialTheme.typography.labelLarge)
@@ -95,7 +96,7 @@ fun ChildCreateScreen(onCreated: () -> Unit) {
             ChildActionButton(
                 text = stringResource(R.string.create_save),
                 enabled = nickname.isNotBlank(),
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().testTag("create-save"),
                 onClick = {
                     AppStore.addChild(nickname = nickname.trim(), classLevel = classLevel, avatarIndex = avatar, lessonLanguage = language)
                     onCreated()

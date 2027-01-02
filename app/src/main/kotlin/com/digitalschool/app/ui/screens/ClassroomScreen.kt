@@ -162,6 +162,7 @@ fun ClassroomScreen(
                     icon = Icons.AutoMirrored.Filled.ArrowBack,
                     contentDescription = stringResource(R.string.cd_back),
                     onClick = onExit,
+                    modifier = Modifier.testTag("lesson-exit"),
                 )
                 Text(
                     text = lesson.title.forLanguage(lessonLanguage),
@@ -224,7 +225,7 @@ fun ClassroomScreen(
                     ChildActionButton(
                         text = stringResource(R.string.next),
                         onClick = { state = reduceLessonFlow(state, FlowEvent.Next) },
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().testTag("flow-next"),
                     )
                 }
 
@@ -271,7 +272,7 @@ fun ClassroomScreen(
                     ChildActionButton(
                         text = stringResource(R.string.next),
                         onClick = { state = reduceLessonFlow(state, FlowEvent.Next) },
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().testTag("flow-next"),
                     )
                 }
 
@@ -364,13 +365,13 @@ fun ClassroomScreen(
                         QuietButton(
                             text = stringResource(R.string.skip),
                             onClick = { state = reduceLessonFlow(state, FlowEvent.Skip) },
-                            modifier = Modifier.weight(1f),
+                            modifier = Modifier.weight(1f).testTag("flow-skip"),
                         )
                         ChildActionButton(
                             text = stringResource(R.string.next),
                             enabled = step.pairs.isEmpty() || allMatched,
                             onClick = { state = reduceLessonFlow(state, FlowEvent.Next) },
-                            modifier = Modifier.weight(1f),
+                            modifier = Modifier.weight(1f).testTag("flow-next"),
                         )
                     }
                 }
@@ -434,13 +435,13 @@ fun ClassroomScreen(
                         QuietButton(
                             text = stringResource(R.string.skip),
                             onClick = { state = reduceLessonFlow(state, FlowEvent.Skip) },
-                            modifier = Modifier.weight(1f),
+                            modifier = Modifier.weight(1f).testTag("flow-skip"),
                         )
                     }
                     ChildActionButton(
                         text = stringResource(R.string.next),
                         onClick = { state = reduceLessonFlow(state, FlowEvent.Next) },
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().testTag("flow-next"),
                     )
                 }
 
@@ -460,7 +461,7 @@ fun ClassroomScreen(
                             AnswerCard(
                                 label = option.label.forLanguage(lessonLanguage),
                                 onClick = { state = reduceLessonFlow(state, FlowEvent.Answer(index)) },
-                                modifier = Modifier.widthIn(min = 96.dp),
+                                modifier = Modifier.widthIn(min = 96.dp).testTag("answer-$index"),
                             )
                         }
                     }
@@ -470,16 +471,21 @@ fun ClassroomScreen(
                     QuietButton(
                         text = stringResource(R.string.skip),
                         onClick = { state = reduceLessonFlow(state, FlowEvent.Skip) },
+                        modifier = Modifier.testTag("flow-skip"),
                     )
                 }
 
                 FlowPhase.FEEDBACK_CORRECT -> {
-                    StateBanner(kind = BannerKind.SUCCESS, text = stringResource(R.string.correct_title))
+                    StateBanner(
+                        kind = BannerKind.SUCCESS,
+                        text = stringResource(R.string.correct_title),
+                        modifier = Modifier.testTag("feedback-correct"),
+                    )
                     MomoFigure(pose = MomoPose.CELEBRATE, size = 110.dp)
                     ChildActionButton(
                         text = stringResource(R.string.next),
                         onClick = { state = reduceLessonFlow(state, FlowEvent.Next) },
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().testTag("flow-next"),
                     )
                 }
 
@@ -493,12 +499,12 @@ fun ClassroomScreen(
                         QuietButton(
                             text = stringResource(R.string.try_again),
                             onClick = { state = reduceLessonFlow(state, FlowEvent.Retry) },
-                            modifier = Modifier.weight(1f),
+                            modifier = Modifier.weight(1f).testTag("flow-retry"),
                         )
                         QuietButton(
                             text = stringResource(R.string.skip),
                             onClick = { state = reduceLessonFlow(state, FlowEvent.Skip) },
-                            modifier = Modifier.weight(1f),
+                            modifier = Modifier.weight(1f).testTag("flow-skip"),
                         )
                     }
                 }
@@ -508,7 +514,7 @@ fun ClassroomScreen(
                     Text(
                         text = stringResource(R.string.summary_title),
                         style = MaterialTheme.typography.titleLarge,
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().testTag("lesson-summary"),
                     )
                     Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.l)) {
                         StatCard(
@@ -530,7 +536,7 @@ fun ClassroomScreen(
                     ChildActionButton(
                         text = stringResource(R.string.summary_done),
                         onClick = onExit,
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().testTag("flow-done"),
                     )
                 }
             }
