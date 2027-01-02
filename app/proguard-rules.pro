@@ -6,9 +6,6 @@
 # Verified in CI: configuration.txt must list the keeps below (see android-ci verify step).
 
 # --- kotlinx.serialization: generated serializers are found by class name ---
--if class ** implements kotlinx.serialization.KSerializer {
-    *** ${1};
-}
 -keepclassmembernames class **$serializer {
     ***;
 }
