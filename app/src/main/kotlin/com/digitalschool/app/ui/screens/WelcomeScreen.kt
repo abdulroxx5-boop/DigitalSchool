@@ -38,6 +38,9 @@ fun WelcomeScreen(onGetStarted: () -> Unit) {
         // The deck is short in landscape: the cover stays centred while it fits and scrolls
         // when the child enlarges the text.
         BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+            // The viewport height is read once: inside the Column scope the name would mean
+            // something else entirely.
+            val viewportHeight = maxHeight
             Column(
                 modifier = Modifier
                     .fillMaxSize()
@@ -46,7 +49,7 @@ fun WelcomeScreen(onGetStarted: () -> Unit) {
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .heightIn(min = maxHeight)
+                        .heightIn(min = viewportHeight)
                         .padding(DsSpacing.xl),
                     verticalArrangement = Arrangement.Center,
                     horizontalAlignment = Alignment.CenterHorizontally,
