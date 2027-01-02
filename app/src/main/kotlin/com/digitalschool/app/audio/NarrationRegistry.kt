@@ -134,9 +134,9 @@ object NarrationRegistry {
      * remaining entry maps 1:1 to a current pack caption — 258 EN + 258 UR = 516 entries.
      * Next 10 entries (UR-12): Urdu teach captions, synthetic.
      * Next 10 entries (UR-11): Urdu teach captions, synthetic.
-     */
-     * Story batch: the 8 bundled story pages (2 stories x 4 pages) in BOTH languages — 16 entries,
-     * one clip per page per language, so the story reader speaks every page it shows.
+     * Story batch (2027-01-02): the 8 bundled story pages (2 stories × 4 pages) in BOTH
+     * languages — 16 more entries, one clip per page per language, so the story reader speaks
+     * every page it shows. Registry today: 266 EN + 266 UR = 532 entries.
      */
     fun seedRegistry() {
         entries.clear()
