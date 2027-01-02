@@ -278,7 +278,7 @@ fun ParentDashboardScreen(onBack: () -> Unit, onOpenSettings: () -> Unit) {
             )
 
             SectionHeader(text = stringResource(R.string.parent_recent), modifier = Modifier.padding(top = DsSpacing.s))
-            val events = AppStore.sessionLog.takeLast(8).asReversed()
+            val events = AppStore.recentEvents(8)
             if (events.isEmpty()) {
                 Text(
                     text = stringResource(R.string.parent_no_activity),
@@ -661,7 +661,8 @@ private fun certRequirementRes(id: String): Int = when (id) {
 /** Builds the report from live state at export time — labels localized, data never invented. */
 private fun buildReportContent(context: android.content.Context): com.digitalschool.app.engine.ReportBuilder.Content {
     val history = AppStore.completionHistoryForChild(AppStore.currentChildId)
-    val eventCounts = AppStore.sessionLog.groupingBy { it.type.name }.eachCount()
+    // True DB totals (GROUP BY over all rows) — the session log is only a 100-row window.
+    val eventCounts = AppStore.eventCounts.mapKeys { it.key.name }
     val labels = com.digitalschool.app.engine.ReportBuilder.Labels(
         generated = context.getString(R.string.report_generated_label),
         week = context.getString(R.string.report_week_label),

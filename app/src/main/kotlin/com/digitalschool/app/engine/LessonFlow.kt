@@ -13,6 +13,14 @@ data class AttemptRecord(val stepId: String, val kind: AttemptKind)
 sealed interface FlowEvent {
     data object Next : FlowEvent
     data class Answer(val index: Int) : FlowEvent
+
+    /**
+     * One match tap outcome in a MATCH step: the UI reports each wrong pairing as a retry and
+     * the completed board (every pair matched) as a single correct attempt. Ignored outside
+     * the MATCH phase, so duplicate taps can never double-record.
+     */
+    data class MatchAttempt(val correct: Boolean) : FlowEvent
+
     data object Retry : FlowEvent
     data object Skip : FlowEvent
 }
@@ -77,6 +85,12 @@ fun reduceLessonFlow(state: FlowState, event: FlowEvent): FlowState {
                 )
             }
         }
+        is FlowEvent.MatchAttempt -> {
+            val step = steps[state.stepIndex]
+            if (state.phase != FlowPhase.MATCH || step !is Step.Match) return state
+            val kind = if (event.correct) AttemptKind.CORRECT else AttemptKind.RETRY
+            state.copy(attempts = state.attempts + AttemptRecord(step.id, kind))
+        }
         is FlowEvent.Retry -> if (state.phase == FlowPhase.FEEDBACK_WRONG) {
             state.copy(phase = FlowPhase.AWAITING_ANSWER)
         } else {
@@ -89,6 +103,25 @@ fun reduceLessonFlow(state: FlowState, event: FlowEvent): FlowState {
             else -> state
         }
     }
+}
+
+/**
+ * Display order for the right-hand items of a MATCH step: a deterministic shuffle of the pair
+ * indices for [seed] (use the step id's hash), deranged whenever more than one pair exists —
+ * the right column never simply mirrors the left column's order, so a child cannot win by
+ * tapping straight across. Same seed always yields the same board.
+ */
+fun shuffledMatchOrder(pairCount: Int, seed: Int): List<Int> {
+    require(pairCount >= 0) { "pairCount must not be negative" }
+    if (pairCount == 0) return emptyList()
+    if (pairCount == 1) return listOf(0)
+    val rnd = kotlin.random.Random(seed)
+    repeat(100) {
+        val order = (0 until pairCount).shuffled(rnd)
+        if (order.indices.all { order[it] != it }) return order
+    }
+    // Deterministic fallback (vanishingly unlikely): rotate every item one place along.
+    return (0 until pairCount).map { (it + 1) % pairCount }
 }
 
 fun initialFlowState(lesson: Lesson): FlowState {

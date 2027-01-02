@@ -19,7 +19,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -40,6 +39,7 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import com.digitalschool.app.R
 import com.digitalschool.app.data.AppStore
+import com.digitalschool.app.engine.StrokeAccumulator
 import com.digitalschool.app.engine.TraceScorer
 import com.digitalschool.app.model.TraceGlyphs
 import com.digitalschool.app.ui.components.BannerKind
@@ -62,7 +62,13 @@ fun WritingScreen(onExit: () -> Unit) {
         val glyphs = TraceGlyphs.forLanguage(lang)
         var glyphIndex by remember { mutableIntStateOf(0) }
         var canvasSize by remember { mutableStateOf(IntSize.Zero) }
-        val userPoints = remember { mutableStateListOf<Pair<Float, Float>>() }
+        // Pen strokes stay separate: lifting the finger ends one stroke and the next touch
+        // starts a new one — no connecting line is ever invented between strokes.
+        val pen = remember { StrokeAccumulator() }
+        var strokeVersion by remember { mutableIntStateOf(0) }
+        // Re-snapshot whenever the pen changes — reading strokeVersion subscribes this screen.
+        val userStrokes = remember(strokeVersion) { pen.strokes }
+        val hasPenPoints = userStrokes.any { it.isNotEmpty() }
         var result by remember { mutableStateOf<Pair<BannerKind, String>?>(null) }
         var bestScore by remember(glyphIndex) { mutableIntStateOf(0) }
 
@@ -84,7 +90,8 @@ fun WritingScreen(onExit: () -> Unit) {
                 glyphs.forEachIndexed { index, g ->
                     DsChip(text = g.label.forLanguage(lang), selected = index == glyphIndex, onClick = {
                         glyphIndex = index
-                        userPoints.clear()
+                        pen.clear()
+                        strokeVersion++
                         result = null
                     })
                 }
@@ -105,15 +112,13 @@ fun WritingScreen(onExit: () -> Unit) {
                         detectDragGestures(
                             onDragStart = { start ->
                                 result = null
-                                userPoints.add(Pair(start.x / size.width, start.y / size.height))
+                                pen.beginStroke(Pair(start.x / size.width, start.y / size.height))
+                                strokeVersion++
                             },
                             onDrag = { change, _ ->
                                 change.consume()
                                 val p = Pair(change.position.x / size.width, change.position.y / size.height)
-                                val last = userPoints.lastOrNull()
-                                if (last == null || Math.hypot((p.first - last.first).toDouble(), (p.second - last.second).toDouble()) > 0.005) {
-                                    userPoints.add(p)
-                                }
+                                if (pen.addPoint(p)) strokeVersion++
                             },
                         )
                     },
@@ -142,21 +147,23 @@ fun WritingScreen(onExit: () -> Unit) {
                         }
                     }
                 }
-                // The child's pen
-                if (userPoints.size >= 2) {
-                    val path = Path()
-                    userPoints.forEachIndexed { i, (nx, ny) ->
-                        val point = Offset(nx * w, ny * h)
-                        if (i == 0) path.moveTo(point.x, point.y) else path.lineTo(point.x, point.y)
+                // The child's pen — one path per stroke, never joined across a finger lift.
+                userStrokes.forEach { strokePts ->
+                    if (strokePts.size >= 2) {
+                        val path = Path()
+                        strokePts.forEachIndexed { i, (nx, ny) ->
+                            val point = Offset(nx * w, ny * h)
+                            if (i == 0) path.moveTo(point.x, point.y) else path.lineTo(point.x, point.y)
+                        }
+                        drawPath(path, DsColor.Secondary, style = Stroke(width = 16f, cap = StrokeCap.Round))
+                    } else if (strokePts.size == 1) {
+                        val (nx, ny) = strokePts.first()
+                        drawCircle(DsColor.Secondary, radius = 8f, center = Offset(nx * w, ny * h))
                     }
-                    drawPath(path, DsColor.Secondary, style = Stroke(width = 16f, cap = StrokeCap.Round))
-                } else if (userPoints.size == 1) {
-                    val (nx, ny) = userPoints.first()
-                    drawCircle(DsColor.Secondary, radius = 8f, center = Offset(nx * w, ny * h))
                 }
             }
 
-            if (userPoints.isEmpty() && result == null) {
+            if (!hasPenPoints && result == null) {
                 Text(
                     text = stringResource(R.string.draw_hint),
                     style = MaterialTheme.typography.titleMedium,
@@ -169,16 +176,16 @@ fun WritingScreen(onExit: () -> Unit) {
 
             Row(horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
                 OutlinedButton(
-                    onClick = { userPoints.clear(); result = null },
-                    enabled = userPoints.isNotEmpty(),
+                    onClick = { pen.clear(); strokeVersion++; result = null },
+                    enabled = hasPenPoints,
                     modifier = Modifier.weight(1f).height(48.dp),
                 ) { Text(stringResource(R.string.draw_clear)) }
                 ChildActionButton(
                     text = stringResource(R.string.writing_check),
-                    enabled = userPoints.isNotEmpty() && canvasSize != IntSize.Zero,
+                    enabled = hasPenPoints && canvasSize != IntSize.Zero,
                     modifier = Modifier.weight(1f),
                     onClick = {
-                        val trace = TraceScorer.score(glyph.strokes, userPoints.toList())
+                        val trace = TraceScorer.score(glyph.strokes, pen.flatten())
                         val percent = (trace.coverage * 100).toInt()
                         if (percent > bestScore) bestScore = percent
                         if (trace.passes) {

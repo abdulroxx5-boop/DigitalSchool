@@ -119,6 +119,40 @@ class RoomDaoTest {
         assertEquals(null, db.screenTimeDayDao().millisForDay("a", 100L))
     }
 
+    // ---- S2: dashboard totals are not capped; recent window is newest-first (regression) ----
+
+    @Test
+    fun `counts are true totals beyond the recent window cap`() = runBlocking {
+        db.childDao().insert(child("a"))
+        // 150 lesson completions + 5 games: the recent window caps at 100 rows.
+        repeat(150) { i ->
+            db.sessionEventDao().insert(SessionEventEntity(childId = "a", type = "LESSON_COMPLETED", atMillis = 1_000L + i))
+        }
+        repeat(5) { i ->
+            db.sessionEventDao().insert(SessionEventEntity(childId = "a", type = "GAME_PLAYED", atMillis = 5_000L + i))
+        }
+        val counts = db.sessionEventDao().observeCountsForChild("a").first()
+            .associate { it.type to it.count }
+        assertEquals(150, counts["LESSON_COMPLETED"])
+        assertEquals(5, counts["GAME_PLAYED"])
+        assertEquals(null, counts["DRAWING_SAVED"])
+        // Counts stay per-child.
+        assertTrue(db.sessionEventDao().observeCountsForChild("b").first().isEmpty())
+    }
+
+    @Test
+    fun `recent window holds the newest events newest first`() = runBlocking {
+        db.childDao().insert(child("a"))
+        repeat(150) { i ->
+            db.sessionEventDao().insert(SessionEventEntity(childId = "a", type = "LESSON_COMPLETED", atMillis = 1_000L + i))
+        }
+        val window = db.sessionEventDao().observeForChild("a").first()
+        assertEquals(100, window.size)
+        assertEquals(1_149L, window.first().atMillis) // newest overall leads the window
+        assertEquals(1_050L, window.last().atMillis)
+        assertTrue(window.zipWithNext().all { (x, y) -> x.atMillis >= y.atMillis })
+    }
+
     @Test
     fun `events of one child never leak into another child query`() = runBlocking {
         db.childDao().insert(child("x"))

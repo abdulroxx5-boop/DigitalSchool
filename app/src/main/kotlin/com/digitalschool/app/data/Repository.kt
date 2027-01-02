@@ -43,6 +43,16 @@ class Repository private constructor(private val context: Context) {
             }
         }
         observeJobs += scope.launch {
+            database.sessionEventDao().observeCountsForChild(childId).collectLatest { rows ->
+                val counts = rows.mapNotNull { row ->
+                    runCatching { AppStore.SessionEventType.valueOf(row.type) }.getOrNull()?.let { it to row.count }
+                }.toMap()
+                withContext(Dispatchers.Main) {
+                    AppStore.replaceEventCounts(counts)
+                }
+            }
+        }
+        observeJobs += scope.launch {
             database.storyBookmarkDao().observeForChild(childId).collectLatest { marks ->
                 withContext(Dispatchers.Main) {
                     AppStore.replaceBookmarks(childId, marks.associate { it.storyId to it.pageIndex })
