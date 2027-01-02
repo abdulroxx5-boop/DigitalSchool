@@ -6,6 +6,24 @@ plugins {
     alias(libs.plugins.ksp)
 }
 
+// Build identity for QA (docs/RELEASE.md §1): an installed build can say exactly which
+// commit it came from and when it was built, so a device report can be matched to a build.
+// Both fall back honestly when the source tree has no git history (source archives, CI
+// exports) instead of inventing a value.
+val gitCommit: String = runCatching {
+    val process = ProcessBuilder("git", "rev-parse", "--short", "HEAD")
+        .directory(rootDir)
+        .redirectErrorStream(true)
+        .start()
+    val output = process.inputStream.bufferedReader().readText().trim()
+    if (process.waitFor() == 0 && Regex("^[0-9a-f]{7,40}$").matches(output)) output else "unknown"
+}.getOrDefault("unknown")
+val buildStamp: String = runCatching {
+    java.text.SimpleDateFormat("yyyy-MM-dd HH:mm", java.util.Locale.US)
+        .apply { timeZone = java.util.TimeZone.getTimeZone("UTC") }
+        .format(java.util.Date())
+}.getOrDefault("unknown")
+
 android {
     namespace = "com.digitalschool.app"
     compileSdk = 35
@@ -16,6 +34,9 @@ android {
         targetSdk = 35
         versionCode = 8
         versionName = "0.8.0-stage8"
+        // QA identity stamped into BuildConfig (shown in parent settings, §1 of docs/RELEASE.md).
+        buildConfigField("String", "BUILD_COMMIT", "\"$gitCommit\"")
+        buildConfigField("String", "BUILD_TIME", "\"$buildStamp\" UTC")
     }
 
     // Release signing is read from CI secrets at build time — never committed (docs/RELEASE.md §3):
@@ -49,12 +70,21 @@ android {
     }
 
     buildTypes {
+        debug {
+            // The QA/test track is the debug artifact (docs/RELEASE.md §1): the version name
+            // says "-test" so an installed test build can never be mistaken for a store build.
+            versionNameSuffix = "-test"
+            buildConfigField("boolean", "IS_PRODUCTION_SIGNED", "false")
+        }
         release {
             // R8 + resource shrinking on. Keep rules live in proguard-rules.pro and are
             // verified in CI (mapping/configuration greps + apksigner) — see docs/RELEASE.md.
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            // Truthful, because the app itself discloses it in parent settings: without the
+            // owner's keystore the release artifact is signed with the debug key (alpha only).
+            buildConfigField("boolean", "IS_PRODUCTION_SIGNED", (releaseKeystorePath != null).toString())
             signingConfig = if (releaseKeystorePath != null) {
                 signingConfigs.getByName("releaseFromSecrets")
             } else {
@@ -71,6 +101,8 @@ android {
     }
     buildFeatures {
         compose = true
+        // Build identity (commit / build time / signing) is read by the app in parent settings.
+        buildConfig = true
     }
     lint {
         // Deliberate configuration (plan requirement): hardcoded UI text and missing

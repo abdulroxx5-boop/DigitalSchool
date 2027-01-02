@@ -157,11 +157,24 @@ jobs:
                       print(f"::error::LINT {issue.get('id')}: {msg}{where}")
           PYEOF
 
-      - name: Upload debug APK
+      # The QA/test track is the debug artifact: named by version + commit so a downloaded
+      # build can be matched to a run, and the app itself prints the same identity in
+      # parent settings → Build info (docs/RELEASE.md §1). Signing stays the last step.
+      - name: Stage the QA test build
+        run: |
+          set -e
+          SHA=$(git rev-parse --short HEAD)
+          VERSION=$(grep -m1 'versionName = ' app/build.gradle.kts | sed 's/.*"\(.*\)".*/\1/')
+          mkdir -p dist
+          cp app/build/outputs/apk/debug/app-debug.apk "dist/DigitalSchool-${VERSION}-test-${SHA}.apk"
+          ls -lh dist
+          echo "::notice::QA test build: DigitalSchool-${VERSION}-test-${SHA}.apk — install it, then check parent settings → Build info shows commit ${SHA}."
+
+      - name: Upload debug APK (QA test build)
         uses: actions/upload-artifact@v4
         with:
           name: DigitalSchool-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: dist/*.apk
           if-no-files-found: error
 
       - name: Upload release (alpha) APK

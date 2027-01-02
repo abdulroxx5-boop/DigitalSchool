@@ -40,9 +40,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.digitalschool.app.BuildConfig
 import com.digitalschool.app.R
 import com.digitalschool.app.data.AppStore
 import com.digitalschool.app.data.BackupCodec
@@ -588,6 +590,32 @@ fun ParentSettingsScreen(onBack: () -> Unit, onOpenMomo3d: () -> Unit = {}) {
                     modifier = Modifier.weight(1f),
                 )
             }
+
+            // Build identity (docs/RELEASE.md §1): which build is installed on this device?
+            // The signing key is disclosed here too, so an alpha/test build is never mistaken
+            // for a store build once the owner's release keystore is wired in.
+            SectionHeader(text = stringResource(R.string.about_build_title), modifier = Modifier.padding(top = DsSpacing.s))
+            StateBanner(
+                kind = BannerKind.INFO,
+                text = stringResource(
+                    R.string.about_build_info,
+                    BuildConfig.VERSION_NAME,
+                    BuildConfig.BUILD_COMMIT,
+                    BuildConfig.BUILD_TIME,
+                ),
+                modifier = Modifier.testTag("build-info"),
+            )
+            StateBanner(
+                kind = BannerKind.INFO,
+                text = stringResource(
+                    if (BuildConfig.IS_PRODUCTION_SIGNED) {
+                        R.string.about_build_signed_production
+                    } else {
+                        R.string.about_build_signed_test
+                    },
+                ),
+                modifier = Modifier.testTag("build-signing"),
+            )
 
             StateBanner(kind = BannerKind.INFO, text = stringResource(R.string.parent_records_note))
         }

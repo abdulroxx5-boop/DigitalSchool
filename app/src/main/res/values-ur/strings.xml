@@ -333,4 +333,8 @@
     <string name="momo3d_fallback_label">2D مومو — وہی شکل جو بچوں کی اسکرینوں پر ہے۔</string>
     <string name="landscape_turn_title">اپنا آلہ گھمائیں</string>
     <string name="landscape_turn_body">ڈیجیٹل اسکول لینڈ سکیپ میں چلتا ہے۔ جاری رکھنے کے لیے اپنا فون یا ٹیبلٹ سائیڈ کریں۔</string>
+    <string name="about_build_title">بلڈ معلومات</string>
+    <string name="about_build_info">ورژن %1$s · کمٹ %2$s · بنایا گیا %3$s</string>
+    <string name="about_build_signed_test">یہ ٹیسٹ کلید سے دستخط شدہ ہے — QA کے لیے انسٹال ہو سکتا ہے، اسٹور کا ورژن نہیں۔</string>
+    <string name="about_build_signed_production">یہ پروڈکشن ریلیز کلید سے دستخط شدہ ہے۔</string>
 </resources>

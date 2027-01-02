@@ -333,4 +333,8 @@
     <string name="momo3d_fallback_label">2D Momo &#8212; the same figure the child screens use.</string>
     <string name="landscape_turn_title">Turn your device</string>
     <string name="landscape_turn_body">Digital School is played in landscape. Turn your phone or tablet sideways to continue.</string>
+    <string name="about_build_title">Build info</string>
+    <string name="about_build_info">Version %1$s · commit %2$s · built %3$s</string>
+    <string name="about_build_signed_test">Signed with a test key &#8212; installable for QA, not a store build.</string>
+    <string name="about_build_signed_production">Signed with the production release key.</string>
 </resources>
