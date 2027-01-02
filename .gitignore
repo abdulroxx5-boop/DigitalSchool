@@ -6,6 +6,8 @@
 *.jks
 /keystore.properties
 *.aab
+# Staged QA artifacts (CI names the debug APK by version + commit)
+/dist/
 .idea/
 .DS_Store
 build/

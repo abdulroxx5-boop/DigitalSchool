@@ -10,12 +10,12 @@ import org.junit.Test
 class NarrationRegistryTest {
 
     @Test
-    fun `seed registry registers five hundred sixteen entries after the phase 4 cleanup`() {
+    fun `seed registry registers five hundred thirty two entries including the story pages`() {
         NarrationRegistry.seedRegistry()
         val entries = NarrationRegistry.allEntries()
-        assertEquals(516, entries.size)
-        assertEquals(258, entries.count { it.language == "en" })
-        assertEquals(258, entries.count { it.language == "ur" })
+        assertEquals(532, entries.size)
+        assertEquals(266, entries.count { it.language == "en" })
+        assertEquals(266, entries.count { it.language == "ur" })
         // every entry flagged synthetic (build-time placeholders pending real recording)
         assertTrue(entries.all { it.synthetic })
         // registry must stay deduplicated: (text, language) pairs are unique
@@ -66,8 +66,8 @@ class NarrationRegistryTest {
     @Test
     fun `coverage and counters are honest`() {
         NarrationRegistry.seedRegistry()
-        assertEquals(516, NarrationRegistry.totalCount())
-        assertEquals(516, NarrationRegistry.syntheticCount())
+        assertEquals(532, NarrationRegistry.totalCount())
+        assertEquals(532, NarrationRegistry.syntheticCount())
         assertEquals(0, NarrationRegistry.recordedCount())
     }
 
