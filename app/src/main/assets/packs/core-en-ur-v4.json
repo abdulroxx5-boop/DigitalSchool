@@ -1060,6 +1060,300 @@
               ]
             }
           ]
+        },
+        {
+          "id": "core-en-ur-v4-chapter-5",
+          "title": {
+            "en": "Animal Homes",
+            "ur": "جانوروں کے گھر"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v4-lesson-5-1",
+              "title": {
+                "en": "The bird builds a nest",
+                "ur": "پرندے کا گھونسلہ"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v4-lesson-5-1-t1",
+                  "caption": {
+                    "en": "A bird makes a nest to rest and lay eggs.",
+                    "ur": "Parinda ghoonsla banata hai aaram aur andon ke liye."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v4-lesson-5-1-p1",
+                  "prompt": {
+                    "en": "Tap the bird home.",
+                    "ur": "Parinday ka ghar chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v4-lesson-5-1-p1-o0",
+                      "label": {
+                        "en": "Nest",
+                        "ur": "Ghoonsla"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-lesson-5-1-p1-o1",
+                      "label": {
+                        "en": "Cave",
+                        "ur": "Gufa"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-lesson-5-1-p1-o2",
+                      "label": {
+                        "en": "Kennel",
+                        "ur": "Kennel"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Nests are usually high and safe.",
+                    "ur": "Ghoonsla aksar ooncha aur mehfooz hota hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v4-lesson-5-2",
+              "title": {
+                "en": "The dog has a kennel",
+                "ur": "کتے کا ٹھکانا"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v4-lesson-5-2-t1",
+                  "caption": {
+                    "en": "A dog lives in a kennel near the house.",
+                    "ur": "Kutta ghar ke paas kennel mein rehta hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v4-lesson-5-2-p1",
+                  "prompt": {
+                    "en": "Tap the dog home.",
+                    "ur": "Kuttay ka ghar chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v4-lesson-5-2-p1-o0",
+                      "label": {
+                        "en": "Hive",
+                        "ur": "Chatti"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-lesson-5-2-p1-o1",
+                      "label": {
+                        "en": "Kennel",
+                        "ur": "Kennel"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-lesson-5-2-p1-o2",
+                      "label": {
+                        "en": "Web",
+                        "ur": "Jala"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "A kennel keeps the dog dry.",
+                    "ur": "Kennel kutte ko sukha rakhta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v4-lesson-5-3",
+              "title": {
+                "en": "The bee lives in a hive",
+                "ur": "شہد کی مکھی کا گھر"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v4-lesson-5-3-t1",
+                  "caption": {
+                    "en": "Bees live together in a hive.",
+                    "ur": "Machiyan saath mein chatti mein rehti hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v4-lesson-5-3-p1",
+                  "prompt": {
+                    "en": "Tap the bee home.",
+                    "ur": "Makhi ka ghar chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v4-lesson-5-3-p1-o0",
+                      "label": {
+                        "en": "Hive",
+                        "ur": "Chatti"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-lesson-5-3-p1-o1",
+                      "label": {
+                        "en": "Nest",
+                        "ur": "Ghoonsla"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-lesson-5-3-p1-o2",
+                      "label": {
+                        "en": "Stable",
+                        "ur": "Stable"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "A hive holds many bees and honey.",
+                    "ur": "Chatti mein bohat si machiyan aur shahad hota hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v4-lesson-5-4",
+              "title": {
+                "en": "The fish lives in water",
+                "ur": "مچھلی کا پانی میں گھر"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v4-lesson-5-4-t1",
+                  "caption": {
+                    "en": "A fish lives and breathes in water.",
+                    "ur": "Machhli paani mein rehti aur saans leti hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v4-lesson-5-4-p1",
+                  "prompt": {
+                    "en": "Tap where a fish lives.",
+                    "ur": "Jagah chhuyein jahan machhli rehti hai."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v4-lesson-5-4-p1-o0",
+                      "label": {
+                        "en": "Tree",
+                        "ur": "Darakht"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-lesson-5-4-p1-o1",
+                      "label": {
+                        "en": "Sky",
+                        "ur": "Aasman"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-lesson-5-4-p1-o2",
+                      "label": {
+                        "en": "Water",
+                        "ur": "Paani"
+                      }
+                    }
+                  ],
+                  "correctIndex": 2,
+                  "hint": {
+                    "en": "A fish cannot live on land.",
+                    "ur": "Machhli zameen par nahi reh sakti."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v4-lesson-5-5",
+              "title": {
+                "en": "The horse has a stable",
+                "ur": "گھوڑے کے لیے اسٹبل"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v4-lesson-5-5-t1",
+                  "caption": {
+                    "en": "A horse is kept in a stable.",
+                    "ur": "Ghora stable mein rakha jata hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v4-lesson-5-5-p1",
+                  "prompt": {
+                    "en": "Tap the horse home.",
+                    "ur": "Ghoray ka ghar chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v4-lesson-5-5-p1-o0",
+                      "label": {
+                        "en": "Stable",
+                        "ur": "Stable"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-lesson-5-5-p1-o1",
+                      "label": {
+                        "en": "Hive",
+                        "ur": "Chatti"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-lesson-5-5-p1-o2",
+                      "label": {
+                        "en": "Web",
+                        "ur": "Jala"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "A stable gives food and shelter.",
+                    "ur": "Stable khana aur chhaup dena hai."
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     }

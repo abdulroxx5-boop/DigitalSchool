@@ -949,6 +949,247 @@
               ]
             }
           ]
+        },
+        {
+          "id": "core-en-ur-v8-chapter-4",
+          "title": {
+            "en": "Drawing a Face",
+            "ur": "چہرہ بنانا"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v8-lesson-4-1",
+              "title": {
+                "en": "Eyes go on top",
+                "ur": "آنکھیں اوپر"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v8-lesson-4-1-t1",
+                  "caption": {
+                    "en": "A face has two eyes, side by side, above the nose.",
+                    "ur": "Chehray par do aankhein saath saath, naak se oopar hoti hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v8-lesson-4-1-p1",
+                  "prompt": {
+                    "en": "Tap where eyes go.",
+                    "ur": "Jagah chhuyein jahan aankhein hon."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v8-lesson-4-1-p1-o0",
+                      "label": {
+                        "en": "Above the nose",
+                        "ur": "Naak se oopar"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v8-lesson-4-1-p1-o1",
+                      "label": {
+                        "en": "Below the mouth",
+                        "ur": "Munh se neeche"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v8-lesson-4-1-p1-o2",
+                      "label": {
+                        "en": "On the ears",
+                        "ur": "Kannon par"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Two eyes sit in a line.",
+                    "ur": "Do aankhein line par hoti hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v8-lesson-4-2",
+              "title": {
+                "en": "The nose is in the middle",
+                "ur": "ناک درمیان میں"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v8-lesson-4-2-t1",
+                  "caption": {
+                    "en": "The nose sits between the eyes and the mouth.",
+                    "ur": "Naak aankhon aur munh ke beech hoti hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v8-lesson-4-2-p1",
+                  "prompt": {
+                    "en": "Tap where the nose goes.",
+                    "ur": "Naak ki jagah chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v8-lesson-4-2-p1-o0",
+                      "label": {
+                        "en": "On the side",
+                        "ur": "Side par"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v8-lesson-4-2-p1-o1",
+                      "label": {
+                        "en": "In the middle",
+                        "ur": "Beech mein"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v8-lesson-4-2-p1-o2",
+                      "label": {
+                        "en": "Behind the head",
+                        "ur": "Sar ke peeche"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "Middle means between.",
+                    "ur": "Beech ka matlab darmiyan."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v8-lesson-4-3",
+              "title": {
+                "en": "The mouth below",
+                "ur": "منہ نیچے"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v8-lesson-4-3-t1",
+                  "caption": {
+                    "en": "The mouth is below the nose; it can smile.",
+                    "ur": "Munh naak se neeche hota hai; woh muskura sakta hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v8-lesson-4-3-p1",
+                  "prompt": {
+                    "en": "Tap the mouth place.",
+                    "ur": "Munh ki jagah chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v8-lesson-4-3-p1-o0",
+                      "label": {
+                        "en": "Below the nose",
+                        "ur": "Naak se neeche"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v8-lesson-4-3-p1-o1",
+                      "label": {
+                        "en": "Above the eyes",
+                        "ur": "Aankhon se oopar"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v8-lesson-4-3-p1-o2",
+                      "label": {
+                        "en": "On the hair",
+                        "ur": "Balon par"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "A smile is a curved mouth.",
+                    "ur": "Muskurahat mudi hui munh ki lakeer hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v8-lesson-4-4",
+              "title": {
+                "en": "Ears are on the sides",
+                "ur": "کان دونوں طرف"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v8-lesson-4-4-t1",
+                  "caption": {
+                    "en": "We draw an ear on each side of the head.",
+                    "ur": "Hum sar ki har side par kan banate hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v8-lesson-4-4-p1",
+                  "prompt": {
+                    "en": "Tap how many ears a face has.",
+                    "ur": "Chehray ke kannon ki tadaad chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v8-lesson-4-4-p1-o0",
+                      "label": {
+                        "en": "One",
+                        "ur": "Ek"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v8-lesson-4-4-p1-o1",
+                      "label": {
+                        "en": "Four",
+                        "ur": "Chaar"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v8-lesson-4-4-p1-o2",
+                      "label": {
+                        "en": "Two",
+                        "ur": "Do"
+                      }
+                    }
+                  ],
+                  "correctIndex": 2,
+                  "hint": {
+                    "en": "Two ears, one on each side.",
+                    "ur": "Do kan, har side par ek."
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     }

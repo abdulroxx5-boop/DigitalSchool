@@ -2490,6 +2490,243 @@
               ]
             }
           ]
+        },
+        {
+          "id": "core-en-ur-v2-chapter-5",
+          "title": {
+            "en": "Sawal Jawab",
+            "ur": "سوال اور جواب"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v2-lesson-5-1",
+              "title": {
+                "en": "Your name",
+                "ur": "تمہارا نام"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-5-1-t1",
+                  "caption": {
+                    "en": "The question is: what is your name? The answer is: my name is Ali.",
+                    "ur": "Sawal: Tumhara naam kya hai? Jawab: Mera naam Ali hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-5-1-p1",
+                  "prompt": {
+                    "en": "Tap the right jawab for a name sawal.",
+                    "ur": "Nam ke sawal ka sahi jawab chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-5-1-p1-o0",
+                      "label": {
+                        "en": "Mera naam Ali hai",
+                        "ur": "Mera naam Ali hai"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-5-1-p1-o1",
+                      "label": {
+                        "en": "Paani chahiye",
+                        "ur": "Paani chahiye"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-5-1-p1-o2",
+                      "label": {
+                        "en": "Neela",
+                        "ur": "Neela"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Nam ke sawal par nam batate hain.",
+                    "ur": "Naam ke sawal par naam hi bataya jaye."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v2-lesson-5-2",
+              "title": {
+                "en": "Where is your home",
+                "ur": "تمہارا گھر کہاں"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-5-2-t1",
+                  "caption": {
+                    "en": "The question is: where is your home? The answer is: my home is in Lahore.",
+                    "ur": "Sawal: Tumhara ghar kahan hai? Jawab: Mera ghar Lahore mein hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-5-2-p1",
+                  "prompt": {
+                    "en": "Tap the jawab that says a jagah.",
+                    "ur": "Jagah batane wala jawab chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-5-2-p1-o0",
+                      "label": {
+                        "en": "Saat saal",
+                        "ur": "Saat saal"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-5-2-p1-o1",
+                      "label": {
+                        "en": "Mera ghar Lahore mein hai",
+                        "ur": "Mera ghar Lahore mein hai"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-5-2-p1-o2",
+                      "label": {
+                        "en": "Bhook lagi hai",
+                        "ur": "Bhook lagi hai"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "Kahan ke sawal par jagah batate hain.",
+                    "ur": "Kahan ke sawal par jagah batayi jati hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v2-lesson-5-3",
+              "title": {
+                "en": "How old are you",
+                "ur": "تمہاری عمر"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-5-3-t1",
+                  "caption": {
+                    "en": "The question is: how old are you? The answer is: I am seven years old.",
+                    "ur": "Sawal: Tum kitni saal ke ho? Jawab: Main saat saal ka hoon."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-5-3-p1",
+                  "prompt": {
+                    "en": "Tap the jawab for umar.",
+                    "ur": "Umar ka jawab chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-5-3-p1-o0",
+                      "label": {
+                        "en": "Main saat saal ka hoon",
+                        "ur": "Main saat saal ka hoon"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-5-3-p1-o1",
+                      "label": {
+                        "en": "Lal rang",
+                        "ur": "Lal rang"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-5-3-p1-o2",
+                      "label": {
+                        "en": "Kal aaoonga",
+                        "ur": "Kal aaoonga"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Kitne saal ka jawab number se hota hai.",
+                    "ur": "Kitne saal ka jawab ginti se milta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v2-lesson-5-4",
+              "title": {
+                "en": "What do you need",
+                "ur": "تمہیں کیا چاہیے"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-5-4-t1",
+                  "caption": {
+                    "en": "The question is: what do you need? The answer is: I need water.",
+                    "ur": "Sawal: Tumhe kya chahiye? Jawab: Mujhe paani chahiye."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-5-4-p1",
+                  "prompt": {
+                    "en": "Tap the jawab for chahiye.",
+                    "ur": "Chahiye ka jawab chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-5-4-p1-o0",
+                      "label": {
+                        "en": "Chand",
+                        "ur": "Chand"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-5-4-p1-o1",
+                      "label": {
+                        "en": "School",
+                        "ur": "School"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-5-4-p1-o2",
+                      "label": {
+                        "en": "Mujhe paani chahiye",
+                        "ur": "Mujhe paani chahiye"
+                      }
+                    }
+                  ],
+                  "correctIndex": 2,
+                  "hint": {
+                    "en": "Chahiye ka jawab cheez se milta hai.",
+                    "ur": "Chahiye ka jawab cheez ka naam hai."
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     }

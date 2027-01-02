@@ -1285,6 +1285,243 @@
               ]
             }
           ]
+        },
+        {
+          "id": "core-en-ur-v14-chapter-5",
+          "title": {
+            "en": "Rest and Sleep",
+            "ur": "آرام اور نیند"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v14-lesson-5-1",
+              "title": {
+                "en": "Sleep helps us grow",
+                "ur": "نیند بڑھاتی ہے"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v14-lesson-5-1-t1",
+                  "caption": {
+                    "en": "Our body and mind rest when we sleep.",
+                    "ur": "Sone se jism aur dimaagh aaram karte hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v14-lesson-5-1-p1",
+                  "prompt": {
+                    "en": "Tap what sleep does.",
+                    "ur": "Neend ka kaam chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v14-lesson-5-1-p1-o0",
+                      "label": {
+                        "en": "Makes us taller only",
+                        "ur": "Sirf lamba karta hai"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-5-1-p1-o1",
+                      "label": {
+                        "en": "Rests body and mind",
+                        "ur": "Jism aur dimaagh ko aaram"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-5-1-p1-o2",
+                      "label": {
+                        "en": "Stops us learning",
+                        "ur": "Seekhna rokta hai"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "Children need more sleep than grown-ups.",
+                    "ur": "Bachon ko baron se zyada neend chahiye."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v14-lesson-5-2",
+              "title": {
+                "en": "A bedtime routine",
+                "ur": "سونے کا وقت"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v14-lesson-5-2-t1",
+                  "caption": {
+                    "en": "Brush, pyjama, small prayer, bed — the same order helps us sleep.",
+                    "ur": "Brush, pajama, chhoti dua, bistar — same tarteeb neend deti hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v14-lesson-5-2-p1",
+                  "prompt": {
+                    "en": "Tap the thing that helps bedtime.",
+                    "ur": "Sone mein madadgar cheez chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v14-lesson-5-2-p1-o0",
+                      "label": {
+                        "en": "Same quiet order every night",
+                        "ur": "Roz ek jaisi khamosh tarteeb"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-5-2-p1-o1",
+                      "label": {
+                        "en": "Jumping on the bed",
+                        "ur": "Bistar par koodna"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-5-2-p1-o2",
+                      "label": {
+                        "en": "Bright TV close",
+                        "ur": "Qareeb tez TV"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "A calm order tells the body it is night.",
+                    "ur": "Khamosh tarteeb jism ko raat batati hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v14-lesson-5-3",
+              "title": {
+                "en": "Screens before sleep",
+                "ur": "سونے سے پہلے اسکرین"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v14-lesson-5-3-t1",
+                  "caption": {
+                    "en": "A bright screen keeps our eyes awake.",
+                    "ur": "Roshan screen aankhon ko jagaye rakhti hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v14-lesson-5-3-p1",
+                  "prompt": {
+                    "en": "Tap the calm thing before sleep.",
+                    "ur": "Sone se pehle khamosh cheez chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v14-lesson-5-3-p1-o0",
+                      "label": {
+                        "en": "Loud game on the phone",
+                        "ur": "Phone par tez game"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-5-3-p1-o1",
+                      "label": {
+                        "en": "Bright video",
+                        "ur": "Roshan video"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-5-3-p1-o2",
+                      "label": {
+                        "en": "A quiet story",
+                        "ur": "Khamosh kahani"
+                      }
+                    }
+                  ],
+                  "correctIndex": 2,
+                  "hint": {
+                    "en": "Quiet things help eyes rest.",
+                    "ur": "Khamosh cheezein aankhon ko aaram deti hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v14-lesson-5-4",
+              "title": {
+                "en": "Rest when you are tired",
+                "ur": "تھکاوٹ میں آرام"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v14-lesson-5-4-t1",
+                  "caption": {
+                    "en": "If we feel tired we can sit and rest.",
+                    "ur": "Thakawat ho to hum baith kar aaram kar sakte hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v14-lesson-5-4-p1",
+                  "prompt": {
+                    "en": "Tap what to do when tired.",
+                    "ur": "Thakawat mein karne wali cheez chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v14-lesson-5-4-p1-o0",
+                      "label": {
+                        "en": "Sit and rest",
+                        "ur": "Baith kar aaram"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-5-4-p1-o1",
+                      "label": {
+                        "en": "Run more",
+                        "ur": "Aur bhaago"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-5-4-p1-o2",
+                      "label": {
+                        "en": "Shout",
+                        "ur": "Chillana"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Listening to the body is sensible.",
+                    "ur": "Jism ki baat sunna samajhdari hai."
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     }

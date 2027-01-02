@@ -4318,6 +4318,300 @@
               ]
             }
           ]
+        },
+        {
+          "id": "core-en-ur-v3-chapter-7",
+          "title": {
+            "en": "Little Story Sums",
+            "ur": "چھوٹی کہانی والے جمع"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v3-lesson-7-1",
+              "title": {
+                "en": "Three apples and two more",
+                "ur": "تین سیب اور دو اور"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-7-1-t1",
+                  "caption": {
+                    "en": "Ammi gives 3 apples, Abba gives 2 more. 3 and 2 make 5.",
+                    "ur": "Ammi 3 seb deti hain, Abba 2 aur. 3 aur 2 se 5."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-7-1-p1",
+                  "prompt": {
+                    "en": "Tap the answer.",
+                    "ur": "Jawab chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-7-1-p1-o0",
+                      "label": {
+                        "en": "6",
+                        "ur": "6"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-7-1-p1-o1",
+                      "label": {
+                        "en": "5",
+                        "ur": "5"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-7-1-p1-o2",
+                      "label": {
+                        "en": "4",
+                        "ur": "4"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "Count on from 3: four, five.",
+                    "ur": "Teen se aage ginein: chaar, paanch."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-7-2",
+              "title": {
+                "en": "Five birds fly away two",
+                "ur": "پانچ چڑیوں میں سے دو اڑ گئیں"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-7-2-t1",
+                  "caption": {
+                    "en": "5 birds sit; 2 fly away. 5 take away 2 leaves 3.",
+                    "ur": "5 chidiyan baithi hain; 2 ur gayin. 5 mein se 2 se 3 bachi."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-7-2-p1",
+                  "prompt": {
+                    "en": "Tap how many are left.",
+                    "ur": "Bachi hui tadaad chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-7-2-p1-o0",
+                      "label": {
+                        "en": "3",
+                        "ur": "3"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-7-2-p1-o1",
+                      "label": {
+                        "en": "7",
+                        "ur": "7"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-7-2-p1-o2",
+                      "label": {
+                        "en": "2",
+                        "ur": "2"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Going away means we take away.",
+                    "ur": "Jaane ka matlab minus karna."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-7-3",
+              "title": {
+                "en": "Four plates add four",
+                "ur": "چار پلیٹوں میں چار اور"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-7-3-t1",
+                  "caption": {
+                    "en": "There are 4 plates. We bring 4 more. 4 and 4 make 8.",
+                    "ur": "4 plates hain. Aur 4 laye. 4 aur 4 se 8."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-7-3-p1",
+                  "prompt": {
+                    "en": "Tap the answer.",
+                    "ur": "Jawab chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-7-3-p1-o0",
+                      "label": {
+                        "en": "12",
+                        "ur": "12"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-7-3-p1-o1",
+                      "label": {
+                        "en": "8",
+                        "ur": "8"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-7-3-p1-o2",
+                      "label": {
+                        "en": "9",
+                        "ur": "9"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "Doubling four gives eight.",
+                    "ur": "Chaar aur chaar mil kar aath bante hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-7-4",
+              "title": {
+                "en": "Six toffees, eat one",
+                "ur": "چھ ٹافیاں، ایک کھا لی"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-7-4-t1",
+                  "caption": {
+                    "en": "6 toffees, 1 eaten. 6 take away 1 leaves 5.",
+                    "ur": "6 toffiyan, 1 khayi. 6 mein se 1 se 5 bachi."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-7-4-p1",
+                  "prompt": {
+                    "en": "Tap how many are left.",
+                    "ur": "Bachi tadaad chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-7-4-p1-o0",
+                      "label": {
+                        "en": "5",
+                        "ur": "5"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-7-4-p1-o1",
+                      "label": {
+                        "en": "7",
+                        "ur": "7"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-7-4-p1-o2",
+                      "label": {
+                        "en": "6",
+                        "ur": "6"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "One less than six is five.",
+                    "ur": "Chh se ek kam paanch hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-7-5",
+              "title": {
+                "en": "Counting by fives",
+                "ur": "پانچ پانچ کر کے گننا"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-7-5-t1",
+                  "caption": {
+                    "en": "5, 10 — counting by fives grows fast.",
+                    "ur": "5, 10 — paanch paanch ginna jaldi barhta hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-7-5-p1",
+                  "prompt": {
+                    "en": "Tap the next number after 5 when counting by fives.",
+                    "ur": "5 ke baad agla number chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-7-5-p1-o0",
+                      "label": {
+                        "en": "6",
+                        "ur": "6"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-7-5-p1-o1",
+                      "label": {
+                        "en": "9",
+                        "ur": "9"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-7-5-p1-o2",
+                      "label": {
+                        "en": "10",
+                        "ur": "10"
+                      }
+                    }
+                  ],
+                  "correctIndex": 2,
+                  "hint": {
+                    "en": "One hand is five, two hands are ten.",
+                    "ur": "Ek haath paanch, do haath das."
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     }

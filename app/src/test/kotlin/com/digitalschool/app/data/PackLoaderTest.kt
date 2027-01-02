@@ -27,8 +27,8 @@ class PackLoaderTest {
         // ContentGrowthTest), so a drop here means real lessons were removed.
         val totalLessons = LessonCatalogFacade.totalLessons(result.subjects)
         assertTrue(
-            "Pack should carry at least 369 authored lessons (found $totalLessons)",
-            totalLessons >= 369,
+            "Pack should carry at least 425 authored lessons (found $totalLessons)",
+            totalLessons >= 425,
         )
     }
 

@@ -24,7 +24,7 @@ import org.robolectric.annotation.Config
  * tap, and let Next advance unconditionally — no matching ever happened. Now: right items are
  * shuffled, a wrong pairing warns, Next stays disabled until every pair is truly matched.
  *
- * (Shipped packs currently contain no match steps — 369 teach + 369 pick — so this composes a
+ * (Shipped packs currently contain no match steps — 425 teach + 425 pick — so this composes a
  * synthetic lesson through the public initialState seam the summary preview already uses.)
  *
  * Harness notes: existence (not visibility) assertions — under Robolectric the scrollable

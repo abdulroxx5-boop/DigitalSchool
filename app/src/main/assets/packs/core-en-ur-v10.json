@@ -1006,6 +1006,243 @@
               ]
             }
           ]
+        },
+        {
+          "id": "core-en-ur-v10-chapter-5",
+          "title": {
+            "en": "Rooms in My Home",
+            "ur": "میرے گھر کے کمرے"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v10-lesson-5-1",
+              "title": {
+                "en": "The kitchen cooks",
+                "ur": "باورچی خانہ"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v10-lesson-5-1-t1",
+                  "caption": {
+                    "en": "Food is cooked in the kitchen.",
+                    "ur": "Khana kitchen mein pakaya jata hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v10-lesson-5-1-p1",
+                  "prompt": {
+                    "en": "Tap the room where food is cooked.",
+                    "ur": "Kamra chhuyein jahan khana pakta hai."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v10-lesson-5-1-p1-o0",
+                      "label": {
+                        "en": "Kitchen",
+                        "ur": "Kitchen"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v10-lesson-5-1-p1-o1",
+                      "label": {
+                        "en": "Bathroom",
+                        "ur": "Bathroom"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v10-lesson-5-1-p1-o2",
+                      "label": {
+                        "en": "Store room",
+                        "ur": "Store room"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Hot things stay in the kitchen.",
+                    "ur": "Garam cheezein kitchen mein hoti hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v10-lesson-5-2",
+              "title": {
+                "en": "The bathroom washes",
+                "ur": "غسل خانہ"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v10-lesson-5-2-t1",
+                  "caption": {
+                    "en": "We bathe and wash hands in the bathroom.",
+                    "ur": "Hum bathroom mein nahate aur haath dhote hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v10-lesson-5-2-p1",
+                  "prompt": {
+                    "en": "Tap the room for washing.",
+                    "ur": "Dhonay ka kamra chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v10-lesson-5-2-p1-o0",
+                      "label": {
+                        "en": "Bedroom",
+                        "ur": "Bedroom"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v10-lesson-5-2-p1-o1",
+                      "label": {
+                        "en": "Bathroom",
+                        "ur": "Bathroom"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v10-lesson-5-2-p1-o2",
+                      "label": {
+                        "en": "Living room",
+                        "ur": "Baithak"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "Water for washing is in the bathroom.",
+                    "ur": "Dhonay ka paani bathroom mein hota hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v10-lesson-5-3",
+              "title": {
+                "en": "The bedroom rests",
+                "ur": "سونے کا کمرہ"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v10-lesson-5-3-t1",
+                  "caption": {
+                    "en": "We sleep in the bedroom.",
+                    "ur": "Hum bedroom mein sote hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v10-lesson-5-3-p1",
+                  "prompt": {
+                    "en": "Tap the room for sleep.",
+                    "ur": "Sone ka kamra chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v10-lesson-5-3-p1-o0",
+                      "label": {
+                        "en": "Kitchen",
+                        "ur": "Kitchen"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v10-lesson-5-3-p1-o1",
+                      "label": {
+                        "en": "Veranda",
+                        "ur": "Baranda"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v10-lesson-5-3-p1-o2",
+                      "label": {
+                        "en": "Bedroom",
+                        "ur": "Bedroom"
+                      }
+                    }
+                  ],
+                  "correctIndex": 2,
+                  "hint": {
+                    "en": "A bed and a quiet room help sleep.",
+                    "ur": "Bistar aur khamosh kamra neend dete hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v10-lesson-5-4",
+              "title": {
+                "en": "The living room is shared",
+                "ur": "بیٹھک"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v10-lesson-5-4-t1",
+                  "caption": {
+                    "en": "The family sits together in the living room.",
+                    "ur": "Ahel khana baithak mein saath baithte hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v10-lesson-5-4-p1",
+                  "prompt": {
+                    "en": "Tap the room the family shares.",
+                    "ur": "Sab ka saath wala kamra chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v10-lesson-5-4-p1-o0",
+                      "label": {
+                        "en": "Living room",
+                        "ur": "Baithak"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v10-lesson-5-4-p1-o1",
+                      "label": {
+                        "en": "Store room",
+                        "ur": "Store room"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v10-lesson-5-4-p1-o2",
+                      "label": {
+                        "en": "Bathroom",
+                        "ur": "Bathroom"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "A shared room stays tidy for all.",
+                    "ur": "Saath ka kamra sab ke liye tarteeb se rakha jaye."
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     }

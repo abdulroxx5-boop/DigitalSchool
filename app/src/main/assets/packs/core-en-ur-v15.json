@@ -1235,6 +1235,243 @@
               ]
             }
           ]
+        },
+        {
+          "id": "core-en-ur-v15-chapter-6",
+          "title": {
+            "en": "Voice and Volume",
+            "ur": "آواز اور اس کا پیمانہ"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v15-lesson-6-1",
+              "title": {
+                "en": "Inside voice",
+                "ur": "اندر کی آواز"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v15-lesson-6-1-t1",
+                  "caption": {
+                    "en": "In the house and the class we use an inside voice.",
+                    "ur": "Ghar aur class mein hum andar wali awaaz use karte hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v15-lesson-6-1-p1",
+                  "prompt": {
+                    "en": "Tap the place for a soft voice.",
+                    "ur": "Halki awaaz ki jagah chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v15-lesson-6-1-p1-o0",
+                      "label": {
+                        "en": "Classroom",
+                        "ur": "Classroom"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-6-1-p1-o1",
+                      "label": {
+                        "en": "Playground",
+                        "ur": "Playground"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-6-1-p1-o2",
+                      "label": {
+                        "en": "Cricket match",
+                        "ur": "Cricket match"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Soft voices help others listen.",
+                    "ur": "Halki awaaz dusron ko sunne deti hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v15-lesson-6-2",
+              "title": {
+                "en": "Outside voice",
+                "ur": "باہر کی آواز"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v15-lesson-6-2-t1",
+                  "caption": {
+                    "en": "Outside we can use a bigger voice.",
+                    "ur": "Bahar hum bari awaaz use kar sakte hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v15-lesson-6-2-p1",
+                  "prompt": {
+                    "en": "Tap the place for a big voice.",
+                    "ur": "Bari awaaz ki jagah chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v15-lesson-6-2-p1-o0",
+                      "label": {
+                        "en": "Library",
+                        "ur": "Library"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-6-2-p1-o1",
+                      "label": {
+                        "en": "Playground",
+                        "ur": "Playground"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-6-2-p1-o2",
+                      "label": {
+                        "en": "Bedroom at night",
+                        "ur": "Rat ka bedroom"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "Open places carry loud sounds.",
+                    "ur": "Khuli jagahon mein awaaz door jati hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v15-lesson-6-3",
+              "title": {
+                "en": "Whisper for quiet",
+                "ur": "سرگوشی"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v15-lesson-6-3-t1",
+                  "caption": {
+                    "en": "A whisper is a very small voice for quiet places.",
+                    "ur": "Sargoshi bohat chhoti awaaz, khamosh jagahon ke liye."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v15-lesson-6-3-p1",
+                  "prompt": {
+                    "en": "Tap when a whisper helps.",
+                    "ur": "Jagah chhuyein jahan sargoshi kaam aaye."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v15-lesson-6-3-p1-o0",
+                      "label": {
+                        "en": "When a baby is sleeping",
+                        "ur": "Jab bachcha so raha ho"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-6-3-p1-o1",
+                      "label": {
+                        "en": "At the match",
+                        "ur": "Match par"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-6-3-p1-o2",
+                      "label": {
+                        "en": "Calling from far",
+                        "ur": "Door se bulate hue"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Quiet places need quiet voices.",
+                    "ur": "Khamosh jagahon ko khamosh awaaz chahiye."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v15-lesson-6-4",
+              "title": {
+                "en": "Loud is not mean",
+                "ur": "تیز آواز برا نہیں"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v15-lesson-6-4-t1",
+                  "caption": {
+                    "en": "A loud voice is for far away, not for being unkind.",
+                    "ur": "Tez awaaz door ke liye hai, badtameezi ke liye nahi."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v15-lesson-6-4-p1",
+                  "prompt": {
+                    "en": "Tap the kind way to be heard.",
+                    "ur": "Sunane ka narm tareeqa chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v15-lesson-6-4-p1-o0",
+                      "label": {
+                        "en": "Shout at a friend",
+                        "ur": "Dost par chilana"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-6-4-p1-o1",
+                      "label": {
+                        "en": "Use a clear, kind voice",
+                        "ur": "Saaf narm awaaz"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-6-4-p1-o2",
+                      "label": {
+                        "en": "Say nothing",
+                        "ur": "Kuch na kaho"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "Clear and kind carries well.",
+                    "ur": "Saaf aur narm baat door tak jati hai."
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     }
