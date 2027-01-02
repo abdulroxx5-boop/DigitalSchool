@@ -1,10 +1,11 @@
 package com.digitalschool.app.ui.screens
 
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.digitalschool.app.engine.FlowPhase
 import com.digitalschool.app.engine.FlowState
@@ -12,6 +13,7 @@ import com.digitalschool.app.model.Lesson
 import com.digitalschool.app.model.LessonText
 import com.digitalschool.app.model.Step
 import com.digitalschool.app.ui.theme.DsTheme
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -24,6 +26,12 @@ import org.robolectric.annotation.Config
  *
  * (Shipped packs currently contain no match steps — 303 teach + 303 pick — so this composes a
  * synthetic lesson through the public initialState seam the summary preview already uses.)
+ *
+ * Harness notes: existence (not visibility) assertions — under Robolectric the scrollable
+ * deck's viewport metrics are unreliable, and the regression is about gating/behaviour.
+ * Taps invoke the node's own OnClick semantics action directly: performClick's gesture path
+ * does not dispatch reliably under Robolectric's paused looper in this harness, while the
+ * semantics action runs the real handler synchronously.
  */
 @RunWith(AndroidJUnit4::class)
 @Config(sdk = [34], qualifiers = "w1280dp-h800dp-land")
@@ -62,10 +70,21 @@ class ClassroomMatchTest {
                 ClassroomScreen(lesson = lesson, lessonLanguage = "en", onExit = {}, initialState = initial)
             }
         }
+        compose.waitForIdle()
     }
 
-    // Existence (not visibility) assertions: under Robolectric the scrollable deck's
-    // viewport metrics are unreliable, and the regression is about gating/behaviour.
+    private fun tap(text: String) {
+        val node = compose.onNodeWithText(text).fetchSemanticsNode()
+        val clicked = node.config[SemanticsActions.OnClick].action.invoke()
+        assertTrue("no click action for '$text'", clicked)
+        compose.waitForIdle()
+    }
+
+    private fun awaitText(text: String) {
+        compose.waitUntil(timeoutMillis = 10_000) {
+            compose.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()
+        }
+    }
 
     @Test
     fun nextIsLockedUntilEveryPairIsMatched() {
@@ -74,27 +93,28 @@ class ClassroomMatchTest {
         compose.onNodeWithText("Next").assertIsNotEnabled()
 
         // Wrong pairing: Cat -> Woof warns and changes nothing.
-        compose.onNodeWithText("Cat").performClick()
-        compose.onNodeWithText("Woof").performClick()
-        compose.onNodeWithText("Almost there — let’s try once more.").assertExists()
+        tap("Cat")
+        tap("Woof")
+        awaitText("Almost there — let’s try once more.")
         compose.onNodeWithText("Next").assertIsNotEnabled()
 
         // One correct pairing is not enough.
-        compose.onNodeWithText("Cat").performClick()
-        compose.onNodeWithText("Meow").performClick()
+        tap("Cat")
+        tap("Meow")
         compose.onNodeWithText("Next").assertIsNotEnabled()
 
         // Second correct pairing unlocks Next, which advances to the next step.
-        compose.onNodeWithText("Dog").performClick()
-        compose.onNodeWithText("Woof").performClick()
-        compose.onNodeWithText("Next").assertIsEnabled().performClick()
-        compose.onNodeWithText("Great matching!").assertExists()
+        tap("Dog")
+        tap("Woof")
+        compose.onNodeWithText("Next").assertIsEnabled()
+        tap("Next")
+        awaitText("Great matching!")
     }
 
     @Test
     fun tappingRightWithoutALeftSelectionDoesNothing() {
         showMatchStep()
-        compose.onNodeWithText("Meow").performClick()
+        tap("Meow")
         compose.onNodeWithText("Next").assertIsNotEnabled()
         compose.onNodeWithText("Almost there — let’s try once more.").assertDoesNotExist()
     }
@@ -102,7 +122,7 @@ class ClassroomMatchTest {
     @Test
     fun skipLeavesTheMatchStep() {
         showMatchStep()
-        compose.onNodeWithText("Skip").performClick()
-        compose.onNodeWithText("Great matching!").assertExists()
+        tap("Skip")
+        awaitText("Great matching!")
     }
 }
