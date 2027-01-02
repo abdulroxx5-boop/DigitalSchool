@@ -74,7 +74,7 @@ object NarrationRegistry {
     fun totalCount(): Int = entries.size
 
     /**
-     * Seeds bundled narration clips (Batch B-Z + UR-1 to 14, deduplicated). Idempotent: safe to
+     * Seeds bundled narration clips (Batch B-AA + UR-1 to 14, deduplicated). Idempotent: safe to
      * call from [AppStore.init] once and from every test.
      *
      * First 10 entries (Batch B): counting + letter A, EN + UR.
@@ -115,6 +115,7 @@ object NarrationRegistry {
      * Next 10 entries (Batch X): capital letters K-T, synthetic.
      * Next 10 entries (Batch Y): capitals U-Z complete + digraph blends ch/sh/th/ng, synthetic.
      * Next 10 entries (Batch Z): Urdu letter names in English captions (alif-ray), synthetic.
+     * Next 10 entries (Batch AA): Urdu letter names EN part 2 (seen-fay) + printer, synthetic.
      * Next 10 entries (UR-12): Urdu teach captions, synthetic.
      * Next 10 entries (UR-11): Urdu teach captions, synthetic.
      */
@@ -3217,6 +3218,86 @@ object NarrationRegistry {
                 text = "This is the Urdu letter ر.",
                 language = "en",
                 asset = "audio/narration/en/lesson_urdu_letter_ray_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "This is the Urdu letter س.",
+                language = "en",
+                asset = "audio/narration/en/lesson_urdu_letter_seen_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "This is the Urdu letter ش.",
+                language = "en",
+                asset = "audio/narration/en/lesson_urdu_letter_sheen_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "This is the Urdu letter ص.",
+                language = "en",
+                asset = "audio/narration/en/lesson_urdu_letter_saad_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "This is the Urdu letter ض.",
+                language = "en",
+                asset = "audio/narration/en/lesson_urdu_letter_zaad_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "This is the Urdu letter ط.",
+                language = "en",
+                asset = "audio/narration/en/lesson_urdu_letter_toay_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "This is the Urdu letter ظ.",
+                language = "en",
+                asset = "audio/narration/en/lesson_urdu_letter_zoay_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "This is the Urdu letter ع.",
+                language = "en",
+                asset = "audio/narration/en/lesson_urdu_letter_ain_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "This is the Urdu letter غ.",
+                language = "en",
+                asset = "audio/narration/en/lesson_urdu_letter_ghain_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "This is the Urdu letter ف.",
+                language = "en",
+                asset = "audio/narration/en/lesson_urdu_letter_fay_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "The printer prints paper.",
+                language = "en",
+                asset = "audio/narration/en/lesson_printer_prints_teach.mp3",
                 synthetic = true,
             )
         )
