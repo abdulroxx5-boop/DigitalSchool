@@ -92,13 +92,9 @@ class JourneyInstrumentedTest {
         val target = drivableLesson()
         assertTrue("no drivable lesson in the shipped pack (welcome/teach/listen/pick only)", target != null)
         target!!
-        compose.onNodeWithTag("subject-${target.first.id}").performScrollTo()
-        settle()
-        compose.onNodeWithTag("subject-${target.first.id}").performClick()
+        click("subject-${target.first.id}", "open the subject ${target.first.id}")
         waitForTag("lesson-${target.second.id}", "the lesson list of ${target.first.id}")
-        compose.onNodeWithTag("lesson-${target.second.id}").performScrollTo()
-        settle()
-        compose.onNodeWithTag("lesson-${target.second.id}").performClick()
+        click("lesson-${target.second.id}", "open the lesson ${target.second.id}")
         waitForTag("lesson-exit", "the lesson screen of ${target.second.id}")
         return target
     }
@@ -195,6 +191,11 @@ class JourneyInstrumentedTest {
 
     private fun click(tag: String, step: String) {
         waitForTag(tag, step)
+        // Lists here are plain scrolled columns, so a card can be composed but below the fold, and
+        // a click outside the visible bounds fails. Scrolling first is best effort: a screen with
+        // no scrollable ancestor has everything visible anyway.
+        runCatching { compose.onNodeWithTag(tag).performScrollTo() }
+        settle()
         compose.onNodeWithTag(tag).performClick()
         settle()
     }
