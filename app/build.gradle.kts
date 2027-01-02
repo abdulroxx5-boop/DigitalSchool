@@ -1,3 +1,8 @@
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import java.util.TimeZone
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -9,7 +14,8 @@ plugins {
 // Build identity for QA (docs/RELEASE.md §1): an installed build can say exactly which
 // commit it came from and when it was built, so a device report can be matched to a build.
 // Both fall back honestly when the source tree has no git history (source archives, CI
-// exports) instead of inventing a value.
+// exports) instead of inventing a value. Imported explicitly because inside a .kts script
+// `java` resolves to the Gradle `java` extension, not to the java.* packages.
 val gitCommit: String = runCatching {
     val process = ProcessBuilder("git", "rev-parse", "--short", "HEAD")
         .directory(rootDir)
@@ -19,9 +25,9 @@ val gitCommit: String = runCatching {
     if (process.waitFor() == 0 && Regex("^[0-9a-f]{7,40}$").matches(output)) output else "unknown"
 }.getOrDefault("unknown")
 val buildStamp: String = runCatching {
-    java.text.SimpleDateFormat("yyyy-MM-dd HH:mm", java.util.Locale.US)
-        .apply { timeZone = java.util.TimeZone.getTimeZone("UTC") }
-        .format(java.util.Date())
+    SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US)
+        .apply { timeZone = TimeZone.getTimeZone("UTC") }
+        .format(Date())
 }.getOrDefault("unknown")
 
 android {
