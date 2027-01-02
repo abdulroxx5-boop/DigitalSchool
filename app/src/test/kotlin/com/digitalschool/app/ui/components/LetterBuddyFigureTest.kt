@@ -4,8 +4,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.SemanticsConfiguration
-import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
@@ -16,7 +16,6 @@ import com.digitalschool.app.model.LetterBuddy
 import com.digitalschool.app.model.LetterBuddies
 import com.digitalschool.app.ui.theme.DsTheme
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotNull
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -37,12 +36,6 @@ class LetterBuddyFigureTest {
     @get:Rule
     val compose = createComposeRule()
 
-    private fun descriptionOf(tag: String): String? {
-        val node = compose.onNodeWithTag(tag).fetchSemanticsNode()
-        val config: SemanticsConfiguration = node.config
-        return config.getOrNull(SemanticsProperties.ContentDescription)?.firstOrNull()
-    }
-
     @Test
     fun buddyFigureIsTaggedAndAnnouncesItsName() {
         compose.setContent {
@@ -50,9 +43,8 @@ class LetterBuddyFigureTest {
         }
         compose.waitForIdle()
         compose.onNodeWithTag("buddy-abc").assertExists()
-        val description = descriptionOf("buddy-abc")
-        assertNotNull("a buddy needs a content description for TalkBack", description)
-        assertEquals("Abc the letter buddy", description)
+        // TalkBack gets the buddy's name — and nothing that claims it speaks.
+        compose.onNodeWithTag("buddy-abc").assert(hasContentDescription("Abc the letter buddy"))
     }
 
     @Test
