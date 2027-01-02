@@ -30,3 +30,25 @@ Owner decisions locked (2026-12-31): display name **Digital School**; **fresh st
 ## After approval
 
 Stage 1c: buildable Compose foundation — pinned toolchain, Gradle wrapper + version catalog, Material 3 theme from these tokens, bilingual string resources, reusable components, CI that runs lint/tests and uploads a debug APK. Then Stage 1d extends the system to every screen family.
+
+---
+
+## Phase 5 addition — Premium 3D School Universe (design specification, 31 December 2026)
+
+The Stage 1a–1b package above remains the **foundation** (tokens, icons, motifs, frames, asset
+ledger). It is **extended, not replaced**, by the new design-foundation package:
+
+| Path | What it is |
+| --- | --- |
+| `universe/README.md` | Index, repo inspection, the identity statement, hard rules, owner approval checklist (decisions D1–D8) |
+| `universe/01_IDENTITY_AND_UNIVERSE.md` | The creative identity — a continuous walk-in school campus, 3D art direction, the "Stage & Deck" signature layout |
+| `universe/02_LANDSCAPE_SYSTEM.md` | Landscape-only enforcement, responsive grid and breakpoints, safe areas, RTL in landscape |
+| `universe/03_SCREEN_BLUEPRINT.md` | Screen-by-screen plan for all 30 screens with states, characters and honesty rules |
+| `universe/04_SUBJECT_ENVIRONMENTS.md` | The 14 subject wings (sets, light rigs, hero props, teaching objects, hosting map) + 3 annexes |
+| `universe/05_CHARACTER_SYSTEM.md` | Haroon, Zimal, Momo, Kiki, Bibi + the letter buddies: locked appearance, placement, animation library, interaction grammar |
+| `universe/06_TOKENS_AND_MATERIALS.md` | Tokens v2 — colour, type, geometry, world palettes, 3D materials, light rigs, camera presets, motion, audio |
+| `universe/07_ACCESSIBILITY_AND_PERFORMANCE.md` | TalkBack/focus, RTL rules, reduced motion, 200 % font scale; performance budgets, LOD, asset format, fallback ladder |
+| `universe/08_ROADMAP_AND_ACCEPTANCE.md` | Phases P0–P7, file-level change map, risks, the D1–D8 decisions, definition of done |
+
+**Status: specification only — nothing in the package is implemented.** The existing app keeps
+running exactly as it does today until the owner approves the blueprint and P0 starts.

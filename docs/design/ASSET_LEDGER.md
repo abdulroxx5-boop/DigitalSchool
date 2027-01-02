@@ -22,3 +22,13 @@
 - Momo final vector art: redrawn from the approved concept; new ledger row with creator, date, and license will replace DS-C001 for app use.
 - Kiki the lion cub, child/family avatars (Haroon, Zimal, Bibi) and teacher characters: to be designed only after Momo direction is approved (Stage 1d, one character per review cycle).
 - Audio recordings: not started; any future recordings get stable asset IDs, transcripts, duration/size limits, and license rows in this ledger before use.
+
+## Phase 5 planned assets (specified, **not yet created** — no ledger row is complete until the file exists)
+
+| ID | Planned asset | Type | Creator / source | License | Status & use |
+|---|---|---|---|---|---|
+| DS-M501–514 | 14 subject-wing environment sets (kit pieces + hero prop + teaching objects) | 3D scene assets | To be authored for Digital School | Project original | **Planned** — format `.dsmesh`/`.dtex`; budget ≤ 60 k tris, ≤ 8 MB textures per wing |
+| DS-M520–523 | Campus hub, studio terrace, playground, school office | 3D scene assets | To be authored for Digital School | Project original | **Planned** — same budget rule |
+| DS-C020–028 | Haroon, Zimal, Momo, Kiki, Bibi + Abc/Alif/Bey/Jeem as in-world assets | 3D/2.5D character assets | To be derived from the approved 2D art (DS-C006–010, DS-C002–005) — appearance locked | Project original | **Planned** — v1 composites the approved PNGs into 3D; a full-3D pilot for Momo only, pending measured evidence |
+| DS-A024–036 | 13 new UI icons (wing, portal, hub, bookmarkFilled, sound_on, sound_missing, brush_large, certificate, certificate_locked, leaf, ladder, breath, spotlight) | UI icons, 24 dp grid | Agent-authored original vectors for Digital School | Project original | **Planned** — same construction as DS-A001–023 |
+| DS-W001–014 | 14 world symbols (one per subject wing) | Original glyph set | Agent-authored original vectors for Digital School | Project original | **Planned** — subject identity = label + symbol + colour, never colour alone |

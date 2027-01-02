@@ -1,5 +1,10 @@
 # Digital School — Screen inventory, navigation and state map v1 (Stage 1a output)
 
+
+> **Phase 5 extension (31 December 2026):** this v1 route/state map is superseded by the landscape
+> blueprint in `docs/design/universe/03_SCREEN_BLUEPRINT.md` (30 screens, Stage & Deck composition,
+> per-screen states). This file stays as the historical Stage 1a record; nothing here is deleted.
+
 Routes are **proposed** for Stage 1c implementation (single activity, Navigation Compose, type-safe routes). Parent surfaces sit behind the parent gate. Nothing here is navigable yet.
 
 ## Route map
