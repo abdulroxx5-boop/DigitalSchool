@@ -1,0 +1,3280 @@
+{
+  "schemaVersion": 1,
+  "packId": "core-en-ur-v1",
+  "subjects": [
+    {
+      "id": "subject-english-p1",
+      "chapters": [
+        {
+          "id": "core-en-ur-v1-chapter-1",
+          "title": {
+            "en": "Letters A to Z",
+            "ur": "حروف تہجی: A سے Z تک"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v1-lesson-1-1",
+              "title": {
+                "en": "The letter A",
+                "ur": "حرف A"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-1-1-t1",
+                  "caption": {
+                    "en": "This is capital A.",
+                    "ur": "Yeh bada harf A hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-1-1-p1",
+                  "prompt": {
+                    "en": "Tap the letter A.",
+                    "ur": "Harf A chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-1-1-p1-o0",
+                      "label": {
+                        "en": "A",
+                        "ur": "A"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-1-1-p1-o1",
+                      "label": {
+                        "en": "B",
+                        "ur": "B"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-1-1-p1-o2",
+                      "label": {
+                        "en": "Z",
+                        "ur": "Z"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "A is a letter of the alphabet.",
+                    "ur": "A ek harf hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-1-2",
+              "title": {
+                "en": "The letter B",
+                "ur": "حرف B"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-1-2-t1",
+                  "caption": {
+                    "en": "This is capital B.",
+                    "ur": "Yeh bada harf B hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-1-2-p1",
+                  "prompt": {
+                    "en": "Tap the letter B.",
+                    "ur": "Harf B chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-1-2-p1-o0",
+                      "label": {
+                        "en": "B",
+                        "ur": "B"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-1-2-p1-o1",
+                      "label": {
+                        "en": "C",
+                        "ur": "C"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-1-2-p1-o2",
+                      "label": {
+                        "en": "A",
+                        "ur": "A"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "B is a letter of the alphabet.",
+                    "ur": "B ek harf hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-1-3",
+              "title": {
+                "en": "The letter C",
+                "ur": "حرف C"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-1-3-t1",
+                  "caption": {
+                    "en": "This is capital C.",
+                    "ur": "Yeh bada harf C hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-1-3-p1",
+                  "prompt": {
+                    "en": "Tap the letter C.",
+                    "ur": "Harf C chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-1-3-p1-o0",
+                      "label": {
+                        "en": "C",
+                        "ur": "C"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-1-3-p1-o1",
+                      "label": {
+                        "en": "D",
+                        "ur": "D"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-1-3-p1-o2",
+                      "label": {
+                        "en": "B",
+                        "ur": "B"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "C is a letter of the alphabet.",
+                    "ur": "C ek harf hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-1-4",
+              "title": {
+                "en": "The letter D",
+                "ur": "حرف D"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-1-4-t1",
+                  "caption": {
+                    "en": "This is capital D.",
+                    "ur": "Yeh bada harf D hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-1-4-p1",
+                  "prompt": {
+                    "en": "Tap the letter D.",
+                    "ur": "Harf D chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-1-4-p1-o0",
+                      "label": {
+                        "en": "D",
+                        "ur": "D"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-1-4-p1-o1",
+                      "label": {
+                        "en": "E",
+                        "ur": "E"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-1-4-p1-o2",
+                      "label": {
+                        "en": "C",
+                        "ur": "C"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "D is a letter of the alphabet.",
+                    "ur": "D ek harf hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-1-5",
+              "title": {
+                "en": "The letter E",
+                "ur": "حرف E"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-1-5-t1",
+                  "caption": {
+                    "en": "This is capital E.",
+                    "ur": "Yeh bada harf E hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-1-5-p1",
+                  "prompt": {
+                    "en": "Tap the letter E.",
+                    "ur": "Harf E chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-1-5-p1-o0",
+                      "label": {
+                        "en": "E",
+                        "ur": "E"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-1-5-p1-o1",
+                      "label": {
+                        "en": "F",
+                        "ur": "F"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-1-5-p1-o2",
+                      "label": {
+                        "en": "D",
+                        "ur": "D"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "E is a letter of the alphabet.",
+                    "ur": "E ek harf hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-1-6",
+              "title": {
+                "en": "The letter F",
+                "ur": "حرف F"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-1-6-t1",
+                  "caption": {
+                    "en": "This is capital F.",
+                    "ur": "Yeh bada harf F hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-1-6-p1",
+                  "prompt": {
+                    "en": "Tap the letter F.",
+                    "ur": "Harf F chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-1-6-p1-o0",
+                      "label": {
+                        "en": "F",
+                        "ur": "F"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-1-6-p1-o1",
+                      "label": {
+                        "en": "G",
+                        "ur": "G"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-1-6-p1-o2",
+                      "label": {
+                        "en": "E",
+                        "ur": "E"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "F is a letter of the alphabet.",
+                    "ur": "F ek harf hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-1-7",
+              "title": {
+                "en": "The letter G",
+                "ur": "حرف G"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-1-7-t1",
+                  "caption": {
+                    "en": "This is capital G.",
+                    "ur": "Yeh bada harf G hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-1-7-p1",
+                  "prompt": {
+                    "en": "Tap the letter G.",
+                    "ur": "Harf G chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-1-7-p1-o0",
+                      "label": {
+                        "en": "G",
+                        "ur": "G"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-1-7-p1-o1",
+                      "label": {
+                        "en": "H",
+                        "ur": "H"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-1-7-p1-o2",
+                      "label": {
+                        "en": "F",
+                        "ur": "F"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "G is a letter of the alphabet.",
+                    "ur": "G ek harf hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-1-8",
+              "title": {
+                "en": "The letter H",
+                "ur": "حرف H"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-1-8-t1",
+                  "caption": {
+                    "en": "This is capital H.",
+                    "ur": "Yeh bada harf H hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-1-8-p1",
+                  "prompt": {
+                    "en": "Tap the letter H.",
+                    "ur": "Harf H chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-1-8-p1-o0",
+                      "label": {
+                        "en": "H",
+                        "ur": "H"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-1-8-p1-o1",
+                      "label": {
+                        "en": "I",
+                        "ur": "I"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-1-8-p1-o2",
+                      "label": {
+                        "en": "G",
+                        "ur": "G"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "H is a letter of the alphabet.",
+                    "ur": "H ek harf hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-1-9",
+              "title": {
+                "en": "The letter I",
+                "ur": "حرف I"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-1-9-t1",
+                  "caption": {
+                    "en": "This is capital I.",
+                    "ur": "Yeh bada harf I hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-1-9-p1",
+                  "prompt": {
+                    "en": "Tap the letter I.",
+                    "ur": "Harf I chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-1-9-p1-o0",
+                      "label": {
+                        "en": "I",
+                        "ur": "I"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-1-9-p1-o1",
+                      "label": {
+                        "en": "J",
+                        "ur": "J"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-1-9-p1-o2",
+                      "label": {
+                        "en": "H",
+                        "ur": "H"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "I is a letter of the alphabet.",
+                    "ur": "I ek harf hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-1-10",
+              "title": {
+                "en": "The letter J",
+                "ur": "حرف J"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-1-10-t1",
+                  "caption": {
+                    "en": "This is capital J.",
+                    "ur": "Yeh bada harf J hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-1-10-p1",
+                  "prompt": {
+                    "en": "Tap the letter J.",
+                    "ur": "Harf J chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-1-10-p1-o0",
+                      "label": {
+                        "en": "J",
+                        "ur": "J"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-1-10-p1-o1",
+                      "label": {
+                        "en": "K",
+                        "ur": "K"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-1-10-p1-o2",
+                      "label": {
+                        "en": "I",
+                        "ur": "I"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "J is a letter of the alphabet.",
+                    "ur": "J ek harf hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-1-11",
+              "title": {
+                "en": "The letter K",
+                "ur": "حرف K"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-1-11-t1",
+                  "caption": {
+                    "en": "This is capital K.",
+                    "ur": "Yeh bada harf K hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-1-11-p1",
+                  "prompt": {
+                    "en": "Tap the letter K.",
+                    "ur": "Harf K chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-1-11-p1-o0",
+                      "label": {
+                        "en": "K",
+                        "ur": "K"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-1-11-p1-o1",
+                      "label": {
+                        "en": "L",
+                        "ur": "L"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-1-11-p1-o2",
+                      "label": {
+                        "en": "J",
+                        "ur": "J"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "K is a letter of the alphabet.",
+                    "ur": "K ek harf hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-1-12",
+              "title": {
+                "en": "The letter L",
+                "ur": "حرف L"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-1-12-t1",
+                  "caption": {
+                    "en": "This is capital L.",
+                    "ur": "Yeh bada harf L hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-1-12-p1",
+                  "prompt": {
+                    "en": "Tap the letter L.",
+                    "ur": "Harf L chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-1-12-p1-o0",
+                      "label": {
+                        "en": "L",
+                        "ur": "L"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-1-12-p1-o1",
+                      "label": {
+                        "en": "M",
+                        "ur": "M"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-1-12-p1-o2",
+                      "label": {
+                        "en": "K",
+                        "ur": "K"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "L is a letter of the alphabet.",
+                    "ur": "L ek harf hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-1-13",
+              "title": {
+                "en": "The letter M",
+                "ur": "حرف M"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-1-13-t1",
+                  "caption": {
+                    "en": "This is capital M.",
+                    "ur": "Yeh bada harf M hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-1-13-p1",
+                  "prompt": {
+                    "en": "Tap the letter M.",
+                    "ur": "Harf M chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-1-13-p1-o0",
+                      "label": {
+                        "en": "M",
+                        "ur": "M"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-1-13-p1-o1",
+                      "label": {
+                        "en": "N",
+                        "ur": "N"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-1-13-p1-o2",
+                      "label": {
+                        "en": "L",
+                        "ur": "L"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "M is a letter of the alphabet.",
+                    "ur": "M ek harf hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-1-14",
+              "title": {
+                "en": "The letter N",
+                "ur": "حرف N"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-1-14-t1",
+                  "caption": {
+                    "en": "This is capital N.",
+                    "ur": "Yeh bada harf N hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-1-14-p1",
+                  "prompt": {
+                    "en": "Tap the letter N.",
+                    "ur": "Harf N chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-1-14-p1-o0",
+                      "label": {
+                        "en": "N",
+                        "ur": "N"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-1-14-p1-o1",
+                      "label": {
+                        "en": "O",
+                        "ur": "O"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-1-14-p1-o2",
+                      "label": {
+                        "en": "M",
+                        "ur": "M"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "N is a letter of the alphabet.",
+                    "ur": "N ek harf hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-1-15",
+              "title": {
+                "en": "The letter O",
+                "ur": "حرف O"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-1-15-t1",
+                  "caption": {
+                    "en": "This is capital O.",
+                    "ur": "Yeh bada harf O hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-1-15-p1",
+                  "prompt": {
+                    "en": "Tap the letter O.",
+                    "ur": "Harf O chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-1-15-p1-o0",
+                      "label": {
+                        "en": "O",
+                        "ur": "O"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-1-15-p1-o1",
+                      "label": {
+                        "en": "P",
+                        "ur": "P"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-1-15-p1-o2",
+                      "label": {
+                        "en": "N",
+                        "ur": "N"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "O is a letter of the alphabet.",
+                    "ur": "O ek harf hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-1-16",
+              "title": {
+                "en": "The letter P",
+                "ur": "حرف P"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-1-16-t1",
+                  "caption": {
+                    "en": "This is capital P.",
+                    "ur": "Yeh bada harf P hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-1-16-p1",
+                  "prompt": {
+                    "en": "Tap the letter P.",
+                    "ur": "Harf P chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-1-16-p1-o0",
+                      "label": {
+                        "en": "P",
+                        "ur": "P"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-1-16-p1-o1",
+                      "label": {
+                        "en": "Q",
+                        "ur": "Q"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-1-16-p1-o2",
+                      "label": {
+                        "en": "O",
+                        "ur": "O"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "P is a letter of the alphabet.",
+                    "ur": "P ek harf hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-1-17",
+              "title": {
+                "en": "The letter Q",
+                "ur": "حرف Q"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-1-17-t1",
+                  "caption": {
+                    "en": "This is capital Q.",
+                    "ur": "Yeh bada harf Q hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-1-17-p1",
+                  "prompt": {
+                    "en": "Tap the letter Q.",
+                    "ur": "Harf Q chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-1-17-p1-o0",
+                      "label": {
+                        "en": "Q",
+                        "ur": "Q"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-1-17-p1-o1",
+                      "label": {
+                        "en": "R",
+                        "ur": "R"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-1-17-p1-o2",
+                      "label": {
+                        "en": "P",
+                        "ur": "P"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Q is a letter of the alphabet.",
+                    "ur": "Q ek harf hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-1-18",
+              "title": {
+                "en": "The letter R",
+                "ur": "حرف R"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-1-18-t1",
+                  "caption": {
+                    "en": "This is capital R.",
+                    "ur": "Yeh bada harf R hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-1-18-p1",
+                  "prompt": {
+                    "en": "Tap the letter R.",
+                    "ur": "Harf R chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-1-18-p1-o0",
+                      "label": {
+                        "en": "R",
+                        "ur": "R"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-1-18-p1-o1",
+                      "label": {
+                        "en": "S",
+                        "ur": "S"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-1-18-p1-o2",
+                      "label": {
+                        "en": "Q",
+                        "ur": "Q"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "R is a letter of the alphabet.",
+                    "ur": "R ek harf hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-1-19",
+              "title": {
+                "en": "The letter S",
+                "ur": "حرف S"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-1-19-t1",
+                  "caption": {
+                    "en": "This is capital S.",
+                    "ur": "Yeh bada harf S hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-1-19-p1",
+                  "prompt": {
+                    "en": "Tap the letter S.",
+                    "ur": "Harf S chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-1-19-p1-o0",
+                      "label": {
+                        "en": "S",
+                        "ur": "S"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-1-19-p1-o1",
+                      "label": {
+                        "en": "T",
+                        "ur": "T"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-1-19-p1-o2",
+                      "label": {
+                        "en": "R",
+                        "ur": "R"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "S is a letter of the alphabet.",
+                    "ur": "S ek harf hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-1-20",
+              "title": {
+                "en": "The letter T",
+                "ur": "حرف T"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-1-20-t1",
+                  "caption": {
+                    "en": "This is capital T.",
+                    "ur": "Yeh bada harf T hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-1-20-p1",
+                  "prompt": {
+                    "en": "Tap the letter T.",
+                    "ur": "Harf T chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-1-20-p1-o0",
+                      "label": {
+                        "en": "T",
+                        "ur": "T"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-1-20-p1-o1",
+                      "label": {
+                        "en": "U",
+                        "ur": "U"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-1-20-p1-o2",
+                      "label": {
+                        "en": "S",
+                        "ur": "S"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "T is a letter of the alphabet.",
+                    "ur": "T ek harf hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-1-21",
+              "title": {
+                "en": "The letter U",
+                "ur": "حرف U"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-1-21-t1",
+                  "caption": {
+                    "en": "This is capital U.",
+                    "ur": "Yeh bada harf U hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-1-21-p1",
+                  "prompt": {
+                    "en": "Tap the letter U.",
+                    "ur": "Harf U chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-1-21-p1-o0",
+                      "label": {
+                        "en": "U",
+                        "ur": "U"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-1-21-p1-o1",
+                      "label": {
+                        "en": "V",
+                        "ur": "V"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-1-21-p1-o2",
+                      "label": {
+                        "en": "T",
+                        "ur": "T"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "U is a letter of the alphabet.",
+                    "ur": "U ek harf hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-1-22",
+              "title": {
+                "en": "The letter V",
+                "ur": "حرف V"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-1-22-t1",
+                  "caption": {
+                    "en": "This is capital V.",
+                    "ur": "Yeh bada harf V hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-1-22-p1",
+                  "prompt": {
+                    "en": "Tap the letter V.",
+                    "ur": "Harf V chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-1-22-p1-o0",
+                      "label": {
+                        "en": "V",
+                        "ur": "V"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-1-22-p1-o1",
+                      "label": {
+                        "en": "W",
+                        "ur": "W"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-1-22-p1-o2",
+                      "label": {
+                        "en": "U",
+                        "ur": "U"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "V is a letter of the alphabet.",
+                    "ur": "V ek harf hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-1-23",
+              "title": {
+                "en": "The letter W",
+                "ur": "حرف W"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-1-23-t1",
+                  "caption": {
+                    "en": "This is capital W.",
+                    "ur": "Yeh bada harf W hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-1-23-p1",
+                  "prompt": {
+                    "en": "Tap the letter W.",
+                    "ur": "Harf W chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-1-23-p1-o0",
+                      "label": {
+                        "en": "W",
+                        "ur": "W"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-1-23-p1-o1",
+                      "label": {
+                        "en": "X",
+                        "ur": "X"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-1-23-p1-o2",
+                      "label": {
+                        "en": "V",
+                        "ur": "V"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "W is a letter of the alphabet.",
+                    "ur": "W ek harf hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-1-24",
+              "title": {
+                "en": "The letter X",
+                "ur": "حرف X"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-1-24-t1",
+                  "caption": {
+                    "en": "This is capital X.",
+                    "ur": "Yeh bada harf X hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-1-24-p1",
+                  "prompt": {
+                    "en": "Tap the letter X.",
+                    "ur": "Harf X chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-1-24-p1-o0",
+                      "label": {
+                        "en": "X",
+                        "ur": "X"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-1-24-p1-o1",
+                      "label": {
+                        "en": "Y",
+                        "ur": "Y"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-1-24-p1-o2",
+                      "label": {
+                        "en": "W",
+                        "ur": "W"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "X is a letter of the alphabet.",
+                    "ur": "X ek harf hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-1-25",
+              "title": {
+                "en": "The letter Y",
+                "ur": "حرف Y"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-1-25-t1",
+                  "caption": {
+                    "en": "This is capital Y.",
+                    "ur": "Yeh bada harf Y hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-1-25-p1",
+                  "prompt": {
+                    "en": "Tap the letter Y.",
+                    "ur": "Harf Y chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-1-25-p1-o0",
+                      "label": {
+                        "en": "Y",
+                        "ur": "Y"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-1-25-p1-o1",
+                      "label": {
+                        "en": "Z",
+                        "ur": "Z"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-1-25-p1-o2",
+                      "label": {
+                        "en": "X",
+                        "ur": "X"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Y is a letter of the alphabet.",
+                    "ur": "Y ek harf hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-1-26",
+              "title": {
+                "en": "The letter Z",
+                "ur": "حرف Z"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-1-26-t1",
+                  "caption": {
+                    "en": "This is capital Z.",
+                    "ur": "Yeh bada harf Z hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-1-26-p1",
+                  "prompt": {
+                    "en": "Tap the letter Z.",
+                    "ur": "Harf Z chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-1-26-p1-o0",
+                      "label": {
+                        "en": "Z",
+                        "ur": "Z"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-1-26-p1-o1",
+                      "label": {
+                        "en": "A",
+                        "ur": "A"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-1-26-p1-o2",
+                      "label": {
+                        "en": "Y",
+                        "ur": "Y"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Z is a letter of the alphabet.",
+                    "ur": "Z ek harf hai."
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "core-en-ur-v1-chapter-2",
+          "title": {
+            "en": "First Words",
+            "ur": "پہلے الفاظ"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v1-lesson-2-1",
+              "title": {
+                "en": "A for Apple",
+                "ur": "A — سیب"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-2-1-t1",
+                  "caption": {
+                    "en": "A for Apple.",
+                    "ur": "A ka matlab apple hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-2-1-p1",
+                  "prompt": {
+                    "en": "Tap the word Apple.",
+                    "ur": "Alfaz Apple chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-2-1-p1-o0",
+                      "label": {
+                        "en": "Apple",
+                        "ur": "سیب"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-2-1-p1-o1",
+                      "label": {
+                        "en": "Ball",
+                        "ur": "گند"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-2-1-p1-o2",
+                      "label": {
+                        "en": "Cat",
+                        "ur": "بلی"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Apple starts with A.",
+                    "ur": "Apple ka naam A se shuru hota hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-2-2",
+              "title": {
+                "en": "B for Ball",
+                "ur": "B — گیند"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-2-2-t1",
+                  "caption": {
+                    "en": "B for Ball.",
+                    "ur": "B ka matlab gend hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-2-2-p1",
+                  "prompt": {
+                    "en": "Tap the word Ball.",
+                    "ur": "Alfaz Ball chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-2-2-p1-o0",
+                      "label": {
+                        "en": "Bat",
+                        "ur": "بیٹ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-2-2-p1-o1",
+                      "label": {
+                        "en": "Ball",
+                        "ur": "گند"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-2-2-p1-o2",
+                      "label": {
+                        "en": "Box",
+                        "ur": "باکس"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "The round toy is a ball.",
+                    "ur": "Gol khilona gend hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-2-3",
+              "title": {
+                "en": "C for Cat",
+                "ur": "C — بلی"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-2-3-t1",
+                  "caption": {
+                    "en": "C for Cat.",
+                    "ur": "C ka matlab billi hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-2-3-p1",
+                  "prompt": {
+                    "en": "Tap the word Cat.",
+                    "ur": "Alfaz Cat chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-2-3-p1-o0",
+                      "label": {
+                        "en": "Cat",
+                        "ur": "بلی"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-2-3-p1-o1",
+                      "label": {
+                        "en": "Cow",
+                        "ur": "گائے"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-2-3-p1-o2",
+                      "label": {
+                        "en": "Cup",
+                        "ur": "کپ"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "The cat says meow.",
+                    "ur": "Billi miaow marti hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-2-4",
+              "title": {
+                "en": "D for Dog",
+                "ur": "D — کتا"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-2-4-t1",
+                  "caption": {
+                    "en": "D for Dog.",
+                    "ur": "D ka matlab kutta hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-2-4-p1",
+                  "prompt": {
+                    "en": "Tap the word Dog.",
+                    "ur": "Alfaz Dog chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-2-4-p1-o0",
+                      "label": {
+                        "en": "Dog",
+                        "ur": "کتا"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-2-4-p1-o1",
+                      "label": {
+                        "en": "Duck",
+                        "ur": "بطخ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-2-4-p1-o2",
+                      "label": {
+                        "en": "Deer",
+                        "ur": "ہرن"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "The dog barks.",
+                    "ur": "Kutta bhonkta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-2-5",
+              "title": {
+                "en": "E for Elephant",
+                "ur": "E — ہاتھی"
+              },
+              "classes": [
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-2-5-t1",
+                  "caption": {
+                    "en": "E for Elephant.",
+                    "ur": "E ka matlab hathi hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-2-5-p1",
+                  "prompt": {
+                    "en": "Tap the word Elephant.",
+                    "ur": "Alfaz Elephant chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-2-5-p1-o0",
+                      "label": {
+                        "en": "Elephant",
+                        "ur": "ہاتھی"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-2-5-p1-o1",
+                      "label": {
+                        "en": "Egg",
+                        "ur": "انڈا"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-2-5-p1-o2",
+                      "label": {
+                        "en": "Elk",
+                        "ur": "ایلک"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "The elephant is big.",
+                    "ur": "Hathi bohat bara hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-2-6",
+              "title": {
+                "en": "F for Fish",
+                "ur": "F — مچھلی"
+              },
+              "classes": [
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-2-6-t1",
+                  "caption": {
+                    "en": "F for Fish.",
+                    "ur": "F ka matlab machhli hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-2-6-p1",
+                  "prompt": {
+                    "en": "Tap the word Fish.",
+                    "ur": "Alfaz Fish chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-2-6-p1-o0",
+                      "label": {
+                        "en": "Fish",
+                        "ur": "مچھلی"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-2-6-p1-o1",
+                      "label": {
+                        "en": "Frog",
+                        "ur": "مینڈک"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-2-6-p1-o2",
+                      "label": {
+                        "en": "Fox",
+                        "ur": "لومڑی"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Fish swim in water.",
+                    "ur": "Machhli paani mein tairti hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-2-7",
+              "title": {
+                "en": "G for Goat",
+                "ur": "G — بکرہ"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-2-7-t1",
+                  "caption": {
+                    "en": "G for Goat.",
+                    "ur": "G ka matlab bakra hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-2-7-p1",
+                  "prompt": {
+                    "en": "Tap the word Goat.",
+                    "ur": "Alfaz Goat chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-2-7-p1-o0",
+                      "label": {
+                        "en": "Goat",
+                        "ur": "بکرا"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-2-7-p1-o1",
+                      "label": {
+                        "en": "Girl",
+                        "ur": "لڑکی"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-2-7-p1-o2",
+                      "label": {
+                        "en": "Grapes",
+                        "ur": "अंगूर"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "The goat gives milk.",
+                    "ur": "Bakra doodh deta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-2-8",
+              "title": {
+                "en": "H for Hen",
+                "ur": "H — مرغی"
+              },
+              "classes": [
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-2-8-t1",
+                  "caption": {
+                    "en": "H for Hen.",
+                    "ur": "H ka matlab murghi hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-2-8-p1",
+                  "prompt": {
+                    "en": "Tap the word Hen.",
+                    "ur": "Alfaz Hen chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-2-8-p1-o0",
+                      "label": {
+                        "en": "Hen",
+                        "ur": "مرغی"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-2-8-p1-o1",
+                      "label": {
+                        "en": "Horse",
+                        "ur": "گھوڑا"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-2-8-p1-o2",
+                      "label": {
+                        "en": "Hippo",
+                        "ur": "ہپو"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "The hen lays eggs.",
+                    "ur": "Murghi anday deti hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-2-9",
+              "title": {
+                "en": "I for Igloo",
+                "ur": "I — آئگلو"
+              },
+              "classes": [
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-2-9-t1",
+                  "caption": {
+                    "en": "I for Igloo.",
+                    "ur": "I ka matlab igloo hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-2-9-p1",
+                  "prompt": {
+                    "en": "Tap the word Igloo.",
+                    "ur": "Alfaz Igloo chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-2-9-p1-o0",
+                      "label": {
+                        "en": "Igloo",
+                        "ur": "آئگلو"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-2-9-p1-o1",
+                      "label": {
+                        "en": "Ice",
+                        "ur": "برف"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-2-9-p1-o2",
+                      "label": {
+                        "en": "Iron",
+                        "ur": "لوہا"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "An igloo is made of ice.",
+                    "ur": "Igloo baraf se banta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-2-10",
+              "title": {
+                "en": "J for Jug",
+                "ur": "J — जग"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-2-10-t1",
+                  "caption": {
+                    "en": "J for Jug.",
+                    "ur": "J ka matlab jag hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-2-10-p1",
+                  "prompt": {
+                    "en": "Tap the word Jug.",
+                    "ur": "Alfaz Jug chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-2-10-p1-o0",
+                      "label": {
+                        "en": "Jug",
+                        "ur": "jug"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-2-10-p1-o1",
+                      "label": {
+                        "en": "Jar",
+                        "ur": "ジャー"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-2-10-p1-o2",
+                      "label": {
+                        "en": "Juice",
+                        "ur": "جوس"
+                      }
+                    }
+                  ],
+                  "correctIndex": 2,
+                  "hint": {
+                    "en": "Juice is sweet.",
+                    "ur": "Juice meetha hota hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-2-11",
+              "title": {
+                "en": "K for Kite",
+                "ur": "K — پتنگ"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-2-11-t1",
+                  "caption": {
+                    "en": "K for Kite.",
+                    "ur": "K ka matlab patang hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-2-11-p1",
+                  "prompt": {
+                    "en": "Tap the word Kite.",
+                    "ur": "Alfaz Kite chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-2-11-p1-o0",
+                      "label": {
+                        "en": "Kite",
+                        "ur": "پتنگ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-2-11-p1-o1",
+                      "label": {
+                        "en": "King",
+                        "ur": "بادشاہ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-2-11-p1-o2",
+                      "label": {
+                        "en": "Key",
+                        "ur": "چابی"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "We fly a kite in the sky.",
+                    "ur": "Hum patang aasmaan mein udate hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-2-12",
+              "title": {
+                "en": "L for Lion",
+                "ur": "L — شیر"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-2-12-t1",
+                  "caption": {
+                    "en": "L for Lion.",
+                    "ur": "L ka matlab sher hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-2-12-p1",
+                  "prompt": {
+                    "en": "Tap the word Lion.",
+                    "ur": "Alfaz Lion chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-2-12-p1-o0",
+                      "label": {
+                        "en": "Lion",
+                        "ur": "شیر"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-2-12-p1-o1",
+                      "label": {
+                        "en": "Lamb",
+                        "ur": "bhed ka bacha"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-2-12-p1-o2",
+                      "label": {
+                        "en": "Lemon",
+                        "ur": "لیمو"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "The lion is the king of jungle.",
+                    "ur": "Sher jungle ka badshah hai."
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "core-en-ur-v1-chapter-3",
+          "title": {
+            "en": "Blending Fun (CVC)",
+            "ur": "Awazain milao"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v1-lesson-3-1",
+              "title": {
+                "en": "Blend c-a-t",
+                "ur": "Milao c-a-t"
+              },
+              "classes": [
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-3-1-t1",
+                  "caption": {
+                    "en": "Blend the sounds: c-a-t says cat!",
+                    "ur": "Awazain milao: c-a-t bola cat!"
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-3-1-p1",
+                  "prompt": {
+                    "en": "Tap the word cat.",
+                    "ur": "Alfaz cat chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-3-1-p1-o0",
+                      "label": {
+                        "en": "Cat",
+                        "ur": "billi"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-3-1-p1-o1",
+                      "label": {
+                        "en": "Cap",
+                        "ur": "topi"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-3-1-p1-o2",
+                      "label": {
+                        "en": "Dog",
+                        "ur": "kutta"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "C-a-t blends into cat.",
+                    "ur": "C-a-t milkar cat banta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-3-2",
+              "title": {
+                "en": "Blend d-o-g",
+                "ur": "Milao d-o-g"
+              },
+              "classes": [
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-3-2-t1",
+                  "caption": {
+                    "en": "Blend the sounds: d-o-g says dog!",
+                    "ur": "Awazain milao: d-o-g bola dog!"
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-3-2-p1",
+                  "prompt": {
+                    "en": "Tap the word dog.",
+                    "ur": "Alfaz dog chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-3-2-p1-o0",
+                      "label": {
+                        "en": "Dot",
+                        "ur": "nuqta"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-3-2-p1-o1",
+                      "label": {
+                        "en": "Dog",
+                        "ur": "kutta"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-3-2-p1-o2",
+                      "label": {
+                        "en": "Cat",
+                        "ur": "billi"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "D-o-g blends into dog.",
+                    "ur": "D-o-g milkar dog banta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-3-3",
+              "title": {
+                "en": "Blend p-i-n",
+                "ur": "Milao p-i-n"
+              },
+              "classes": [
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-3-3-t1",
+                  "caption": {
+                    "en": "Blend the sounds: p-i-n says pin!",
+                    "ur": "Awazain milao: p-i-n bola pin!"
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-3-3-p1",
+                  "prompt": {
+                    "en": "Tap the word pin.",
+                    "ur": "Alfaz pin chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-3-3-p1-o0",
+                      "label": {
+                        "en": "Pan",
+                        "ur": "patili"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-3-3-p1-o1",
+                      "label": {
+                        "en": "Pen",
+                        "ur": "qalam"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-3-3-p1-o2",
+                      "label": {
+                        "en": "Pin",
+                        "ur": "pin"
+                      }
+                    }
+                  ],
+                  "correctIndex": 2,
+                  "hint": {
+                    "en": "P-i-n blends into pin.",
+                    "ur": "P-i-n milkar pin banta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-3-4",
+              "title": {
+                "en": "Blend b-e-d",
+                "ur": "Milao b-e-d"
+              },
+              "classes": [
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-3-4-t1",
+                  "caption": {
+                    "en": "Blend the sounds: b-e-d says bed!",
+                    "ur": "Awazain milao: b-e-d bola bed!"
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-3-4-p1",
+                  "prompt": {
+                    "en": "Tap the word bed.",
+                    "ur": "Alfaz bed chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-3-4-p1-o0",
+                      "label": {
+                        "en": "Bed",
+                        "ur": "bistar"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-3-4-p1-o1",
+                      "label": {
+                        "en": "Red",
+                        "ur": "laal"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-3-4-p1-o2",
+                      "label": {
+                        "en": "Bud",
+                        "ur": "kali"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "B-e-d blends into bed.",
+                    "ur": "B-e-d milkar bed banta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-3-5",
+              "title": {
+                "en": "Blend c-u-p",
+                "ur": "Milao c-u-p"
+              },
+              "classes": [
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-3-5-t1",
+                  "caption": {
+                    "en": "Blend the sounds: c-u-p says cup!",
+                    "ur": "Awazain milao: c-u-p bola cup!"
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-3-5-p1",
+                  "prompt": {
+                    "en": "Tap the word cup.",
+                    "ur": "Alfaz cup chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-3-5-p1-o0",
+                      "label": {
+                        "en": "Cap",
+                        "ur": "topi"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-3-5-p1-o1",
+                      "label": {
+                        "en": "Cup",
+                        "ur": "cup"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-3-5-p1-o2",
+                      "label": {
+                        "en": "Pup",
+                        "ur": "kutte ka bacha"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "C-u-p blends into cup.",
+                    "ur": "C-u-p milkar cup banta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-3-6",
+              "title": {
+                "en": "Blend s-u-n",
+                "ur": "Milao s-u-n"
+              },
+              "classes": [
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-3-6-t1",
+                  "caption": {
+                    "en": "Blend the sounds: s-u-n says sun!",
+                    "ur": "Awazain milao: s-u-n bola sun!"
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-3-6-p1",
+                  "prompt": {
+                    "en": "Tap the word sun.",
+                    "ur": "Alfaz sun chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-3-6-p1-o0",
+                      "label": {
+                        "en": "Fun",
+                        "ur": "mazaa"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-3-6-p1-o1",
+                      "label": {
+                        "en": "Bun",
+                        "ur": "bun"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-3-6-p1-o2",
+                      "label": {
+                        "en": "Sun",
+                        "ur": "suraj"
+                      }
+                    }
+                  ],
+                  "correctIndex": 2,
+                  "hint": {
+                    "en": "S-u-n blends into sun.",
+                    "ur": "S-u-n milkar sun banta hai."
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "core-en-ur-v1-chapter-4",
+          "title": {
+            "en": "Digraph Friends",
+            "ur": "Do hurf ki awaz"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v1-lesson-4-1",
+              "title": {
+                "en": "sh says shhh",
+                "ur": "sh ki awaz"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-4-1-t1",
+                  "caption": {
+                    "en": "s and h join: sh says \"shhh\". Ship starts with sh.",
+                    "ur": "s aur h milte hain: sh \"shhh\" bola. Ship sh se shuru."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-4-1-p1",
+                  "prompt": {
+                    "en": "Tap the sh word.",
+                    "ur": "sh wala alfaz chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-4-1-p1-o0",
+                      "label": {
+                        "en": "Ship",
+                        "ur": "jahaz"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-4-1-p1-o1",
+                      "label": {
+                        "en": "Cat",
+                        "ur": "billi"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-4-1-p1-o2",
+                      "label": {
+                        "en": "Sun",
+                        "ur": "suraj"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Shhh — the quiet sound.",
+                    "ur": "Shhh — khamosh awaz."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-4-2",
+              "title": {
+                "en": "ch says ch",
+                "ur": "ch ki awaz"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-4-2-t1",
+                  "caption": {
+                    "en": "c and h join: ch says \"ch\". Chair starts with ch.",
+                    "ur": "c aur h milte hain: ch \"ch\" bola. Chair ch se shuru."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-4-2-p1",
+                  "prompt": {
+                    "en": "Tap the ch word.",
+                    "ur": "ch wala alfaz chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-4-2-p1-o0",
+                      "label": {
+                        "en": "Chair",
+                        "ur": "kursi"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-4-2-p1-o1",
+                      "label": {
+                        "en": "Ship",
+                        "ur": "jahaz"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-4-2-p1-o2",
+                      "label": {
+                        "en": "Ball",
+                        "ur": "gend"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Chair, cheese, chalk — all start with ch.",
+                    "ur": "Chair, cheese, chalk — sab ch se shuru."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-4-3",
+              "title": {
+                "en": "th says th",
+                "ur": "th ki awaz"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-4-3-t1",
+                  "caption": {
+                    "en": "t and h join: th says \"th\". Thumb starts with th.",
+                    "ur": "t aur h milte hain: th \"th\" bola. Thumb th se shuru."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-4-3-p1",
+                  "prompt": {
+                    "en": "Tap the th word.",
+                    "ur": "th wala alfaz chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-4-3-p1-o0",
+                      "label": {
+                        "en": "Thumb",
+                        "ur": "angootha"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-4-3-p1-o1",
+                      "label": {
+                        "en": "Chair",
+                        "ur": "kursi"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-4-3-p1-o2",
+                      "label": {
+                        "en": "Ship",
+                        "ur": "jahaz"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Thumb, three, think — th words.",
+                    "ur": "Thumb, three, think — th alfaz."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-4-4",
+              "title": {
+                "en": "ng at the end",
+                "ur": "ng aakhir mein"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-4-4-t1",
+                  "caption": {
+                    "en": "n and g join: ng ends words. Ring ends with ng.",
+                    "ur": "n aur g milte hain: ng alfaz ke aakhir. Ring ng pe khatam."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-4-4-p1",
+                  "prompt": {
+                    "en": "Tap the ng word.",
+                    "ur": "ng wala alfaz chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-4-4-p1-o0",
+                      "label": {
+                        "en": "Ring",
+                        "ur": "angoothi"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-4-4-p1-o1",
+                      "label": {
+                        "en": "Sun",
+                        "ur": "suraj"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-4-4-p1-o2",
+                      "label": {
+                        "en": "Chair",
+                        "ur": "kursi"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Ring, king, song — all end with ng.",
+                    "ur": "Ring, king, song — sab ng pe khatam."
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "core-en-ur-v1-chapter-5",
+          "title": {
+            "en": "Sight Word Street",
+            "ur": "Jaldi parhne ke alfaz"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v1-lesson-5-1",
+              "title": {
+                "en": "Sight word: the",
+                "ur": "Lafz: the"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-5-1-t1",
+                  "caption": {
+                    "en": "Sight word: the. We see it everywhere!",
+                    "ur": "Lafz: the. Yeh har jagah hota hai!"
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-5-1-p1",
+                  "prompt": {
+                    "en": "Tap the word 'the'.",
+                    "ur": "'the' lafz chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-5-1-p1-o0",
+                      "label": {
+                        "en": "the",
+                        "ur": "the"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-5-1-p1-o1",
+                      "label": {
+                        "en": "and",
+                        "ur": "and"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-5-1-p1-o2",
+                      "label": {
+                        "en": "see",
+                        "ur": "see"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "T-h-e spells 'the'.",
+                    "ur": "T-h-e milkar the banta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-5-2",
+              "title": {
+                "en": "Sight word: and",
+                "ur": "Lafz: and"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-5-2-t1",
+                  "caption": {
+                    "en": "Sight word: and joins two things.",
+                    "ur": "Lafz: and do cheezain jorta hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-5-2-p1",
+                  "prompt": {
+                    "en": "Tap the word 'and'.",
+                    "ur": "'and' lafz chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-5-2-p1-o0",
+                      "label": {
+                        "en": "and",
+                        "ur": "and"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-5-2-p1-o1",
+                      "label": {
+                        "en": "the",
+                        "ur": "the"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-5-2-p1-o2",
+                      "label": {
+                        "en": "is",
+                        "ur": "is"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "A-n-d spells 'and'.",
+                    "ur": "A-n-d milkar and banta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-5-3",
+              "title": {
+                "en": "Sight word: is",
+                "ur": "Lafz: is"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-5-3-t1",
+                  "caption": {
+                    "en": "Sight word: is tells what something is.",
+                    "ur": "Lafz: is batata hai kya hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-5-3-p1",
+                  "prompt": {
+                    "en": "Tap the word 'is'.",
+                    "ur": "'is' lafz chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-5-3-p1-o0",
+                      "label": {
+                        "en": "is",
+                        "ur": "is"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-5-3-p1-o1",
+                      "label": {
+                        "en": "it",
+                        "ur": "it"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-5-3-p1-o2",
+                      "label": {
+                        "en": "the",
+                        "ur": "the"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "I-s spells 'is'.",
+                    "ur": "I-s milkar is banta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-5-4",
+              "title": {
+                "en": "Sight word: it",
+                "ur": "Lafz: it"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-5-4-t1",
+                  "caption": {
+                    "en": "Sight word: it points to a thing.",
+                    "ur": "Lafz: it kisi cheez ki taraf ishara."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-5-4-p1",
+                  "prompt": {
+                    "en": "Tap the word 'it'.",
+                    "ur": "'it' lafz chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-5-4-p1-o0",
+                      "label": {
+                        "en": "it",
+                        "ur": "it"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-5-4-p1-o1",
+                      "label": {
+                        "en": "is",
+                        "ur": "is"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-5-4-p1-o2",
+                      "label": {
+                        "en": "in",
+                        "ur": "in"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "I-t spells 'it'.",
+                    "ur": "I-t milkar it banta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-5-5",
+              "title": {
+                "en": "Sight word: I",
+                "ur": "Lafz: I"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-5-5-t1",
+                  "caption": {
+                    "en": "Sight word: I means yourself!",
+                    "ur": "Lafz: I ka matlab aap khud!"
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-5-5-p1",
+                  "prompt": {
+                    "en": "Tap the word 'I'.",
+                    "ur": "'I' lafz chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-5-5-p1-o0",
+                      "label": {
+                        "en": "I",
+                        "ur": "I"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-5-5-p1-o1",
+                      "label": {
+                        "en": "a",
+                        "ur": "a"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-5-5-p1-o2",
+                      "label": {
+                        "en": "the",
+                        "ur": "the"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "'I' is always written big.",
+                    "ur": "'I' hamesha bade hurf se."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-5-6",
+              "title": {
+                "en": "Sight word: see",
+                "ur": "Lafz: see"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-5-6-t1",
+                  "caption": {
+                    "en": "Sight word: see — with your eyes!",
+                    "ur": "Lafz: see — aankhon se!"
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-5-6-p1",
+                  "prompt": {
+                    "en": "Tap the word 'see'.",
+                    "ur": "'see' lafz chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-5-6-p1-o0",
+                      "label": {
+                        "en": "see",
+                        "ur": "see"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-5-6-p1-o1",
+                      "label": {
+                        "en": "the",
+                        "ur": "the"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-5-6-p1-o2",
+                      "label": {
+                        "en": "and",
+                        "ur": "and"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "S-e-e spells 'see'.",
+                    "ur": "S-e-e milkar see banta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-review-1",
+              "title": {
+                "en": "Review: Sight word: the",
+                "ur": "دہرائی: Lafz: the"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-review-1-t1",
+                  "caption": {
+                    "en": "Review: Sight word: the. We see it everywhere!",
+                    "ur": "دہرائی: Lafz: the. Yeh har jagah hota hai!"
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-review-1-p1",
+                  "prompt": {
+                    "en": "Review: Tap the word 'the'.",
+                    "ur": "دہرائی: 'the' lafz chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-review-1-p1-o0",
+                      "label": {
+                        "en": "the",
+                        "ur": "the"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-review-1-p1-o1",
+                      "label": {
+                        "en": "and",
+                        "ur": "and"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-review-1-p1-o2",
+                      "label": {
+                        "en": "see",
+                        "ur": "see"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Review again: T-h-e spells 'the'.",
+                    "ur": "دہرائی پھر آزمائیں: T-h-e milkar the banta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-review-16",
+              "title": {
+                "en": "Review: Sight word: and",
+                "ur": "دہرائی: Lafz: and"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-review-16-t1",
+                  "caption": {
+                    "en": "Review: Sight word: and joins two things.",
+                    "ur": "دہرائی: Lafz: and do cheezain jorta hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-review-16-p1",
+                  "prompt": {
+                    "en": "Review: Tap the word 'and'.",
+                    "ur": "دہرائی: 'and' lafz chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-review-16-p1-o0",
+                      "label": {
+                        "en": "and",
+                        "ur": "and"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-review-16-p1-o1",
+                      "label": {
+                        "en": "the",
+                        "ur": "the"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-review-16-p1-o2",
+                      "label": {
+                        "en": "is",
+                        "ur": "is"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Review again: A-n-d spells 'and'.",
+                    "ur": "دہرائی پھر آزمائیں: A-n-d milkar and banta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-review-31",
+              "title": {
+                "en": "Review: Review: Sight word: the",
+                "ur": "دہرائی: دہرائی: Lafz: the"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-review-31-t1",
+                  "caption": {
+                    "en": "Review: Review: Sight word: the. We see it everywhere!",
+                    "ur": "دہرائی: دہرائی: Lafz: the. Yeh har jagah hota hai!"
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-review-31-p1",
+                  "prompt": {
+                    "en": "Review: Review: Tap the word 'the'.",
+                    "ur": "دہرائی: دہرائی: 'the' lafz chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-review-31-p1-o0",
+                      "label": {
+                        "en": "the",
+                        "ur": "the"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-review-31-p1-o1",
+                      "label": {
+                        "en": "and",
+                        "ur": "and"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-review-31-p1-o2",
+                      "label": {
+                        "en": "see",
+                        "ur": "see"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Review again: Review again: T-h-e spells 'the'.",
+                    "ur": "دہرائی پھر آزمائیں: دہرائی پھر آزمائیں: T-h-e milkar the banta hai."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

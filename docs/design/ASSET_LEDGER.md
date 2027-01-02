@@ -1,0 +1,24 @@
+# Digital School — Asset & provenance ledger v1 (Stage 1a)
+
+**Rule:** every asset in `docs/design/` is original work created for this project unless a row states otherwise. No third-party files, no hotlinks, no copyrighted characters, no unlicensed fonts or recordings. Concept art is **direction only** — never shipped as an app asset or presented as a screenshot.
+
+| ID | File(s) | Type | Creator / source | License | Status & use |
+|---|---|---|---|---|---|
+| DS-A001–023 | `icons/*.svg` (home, book-open, ball, book-bookmark, pencil, brush, music, mic, chat-sound, medal, shield, sliders, chevron-start, chevron-end, replay, check-circle, bulb, speaker, speaker-off, star, skip-end, close, plus, sprout) | UI icons, 24dp grid | Agent-authored original vectors for Digital School | Project original | Approved for Stage 1c component library |
+| DS-M001 | `motifs/courtyard.svg` | Hero illustration | Agent-authored original vector | Project original | Approved (Stage 1a); adapted into the app as Compose `CourtyardHero` (original code, Stage 1d) |
+| DS-M002 | `motifs/chalkboard.svg` | Decorative motif | Agent-authored original vector | Project original | Classroom surfaces |
+| DS-M003 | `motifs/book.svg` | Decorative motif | Agent-authored original vector | Project original | Reading/story surfaces |
+| DS-M004 | `motifs/sprout.svg` | Decorative motif | Agent-authored original vector | Project original | Progress/growth surfaces |
+| DS-T001 | `type-samples.svg` | Type specimen | Agent-authored; system font stacks only | Project original (no font files bundled yet) | Bilingual type review; bundled-font decision still requires license review |
+| DS-F001–006 | `frames/home-en.svg`, `frames/home-ur.svg`, `frames/lesson-en.svg`, `frames/lesson-ur.svg`, `frames/parent-en.svg`, `frames/parent-ur.svg` | High-fidelity design frames | Agent-authored original vectors; sample data clearly annotated | Project original | Stage 1b owner review — **not screenshots** |
+| DS-C001 | `characters/momo-concept.png` | Mascot concept sheet (Momo the bunny) | AI-generated concept art (Arena image generation, 2026-12-31); **owner-selected from 2 candidates** | Direction only; final in-app Momo will be redrawn as original vector art and re-registered in this ledger | Owner-selected; poses cover wave/read/point/celebrate/listen directions; no app use yet |
+
+| DS-S001 | In-app `StoryArtFigure` (Compose code, 8 geometric page-art variants) | Story page art | Agent-authored original Compose drawing | Project original | In-app since Stage 1d; final illustration coverage will replace/extend it |
+| DS-C002–005 | `app/src/main/res/drawable-nodpi/char_abc.png`, `char_alif.png`, `char_bey.png`, `char_jeem.png` | Clay mascot characters (Abc blue, Alif yellow, Bey coral, Jeem mint) | AI-generated original art (Arena image generation, 2027-01-01); checkerboard background removed + downscaled to ≤460px via `tools/artwork/make_transparent.py` (agent-authored) | Project original | In-app clay UI v2 (owner direction 2027-01-01): home character strip, welcome, avatar picker |
+| DS-C006–010 | `app/src/main/res/drawable-nodpi/char_haroon.png`, `char_zimal.png`, `char_momo.png`, `char_kiki.png`, `char_bibi.png` | Guide characters: Haroon (boy, blue varsity), Zimal (girl, pink cardigan), Momo (bunny), Kiki (lion cub), Bibi (kitten) | AI-generated original art (Arena image generation, 2027-01-01); owner-approved from reference sheet; green-screen chroma-keyed + downscaled ≤640px via `tools/artwork/make_transparent.py` pipeline (agent-authored) | Project original | In-app (owner approval 2027-01-01): home guide strip; educational guide roles per master curriculum |
+
+## Pending provenance decisions
+- Bundled Latin/Urdu fonts: must pass license + glyph-coverage review before Stage 1c ships any font file (system fallbacks until then).
+- Momo final vector art: redrawn from the approved concept; new ledger row with creator, date, and license will replace DS-C001 for app use.
+- Kiki the lion cub, child/family avatars (Haroon, Zimal, Bibi) and teacher characters: to be designed only after Momo direction is approved (Stage 1d, one character per review cycle).
+- Audio recordings: not started; any future recordings get stable asset IDs, transcripts, duration/size limits, and license rows in this ledger before use.

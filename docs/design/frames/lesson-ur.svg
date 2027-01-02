@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 412 900" font-family="'Noto Naskh Arabic','Noto Nastaliq Urdu','Urdu Typesetting','Jameel Noori Nastaleeq',serif">
+  <rect width="412" height="900" fill="#FFF8EA"/>
+  <!-- honest voice-unavailable banner -->
+  <rect x="16" y="16" width="380" height="52" rx="14" fill="#FFF3DC" stroke="#794900" stroke-width="1.5"/>
+  <g transform="translate(30 30)" stroke="#794900" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 5 6.5 9H3.5v6h3l5 4z"/><path d="m16 9.5 5 5"/><path d="m21 9.5-5 5"/></g>
+  <text x="366" y="48" font-size="15" font-weight="600" fill="#794900" direction="rtl" unicode-bidi="embed" text-anchor="start">آواز دستیاب نہیں — کیپشن پڑھ کر سیکھیں</text>
+  <!-- top bar (RTL: back on the right) -->
+  <circle cx="372" cy="104" r="22" fill="#FFFFFF" stroke="#E3E7E4" stroke-width="1.5"/>
+  <g transform="translate(362 94)" stroke="#202D32" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 5 7 7-7 7"/></g>
+  <text x="206" y="100" font-size="20" font-weight="700" fill="#202D32" text-anchor="middle" direction="rtl" unicode-bidi="embed">حروف کی پہچان</text>
+  <text x="206" y="120" font-size="13" fill="#425359" text-anchor="middle" direction="rtl" unicode-bidi="embed">سبق ۲ · اردو</text>
+  <circle cx="40" cy="104" r="22" fill="#FFFFFF" stroke="#E3E7E4" stroke-width="1.5"/>
+  <g transform="translate(30 94)" stroke="#202D32" stroke-width="2" fill="none" stroke-linecap="round"><path d="m6 6 12 12"/><path d="M18 6 6 18"/></g>
+  <!-- step dots -->
+  <circle cx="166" cy="156" r="7" fill="#005C55"/>
+  <circle cx="194" cy="156" r="7" fill="#FFFFFF" stroke="#005C55" stroke-width="3"/>
+  <circle cx="222" cy="156" r="7" fill="#FFFFFF" stroke="#6F7D78" stroke-width="2"/>
+  <circle cx="250" cy="156" r="7" fill="#FFFFFF" stroke="#6F7D78" stroke-width="2"/>
+  <circle cx="278" cy="156" r="7" fill="#FFFFFF" stroke="#6F7D78" stroke-width="2"/>
+  <text x="206" y="182" font-size="13" fill="#425359" text-anchor="middle" direction="rtl" unicode-bidi="embed">قدم ۲ از ۵</text>
+  <!-- mascot (right) + caption bubble (left) -->
+  <ellipse cx="326" cy="210" rx="9" ry="26" fill="#FFF8EA" stroke="#E3E7E4" stroke-width="1.5"/>
+  <ellipse cx="326" cy="214" rx="4" ry="16" fill="#E8B4B4"/>
+  <ellipse cx="358" cy="214" rx="9" ry="24" fill="#FFF8EA" stroke="#E3E7E4" stroke-width="1.5" transform="rotate(-8 358 214)"/>
+  <ellipse cx="357" cy="218" rx="4" ry="14" fill="#E8B4B4" transform="rotate(-8 357 218)"/>
+  <circle cx="340" cy="260" r="40" fill="#FFF8EA" stroke="#E3E7E4" stroke-width="1.5"/>
+  <circle cx="329" cy="254" r="3" fill="#202D32"/>
+  <circle cx="351" cy="254" r="3" fill="#202D32"/>
+  <circle cx="340" cy="264" r="2.5" fill="#C2524E"/>
+  <path d="M334 270c4 5 9 5 13 0" stroke="#202D32" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M318 288c12 8 30 8 42 0" stroke="#653E68" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <polygon points="290,246 290,270 312,258" fill="#FFFFFF"/>
+  <rect x="16" y="196" width="276" height="104" rx="16" fill="#FFFFFF" stroke="#E3E7E4" stroke-width="1.5"/>
+  <text x="274" y="222" font-size="11" font-weight="700" fill="#425359" direction="rtl" unicode-bidi="embed" text-anchor="start">کیپشن · مومو</text>
+  <text x="274" y="254" font-size="17" font-weight="600" fill="#202D32" direction="rtl" unicode-bidi="embed" text-anchor="start">&#8221;م&#8220; والا حرف چھوئیے۔</text>
+  <text x="274" y="284" font-size="14" fill="#425359" direction="rtl" unicode-bidi="embed" text-anchor="start">پھر لفظ بولیے: مچھلی!</text>
+  <!-- answer cards (RTL: first letter on the right) -->
+  <rect x="16" y="300" width="110" height="200" rx="20" fill="#FFFFFF" stroke="#E3E7E4" stroke-width="1.5"/>
+  <rect x="146" y="300" width="110" height="200" rx="20" fill="#FFFFFF" stroke="#E3E7E4" stroke-width="1.5"/>
+  <rect x="276" y="300" width="110" height="200" rx="20" fill="#FFFFFF" stroke="#E3E7E4" stroke-width="1.5"/>
+  <rect x="270" y="294" width="122" height="212" rx="22" fill="none" stroke="#005C55" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="341" y="400" font-size="44" font-weight="700" fill="#653E68" text-anchor="middle" direction="rtl" unicode-bidi="embed">م</text>
+  <text x="201" y="400" font-size="44" font-weight="700" fill="#653E68" text-anchor="middle" direction="rtl" unicode-bidi="embed">ن</text>
+  <text x="71" y="400" font-size="44" font-weight="700" fill="#653E68" text-anchor="middle" direction="rtl" unicode-bidi="embed">ک</text>
+  <text x="341" y="470" font-size="16" fill="#202D32" text-anchor="middle" direction="rtl" unicode-bidi="embed">مچھلی</text>
+  <text x="201" y="470" font-size="16" fill="#202D32" text-anchor="middle" direction="rtl" unicode-bidi="embed">ناریل</text>
+  <text x="71" y="470" font-size="16" fill="#202D32" text-anchor="middle" direction="rtl" unicode-bidi="embed">کھیل</text>
+  <!-- gentle feedback note -->
+  <rect x="16" y="540" width="380" height="64" rx="16" fill="#FFFFFF" stroke="#E3E7E4" stroke-width="1.5"/>
+  <rect x="340" y="552" width="40" height="40" rx="12" fill="#FFE9B8"/>
+  <g transform="translate(348 560)" stroke="#794900" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 18h5"/><path d="M10.2 21h3.6"/><path d="M12 3a6.2 6.2 0 0 1 4.1 10.8c-.8.7-1.1 1.6-1.1 2.7h-6c0-1.1-.3-2-1.1-2.7A6.2 6.2 0 0 1 12 3z"/></g>
+  <text x="324" y="578" font-size="14" fill="#425359" direction="rtl" unicode-bidi="embed" text-anchor="start">غلط جواب پر نرم اشارہ ملتا ہے — سزا نہیں۔</text>
+  <!-- controls (RTL: replay on the right, honestly disabled) -->
+  <circle cx="352" cy="786" r="30" fill="#E3E7E4"/>
+  <g transform="translate(340 774)" stroke="#8A9591" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 13a8.5 8.5 0 1 1-2.2-5.7"/><path d="M20.5 3v5h-5"/></g>
+  <text x="352" y="836" font-size="12" fill="#425359" text-anchor="middle" direction="rtl" unicode-bidi="embed">آواز بند ہے</text>
+  <circle cx="252" cy="786" r="30" fill="#FFFFFF" stroke="#653E68" stroke-width="2"/>
+  <g transform="translate(240 774)" stroke="#653E68" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 18h5"/><path d="M10.2 21h3.6"/><path d="M12 3a6.2 6.2 0 0 1 4.1 10.8c-.8.7-1.1 1.6-1.1 2.7h-6c0-1.1-.3-2-1.1-2.7A6.2 6.2 0 0 1 12 3z"/></g>
+  <text x="252" y="836" font-size="13" fill="#425359" text-anchor="middle" direction="rtl" unicode-bidi="embed">اشارہ</text>
+  <rect x="16" y="756" width="100" height="56" rx="16" fill="#FFFFFF" stroke="#E3E7E4" stroke-width="1.5"/>
+  <text x="66" y="792" font-size="16" fill="#202D32" text-anchor="middle" direction="rtl" unicode-bidi="embed">چھوڑیں</text>
+  <text x="206" y="884" font-size="10.5" fill="#8A9591" text-anchor="middle" direction="rtl" unicode-bidi="embed">ڈیزائن فریم · نمونہ مواد · کیپشن ہمیشہ دکھائی جاتی ہے</text>
+</svg>

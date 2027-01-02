@@ -1,0 +1,95 @@
+package com.digitalschool.app.data
+
+import androidx.room.Room
+import androidx.test.core.app.ApplicationProvider
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.annotation.Config
+
+/**
+ * In-memory Room tests for the durable data layer: child records, per-child event isolation
+ * (queries are filtered by childId), story bookmark upsert, and delete-cascades behaviour.
+ */
+@RunWith(AndroidJUnit4::class)
+@Config(sdk = [34])
+class RoomDaoTest {
+
+    private lateinit var db: AppDatabase
+
+    @Before
+    fun setUp() {
+        db = Room.inMemoryDatabaseBuilder(
+            ApplicationProvider.getApplicationContext(),
+            AppDatabase::class.java,
+        ).allowMainThreadQueries().build()
+    }
+
+    @After
+    fun tearDown() {
+        db.close()
+    }
+
+    private fun child(id: String) = ChildEntity(
+        id = id, nickname = id, classLevel = "NURSERY", avatarIndex = 0,
+        lessonLanguage = "en", createdAtMillis = System.currentTimeMillis(),
+    )
+
+    @Test
+    fun `children are inserted and listed in creation order`() = runBlocking {
+        db.childDao().insert(child("c2"))
+        Thread.sleep(2)
+        db.childDao().insert(child("c1"))
+        val all = db.childDao().observeAll().first()
+        assertEquals(listOf("c2", "c1"), all.map { it.id })
+    }
+
+    @Test
+    fun `event counts are isolated per child`() = runBlocking {
+        db.childDao().insert(child("a"))
+        db.childDao().insert(child("b"))
+        repeat(3) { db.sessionEventDao().insert(SessionEventEntity(childId = "a", type = "LESSON_COMPLETED", atMillis = 1L)) }
+        repeat(1) { db.sessionEventDao().insert(SessionEventEntity(childId = "b", type = "LESSON_COMPLETED", atMillis = 2L)) }
+        assertEquals(3, db.sessionEventDao().countForChild("a", "LESSON_COMPLETED"))
+        assertEquals(1, db.sessionEventDao().countForChild("b", "LESSON_COMPLETED"))
+        assertEquals(0, db.sessionEventDao().countForChild("b", "GAME_PLAYED"))
+    }
+
+    @Test
+    fun `deleting a child cascades events and bookmarks`() = runBlocking {
+        db.childDao().insert(child("a"))
+        db.sessionEventDao().insert(SessionEventEntity(childId = "a", type = "GAME_PLAYED", atMillis = 1L))
+        db.storyBookmarkDao().upsert(StoryBookmarkEntity("a", "momo-carrot", 2))
+        assertEquals(1, db.sessionEventDao().countForChild("a", "GAME_PLAYED"))
+        db.childDao().delete("a")
+        assertEquals(0, db.sessionEventDao().countForChild("a", "GAME_PLAYED"))
+        assertTrue(db.storyBookmarkDao().observeForChild("a").first().isEmpty())
+    }
+
+    @Test
+    fun `bookmark upsert replaces the page index`() = runBlocking {
+        db.childDao().insert(child("a"))
+        db.storyBookmarkDao().upsert(StoryBookmarkEntity("a", "story", 0))
+        db.storyBookmarkDao().upsert(StoryBookmarkEntity("a", "story", 3))
+        val marks = db.storyBookmarkDao().observeForChild("a").first()
+        assertEquals(1, marks.size)
+        assertEquals(3, marks.first().pageIndex)
+    }
+
+    @Test
+    fun `events of one child never leak into another child query`() = runBlocking {
+        db.childDao().insert(child("x"))
+        db.childDao().insert(child("y"))
+        repeat(10) { db.sessionEventDao().insert(SessionEventEntity(childId = "x", type = "STORY_OPENED", atMillis = it.toLong())) }
+        db.sessionEventDao().insert(SessionEventEntity(childId = "y", type = "DRAWING_SAVED", atMillis = 99L))
+        val xEvents = db.sessionEventDao().observeForChild("x").first()
+        assertTrue(xEvents.all { it.childId == "x" })
+        assertEquals(10, xEvents.size)
+    }
+}

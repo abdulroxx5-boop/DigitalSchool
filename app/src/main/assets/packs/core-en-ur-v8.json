@@ -1,0 +1,644 @@
+{
+  "schemaVersion": 1,
+  "packId": "core-en-ur-v8",
+  "subjects": [
+    {
+      "id": "subject-art-p8",
+      "chapters": [
+        {
+          "id": "core-en-ur-v8-chapter-1",
+          "title": {
+            "en": "Colours",
+            "ur": "رنگ"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v8-lesson-1-1",
+              "title": {
+                "en": "Red",
+                "ur": "سرخ"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v8-lesson-1-1-t1",
+                  "caption": {
+                    "en": "This is red.",
+                    "ur": "Yeh surkh rang hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v8-lesson-1-1-p1",
+                  "prompt": {
+                    "en": "Tap the red one.",
+                    "ur": "Surkh wala chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v8-lesson-1-1-p1-o0",
+                      "label": {
+                        "en": "Red",
+                        "ur": "سرخ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v8-lesson-1-1-p1-o1",
+                      "label": {
+                        "en": "Blue",
+                        "ur": "نیلا"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v8-lesson-1-1-p1-o2",
+                      "label": {
+                        "en": "Green",
+                        "ur": "سبز"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Apples are red.",
+                    "ur": "Seb surkh hote hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v8-lesson-1-2",
+              "title": {
+                "en": "Blue",
+                "ur": "نیلا"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v8-lesson-1-2-t1",
+                  "caption": {
+                    "en": "This is blue.",
+                    "ur": "Yeh neela rang hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v8-lesson-1-2-p1",
+                  "prompt": {
+                    "en": "Tap the blue one.",
+                    "ur": "Neela wala chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v8-lesson-1-2-p1-o0",
+                      "label": {
+                        "en": "Blue",
+                        "ur": "نیلا"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v8-lesson-1-2-p1-o1",
+                      "label": {
+                        "en": "Red",
+                        "ur": "سرخ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v8-lesson-1-2-p1-o2",
+                      "label": {
+                        "en": "Yellow",
+                        "ur": "پیلا"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "The sky is blue.",
+                    "ur": "Aasmaan neela hota hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v8-lesson-1-3",
+              "title": {
+                "en": "Green",
+                "ur": "سبز"
+              },
+              "classes": [
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v8-lesson-1-3-t1",
+                  "caption": {
+                    "en": "This is green.",
+                    "ur": "Yeh sabz rang hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v8-lesson-1-3-p1",
+                  "prompt": {
+                    "en": "Tap the green one.",
+                    "ur": "Sabz wala chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v8-lesson-1-3-p1-o0",
+                      "label": {
+                        "en": "Green",
+                        "ur": "سبز"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v8-lesson-1-3-p1-o1",
+                      "label": {
+                        "en": "Red",
+                        "ur": "سرخ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v8-lesson-1-3-p1-o2",
+                      "label": {
+                        "en": "Blue",
+                        "ur": "نیلا"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Leaves are green.",
+                    "ur": "Pattay sabz hote hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v8-lesson-1-4",
+              "title": {
+                "en": "Yellow",
+                "ur": "پیلا"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v8-lesson-1-4-t1",
+                  "caption": {
+                    "en": "This is yellow.",
+                    "ur": "Yeh peela rang hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v8-lesson-1-4-p1",
+                  "prompt": {
+                    "en": "Tap the yellow one.",
+                    "ur": "Peela wala chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v8-lesson-1-4-p1-o0",
+                      "label": {
+                        "en": "Yellow",
+                        "ur": "پیلا"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v8-lesson-1-4-p1-o1",
+                      "label": {
+                        "en": "Green",
+                        "ur": "سبز"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v8-lesson-1-4-p1-o2",
+                      "label": {
+                        "en": "Red",
+                        "ur": "سرخ"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "The sun is yellow.",
+                    "ur": "Suraj peela hota hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v8-lesson-1-5",
+              "title": {
+                "en": "Orange",
+                "ur": "narangi... no نارنگی"
+              },
+              "classes": [
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v8-lesson-1-5-t1",
+                  "caption": {
+                    "en": "This is orange.",
+                    "ur": "Yeh narangi rang hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v8-lesson-1-5-p1",
+                  "prompt": {
+                    "en": "Tap the orange one.",
+                    "ur": "Narangi wala chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v8-lesson-1-5-p1-o0",
+                      "label": {
+                        "en": "Orange",
+                        "ur": "narangi"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v8-lesson-1-5-p1-o1",
+                      "label": {
+                        "en": "Red",
+                        "ur": "سرخ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v8-lesson-1-5-p1-o2",
+                      "label": {
+                        "en": "Yellow",
+                        "ur": "پیلا"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Oranges are orange.",
+                    "ur": "Malta narangi hota hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v8-lesson-1-6",
+              "title": {
+                "en": "Purple",
+                "ur": "جامنی"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v8-lesson-1-6-t1",
+                  "caption": {
+                    "en": "This is purple.",
+                    "ur": "Yeh jamni rang hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v8-lesson-1-6-p1",
+                  "prompt": {
+                    "en": "Tap the purple one.",
+                    "ur": "Jamni wala chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v8-lesson-1-6-p1-o0",
+                      "label": {
+                        "en": "Purple",
+                        "ur": "جامنی"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v8-lesson-1-6-p1-o1",
+                      "label": {
+                        "en": "Red",
+                        "ur": "سرخ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v8-lesson-1-6-p1-o2",
+                      "label": {
+                        "en": "Blue",
+                        "ur": "نیلا"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Brinjal is purple.",
+                    "ur": "Baingan jamni hota hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v8-lesson-1-7",
+              "title": {
+                "en": "Black",
+                "ur": "سیاہ"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v8-lesson-1-7-t1",
+                  "caption": {
+                    "en": "This is black.",
+                    "ur": "Yeh siyah rang hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v8-lesson-1-7-p1",
+                  "prompt": {
+                    "en": "Tap the black one.",
+                    "ur": "Siyah wala chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v8-lesson-1-7-p1-o0",
+                      "label": {
+                        "en": "Black",
+                        "ur": "سیاہ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v8-lesson-1-7-p1-o1",
+                      "label": {
+                        "en": "White",
+                        "ur": "سفید"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v8-lesson-1-7-p1-o2",
+                      "label": {
+                        "en": "Red",
+                        "ur": "سرخ"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "The board is black.",
+                    "ur": "Board siyah hota hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v8-lesson-1-8",
+              "title": {
+                "en": "White",
+                "ur": "سفید"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v8-lesson-1-8-t1",
+                  "caption": {
+                    "en": "This is white.",
+                    "ur": "Yeh safed rang hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v8-lesson-1-8-p1",
+                  "prompt": {
+                    "en": "Tap the white one.",
+                    "ur": "Safed wala chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v8-lesson-1-8-p1-o0",
+                      "label": {
+                        "en": "White",
+                        "ur": "سفید"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v8-lesson-1-8-p1-o1",
+                      "label": {
+                        "en": "Black",
+                        "ur": "سیاہ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v8-lesson-1-8-p1-o2",
+                      "label": {
+                        "en": "Blue",
+                        "ur": "نیلا"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Milk is white.",
+                    "ur": "Doodh safed hota hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v8-review-8",
+              "title": {
+                "en": "Review: White",
+                "ur": "دہرائی: سفید"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v8-review-8-t1",
+                  "caption": {
+                    "en": "Review: This is white.",
+                    "ur": "دہرائی: Yeh safed rang hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v8-review-8-p1",
+                  "prompt": {
+                    "en": "Review: Tap the white one.",
+                    "ur": "دہرائی: Safed wala chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v8-review-8-p1-o0",
+                      "label": {
+                        "en": "White",
+                        "ur": "سفید"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v8-review-8-p1-o1",
+                      "label": {
+                        "en": "Black",
+                        "ur": "سیاہ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v8-review-8-p1-o2",
+                      "label": {
+                        "en": "Blue",
+                        "ur": "نیلا"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Review again: Milk is white.",
+                    "ur": "دہرائی پھر آزمائیں: Doodh safed hota hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v8-review-23",
+              "title": {
+                "en": "Review: Orange",
+                "ur": "دہرائی: narangi... no نارنگی"
+              },
+              "classes": [
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v8-review-23-t1",
+                  "caption": {
+                    "en": "Review: This is orange.",
+                    "ur": "دہرائی: Yeh narangi rang hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v8-review-23-p1",
+                  "prompt": {
+                    "en": "Review: Tap the orange one.",
+                    "ur": "دہرائی: Narangi wala chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v8-review-23-p1-o0",
+                      "label": {
+                        "en": "Orange",
+                        "ur": "narangi"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v8-review-23-p1-o1",
+                      "label": {
+                        "en": "Red",
+                        "ur": "سرخ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v8-review-23-p1-o2",
+                      "label": {
+                        "en": "Yellow",
+                        "ur": "پیلا"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Review again: Oranges are orange.",
+                    "ur": "دہرائی پھر آزمائیں: Malta narangi hota hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v8-review-38",
+              "title": {
+                "en": "Review: White",
+                "ur": "دہرائی: سفید"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v8-review-38-t1",
+                  "caption": {
+                    "en": "Review: This is white.",
+                    "ur": "دہرائی: Yeh safed rang hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v8-review-38-p1",
+                  "prompt": {
+                    "en": "Review: Tap the white one.",
+                    "ur": "دہرائی: Safed wala chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v8-review-38-p1-o0",
+                      "label": {
+                        "en": "White",
+                        "ur": "سفید"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v8-review-38-p1-o1",
+                      "label": {
+                        "en": "Black",
+                        "ur": "سیاہ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v8-review-38-p1-o2",
+                      "label": {
+                        "en": "Blue",
+                        "ur": "نیلا"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Review again: Milk is white.",
+                    "ur": "دہرائی پھر آزمائیں: Doodh safed hota hai."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

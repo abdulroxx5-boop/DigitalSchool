@@ -1,0 +1,1173 @@
+{
+  "schemaVersion": 1,
+  "packId": "core-en-ur-v15",
+  "subjects": [
+    {
+      "id": "subject-communication-p15",
+      "chapters": [
+        {
+          "id": "core-en-ur-v15-chapter-1",
+          "title": {
+            "en": "Hello & Goodbye",
+            "ur": "Salam aur Khuda Hafiz"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v15-lesson-1-1",
+              "title": {
+                "en": "Assalam-o-Alaikum",
+                "ur": "Salam"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v15-lesson-1-1-t1",
+                  "caption": {
+                    "en": "Greet with Assalam-o-Alaikum.",
+                    "ur": "Assalam-o-Alaikum se salam karein."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v15-lesson-1-1-p1",
+                  "prompt": {
+                    "en": "Tap the greeting.",
+                    "ur": "Salam chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v15-lesson-1-1-p1-o0",
+                      "label": {
+                        "en": "Assalam-o-Alaikum",
+                        "ur": "salam"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-1-1-p1-o1",
+                      "label": {
+                        "en": "Ball",
+                        "ur": "gend"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-1-1-p1-o2",
+                      "label": {
+                        "en": "Shoe",
+                        "ur": "joota"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Salam is our beautiful greeting.",
+                    "ur": "Salam hamare pyare andaaz hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v15-lesson-1-2",
+              "title": {
+                "en": "My Name Is…",
+                "ur": "Mera naam…"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v15-lesson-1-2-t1",
+                  "caption": {
+                    "en": "Say: my name is…",
+                    "ur": "Kaho: mera naam hai…"
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v15-lesson-1-2-p1",
+                  "prompt": {
+                    "en": "Tap the words for your name.",
+                    "ur": "Apne naam ke alfaz chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v15-lesson-1-2-p1-o0",
+                      "label": {
+                        "en": "My name",
+                        "ur": "mera naam"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-1-2-p1-o1",
+                      "label": {
+                        "en": "Your shoe",
+                        "ur": "aap ka joota"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-1-2-p1-o2",
+                      "label": {
+                        "en": "The sky",
+                        "ur": "aasmaan"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Tell your name to make friends.",
+                    "ur": "Naam batane se dost bante hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v15-lesson-1-3",
+              "title": {
+                "en": "Please & Thank You",
+                "ur": "Please aur Shukriya"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v15-lesson-1-3-t1",
+                  "caption": {
+                    "en": "Please to ask, thank you to thank.",
+                    "ur": "Maangne ke liye please, shukriya kehne ke liye."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v15-lesson-1-3-p1",
+                  "prompt": {
+                    "en": "Tap the polite word.",
+                    "ur": "Badtiya alfaz chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v15-lesson-1-3-p1-o0",
+                      "label": {
+                        "en": "Thank you",
+                        "ur": "shukriya"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-1-3-p1-o1",
+                      "label": {
+                        "en": "Gimme",
+                        "ur": "de do jaldi"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-1-3-p1-o2",
+                      "label": {
+                        "en": "Mine",
+                        "ur": "mera hai"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Polite words open hearts.",
+                    "ur": "Badtiya alfaz dil jeete hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v15-lesson-1-4",
+              "title": {
+                "en": "Goodbye, See You",
+                "ur": "Khuda Hafiz"
+              },
+              "classes": [
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v15-lesson-1-4-t1",
+                  "caption": {
+                    "en": "Say goodbye with a smile.",
+                    "ur": "Muskura kar khuda hafiz kahein."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v15-lesson-1-4-p1",
+                  "prompt": {
+                    "en": "Tap the goodbye word.",
+                    "ur": "Alwida ka alfaz chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v15-lesson-1-4-p1-o0",
+                      "label": {
+                        "en": "Khuda Hafiz",
+                        "ur": "khuda hafiz"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-1-4-p1-o1",
+                      "label": {
+                        "en": "Pizza",
+                        "ur": "pizza"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-1-4-p1-o2",
+                      "label": {
+                        "en": "Moon",
+                        "ur": "chand"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Kind goodbyes end the day well.",
+                    "ur": "Pyari alwida din ko acha khatam karti hai."
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "core-en-ur-v15-chapter-2",
+          "title": {
+            "en": "My Turn to Talk",
+            "ur": "Meri baari"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v15-lesson-2-1",
+              "title": {
+                "en": "I See a Cat",
+                "ur": "Main billi dekhti hoon"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v15-lesson-2-1-t1",
+                  "caption": {
+                    "en": "Say a full sentence: I see a cat.",
+                    "ur": "Poora jumla: main billi dekhti hoon."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v15-lesson-2-1-p1",
+                  "prompt": {
+                    "en": "Tap the full sentence.",
+                    "ur": "Poora jumla chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v15-lesson-2-1-p1-o0",
+                      "label": {
+                        "en": "I see a cat.",
+                        "ur": "main billi dekhti hoon."
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-2-1-p1-o1",
+                      "label": {
+                        "en": "Cat.",
+                        "ur": "billi."
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-2-1-p1-o2",
+                      "label": {
+                        "en": "Run.",
+                        "ur": "bhago."
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Full sentences share big ideas.",
+                    "ur": "Poore jumle bare khayal batate hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v15-lesson-2-2",
+              "title": {
+                "en": "Show and Tell: My Toy",
+                "ur": "Meri cheez dikhaao"
+              },
+              "classes": [
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v15-lesson-2-2-t1",
+                  "caption": {
+                    "en": "Name your toy and say one thing about it.",
+                    "ur": "Apni cheez ka naam batao aur ek baat kaho."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v15-lesson-2-2-p1",
+                  "prompt": {
+                    "en": "Tap the first show-and-tell words.",
+                    "ur": "Show and tell ke pehle alfaz chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v15-lesson-2-2-p1-o0",
+                      "label": {
+                        "en": "This is my…",
+                        "ur": "yeh meri… hai"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-2-2-p1-o1",
+                      "label": {
+                        "en": "Go away…",
+                        "ur": "bhaago…"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-2-2-p1-o2",
+                      "label": {
+                        "en": "Eat it…",
+                        "ur": "kha lo…"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Start with: this is my…",
+                    "ur": "Shuru karo: yeh meri… hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v15-lesson-2-3",
+              "title": {
+                "en": "Describe It!",
+                "ur": "Bayan karo"
+              },
+              "classes": [
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v15-lesson-2-3-t1",
+                  "caption": {
+                    "en": "Say the color, the size, then the name.",
+                    "ur": "Rang, size, phir naam batao."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v15-lesson-2-3-p1",
+                  "prompt": {
+                    "en": "Tap the describing order.",
+                    "ur": "Bayan ka tarteeb chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v15-lesson-2-3-p1-o0",
+                      "label": {
+                        "en": "Color, size, name",
+                        "ur": "rang, size, naam"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-2-3-p1-o1",
+                      "label": {
+                        "en": "Name only",
+                        "ur": "sirf naam"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-2-3-p1-o2",
+                      "label": {
+                        "en": "Silence",
+                        "ur": "khamoshi"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Three clues describe it well.",
+                    "ur": "Teen ishaarat cheez ko bayan karte hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v15-lesson-2-4",
+              "title": {
+                "en": "My Feelings Out Loud",
+                "ur": "Meri feelings"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v15-lesson-2-4-t1",
+                  "caption": {
+                    "en": "Say: I feel happy when…",
+                    "ur": "Kaho: mujhe khushi hoti hai jab…"
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v15-lesson-2-4-p1",
+                  "prompt": {
+                    "en": "Tap the feelings sentence starter.",
+                    "ur": "Feelings jumla starter chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v15-lesson-2-4-p1-o0",
+                      "label": {
+                        "en": "I feel…",
+                        "ur": "mujhe… lagta hai"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-2-4-p1-o1",
+                      "label": {
+                        "en": "You are…",
+                        "ur": "aap… ho"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-2-4-p1-o2",
+                      "label": {
+                        "en": "It is…",
+                        "ur": "yeh… hai"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Naming feelings helps friends understand.",
+                    "ur": "Feelings batane se dost samajhte hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v15-lesson-2-5",
+              "title": {
+                "en": "My One-Minute Talk",
+                "ur": "Meri ek minute baat"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v15-lesson-2-5-t1",
+                  "caption": {
+                    "en": "Pick a topic, say three sentences.",
+                    "ur": "Ek topic chuno, teen jumle kaho."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v15-lesson-2-5-p1",
+                  "prompt": {
+                    "en": "Tap the talk plan.",
+                    "ur": "Baat ka plan chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v15-lesson-2-5-p1-o0",
+                      "label": {
+                        "en": "Topic, 3 sentences",
+                        "ur": "topic, teen jumle"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-2-5-p1-o1",
+                      "label": {
+                        "en": "One word",
+                        "ur": "ek lafz"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-2-5-p1-o2",
+                      "label": {
+                        "en": "Whisper",
+                        "ur": "dheere"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "A plan makes talking easy.",
+                    "ur": "Plan se baat asaan hoti hai."
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "core-en-ur-v15-chapter-3",
+          "title": {
+            "en": "Question Time",
+            "ur": "Sawal ka waqt"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v15-lesson-3-1",
+              "title": {
+                "en": "What Is This?",
+                "ur": "Yeh kya hai?"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v15-lesson-3-1-t1",
+                  "caption": {
+                    "en": "Ask: what is this?",
+                    "ur": "Poochho: yeh kya hai?"
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v15-lesson-3-1-p1",
+                  "prompt": {
+                    "en": "Tap the question.",
+                    "ur": "Sawal chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v15-lesson-3-1-p1-o0",
+                      "label": {
+                        "en": "What is this?",
+                        "ur": "yeh kya hai?"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-3-1-p1-o1",
+                      "label": {
+                        "en": "This is red.",
+                        "ur": "yeh laal hai."
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-3-1-p1-o2",
+                      "label": {
+                        "en": "Hi!",
+                        "ur": "salam!"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Questions help us learn.",
+                    "ur": "Sawal seekhne mein madad karte hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v15-lesson-3-2",
+              "title": {
+                "en": "Who Is Helping?",
+                "ur": "Kaun madad kar raha hai?"
+              },
+              "classes": [
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v15-lesson-3-2-t1",
+                  "caption": {
+                    "en": "Ask: who is helping you?",
+                    "ur": "Poochho: kaun madad kar raha hai?"
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v15-lesson-3-2-p1",
+                  "prompt": {
+                    "en": "Tap the who question.",
+                    "ur": "Kaun wala sawal chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v15-lesson-3-2-p1-o0",
+                      "label": {
+                        "en": "Who?",
+                        "ur": "kaun?"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-3-2-p1-o1",
+                      "label": {
+                        "en": "What?",
+                        "ur": "kya?"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-3-2-p1-o2",
+                      "label": {
+                        "en": "Banana?",
+                        "ur": "kela?"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Who asks about people.",
+                    "ur": "Kaun logon ke baare mein poochta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v15-lesson-3-3",
+              "title": {
+                "en": "Where Is It?",
+                "ur": "Yeh kahan hai?"
+              },
+              "classes": [
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v15-lesson-3-3-t1",
+                  "caption": {
+                    "en": "Ask: where is my bag?",
+                    "ur": "Poochho: mera bag kahan hai?"
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v15-lesson-3-3-p1",
+                  "prompt": {
+                    "en": "Tap the where question.",
+                    "ur": "Kahan wala sawal chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v15-lesson-3-3-p1-o0",
+                      "label": {
+                        "en": "Where?",
+                        "ur": "kahan?"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-3-3-p1-o1",
+                      "label": {
+                        "en": "Why?",
+                        "ur": "kyun?"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-3-3-p1-o2",
+                      "label": {
+                        "en": "Yummy?",
+                        "ur": "mazedaar?"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Where asks about places.",
+                    "ur": "Kahan jagah ke baare mein poochta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v15-lesson-3-4",
+              "title": {
+                "en": "The Interview Game",
+                "ur": "Interview khel"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v15-lesson-3-4-t1",
+                  "caption": {
+                    "en": "Ask two questions, then listen to the answer.",
+                    "ur": "Do sawal poochho, phir jawab suno."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v15-lesson-3-4-p1",
+                  "prompt": {
+                    "en": "Tap the first interview question.",
+                    "ur": "Interview ka pehla sawal chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v15-lesson-3-4-p1-o0",
+                      "label": {
+                        "en": "What do you like?",
+                        "ur": "aap ko kya pasand hai?"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-3-4-p1-o1",
+                      "label": {
+                        "en": "Go home!",
+                        "ur": "ghar jao!"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-3-4-p1-o2",
+                      "label": {
+                        "en": "My ball.",
+                        "ur": "meri gend."
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Good questions start good talks.",
+                    "ur": "Achay sawal achi baatein shuru karte hain."
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "core-en-ur-v15-chapter-4",
+          "title": {
+            "en": "Tell the Story",
+            "ur": "Kahani sunao"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v15-lesson-4-1",
+              "title": {
+                "en": "First, Next, Last",
+                "ur": "Pehle, phir, aakhir"
+              },
+              "classes": [
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v15-lesson-4-1-t1",
+                  "caption": {
+                    "en": "Tell three events in order.",
+                    "ur": "Teen baatein tarteeb se kaho."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v15-lesson-4-1-p1",
+                  "prompt": {
+                    "en": "Tap the first word of a story.",
+                    "ur": "Kahani ka pehla lafz chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v15-lesson-4-1-p1-o0",
+                      "label": {
+                        "en": "First",
+                        "ur": "pehle"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-4-1-p1-o1",
+                      "label": {
+                        "en": "Last",
+                        "ur": "aakhir"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-4-1-p1-o2",
+                      "label": {
+                        "en": "Maybe",
+                        "ur": "shayad"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Stories have an order.",
+                    "ur": "Kahaniyon ki tarteeb hoti hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v15-lesson-4-2",
+              "title": {
+                "en": "Retell Momo Story",
+                "ur": "Momo ki kahani"
+              },
+              "classes": [
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v15-lesson-4-2-t1",
+                  "caption": {
+                    "en": "Retell: Momo waved, hopped, and smiled.",
+                    "ur": "Dohraao: Momo ne haath hilaya, kooda, muskuraya."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v15-lesson-4-2-p1",
+                  "prompt": {
+                    "en": "Tap what Momo did first.",
+                    "ur": "Momo ne pehle kya kiya?"
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v15-lesson-4-2-p1-o0",
+                      "label": {
+                        "en": "Waved",
+                        "ur": "haath hilaya"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-4-2-p1-o1",
+                      "label": {
+                        "en": "Slept",
+                        "ur": "so gaya"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-4-2-p1-o2",
+                      "label": {
+                        "en": "Ate rocks",
+                        "ur": "patthar khaye"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Retelling remembers the order.",
+                    "ur": "Dohraane se tarteeb yaad rehti hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v15-lesson-4-3",
+              "title": {
+                "en": "A New Ending",
+                "ur": "Naya anjaam"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v15-lesson-4-3-t1",
+                  "caption": {
+                    "en": "Change the story ending: and then…",
+                    "ur": "Kahani ka anjaam badlo: phir…"
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v15-lesson-4-3-p1",
+                  "prompt": {
+                    "en": "Tap the words for a new ending.",
+                    "ur": "Naye anjaam ke alfaz chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v15-lesson-4-3-p1-o0",
+                      "label": {
+                        "en": "And then…",
+                        "ur": "phir…"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-4-3-p1-o1",
+                      "label": {
+                        "en": "The end, no more",
+                        "ur": "khatam, aur nahi"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-4-3-p1-o2",
+                      "label": {
+                        "en": "I forgot",
+                        "ur": "bhool gaya"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "New endings make new stories.",
+                    "ur": "Naye anjaam nayi kahani banate hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v15-lesson-4-4",
+              "title": {
+                "en": "Act It Out",
+                "ur": "Ada karo"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v15-lesson-4-4-t1",
+                  "caption": {
+                    "en": "Tell it with your face and hands.",
+                    "ur": "Chehray aur haathon se sunao."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v15-lesson-4-4-p1",
+                  "prompt": {
+                    "en": "Tap the acting helper.",
+                    "ur": "Acting wala helper chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v15-lesson-4-4-p1-o0",
+                      "label": {
+                        "en": "Face + hands",
+                        "ur": "chehra + haath"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-4-4-p1-o1",
+                      "label": {
+                        "en": "Eyes closed",
+                        "ur": "aankhein band"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-4-4-p1-o2",
+                      "label": {
+                        "en": "Book only",
+                        "ur": "sirf kitab"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Acting makes stories alive.",
+                    "ur": "Acting kahani ko zinda banati hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v15-review-15",
+              "title": {
+                "en": "Review: A New Ending",
+                "ur": "دہرائی: Naya anjaam"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v15-review-15-t1",
+                  "caption": {
+                    "en": "Review: Change the story ending: and then…",
+                    "ur": "دہرائی: Kahani ka anjaam badlo: phir…"
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v15-review-15-p1",
+                  "prompt": {
+                    "en": "Review: Tap the words for a new ending.",
+                    "ur": "دہرائی: Naye anjaam ke alfaz chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v15-review-15-p1-o0",
+                      "label": {
+                        "en": "And then…",
+                        "ur": "phir…"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-review-15-p1-o1",
+                      "label": {
+                        "en": "The end, no more",
+                        "ur": "khatam, aur nahi"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-review-15-p1-o2",
+                      "label": {
+                        "en": "I forgot",
+                        "ur": "bhool gaya"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Review again: New endings make new stories.",
+                    "ur": "دہرائی پھر آزمائیں: Naye anjaam nayi kahani banate hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v15-review-30",
+              "title": {
+                "en": "Review: Review: A New Ending",
+                "ur": "دہرائی: دہرائی: Naya anjaam"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v15-review-30-t1",
+                  "caption": {
+                    "en": "Review: Review: Change the story ending: and then…",
+                    "ur": "دہرائی: دہرائی: Kahani ka anjaam badlo: phir…"
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v15-review-30-p1",
+                  "prompt": {
+                    "en": "Review: Review: Tap the words for a new ending.",
+                    "ur": "دہرائی: دہرائی: Naye anjaam ke alfaz chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v15-review-30-p1-o0",
+                      "label": {
+                        "en": "And then…",
+                        "ur": "phir…"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-review-30-p1-o1",
+                      "label": {
+                        "en": "The end, no more",
+                        "ur": "khatam, aur nahi"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-review-30-p1-o2",
+                      "label": {
+                        "en": "I forgot",
+                        "ur": "bhool gaya"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Review again: Review again: New endings make new stories.",
+                    "ur": "دہرائی پھر آزمائیں: دہرائی پھر آزمائیں: Naye anjaam nayi kahani banate hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v15-review-45",
+              "title": {
+                "en": "Review: A New Ending",
+                "ur": "دہرائی: Naya anjaam"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v15-review-45-t1",
+                  "caption": {
+                    "en": "Review: Change the story ending: and then…",
+                    "ur": "دہرائی: Kahani ka anjaam badlo: phir…"
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v15-review-45-p1",
+                  "prompt": {
+                    "en": "Review: Tap the words for a new ending.",
+                    "ur": "دہرائی: Naye anjaam ke alfaz chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v15-review-45-p1-o0",
+                      "label": {
+                        "en": "And then…",
+                        "ur": "phir…"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-review-45-p1-o1",
+                      "label": {
+                        "en": "The end, no more",
+                        "ur": "khatam, aur nahi"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-review-45-p1-o2",
+                      "label": {
+                        "en": "I forgot",
+                        "ur": "bhool gaya"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Review again: New endings make new stories.",
+                    "ur": "دہرائی پھر آزمائیں: Naye anjaam nayi kahani banate hain."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,412 @@
+{
+  "schemaVersion": 1,
+  "packId": "core-en-ur-v11",
+  "subjects": [
+    {
+      "id": "subject-life-p11",
+      "chapters": [
+        {
+          "id": "core-en-ur-v11-chapter-1",
+          "title": {
+            "en": "Good Manners",
+            "ur": "اچھی عادات"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v11-lesson-1-1",
+              "title": {
+                "en": "Thank you",
+                "ur": "شکریہ"
+              },
+              "classes": [
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v11-lesson-1-1-t1",
+                  "caption": {
+                    "en": "Say thank you when someone helps.",
+                    "ur": "Jab koi madad kare to Shukriya kehiyein."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v11-lesson-1-1-p1",
+                  "prompt": {
+                    "en": "Tap Thank you.",
+                    "ur": "Shukriya chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v11-lesson-1-1-p1-o0",
+                      "label": {
+                        "en": "Thank you",
+                        "ur": "شکریہ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v11-lesson-1-1-p1-o1",
+                      "label": {
+                        "en": "Sorry",
+                        "ur": "معاف کیجیے"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v11-lesson-1-1-p1-o2",
+                      "label": {
+                        "en": "Please",
+                        "ur": "براہ کرم"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Say thank you to be polite.",
+                    "ur": "Nazdiki hone ke liye Shukriya kehiyein."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v11-lesson-1-2",
+              "title": {
+                "en": "Sorry",
+                "ur": "معاف کیجیے"
+              },
+              "classes": [
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v11-lesson-1-2-t1",
+                  "caption": {
+                    "en": "Say sorry after a mistake.",
+                    "ur": "Ghalti ke baad Maaf kijiye."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v11-lesson-1-2-p1",
+                  "prompt": {
+                    "en": "Tap Sorry.",
+                    "ur": "Maaf kijiye chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v11-lesson-1-2-p1-o0",
+                      "label": {
+                        "en": "Sorry",
+                        "ur": "معاف کیجیے"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v11-lesson-1-2-p1-o1",
+                      "label": {
+                        "en": "Please",
+                        "ur": "براہ کرم"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v11-lesson-1-2-p1-o2",
+                      "label": {
+                        "en": "Thank you",
+                        "ur": "شکریہ"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Sorry fixes mistakes.",
+                    "ur": "Maaf galti dur kar deta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v11-lesson-1-3",
+              "title": {
+                "en": "Please",
+                "ur": "براہ کرم"
+              },
+              "classes": [
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v11-lesson-1-3-t1",
+                  "caption": {
+                    "en": "Say please when you ask.",
+                    "ur": "Maangte waqt Barah-e-karam kehiyein."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v11-lesson-1-3-p1",
+                  "prompt": {
+                    "en": "Tap Please.",
+                    "ur": "Barah-e-karam chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v11-lesson-1-3-p1-o0",
+                      "label": {
+                        "en": "Please",
+                        "ur": "براہ کرم"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v11-lesson-1-3-p1-o1",
+                      "label": {
+                        "en": "Sorry",
+                        "ur": "معاف کیجیے"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v11-lesson-1-3-p1-o2",
+                      "label": {
+                        "en": "Thank you",
+                        "ur": "شکریہ"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Please makes requests polite.",
+                    "ur": "Barah-e-karam maang ko narm banata hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v11-lesson-1-4",
+              "title": {
+                "en": "Excuse me",
+                "ur": "معاف کیجیے... no معاف کیجئے گا"
+              },
+              "classes": [
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v11-lesson-1-4-t1",
+                  "caption": {
+                    "en": "Say excuse me to pass.",
+                    "ur": "Guzeer hone ke liye Maaf kijiye."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v11-lesson-1-4-p1",
+                  "prompt": {
+                    "en": "Tap Excuse me.",
+                    "ur": "Maaf kijiye chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v11-lesson-1-4-p1-o0",
+                      "label": {
+                        "en": "Excuse me",
+                        "ur": "معاف کیجیے"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v11-lesson-1-4-p1-o1",
+                      "label": {
+                        "en": "Sorry",
+                        "ur": "مف"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v11-lesson-1-4-p1-o2",
+                      "label": {
+                        "en": "Please",
+                        "ur": "براہ کرم"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Excuse me clears the way.",
+                    "ur": "Maaf kijiye se rasta khali hota hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v11-review-11",
+              "title": {
+                "en": "Review: Please",
+                "ur": "دہرائی: براہ کرم"
+              },
+              "classes": [
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v11-review-11-t1",
+                  "caption": {
+                    "en": "Review: Say please when you ask.",
+                    "ur": "دہرائی: Maangte waqt Barah-e-karam kehiyein."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v11-review-11-p1",
+                  "prompt": {
+                    "en": "Review: Tap Please.",
+                    "ur": "دہرائی: Barah-e-karam chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v11-review-11-p1-o0",
+                      "label": {
+                        "en": "Please",
+                        "ur": "براہ کرم"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v11-review-11-p1-o1",
+                      "label": {
+                        "en": "Sorry",
+                        "ur": "معاف کیجیے"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v11-review-11-p1-o2",
+                      "label": {
+                        "en": "Thank you",
+                        "ur": "شکریہ"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Review again: Please makes requests polite.",
+                    "ur": "دہرائی پھر آزمائیں: Barah-e-karam maang ko narm banata hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v11-review-26",
+              "title": {
+                "en": "Review: Thank you",
+                "ur": "دہرائی: شکریہ"
+              },
+              "classes": [
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v11-review-26-t1",
+                  "caption": {
+                    "en": "Review: Say thank you when someone helps.",
+                    "ur": "دہرائی: Jab koi madad kare to Shukriya kehiyein."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v11-review-26-p1",
+                  "prompt": {
+                    "en": "Review: Tap Thank you.",
+                    "ur": "دہرائی: Shukriya chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v11-review-26-p1-o0",
+                      "label": {
+                        "en": "Thank you",
+                        "ur": "شکریہ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v11-review-26-p1-o1",
+                      "label": {
+                        "en": "Sorry",
+                        "ur": "معاف کیجیے"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v11-review-26-p1-o2",
+                      "label": {
+                        "en": "Please",
+                        "ur": "براہ کرم"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Review again: Say thank you to be polite.",
+                    "ur": "دہرائی پھر آزمائیں: Nazdiki hone ke liye Shukriya kehiyein."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v11-review-41",
+              "title": {
+                "en": "Review: Review: Please",
+                "ur": "دہرائی: دہرائی: براہ کرم"
+              },
+              "classes": [
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v11-review-41-t1",
+                  "caption": {
+                    "en": "Review: Review: Say please when you ask.",
+                    "ur": "دہرائی: دہرائی: Maangte waqt Barah-e-karam kehiyein."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v11-review-41-p1",
+                  "prompt": {
+                    "en": "Review: Review: Tap Please.",
+                    "ur": "دہرائی: دہرائی: Barah-e-karam chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v11-review-41-p1-o0",
+                      "label": {
+                        "en": "Please",
+                        "ur": "براہ کرم"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v11-review-41-p1-o1",
+                      "label": {
+                        "en": "Sorry",
+                        "ur": "معاف کیجیے"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v11-review-41-p1-o2",
+                      "label": {
+                        "en": "Thank you",
+                        "ur": "شکریہ"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Review again: Review again: Please makes requests polite.",
+                    "ur": "دہرائی پھر آزمائیں: دہرائی پھر آزمائیں: Barah-e-karam maang ko narm banata hai."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

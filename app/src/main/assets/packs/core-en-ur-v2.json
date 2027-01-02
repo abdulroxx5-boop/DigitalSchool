@@ -1,0 +1,2374 @@
+{
+  "schemaVersion": 1,
+  "packId": "core-en-ur-v2",
+  "subjects": [
+    {
+      "id": "subject-urdu-p2",
+      "chapters": [
+        {
+          "id": "core-en-ur-v2-chapter-1",
+          "title": {
+            "en": "Huroof-e-Tahaji",
+            "ur": "حروف تہجی"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v2-lesson-1-1",
+              "title": {
+                "en": "The letter الف",
+                "ur": "حرف الف"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-1-1-t1",
+                  "caption": {
+                    "en": "This is the Urdu letter الف.",
+                    "ur": "Yeh Urdu ka harf الف hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-1-1-p1",
+                  "prompt": {
+                    "en": "Tap the letter الف.",
+                    "ur": "Harf الف chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-1-1-p1-o0",
+                      "label": {
+                        "en": "الف",
+                        "ur": "الف"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-1-1-p1-o1",
+                      "label": {
+                        "en": "ب",
+                        "ur": "ب"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-1-1-p1-o2",
+                      "label": {
+                        "en": "ت",
+                        "ur": "ت"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "الف is an Urdu letter.",
+                    "ur": "الف ek Urdu harf hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v2-lesson-1-2",
+              "title": {
+                "en": "The letter ب",
+                "ur": "حرف ب"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-1-2-t1",
+                  "caption": {
+                    "en": "This is the Urdu letter ب.",
+                    "ur": "Yeh Urdu ka harf ب hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-1-2-p1",
+                  "prompt": {
+                    "en": "Tap the letter ب.",
+                    "ur": "Harf ب chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-1-2-p1-o0",
+                      "label": {
+                        "en": "ب",
+                        "ur": "ب"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-1-2-p1-o1",
+                      "label": {
+                        "en": "ت",
+                        "ur": "ت"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-1-2-p1-o2",
+                      "label": {
+                        "en": "ث",
+                        "ur": "ث"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "ب is an Urdu letter.",
+                    "ur": "ب ek Urdu harf hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v2-lesson-1-3",
+              "title": {
+                "en": "The letter ت",
+                "ur": "حرف ت"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-1-3-t1",
+                  "caption": {
+                    "en": "This is the Urdu letter ت.",
+                    "ur": "Yeh Urdu ka harf ت hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-1-3-p1",
+                  "prompt": {
+                    "en": "Tap the letter ت.",
+                    "ur": "Harf ت chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-1-3-p1-o0",
+                      "label": {
+                        "en": "ت",
+                        "ur": "ت"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-1-3-p1-o1",
+                      "label": {
+                        "en": "ث",
+                        "ur": "ث"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-1-3-p1-o2",
+                      "label": {
+                        "en": "ج",
+                        "ur": "ج"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "ت is an Urdu letter.",
+                    "ur": "ت ek Urdu harf hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v2-lesson-1-4",
+              "title": {
+                "en": "The letter ث",
+                "ur": "حرف ث"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-1-4-t1",
+                  "caption": {
+                    "en": "This is the Urdu letter ث.",
+                    "ur": "Yeh Urdu ka harf ث hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-1-4-p1",
+                  "prompt": {
+                    "en": "Tap the letter ث.",
+                    "ur": "Harf ث chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-1-4-p1-o0",
+                      "label": {
+                        "en": "ث",
+                        "ur": "ث"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-1-4-p1-o1",
+                      "label": {
+                        "en": "ج",
+                        "ur": "ج"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-1-4-p1-o2",
+                      "label": {
+                        "en": "ح",
+                        "ur": "ح"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "ث is an Urdu letter.",
+                    "ur": "ث ek Urdu harf hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v2-lesson-1-5",
+              "title": {
+                "en": "The letter ج",
+                "ur": "حرف ج"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-1-5-t1",
+                  "caption": {
+                    "en": "This is the Urdu letter ج.",
+                    "ur": "Yeh Urdu ka harf ج hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-1-5-p1",
+                  "prompt": {
+                    "en": "Tap the letter ج.",
+                    "ur": "Harf ج chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-1-5-p1-o0",
+                      "label": {
+                        "en": "ج",
+                        "ur": "ج"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-1-5-p1-o1",
+                      "label": {
+                        "en": "ح",
+                        "ur": "ح"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-1-5-p1-o2",
+                      "label": {
+                        "en": "خ",
+                        "ur": "خ"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "ج is an Urdu letter.",
+                    "ur": "ج ek Urdu harf hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v2-lesson-1-6",
+              "title": {
+                "en": "The letter ح",
+                "ur": "حرف ح"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-1-6-t1",
+                  "caption": {
+                    "en": "This is the Urdu letter ح.",
+                    "ur": "Yeh Urdu ka harf ح hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-1-6-p1",
+                  "prompt": {
+                    "en": "Tap the letter ح.",
+                    "ur": "Harf ح chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-1-6-p1-o0",
+                      "label": {
+                        "en": "ح",
+                        "ur": "ح"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-1-6-p1-o1",
+                      "label": {
+                        "en": "خ",
+                        "ur": "خ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-1-6-p1-o2",
+                      "label": {
+                        "en": "د",
+                        "ur": "د"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "ح is an Urdu letter.",
+                    "ur": "ح ek Urdu harf hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v2-lesson-1-7",
+              "title": {
+                "en": "The letter خ",
+                "ur": "حرف خ"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-1-7-t1",
+                  "caption": {
+                    "en": "This is the Urdu letter خ.",
+                    "ur": "Yeh Urdu ka harf خ hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-1-7-p1",
+                  "prompt": {
+                    "en": "Tap the letter خ.",
+                    "ur": "Harf خ chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-1-7-p1-o0",
+                      "label": {
+                        "en": "خ",
+                        "ur": "خ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-1-7-p1-o1",
+                      "label": {
+                        "en": "د",
+                        "ur": "د"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-1-7-p1-o2",
+                      "label": {
+                        "en": "ذ",
+                        "ur": "ذ"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "خ is an Urdu letter.",
+                    "ur": "خ ek Urdu harf hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v2-lesson-1-8",
+              "title": {
+                "en": "The letter د",
+                "ur": "حرف د"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-1-8-t1",
+                  "caption": {
+                    "en": "This is the Urdu letter د.",
+                    "ur": "Yeh Urdu ka harf د hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-1-8-p1",
+                  "prompt": {
+                    "en": "Tap the letter د.",
+                    "ur": "Harf د chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-1-8-p1-o0",
+                      "label": {
+                        "en": "د",
+                        "ur": "د"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-1-8-p1-o1",
+                      "label": {
+                        "en": "ذ",
+                        "ur": "ذ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-1-8-p1-o2",
+                      "label": {
+                        "en": "ر",
+                        "ur": "ر"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "د is an Urdu letter.",
+                    "ur": "د ek Urdu harf hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v2-lesson-1-9",
+              "title": {
+                "en": "The letter ذ",
+                "ur": "حرف ذ"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-1-9-t1",
+                  "caption": {
+                    "en": "This is the Urdu letter ذ.",
+                    "ur": "Yeh Urdu ka harf ذ hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-1-9-p1",
+                  "prompt": {
+                    "en": "Tap the letter ذ.",
+                    "ur": "Harf ذ chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-1-9-p1-o0",
+                      "label": {
+                        "en": "ذ",
+                        "ur": "ذ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-1-9-p1-o1",
+                      "label": {
+                        "en": "ر",
+                        "ur": "ر"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-1-9-p1-o2",
+                      "label": {
+                        "en": "ز",
+                        "ur": "ز"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "ذ is an Urdu letter.",
+                    "ur": "ذ ek Urdu harf hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v2-lesson-1-10",
+              "title": {
+                "en": "The letter ر",
+                "ur": "حرف ر"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-1-10-t1",
+                  "caption": {
+                    "en": "This is the Urdu letter ر.",
+                    "ur": "Yeh Urdu ka harf ر hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-1-10-p1",
+                  "prompt": {
+                    "en": "Tap the letter ر.",
+                    "ur": "Harf ر chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-1-10-p1-o0",
+                      "label": {
+                        "en": "ر",
+                        "ur": "ر"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-1-10-p1-o1",
+                      "label": {
+                        "en": "ز",
+                        "ur": "ز"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-1-10-p1-o2",
+                      "label": {
+                        "en": "س",
+                        "ur": "س"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "ر is an Urdu letter.",
+                    "ur": "ر ek Urdu harf hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v2-lesson-1-11",
+              "title": {
+                "en": "The letter ز",
+                "ur": "حرف ز"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-1-11-t1",
+                  "caption": {
+                    "en": "This is the Urdu letter ز.",
+                    "ur": "Yeh Urdu ka harf ز hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-1-11-p1",
+                  "prompt": {
+                    "en": "Tap the letter ز.",
+                    "ur": "Harf ز chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-1-11-p1-o0",
+                      "label": {
+                        "en": "ز",
+                        "ur": "ز"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-1-11-p1-o1",
+                      "label": {
+                        "en": "س",
+                        "ur": "س"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-1-11-p1-o2",
+                      "label": {
+                        "en": "ش",
+                        "ur": "ش"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "ز is an Urdu letter.",
+                    "ur": "ز ek Urdu harf hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v2-lesson-1-12",
+              "title": {
+                "en": "The letter س",
+                "ur": "حرف س"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-1-12-t1",
+                  "caption": {
+                    "en": "This is the Urdu letter س.",
+                    "ur": "Yeh Urdu ka harf س hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-1-12-p1",
+                  "prompt": {
+                    "en": "Tap the letter س.",
+                    "ur": "Harf س chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-1-12-p1-o0",
+                      "label": {
+                        "en": "س",
+                        "ur": "س"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-1-12-p1-o1",
+                      "label": {
+                        "en": "ش",
+                        "ur": "ش"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-1-12-p1-o2",
+                      "label": {
+                        "en": "ص",
+                        "ur": "ص"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "س is an Urdu letter.",
+                    "ur": "س ek Urdu harf hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v2-lesson-1-13",
+              "title": {
+                "en": "The letter ش",
+                "ur": "حرف ش"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-1-13-t1",
+                  "caption": {
+                    "en": "This is the Urdu letter ش.",
+                    "ur": "Yeh Urdu ka harf ش hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-1-13-p1",
+                  "prompt": {
+                    "en": "Tap the letter ش.",
+                    "ur": "Harf ش chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-1-13-p1-o0",
+                      "label": {
+                        "en": "ش",
+                        "ur": "ش"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-1-13-p1-o1",
+                      "label": {
+                        "en": "ص",
+                        "ur": "ص"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-1-13-p1-o2",
+                      "label": {
+                        "en": "ض",
+                        "ur": "ض"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "ش is an Urdu letter.",
+                    "ur": "ش ek Urdu harf hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v2-lesson-1-14",
+              "title": {
+                "en": "The letter ص",
+                "ur": "حرف ص"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-1-14-t1",
+                  "caption": {
+                    "en": "This is the Urdu letter ص.",
+                    "ur": "Yeh Urdu ka harf ص hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-1-14-p1",
+                  "prompt": {
+                    "en": "Tap the letter ص.",
+                    "ur": "Harf ص chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-1-14-p1-o0",
+                      "label": {
+                        "en": "ص",
+                        "ur": "ص"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-1-14-p1-o1",
+                      "label": {
+                        "en": "ض",
+                        "ur": "ض"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-1-14-p1-o2",
+                      "label": {
+                        "en": "ط",
+                        "ur": "ط"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "ص is an Urdu letter.",
+                    "ur": "ص ek Urdu harf hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v2-lesson-1-15",
+              "title": {
+                "en": "The letter ض",
+                "ur": "حرف ض"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-1-15-t1",
+                  "caption": {
+                    "en": "This is the Urdu letter ض.",
+                    "ur": "Yeh Urdu ka harf ض hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-1-15-p1",
+                  "prompt": {
+                    "en": "Tap the letter ض.",
+                    "ur": "Harf ض chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-1-15-p1-o0",
+                      "label": {
+                        "en": "ض",
+                        "ur": "ض"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-1-15-p1-o1",
+                      "label": {
+                        "en": "ط",
+                        "ur": "ط"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-1-15-p1-o2",
+                      "label": {
+                        "en": "ظ",
+                        "ur": "ظ"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "ض is an Urdu letter.",
+                    "ur": "ض ek Urdu harf hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v2-lesson-1-16",
+              "title": {
+                "en": "The letter ط",
+                "ur": "حرف ط"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-1-16-t1",
+                  "caption": {
+                    "en": "This is the Urdu letter ط.",
+                    "ur": "Yeh Urdu ka harf ط hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-1-16-p1",
+                  "prompt": {
+                    "en": "Tap the letter ط.",
+                    "ur": "Harf ط chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-1-16-p1-o0",
+                      "label": {
+                        "en": "ط",
+                        "ur": "ط"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-1-16-p1-o1",
+                      "label": {
+                        "en": "ظ",
+                        "ur": "ظ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-1-16-p1-o2",
+                      "label": {
+                        "en": "ع",
+                        "ur": "ع"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "ط is an Urdu letter.",
+                    "ur": "ط ek Urdu harf hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v2-lesson-1-17",
+              "title": {
+                "en": "The letter ظ",
+                "ur": "حرف ظ"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-1-17-t1",
+                  "caption": {
+                    "en": "This is the Urdu letter ظ.",
+                    "ur": "Yeh Urdu ka harf ظ hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-1-17-p1",
+                  "prompt": {
+                    "en": "Tap the letter ظ.",
+                    "ur": "Harf ظ chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-1-17-p1-o0",
+                      "label": {
+                        "en": "ظ",
+                        "ur": "ظ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-1-17-p1-o1",
+                      "label": {
+                        "en": "ع",
+                        "ur": "ع"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-1-17-p1-o2",
+                      "label": {
+                        "en": "غ",
+                        "ur": "غ"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "ظ is an Urdu letter.",
+                    "ur": "ظ ek Urdu harf hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v2-lesson-1-18",
+              "title": {
+                "en": "The letter ع",
+                "ur": "حرف ع"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-1-18-t1",
+                  "caption": {
+                    "en": "This is the Urdu letter ع.",
+                    "ur": "Yeh Urdu ka harf ع hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-1-18-p1",
+                  "prompt": {
+                    "en": "Tap the letter ع.",
+                    "ur": "Harf ع chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-1-18-p1-o0",
+                      "label": {
+                        "en": "ع",
+                        "ur": "ع"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-1-18-p1-o1",
+                      "label": {
+                        "en": "غ",
+                        "ur": "غ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-1-18-p1-o2",
+                      "label": {
+                        "en": "ف",
+                        "ur": "ف"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "ع is an Urdu letter.",
+                    "ur": "ع ek Urdu harf hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v2-lesson-1-19",
+              "title": {
+                "en": "The letter غ",
+                "ur": "حرف غ"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-1-19-t1",
+                  "caption": {
+                    "en": "This is the Urdu letter غ.",
+                    "ur": "Yeh Urdu ka harf غ hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-1-19-p1",
+                  "prompt": {
+                    "en": "Tap the letter غ.",
+                    "ur": "Harf غ chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-1-19-p1-o0",
+                      "label": {
+                        "en": "غ",
+                        "ur": "غ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-1-19-p1-o1",
+                      "label": {
+                        "en": "ف",
+                        "ur": "ف"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-1-19-p1-o2",
+                      "label": {
+                        "en": "الف",
+                        "ur": "الف"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "غ is an Urdu letter.",
+                    "ur": "غ ek Urdu harf hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v2-lesson-1-20",
+              "title": {
+                "en": "The letter ف",
+                "ur": "حرف ف"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-1-20-t1",
+                  "caption": {
+                    "en": "This is the Urdu letter ف.",
+                    "ur": "Yeh Urdu ka harf ف hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-1-20-p1",
+                  "prompt": {
+                    "en": "Tap the letter ف.",
+                    "ur": "Harf ف chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-1-20-p1-o0",
+                      "label": {
+                        "en": "ف",
+                        "ur": "ف"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-1-20-p1-o1",
+                      "label": {
+                        "en": "الف",
+                        "ur": "الف"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-1-20-p1-o2",
+                      "label": {
+                        "en": "ب",
+                        "ur": "ب"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "ف is an Urdu letter.",
+                    "ur": "ف ek Urdu harf hai."
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "core-en-ur-v2-chapter-2",
+          "title": {
+            "en": "First Urdu Words",
+            "ur": "پہلے اردو الفاظ"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v2-lesson-2-1",
+              "title": {
+                "en": "Ammi",
+                "ur": "ماں"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-2-1-t1",
+                  "caption": {
+                    "en": "Ammi means mother.",
+                    "ur": "Ammi ka matlab maan hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-2-1-p1",
+                  "prompt": {
+                    "en": "Tap Ammi.",
+                    "ur": "Ammi chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-2-1-p1-o0",
+                      "label": {
+                        "en": "ماں",
+                        "ur": "ماں"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-2-1-p1-o1",
+                      "label": {
+                        "en": "باپ",
+                        "ur": "باپ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-2-1-p1-o2",
+                      "label": {
+                        "en": "بھائی",
+                        "ur": "بھائی"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Ammi is your mother.",
+                    "ur": "Ammi aap ki maan hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v2-lesson-2-2",
+              "title": {
+                "en": "Abba",
+                "ur": "باپ"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-2-2-t1",
+                  "caption": {
+                    "en": "Abba means father.",
+                    "ur": "Abba ka matlab baap hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-2-2-p1",
+                  "prompt": {
+                    "en": "Tap Abba.",
+                    "ur": "Abba chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-2-2-p1-o0",
+                      "label": {
+                        "en": "باپ",
+                        "ur": "باپ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-2-2-p1-o1",
+                      "label": {
+                        "en": "بھائی",
+                        "ur": "بھائی"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-2-2-p1-o2",
+                      "label": {
+                        "en": "بہن",
+                        "ur": "بہن"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Abba is your father.",
+                    "ur": "Abba aap ke baap hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v2-lesson-2-3",
+              "title": {
+                "en": "Bhai",
+                "ur": "بھائی"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-2-3-t1",
+                  "caption": {
+                    "en": "Bhai means brother.",
+                    "ur": "Bhai ka matlab bhai hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-2-3-p1",
+                  "prompt": {
+                    "en": "Tap Bhai.",
+                    "ur": "Bhai chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-2-3-p1-o0",
+                      "label": {
+                        "en": "بھائی",
+                        "ur": "بھائی"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-2-3-p1-o1",
+                      "label": {
+                        "en": "بہن",
+                        "ur": "بہن"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-2-3-p1-o2",
+                      "label": {
+                        "en": "گھر",
+                        "ur": "گھر"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Bhai is your brother.",
+                    "ur": "Bhai aap ka bhai hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v2-lesson-2-4",
+              "title": {
+                "en": "Behen",
+                "ur": "بہن"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-2-4-t1",
+                  "caption": {
+                    "en": "Behen means sister.",
+                    "ur": "Behen ka matlab behen hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-2-4-p1",
+                  "prompt": {
+                    "en": "Tap Behen.",
+                    "ur": "Behen chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-2-4-p1-o0",
+                      "label": {
+                        "en": "بہن",
+                        "ur": "بہن"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-2-4-p1-o1",
+                      "label": {
+                        "en": "گھر",
+                        "ur": "گھر"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-2-4-p1-o2",
+                      "label": {
+                        "en": "پانی",
+                        "ur": "پانی"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Behen is your sister.",
+                    "ur": "Behen aap ki behen hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v2-lesson-2-5",
+              "title": {
+                "en": "Ghar",
+                "ur": "گھر"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-2-5-t1",
+                  "caption": {
+                    "en": "Ghar means home.",
+                    "ur": "Ghar ka matlab ghar hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-2-5-p1",
+                  "prompt": {
+                    "en": "Tap Ghar.",
+                    "ur": "Ghar chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-2-5-p1-o0",
+                      "label": {
+                        "en": "گھر",
+                        "ur": "گھر"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-2-5-p1-o1",
+                      "label": {
+                        "en": "پانی",
+                        "ur": "پانی"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-2-5-p1-o2",
+                      "label": {
+                        "en": "روٹی",
+                        "ur": "روٹی"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "We live in our ghar.",
+                    "ur": "Hum apne ghar mein rehte hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v2-lesson-2-6",
+              "title": {
+                "en": "Paani",
+                "ur": "پانی"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-2-6-t1",
+                  "caption": {
+                    "en": "Paani means water.",
+                    "ur": "Paani ka matlab paani hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-2-6-p1",
+                  "prompt": {
+                    "en": "Tap Paani.",
+                    "ur": "Paani chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-2-6-p1-o0",
+                      "label": {
+                        "en": "پانی",
+                        "ur": "پانی"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-2-6-p1-o1",
+                      "label": {
+                        "en": "روٹی",
+                        "ur": "روٹی"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-2-6-p1-o2",
+                      "label": {
+                        "en": "کتاب",
+                        "ur": "کتاب"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "We drink clean paani.",
+                    "ur": "Hum saaf paani peete hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v2-lesson-2-7",
+              "title": {
+                "en": "Roti",
+                "ur": "روٹی"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-2-7-t1",
+                  "caption": {
+                    "en": "Roti means bread.",
+                    "ur": "Roti ka matlab roti hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-2-7-p1",
+                  "prompt": {
+                    "en": "Tap Roti.",
+                    "ur": "Roti chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-2-7-p1-o0",
+                      "label": {
+                        "en": "روٹی",
+                        "ur": "روٹی"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-2-7-p1-o1",
+                      "label": {
+                        "en": "کتاب",
+                        "ur": "کتاب"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-2-7-p1-o2",
+                      "label": {
+                        "en": "اسکول",
+                        "ur": "اسکول"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Roti is made from atta.",
+                    "ur": "Roti aate se banti hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v2-lesson-2-8",
+              "title": {
+                "en": "Kitab",
+                "ur": "کتاب"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-2-8-t1",
+                  "caption": {
+                    "en": "Kitab means book.",
+                    "ur": "Kitab ka matlab kitab hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-2-8-p1",
+                  "prompt": {
+                    "en": "Tap Kitab.",
+                    "ur": "Kitab chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-2-8-p1-o0",
+                      "label": {
+                        "en": "کتاب",
+                        "ur": "کتاب"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-2-8-p1-o1",
+                      "label": {
+                        "en": "اسکول",
+                        "ur": "اسکول"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-2-8-p1-o2",
+                      "label": {
+                        "en": "دوست",
+                        "ur": "دوست"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "We read in kitab.",
+                    "ur": "Hum kitab parhte hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v2-lesson-2-9",
+              "title": {
+                "en": "School",
+                "ur": "اسکول"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-2-9-t1",
+                  "caption": {
+                    "en": "School is where we learn.",
+                    "ur": "School wahan hai jahan hum seekhte hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-2-9-p1",
+                  "prompt": {
+                    "en": "Tap School.",
+                    "ur": "School chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-2-9-p1-o0",
+                      "label": {
+                        "en": "اسکول",
+                        "ur": "اسکول"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-2-9-p1-o1",
+                      "label": {
+                        "en": "دوست",
+                        "ur": "دوست"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-2-9-p1-o2",
+                      "label": {
+                        "en": "ماں",
+                        "ur": "ماں"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Teachers teach in school.",
+                    "ur": "Ustad school mein sikhate hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v2-lesson-2-10",
+              "title": {
+                "en": "Dost",
+                "ur": "دوست"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-2-10-t1",
+                  "caption": {
+                    "en": "Dost means friend.",
+                    "ur": "Dost ka matlab dost hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-2-10-p1",
+                  "prompt": {
+                    "en": "Tap Dost.",
+                    "ur": "Dost chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-2-10-p1-o0",
+                      "label": {
+                        "en": "دوست",
+                        "ur": "دوست"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-2-10-p1-o1",
+                      "label": {
+                        "en": "ماں",
+                        "ur": "ماں"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-2-10-p1-o2",
+                      "label": {
+                        "en": "باپ",
+                        "ur": "باپ"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "A dost plays with you.",
+                    "ur": "Ek dost aap ke saath khelta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v2-lesson-2-11",
+              "title": {
+                "en": "Maa",
+                "ur": "ماں"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-2-11-t1",
+                  "caption": {
+                    "en": "Maa loves you.",
+                    "ur": "Maa aap se mohabbat karti hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-2-11-p1",
+                  "prompt": {
+                    "en": "Tap Maa.",
+                    "ur": "Maa chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-2-11-p1-o0",
+                      "label": {
+                        "en": "ماں",
+                        "ur": "ماں"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-2-11-p1-o1",
+                      "label": {
+                        "en": "باپ",
+                        "ur": "باپ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-2-11-p1-o2",
+                      "label": {
+                        "en": "ماں",
+                        "ur": "ماں"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Maa takes care of you.",
+                    "ur": "Maa aap ki dekh-bhal karti hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v2-lesson-2-12",
+              "title": {
+                "en": "Papa",
+                "ur": "باپ"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-2-12-t1",
+                  "caption": {
+                    "en": "Papa works hard.",
+                    "ur": "Papa mehnat karte hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-2-12-p1",
+                  "prompt": {
+                    "en": "Tap Papa.",
+                    "ur": "Papa chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-2-12-p1-o0",
+                      "label": {
+                        "en": "باپ",
+                        "ur": "باپ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-2-12-p1-o1",
+                      "label": {
+                        "en": "ماں",
+                        "ur": "ماں"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-2-12-p1-o2",
+                      "label": {
+                        "en": "باپ",
+                        "ur": "باپ"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Papa brings gifts.",
+                    "ur": "Papa tohfay late hain."
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "core-en-ur-v2-chapter-3",
+          "title": {
+            "en": "Harakaat Sounds",
+            "ur": "زبر زیر پیش"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v2-lesson-3-1",
+              "title": {
+                "en": "Zabar gives \"a\"",
+                "ur": "زبر \"a\" awaz"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-3-1-t1",
+                  "caption": {
+                    "en": "Zabar sits above a letter and gives the \"a\" sound.",
+                    "ur": "Zabar harf ke upar hota hai aur \"a\" awaz deta hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-3-1-p1",
+                  "prompt": {
+                    "en": "Tap the zabar sign.",
+                    "ur": "Zabar ka nishan chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-3-1-p1-o0",
+                      "label": {
+                        "en": "Zabar (a)",
+                        "ur": "زَبر"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-3-1-p1-o1",
+                      "label": {
+                        "en": "Zer (i)",
+                        "ur": "زیر"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-3-1-p1-o2",
+                      "label": {
+                        "en": "Pesh (u)",
+                        "ur": "پیش"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Zabar: the line above.",
+                    "ur": "Zabar: upar wali lakeer."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v2-lesson-3-2",
+              "title": {
+                "en": "Zer gives \"i\"",
+                "ur": "زیر \"i\" awaz"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-3-2-t1",
+                  "caption": {
+                    "en": "Zer sits below a letter and gives the \"i\" sound.",
+                    "ur": "Zer harf ke neechay hota hai aur \"i\" awaz deta hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-3-2-p1",
+                  "prompt": {
+                    "en": "Tap the zer sign.",
+                    "ur": "Zer ka nishan chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-3-2-p1-o0",
+                      "label": {
+                        "en": "Zer (i)",
+                        "ur": "زیر"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-3-2-p1-o1",
+                      "label": {
+                        "en": "Zabar (a)",
+                        "ur": "زَبر"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-3-2-p1-o2",
+                      "label": {
+                        "en": "Pesh (u)",
+                        "ur": "پیش"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Zer: the line below.",
+                    "ur": "Zer: neechay wali lakeer."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v2-lesson-3-3",
+              "title": {
+                "en": "Pesh gives \"u\"",
+                "ur": "پیش \"u\" awaz"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-3-3-t1",
+                  "caption": {
+                    "en": "Pesh sits above a letter and gives the \"u\" sound.",
+                    "ur": "Pesh harf ke upar hota hai aur \"u\" awaz deta hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-3-3-p1",
+                  "prompt": {
+                    "en": "Tap the pesh sign.",
+                    "ur": "Pesh ka nishan chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-3-3-p1-o0",
+                      "label": {
+                        "en": "Pesh (u)",
+                        "ur": "پیش"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-3-3-p1-o1",
+                      "label": {
+                        "en": "Zabar (a)",
+                        "ur": "زَبر"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-3-3-p1-o2",
+                      "label": {
+                        "en": "Zer (i)",
+                        "ur": "زیر"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Pesh looks like a tiny damroo.",
+                    "ur": "Pesh chota damroo jaisa lagta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v2-lesson-3-4",
+              "title": {
+                "en": "Ba + zabar = ba",
+                "ur": "ب + زبر = بَ"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-3-4-t1",
+                  "caption": {
+                    "en": "Ba with zabar sounds \"ba\".",
+                    "ur": "Bay ke saath zabar \"ba\" bola."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-3-4-p1",
+                  "prompt": {
+                    "en": "Tap ba.",
+                    "ur": "Ba chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-3-4-p1-o0",
+                      "label": {
+                        "en": "ba (بَ)",
+                        "ur": "بَ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-3-4-p1-o1",
+                      "label": {
+                        "en": "bi (بِ)",
+                        "ur": "بِ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-3-4-p1-o2",
+                      "label": {
+                        "en": "bu (بُ)",
+                        "ur": "بُ"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Zabar on Ba makes ba.",
+                    "ur": "Bay par zabar ba banata hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v2-lesson-3-5",
+              "title": {
+                "en": "Ta + zabar = ta",
+                "ur": "ت + زبر = تَ"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-3-5-t1",
+                  "caption": {
+                    "en": "Ta with zabar sounds \"ta\".",
+                    "ur": "Tay ke saath zabar \"ta\" bola."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-3-5-p1",
+                  "prompt": {
+                    "en": "Tap ta.",
+                    "ur": "Ta chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-3-5-p1-o0",
+                      "label": {
+                        "en": "ta (تَ)",
+                        "ur": "تَ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-3-5-p1-o1",
+                      "label": {
+                        "en": "ti (تِ)",
+                        "ur": "تِ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-3-5-p1-o2",
+                      "label": {
+                        "en": "tu (تُ)",
+                        "ur": "تُ"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Zabar on Ta makes ta.",
+                    "ur": "Tay par zabar ta banata hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v2-lesson-3-6",
+              "title": {
+                "en": "Jeem + zabar = ja",
+                "ur": "ج + زبر = جَ"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-3-6-t1",
+                  "caption": {
+                    "en": "Jeem with zabar sounds \"ja\".",
+                    "ur": "Jeem ke saath zabar \"ja\" bola."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-3-6-p1",
+                  "prompt": {
+                    "en": "Tap ja.",
+                    "ur": "Ja chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-3-6-p1-o0",
+                      "label": {
+                        "en": "ja (جَ)",
+                        "ur": "جَ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-3-6-p1-o1",
+                      "label": {
+                        "en": "ji (جِ)",
+                        "ur": "جِ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-3-6-p1-o2",
+                      "label": {
+                        "en": "ju (جُ)",
+                        "ur": "جُ"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Zabar on Jeem makes ja.",
+                    "ur": "Jeem par zabar ja banata hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v2-review-2",
+              "title": {
+                "en": "Review: Zer gives \"i\"",
+                "ur": "دہرائی: زیر \"i\" awaz"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-review-2-t1",
+                  "caption": {
+                    "en": "Review: Zer sits below a letter and gives the \"i\" sound.",
+                    "ur": "دہرائی: Zer harf ke neechay hota hai aur \"i\" awaz deta hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-review-2-p1",
+                  "prompt": {
+                    "en": "Review: Tap the zer sign.",
+                    "ur": "دہرائی: Zer ka nishan chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-review-2-p1-o0",
+                      "label": {
+                        "en": "Zer (i)",
+                        "ur": "زیر"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-review-2-p1-o1",
+                      "label": {
+                        "en": "Zabar (a)",
+                        "ur": "زَبر"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-review-2-p1-o2",
+                      "label": {
+                        "en": "Pesh (u)",
+                        "ur": "پیش"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Review again: Zer: the line below.",
+                    "ur": "دہرائی پھر آزمائیں: Zer: neechay wali lakeer."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v2-review-17",
+              "title": {
+                "en": "Review: Pesh gives \"u\"",
+                "ur": "دہرائی: پیش \"u\" awaz"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-review-17-t1",
+                  "caption": {
+                    "en": "Review: Pesh sits above a letter and gives the \"u\" sound.",
+                    "ur": "دہرائی: Pesh harf ke upar hota hai aur \"u\" awaz deta hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-review-17-p1",
+                  "prompt": {
+                    "en": "Review: Tap the pesh sign.",
+                    "ur": "دہرائی: Pesh ka nishan chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-review-17-p1-o0",
+                      "label": {
+                        "en": "Pesh (u)",
+                        "ur": "پیش"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-review-17-p1-o1",
+                      "label": {
+                        "en": "Zabar (a)",
+                        "ur": "زَبر"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-review-17-p1-o2",
+                      "label": {
+                        "en": "Zer (i)",
+                        "ur": "زیر"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Review again: Pesh looks like a tiny damroo.",
+                    "ur": "دہرائی پھر آزمائیں: Pesh chota damroo jaisa lagta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v2-review-32",
+              "title": {
+                "en": "Review: Review: Pesh gives \"u\"",
+                "ur": "دہرائی: دہرائی: پیش \"u\" awaz"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-review-32-t1",
+                  "caption": {
+                    "en": "Review: Review: Pesh sits above a letter and gives the \"u\" sound.",
+                    "ur": "دہرائی: دہرائی: Pesh harf ke upar hota hai aur \"u\" awaz deta hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-review-32-p1",
+                  "prompt": {
+                    "en": "Review: Review: Tap the pesh sign.",
+                    "ur": "دہرائی: دہرائی: Pesh ka nishan chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-review-32-p1-o0",
+                      "label": {
+                        "en": "Pesh (u)",
+                        "ur": "پیش"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-review-32-p1-o1",
+                      "label": {
+                        "en": "Zabar (a)",
+                        "ur": "زَبر"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-review-32-p1-o2",
+                      "label": {
+                        "en": "Zer (i)",
+                        "ur": "زیر"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Review again: Review again: Pesh looks like a tiny damroo.",
+                    "ur": "دہرائی پھر آزمائیں: دہرائی پھر آزمائیں: Pesh chota damroo jaisa lagta hai."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

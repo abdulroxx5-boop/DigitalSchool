@@ -1,0 +1,646 @@
+{
+  "schemaVersion": 1,
+  "packId": "core-en-ur-v7",
+  "subjects": [
+    {
+      "id": "subject-qada-p7",
+      "chapters": [
+        {
+          "id": "core-en-ur-v7-chapter-1",
+          "title": {
+            "en": "Noorani Qaida: Lesson 1",
+            "ur": "نورانی قاعدہ: سبق ۱"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v7-lesson-1-1",
+              "title": {
+                "en": "Alif with fatha",
+                "ur": "الف مع فتحہ"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v7-lesson-1-1-t1",
+                  "caption": {
+                    "en": "Alif with fatha sounds like \"aa\".",
+                    "ur": "Alif fatha \"آ\" bola jata hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v7-lesson-1-1-p1",
+                  "prompt": {
+                    "en": "Tap Alif.",
+                    "ur": "Alif chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v7-lesson-1-1-p1-o0",
+                      "label": {
+                        "en": "Alif",
+                        "ur": "الف"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v7-lesson-1-1-p1-o1",
+                      "label": {
+                        "en": "Ba",
+                        "ur": "بے"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v7-lesson-1-1-p1-o2",
+                      "label": {
+                        "en": "Ta",
+                        "ur": "تاء"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Alif is the first letter.",
+                    "ur": "Alif pehla harf hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v7-lesson-1-2",
+              "title": {
+                "en": "Ba with fatha",
+                "ur": "بے مع فتحہ"
+              },
+              "classes": [
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v7-lesson-1-2-t1",
+                  "caption": {
+                    "en": "Ba with fatha sounds like \"ba\".",
+                    "ur": "Ba fatha \"بَ\" bola jata hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v7-lesson-1-2-p1",
+                  "prompt": {
+                    "en": "Tap Ba.",
+                    "ur": "Ba chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v7-lesson-1-2-p1-o0",
+                      "label": {
+                        "en": "Ba",
+                        "ur": "بے"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v7-lesson-1-2-p1-o1",
+                      "label": {
+                        "en": "Ta",
+                        "ur": "تاء"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v7-lesson-1-2-p1-o2",
+                      "label": {
+                        "en": "Alif",
+                        "ur": "الف"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Ba has one dot below.",
+                    "ur": "Ba ke neechay ek nuqta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v7-lesson-1-3",
+              "title": {
+                "en": "Ta with fatha",
+                "ur": "تاء مع فتحہ"
+              },
+              "classes": [
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v7-lesson-1-3-t1",
+                  "caption": {
+                    "en": "Ta with fatha sounds like \"ta\".",
+                    "ur": "Ta fatha \"تَ\" bola jata hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v7-lesson-1-3-p1",
+                  "prompt": {
+                    "en": "Tap Ta.",
+                    "ur": "Ta chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v7-lesson-1-3-p1-o0",
+                      "label": {
+                        "en": "Ta",
+                        "ur": "تاء"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v7-lesson-1-3-p1-o1",
+                      "label": {
+                        "en": "Ba",
+                        "ur": "بے"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v7-lesson-1-3-p1-o2",
+                      "label": {
+                        "en": "Sa",
+                        "ur": "ث"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Ta has two dots above.",
+                    "ur": "Ta ke upar do nuqte hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v7-lesson-1-4",
+              "title": {
+                "en": "Jeem with fatha",
+                "ur": "جیم مع فتحہ"
+              },
+              "classes": [
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v7-lesson-1-4-t1",
+                  "caption": {
+                    "en": "Jeem with fatha sounds like \"jeem\".",
+                    "ur": "Jeem fatha \"جِم\" bola jata hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v7-lesson-1-4-p1",
+                  "prompt": {
+                    "en": "Tap Jeem.",
+                    "ur": "Jeem chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v7-lesson-1-4-p1-o0",
+                      "label": {
+                        "en": "Jeem",
+                        "ur": "جیم"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v7-lesson-1-4-p1-o1",
+                      "label": {
+                        "en": "Ta",
+                        "ur": "تاء"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v7-lesson-1-4-p1-o2",
+                      "label": {
+                        "en": "Da",
+                        "ur": "دال"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Jeem curves like a hook.",
+                    "ur": "Jeem kucha kaisa hai."
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "core-en-ur-v7-chapter-2",
+          "title": {
+            "en": "Harakaat Fluency",
+            "ur": "اعراب ki raftaar"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v7-lesson-2-1",
+              "title": {
+                "en": "Ba with kasra",
+                "ur": "بے مع کسرہ"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v7-lesson-2-1-t1",
+                  "caption": {
+                    "en": "Ba with kasra sounds \"bi\".",
+                    "ur": "Bay ke saath zer \"bi\" bola."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v7-lesson-2-1-p1",
+                  "prompt": {
+                    "en": "Tap bi.",
+                    "ur": "Bi chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v7-lesson-2-1-p1-o0",
+                      "label": {
+                        "en": "bi (بِ)",
+                        "ur": "بِ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v7-lesson-2-1-p1-o1",
+                      "label": {
+                        "en": "ba (بَ)",
+                        "ur": "بَ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v7-lesson-2-1-p1-o2",
+                      "label": {
+                        "en": "bu (بُ)",
+                        "ur": "بُ"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Kasra sits below and says \"i\".",
+                    "ur": "Zer neechay hota hai aur \"i\" bolta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v7-lesson-2-2",
+              "title": {
+                "en": "Ba with damma",
+                "ur": "بے مع ضمہ"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v7-lesson-2-2-t1",
+                  "caption": {
+                    "en": "Ba with damma sounds \"bu\".",
+                    "ur": "Bay ke saath pesh \"bu\" bola."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v7-lesson-2-2-p1",
+                  "prompt": {
+                    "en": "Tap bu.",
+                    "ur": "Bu chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v7-lesson-2-2-p1-o0",
+                      "label": {
+                        "en": "bu (بُ)",
+                        "ur": "بُ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v7-lesson-2-2-p1-o1",
+                      "label": {
+                        "en": "ba (بَ)",
+                        "ur": "بَ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v7-lesson-2-2-p1-o2",
+                      "label": {
+                        "en": "bi (بِ)",
+                        "ur": "بِ"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Damma sits above and says \"u\".",
+                    "ur": "Pesh upar hota hai aur \"u\" bolta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v7-lesson-2-3",
+              "title": {
+                "en": "Ta with kasra",
+                "ur": "تاء مع کسرہ"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v7-lesson-2-3-t1",
+                  "caption": {
+                    "en": "Ta with kasra sounds \"ti\".",
+                    "ur": "Tay ke saath zer \"ti\" bola."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v7-lesson-2-3-p1",
+                  "prompt": {
+                    "en": "Tap ti.",
+                    "ur": "Ti chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v7-lesson-2-3-p1-o0",
+                      "label": {
+                        "en": "ti (تِ)",
+                        "ur": "تِ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v7-lesson-2-3-p1-o1",
+                      "label": {
+                        "en": "ta (تَ)",
+                        "ur": "تَ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v7-lesson-2-3-p1-o2",
+                      "label": {
+                        "en": "tu (تُ)",
+                        "ur": "تُ"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Zer changes the sound to \"i\".",
+                    "ur": "Zer awaz ko \"i\" bana deta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v7-lesson-2-4",
+              "title": {
+                "en": "Jeem with damma",
+                "ur": "جیم مع ضمہ"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v7-lesson-2-4-t1",
+                  "caption": {
+                    "en": "Jeem with damma sounds \"ju\".",
+                    "ur": "Jeem ke saath pesh \"ju\" bola."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v7-lesson-2-4-p1",
+                  "prompt": {
+                    "en": "Tap ju.",
+                    "ur": "Ju chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v7-lesson-2-4-p1-o0",
+                      "label": {
+                        "en": "ju (جُ)",
+                        "ur": "جُ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v7-lesson-2-4-p1-o1",
+                      "label": {
+                        "en": "ja (جَ)",
+                        "ur": "جَ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v7-lesson-2-4-p1-o2",
+                      "label": {
+                        "en": "ji (جِ)",
+                        "ur": "جِ"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Pesh changes the sound to \"u\".",
+                    "ur": "Pesh awaz ko \"u\" bana deta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v7-review-7",
+              "title": {
+                "en": "Review: Ta with kasra",
+                "ur": "دہرائی: تاء مع کسرہ"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v7-review-7-t1",
+                  "caption": {
+                    "en": "Review: Ta with kasra sounds \"ti\".",
+                    "ur": "دہرائی: Tay ke saath zer \"ti\" bola."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v7-review-7-p1",
+                  "prompt": {
+                    "en": "Review: Tap ti.",
+                    "ur": "دہرائی: Ti chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v7-review-7-p1-o0",
+                      "label": {
+                        "en": "ti (تِ)",
+                        "ur": "تِ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v7-review-7-p1-o1",
+                      "label": {
+                        "en": "ta (تَ)",
+                        "ur": "تَ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v7-review-7-p1-o2",
+                      "label": {
+                        "en": "tu (تُ)",
+                        "ur": "تُ"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Review again: Zer changes the sound to \"i\".",
+                    "ur": "دہرائی پھر آزمائیں: Zer awaz ko \"i\" bana deta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v7-review-22",
+              "title": {
+                "en": "Review: Ba with damma",
+                "ur": "دہرائی: بے مع ضمہ"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v7-review-22-t1",
+                  "caption": {
+                    "en": "Review: Ba with damma sounds \"bu\".",
+                    "ur": "دہرائی: Bay ke saath pesh \"bu\" bola."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v7-review-22-p1",
+                  "prompt": {
+                    "en": "Review: Tap bu.",
+                    "ur": "دہرائی: Bu chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v7-review-22-p1-o0",
+                      "label": {
+                        "en": "bu (بُ)",
+                        "ur": "بُ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v7-review-22-p1-o1",
+                      "label": {
+                        "en": "ba (بَ)",
+                        "ur": "بَ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v7-review-22-p1-o2",
+                      "label": {
+                        "en": "bi (بِ)",
+                        "ur": "بِ"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Review again: Damma sits above and says \"u\".",
+                    "ur": "دہرائی پھر آزمائیں: Pesh upar hota hai aur \"u\" bolta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v7-review-37",
+              "title": {
+                "en": "Review: Ba with kasra",
+                "ur": "دہرائی: بے مع کسرہ"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v7-review-37-t1",
+                  "caption": {
+                    "en": "Review: Ba with kasra sounds \"bi\".",
+                    "ur": "دہرائی: Bay ke saath zer \"bi\" bola."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v7-review-37-p1",
+                  "prompt": {
+                    "en": "Review: Tap bi.",
+                    "ur": "دہرائی: Bi chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v7-review-37-p1-o0",
+                      "label": {
+                        "en": "bi (بِ)",
+                        "ur": "بِ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v7-review-37-p1-o1",
+                      "label": {
+                        "en": "ba (بَ)",
+                        "ur": "بَ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v7-review-37-p1-o2",
+                      "label": {
+                        "en": "bu (بُ)",
+                        "ur": "بُ"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Review again: Kasra sits below and says \"i\".",
+                    "ur": "دہرائی پھر آزمائیں: Zer neechay hota hai aur \"i\" bolta hai."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

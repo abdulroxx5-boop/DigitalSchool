@@ -1,0 +1,530 @@
+{
+  "schemaVersion": 1,
+  "packId": "core-en-ur-v13",
+  "subjects": [
+    {
+      "id": "subject-rhymes-p13",
+      "chapters": [
+        {
+          "id": "core-en-ur-v13-chapter-1",
+          "title": {
+            "en": "Nursery Rhymes",
+            "ur": "بچوں کی نظ̣میں"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v13-lesson-1-1",
+              "title": {
+                "en": "Twinkle Twinkle",
+                "ur": "چمک چمک"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v13-lesson-1-1-t1",
+                  "caption": {
+                    "en": "Twinkle, twinkle, little star.",
+                    "ur": "Chamak chamak, chota sitara."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v13-lesson-1-1-p1",
+                  "prompt": {
+                    "en": "Tap the star.",
+                    "ur": "Sitara chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v13-lesson-1-1-p1-o0",
+                      "label": {
+                        "en": "Star",
+                        "ur": "ستارہ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v13-lesson-1-1-p1-o1",
+                      "label": {
+                        "en": "Moon",
+                        "ur": "چاند"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v13-lesson-1-1-p1-o2",
+                      "label": {
+                        "en": "Sun",
+                        "ur": "سورج"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "The star twinkles at night.",
+                    "ur": "Raat ko sitara chamakta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v13-lesson-1-2",
+              "title": {
+                "en": "Baa Baa Black Sheep",
+                "ur": "بلا بک بلیک کھیڑ"
+              },
+              "classes": [
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v13-lesson-1-2-t1",
+                  "caption": {
+                    "en": "Baa baa black sheep.",
+                    "ur": "Baa baa black sheep."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v13-lesson-1-2-p1",
+                  "prompt": {
+                    "en": "Tap the sheep.",
+                    "ur": "Bhair chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v13-lesson-1-2-p1-o0",
+                      "label": {
+                        "en": "Sheep",
+                        "ur": "بھیڑ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v13-lesson-1-2-p1-o1",
+                      "label": {
+                        "en": "Cow",
+                        "ur": "گائے"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v13-lesson-1-2-p1-o2",
+                      "label": {
+                        "en": "Goat",
+                        "ur": "بakra"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Sheep give wool.",
+                    "ur": "Bhair oon deti hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v13-lesson-1-3",
+              "title": {
+                "en": "Johnny Johnny",
+                "ur": "جانی جانی"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v13-lesson-1-3-t1",
+                  "caption": {
+                    "en": "Johnny, Johnny.",
+                    "ur": "Johnny, Johnny."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v13-lesson-1-3-p1",
+                  "prompt": {
+                    "en": "Tap Johnny.",
+                    "ur": "Johnny chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v13-lesson-1-3-p1-o0",
+                      "label": {
+                        "en": "Johnny",
+                        "ur": "جانی"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v13-lesson-1-3-p1-o1",
+                      "label": {
+                        "en": "Momo",
+                        "ur": "مومو"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v13-lesson-1-3-p1-o2",
+                      "label": {
+                        "en": "Alif",
+                        "ur": "الف"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Johnny is a little boy.",
+                    "ur": "Johnny ek chota larka hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v13-lesson-1-4",
+              "title": {
+                "en": "ABC Song",
+                "ur": "A B C گیت"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v13-lesson-1-4-t1",
+                  "caption": {
+                    "en": "A B C D E F G.",
+                    "ur": "A B C D E F G."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v13-lesson-1-4-p1",
+                  "prompt": {
+                    "en": "Tap the letter A.",
+                    "ur": "Harf A chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v13-lesson-1-4-p1-o0",
+                      "label": {
+                        "en": "A",
+                        "ur": "A"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v13-lesson-1-4-p1-o1",
+                      "label": {
+                        "en": "B",
+                        "ur": "B"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v13-lesson-1-4-p1-o2",
+                      "label": {
+                        "en": "C",
+                        "ur": "C"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Sing the ABC song.",
+                    "ur": "ABC gaana gaaiye."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v13-lesson-1-5",
+              "title": {
+                "en": "Wheels on the Bus",
+                "ur": "باز کی پہیے"
+              },
+              "classes": [
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v13-lesson-1-5-t1",
+                  "caption": {
+                    "en": "The wheels on the bus go round and round.",
+                    "ur": "Bus ke chakkar ghoomte hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v13-lesson-1-5-p1",
+                  "prompt": {
+                    "en": "Tap the bus.",
+                    "ur": "Bus chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v13-lesson-1-5-p1-o0",
+                      "label": {
+                        "en": "Bus",
+                        "ur": "باس"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v13-lesson-1-5-p1-o1",
+                      "label": {
+                        "en": "Car",
+                        "ur": "کار"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v13-lesson-1-5-p1-o2",
+                      "label": {
+                        "en": "Bike",
+                        "ur": "بائیک"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "The bus takes us to school.",
+                    "ur": "Bus humein school le jaati hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v13-lesson-1-6",
+              "title": {
+                "en": "Incy Wincy Spider",
+                "ur": "مکڑی"
+              },
+              "classes": [
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v13-lesson-1-6-t1",
+                  "caption": {
+                    "en": "Incy Wincy spider climbed up.",
+                    "ur": "Makri upar chadhi."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v13-lesson-1-6-p1",
+                  "prompt": {
+                    "en": "Tap the spider.",
+                    "ur": "Makri chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v13-lesson-1-6-p1-o0",
+                      "label": {
+                        "en": "Spider",
+                        "ur": "مکڑی"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v13-lesson-1-6-p1-o1",
+                      "label": {
+                        "en": "Ant",
+                        "ur": "چیونٹی"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v13-lesson-1-6-p1-o2",
+                      "label": {
+                        "en": "Bee",
+                        "ur": "شہد کی مکھی"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "The spider spins a web.",
+                    "ur": "Makri jaala baanti hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v13-review-13",
+              "title": {
+                "en": "Review: Twinkle Twinkle",
+                "ur": "دہرائی: چمک چمک"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v13-review-13-t1",
+                  "caption": {
+                    "en": "Review: Twinkle, twinkle, little star.",
+                    "ur": "دہرائی: Chamak chamak, chota sitara."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v13-review-13-p1",
+                  "prompt": {
+                    "en": "Review: Tap the star.",
+                    "ur": "دہرائی: Sitara chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v13-review-13-p1-o0",
+                      "label": {
+                        "en": "Star",
+                        "ur": "ستارہ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v13-review-13-p1-o1",
+                      "label": {
+                        "en": "Moon",
+                        "ur": "چاند"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v13-review-13-p1-o2",
+                      "label": {
+                        "en": "Sun",
+                        "ur": "سورج"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Review again: The star twinkles at night.",
+                    "ur": "دہرائی پھر آزمائیں: Raat ko sitara chamakta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v13-review-28",
+              "title": {
+                "en": "Review: Review: Twinkle Twinkle",
+                "ur": "دہرائی: دہرائی: چمک چمک"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v13-review-28-t1",
+                  "caption": {
+                    "en": "Review: Review: Twinkle, twinkle, little star.",
+                    "ur": "دہرائی: دہرائی: Chamak chamak, chota sitara."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v13-review-28-p1",
+                  "prompt": {
+                    "en": "Review: Review: Tap the star.",
+                    "ur": "دہرائی: دہرائی: Sitara chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v13-review-28-p1-o0",
+                      "label": {
+                        "en": "Star",
+                        "ur": "ستارہ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v13-review-28-p1-o1",
+                      "label": {
+                        "en": "Moon",
+                        "ur": "چاند"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v13-review-28-p1-o2",
+                      "label": {
+                        "en": "Sun",
+                        "ur": "سورج"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Review again: Review again: The star twinkles at night.",
+                    "ur": "دہرائی پھر آزمائیں: دہرائی پھر آزمائیں: Raat ko sitara chamakta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v13-review-43",
+              "title": {
+                "en": "Review: Johnny Johnny",
+                "ur": "دہرائی: جانی جانی"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v13-review-43-t1",
+                  "caption": {
+                    "en": "Review: Johnny, Johnny.",
+                    "ur": "دہرائی: Johnny, Johnny."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v13-review-43-p1",
+                  "prompt": {
+                    "en": "Review: Tap Johnny.",
+                    "ur": "دہرائی: Johnny chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v13-review-43-p1-o0",
+                      "label": {
+                        "en": "Johnny",
+                        "ur": "جانی"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v13-review-43-p1-o1",
+                      "label": {
+                        "en": "Momo",
+                        "ur": "مومو"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v13-review-43-p1-o2",
+                      "label": {
+                        "en": "Alif",
+                        "ur": "الف"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Review again: Johnny is a little boy.",
+                    "ur": "دہرائی پھر آزمائیں: Johnny ek chota larka hai."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

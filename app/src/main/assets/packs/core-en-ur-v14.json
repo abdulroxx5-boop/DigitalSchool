@@ -1,0 +1,1460 @@
+{
+  "schemaVersion": 1,
+  "packId": "core-en-ur-v14",
+  "subjects": [
+    {
+      "id": "subject-health-p14",
+      "chapters": [
+        {
+          "id": "core-en-ur-v14-chapter-1",
+          "title": {
+            "en": "Clean & Fresh",
+            "ur": "Safai"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v14-lesson-1-1",
+              "title": {
+                "en": "Wash Your Hands",
+                "ur": "Haath dhoiye"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v14-lesson-1-1-t1",
+                  "caption": {
+                    "en": "Wet hands, soap, scrub, rinse, dry — five steps.",
+                    "ur": "Geelay haath, sabun, ragarna, dhona, sukana — paanch steps."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v14-lesson-1-1-p1",
+                  "prompt": {
+                    "en": "Tap the soap.",
+                    "ur": "Sabun chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v14-lesson-1-1-p1-o0",
+                      "label": {
+                        "en": "Soap",
+                        "ur": "sabun"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-1-1-p1-o1",
+                      "label": {
+                        "en": "Ball",
+                        "ur": "gend"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-1-1-p1-o2",
+                      "label": {
+                        "en": "Shoe",
+                        "ur": "joota"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Soap kills germs.",
+                    "ur": "Sabun keede-khotay khatam karta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v14-lesson-1-2",
+              "title": {
+                "en": "Brush Twice a Day",
+                "ur": "Din mein do baar brush"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v14-lesson-1-2-t1",
+                  "caption": {
+                    "en": "Brush your teeth morning and night.",
+                    "ur": "Subah aur raat daant brush karein."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v14-lesson-1-2-p1",
+                  "prompt": {
+                    "en": "Tap the toothbrush.",
+                    "ur": "Brush chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v14-lesson-1-2-p1-o0",
+                      "label": {
+                        "en": "Toothbrush",
+                        "ur": "brush"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-1-2-p1-o1",
+                      "label": {
+                        "en": "Spoon",
+                        "ur": "chamcha"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-1-2-p1-o2",
+                      "label": {
+                        "en": "Cap",
+                        "ur": "topi"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Brushing keeps teeth strong.",
+                    "ur": "Brush se daant mazboot rehte hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v14-lesson-1-3",
+              "title": {
+                "en": "Clean Body, Happy Me",
+                "ur": "Saaf jism, khush main"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v14-lesson-1-3-t1",
+                  "caption": {
+                    "en": "A bath keeps your body clean.",
+                    "ur": "Nahana jism ko saaf rakhta hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v14-lesson-1-3-p1",
+                  "prompt": {
+                    "en": "Tap the water drop.",
+                    "ur": "Paani ki boond chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v14-lesson-1-3-p1-o0",
+                      "label": {
+                        "en": "Water drop",
+                        "ur": "paani ki boond"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-1-3-p1-o1",
+                      "label": {
+                        "en": "Rock",
+                        "ur": "chattan"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-1-3-p1-o2",
+                      "label": {
+                        "en": "Chair",
+                        "ur": "kursi"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "We bath to stay fresh.",
+                    "ur": "Taza rehne ke liye hum nahate hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v14-lesson-1-4",
+              "title": {
+                "en": "Short Nails, Safe Hands",
+                "ur": "Chhote nakhun"
+              },
+              "classes": [
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v14-lesson-1-4-t1",
+                  "caption": {
+                    "en": "Cut nails stay clean and safe.",
+                    "ur": "Chhote nakhun saaf aur mehfooz rehte hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v14-lesson-1-4-p1",
+                  "prompt": {
+                    "en": "Tap the nail cutter.",
+                    "ur": "Nail cutter chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v14-lesson-1-4-p1-o0",
+                      "label": {
+                        "en": "Nail cutter",
+                        "ur": "nail cutter"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-1-4-p1-o1",
+                      "label": {
+                        "en": "Toy car",
+                        "ur": "khilona gaari"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-1-4-p1-o2",
+                      "label": {
+                        "en": "Leaf",
+                        "ur": "patta"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Long nails hide germs.",
+                    "ur": "Lambe nakhun keede chhupate hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v14-lesson-1-5",
+              "title": {
+                "en": "Tissue Please",
+                "ur": "Tissue istemal karein"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v14-lesson-1-5-t1",
+                  "caption": {
+                    "en": "Use a tissue when you sneeze.",
+                    "ur": "Cheenkte waqt tissue istemal karein."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v14-lesson-1-5-p1",
+                  "prompt": {
+                    "en": "Tap the tissue.",
+                    "ur": "Tissue chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v14-lesson-1-5-p1-o0",
+                      "label": {
+                        "en": "Tissue",
+                        "ur": "tissue"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-1-5-p1-o1",
+                      "label": {
+                        "en": "Plate",
+                        "ur": "thali"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-1-5-p1-o2",
+                      "label": {
+                        "en": "Book",
+                        "ur": "kitab"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "A tissue catches germs.",
+                    "ur": "Tissue keede rokta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v14-lesson-1-6",
+              "title": {
+                "en": "My Hygiene Day",
+                "ur": "Meri safai ka din"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v14-lesson-1-6-t1",
+                  "caption": {
+                    "en": "Wash, brush, bath, clean nails — every day.",
+                    "ur": "Dhona, brush, nahana, nakhun — har din."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v14-lesson-1-6-p1",
+                  "prompt": {
+                    "en": "Tap the first hygiene step.",
+                    "ur": "Pehla safai step chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v14-lesson-1-6-p1-o0",
+                      "label": {
+                        "en": "Wash hands",
+                        "ur": "haath dhona"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-1-6-p1-o1",
+                      "label": {
+                        "en": "Sleep",
+                        "ur": "sona"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-1-6-p1-o2",
+                      "label": {
+                        "en": "Play",
+                        "ur": "khelna"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Start the day with clean hands.",
+                    "ur": "Din saaf haathon se shuru karein."
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "core-en-ur-v14-chapter-2",
+          "title": {
+            "en": "Healthy Plates",
+            "ur": "Sehatmand khana"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v14-lesson-2-1",
+              "title": {
+                "en": "Fruits Are Sweet",
+                "ur": "Phal meethay"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v14-lesson-2-1-t1",
+                  "caption": {
+                    "en": "Fruits give vitamins and energy.",
+                    "ur": "Phal vitamins aur taaqat dete hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v14-lesson-2-1-p1",
+                  "prompt": {
+                    "en": "Tap the apple.",
+                    "ur": "Seb chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v14-lesson-2-1-p1-o0",
+                      "label": {
+                        "en": "Apple",
+                        "ur": "seb"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-2-1-p1-o1",
+                      "label": {
+                        "en": "Ball",
+                        "ur": "gend"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-2-1-p1-o2",
+                      "label": {
+                        "en": "Book",
+                        "ur": "kitab"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "An apple a day is healthy.",
+                    "ur": "Roz ek seb sehatmand hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v14-lesson-2-2",
+              "title": {
+                "en": "Eat Your Veggies",
+                "ur": "Sabzi khaiye"
+              },
+              "classes": [
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v14-lesson-2-2-t1",
+                  "caption": {
+                    "en": "Vegetables make your body strong.",
+                    "ur": "Sabzi jism ko mazboot banati hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v14-lesson-2-2-p1",
+                  "prompt": {
+                    "en": "Tap the carrot.",
+                    "ur": "Gaajar chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v14-lesson-2-2-p1-o0",
+                      "label": {
+                        "en": "Carrot",
+                        "ur": "gaajar"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-2-2-p1-o1",
+                      "label": {
+                        "en": "Candy",
+                        "ur": "candy"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-2-2-p1-o2",
+                      "label": {
+                        "en": "Balloon",
+                        "ur": "gubbara"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Carrots are good for eyes.",
+                    "ur": "Gaajar aankhon ke liye achi hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v14-lesson-2-3",
+              "title": {
+                "en": "Water Is Best",
+                "ur": "Paani behtar"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v14-lesson-2-3-t1",
+                  "caption": {
+                    "en": "Drink water when you are thirsty.",
+                    "ur": "Pyas lage to paani piyein."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v14-lesson-2-3-p1",
+                  "prompt": {
+                    "en": "Tap the glass of water.",
+                    "ur": "Paani ka glass chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v14-lesson-2-3-p1-o0",
+                      "label": {
+                        "en": "Water",
+                        "ur": "paani"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-2-3-p1-o1",
+                      "label": {
+                        "en": "Juice box",
+                        "ur": "juice box"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-2-3-p1-o2",
+                      "label": {
+                        "en": "Soda",
+                        "ur": "soda"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Water has no sugar.",
+                    "ur": "Paani mein cheeni nahi hoti."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v14-lesson-2-4",
+              "title": {
+                "en": "Milk Makes Bones",
+                "ur": "Doodh haddiyon ko"
+              },
+              "classes": [
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v14-lesson-2-4-t1",
+                  "caption": {
+                    "en": "Milk builds strong bones.",
+                    "ur": "Doodh haddiyan mazboot banata hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v14-lesson-2-4-p1",
+                  "prompt": {
+                    "en": "Tap the milk glass.",
+                    "ur": "Doodh ka glass chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v14-lesson-2-4-p1-o0",
+                      "label": {
+                        "en": "Milk",
+                        "ur": "doodh"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-2-4-p1-o1",
+                      "label": {
+                        "en": "Chips",
+                        "ur": "chips"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-2-4-p1-o2",
+                      "label": {
+                        "en": "Bubble",
+                        "ur": "bulbulay"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Calcium in milk helps bones.",
+                    "ur": "Doodh ka calcium haddiyon ke kaam aata hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v14-lesson-2-5",
+              "title": {
+                "en": "Breakfast First",
+                "ur": "Pehle nashta"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v14-lesson-2-5-t1",
+                  "caption": {
+                    "en": "Breakfast gives morning energy.",
+                    "ur": "Nashta subah ko taaqat deta hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v14-lesson-2-5-p1",
+                  "prompt": {
+                    "en": "Tap the breakfast plate.",
+                    "ur": "Nashta plate chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v14-lesson-2-5-p1-o0",
+                      "label": {
+                        "en": "Breakfast plate",
+                        "ur": "nashta"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-2-5-p1-o1",
+                      "label": {
+                        "en": "Pillow",
+                        "ur": "takiya"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-2-5-p1-o2",
+                      "label": {
+                        "en": "Cycle",
+                        "ur": "cycle"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Never skip breakfast.",
+                    "ur": "Nashta kabhi na chhodein."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v14-lesson-2-6",
+              "title": {
+                "en": "Build a Balanced Plate",
+                "ur": "Balance plate banao"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v14-lesson-2-6-t1",
+                  "caption": {
+                    "en": "Half veggies, quarter grains, quarter protein.",
+                    "ur": "Aadhi sabzi, chauthai roti, chauthai protein."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v14-lesson-2-6-p1",
+                  "prompt": {
+                    "en": "Tap the veggie half.",
+                    "ur": "Sabzi wala hissa chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v14-lesson-2-6-p1-o0",
+                      "label": {
+                        "en": "Veggies",
+                        "ur": "sabzi"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-2-6-p1-o1",
+                      "label": {
+                        "en": "Sweets",
+                        "ur": "mithai"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-2-6-p1-o2",
+                      "label": {
+                        "en": "Water",
+                        "ur": "paani"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "A balanced plate feeds every part of you.",
+                    "ur": "Balance plate har hisse ko taqat deta hai."
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "core-en-ur-v14-chapter-3",
+          "title": {
+            "en": "Move & Balance",
+            "ur": "Harkat aur tawazun"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v14-lesson-3-1",
+              "title": {
+                "en": "Morning Stretch",
+                "ur": "Subah ki stretch"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v14-lesson-3-1-t1",
+                  "caption": {
+                    "en": "Reach up high, then touch your toes.",
+                    "ur": "Upar ungli uthao, phir paon chhoo."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v14-lesson-3-1-p1",
+                  "prompt": {
+                    "en": "Tap the stretch.",
+                    "ur": "Stretch chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v14-lesson-3-1-p1-o0",
+                      "label": {
+                        "en": "Stretch",
+                        "ur": "stretch"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-3-1-p1-o1",
+                      "label": {
+                        "en": "Sleep",
+                        "ur": "neend"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-3-1-p1-o2",
+                      "label": {
+                        "en": "Chair",
+                        "ur": "kursi"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Stretching wakes the body.",
+                    "ur": "Stretch jism ko jagati hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v14-lesson-3-2",
+              "title": {
+                "en": "Hop and Stop",
+                "ur": "Kudo aur ruko"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v14-lesson-3-2-t1",
+                  "caption": {
+                    "en": "Hop three times, then freeze.",
+                    "ur": "Teen baar kudo, phir ruk jao."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v14-lesson-3-2-p1",
+                  "prompt": {
+                    "en": "Tap the hopping kid.",
+                    "ur": "Koodta bacha chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v14-lesson-3-2-p1-o0",
+                      "label": {
+                        "en": "Hop",
+                        "ur": "koodna"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-3-2-p1-o1",
+                      "label": {
+                        "en": "Read",
+                        "ur": "parhna"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-3-2-p1-o2",
+                      "label": {
+                        "en": "Draw",
+                        "ur": "banana"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Hopping builds strong legs.",
+                    "ur": "Koodne se taangein mazboot hoti hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v14-lesson-3-3",
+              "title": {
+                "en": "Catch and Throw",
+                "ur": "Pakro aur phenko"
+              },
+              "classes": [
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v14-lesson-3-3-t1",
+                  "caption": {
+                    "en": "Throw the ball, then catch it.",
+                    "ur": "Gend phenko, phir pakro."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v14-lesson-3-3-p1",
+                  "prompt": {
+                    "en": "Tap the ball.",
+                    "ur": "Gend chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v14-lesson-3-3-p1-o0",
+                      "label": {
+                        "en": "Ball",
+                        "ur": "gend"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-3-3-p1-o1",
+                      "label": {
+                        "en": "Stone",
+                        "ur": "patthar"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-3-3-p1-o2",
+                      "label": {
+                        "en": "Feather",
+                        "ur": "pankh"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Catching trains your eyes and hands.",
+                    "ur": "Pakarna aankhein aur haath train karta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v14-lesson-3-4",
+              "title": {
+                "en": "Balance Line",
+                "ur": "Tawazun ki lakeer"
+              },
+              "classes": [
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v14-lesson-3-4-t1",
+                  "caption": {
+                    "en": "Walk on the line, arms out, steady.",
+                    "ur": "Lakeer pe chalo, haath bahar, santulit."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v14-lesson-3-4-p1",
+                  "prompt": {
+                    "en": "Tap the balance line.",
+                    "ur": "Tawazun ki lakeer chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v14-lesson-3-4-p1-o0",
+                      "label": {
+                        "en": "Balance line",
+                        "ur": "lakeer"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-3-4-p1-o1",
+                      "label": {
+                        "en": "Wall",
+                        "ur": "deewar"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-3-4-p1-o2",
+                      "label": {
+                        "en": "Roof",
+                        "ur": "chhat"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Balancing trains your body control.",
+                    "ur": "Tawazun jism ka control sikhata hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v14-lesson-3-5",
+              "title": {
+                "en": "My Daily Exercise",
+                "ur": "Meri rozana warzish"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v14-lesson-3-5-t1",
+                  "caption": {
+                    "en": "Stretch, hop, catch — ten minutes every day.",
+                    "ur": "Stretch, koodna, pakarna — roz dus minute."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v14-lesson-3-5-p1",
+                  "prompt": {
+                    "en": "Tap the exercise plan.",
+                    "ur": "Warzish ka plan chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v14-lesson-3-5-p1-o0",
+                      "label": {
+                        "en": "Exercise plan",
+                        "ur": "warzish plan"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-3-5-p1-o1",
+                      "label": {
+                        "en": "Cartoon",
+                        "ur": "cartoon"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-3-5-p1-o2",
+                      "label": {
+                        "en": "Candy",
+                        "ur": "candy"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Daily play keeps the heart happy.",
+                    "ur": "Roz khel dil ko khush rakhta hai."
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "core-en-ur-v14-chapter-4",
+          "title": {
+            "en": "Safe Me",
+            "ur": "Mera suraksha"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v14-lesson-4-1",
+              "title": {
+                "en": "Hold a Grown-up",
+                "ur": "Baray ka haath"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v14-lesson-4-1-t1",
+                  "caption": {
+                    "en": "Hold a grown-up hand on the road.",
+                    "ur": "Sadak par baray ka haath pakro."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v14-lesson-4-1-p1",
+                  "prompt": {
+                    "en": "Tap the safe hand.",
+                    "ur": "Mehfooz haath chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v14-lesson-4-1-p1-o0",
+                      "label": {
+                        "en": "Grown-up hand",
+                        "ur": "baray ka haath"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-4-1-p1-o1",
+                      "label": {
+                        "en": "Ball",
+                        "ur": "gend"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-4-1-p1-o2",
+                      "label": {
+                        "en": "Balloon",
+                        "ur": "gubbara"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Grown-ups keep you safe on roads.",
+                    "ur": "Sadak par baray mehfooz rakhte hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v14-lesson-4-2",
+              "title": {
+                "en": "Look Left, Right",
+                "ur": "Dekho baayein daayein"
+              },
+              "classes": [
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v14-lesson-4-2-t1",
+                  "caption": {
+                    "en": "Stop, look left, look right, then cross.",
+                    "ur": "Ruko, baayein dekho, daayein dekho, phir par karo."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v14-lesson-4-2-p1",
+                  "prompt": {
+                    "en": "Tap the crossing sign.",
+                    "ur": "Crossing ka nishan chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v14-lesson-4-2-p1-o0",
+                      "label": {
+                        "en": "Crossing",
+                        "ur": "crossing"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-4-2-p1-o1",
+                      "label": {
+                        "en": "Slide",
+                        "ur": "slide"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-4-2-p1-o2",
+                      "label": {
+                        "en": "Swing",
+                        "ur": "jhoolla"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Cross only when the road is clear.",
+                    "ur": "Sadak khali ho tabhi par karein."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v14-lesson-4-3",
+              "title": {
+                "en": "Say No, Tell Fast",
+                "ur": "Naa kaho, jaldi batao"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v14-lesson-4-3-t1",
+                  "caption": {
+                    "en": "If touch feels bad, say no and tell a grown-up.",
+                    "ur": "Agar touch bura lage, naa kaho aur baray ko batao."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v14-lesson-4-3-p1",
+                  "prompt": {
+                    "en": "Tap the tell-a-grown-up button.",
+                    "ur": "Baray ko batana chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v14-lesson-4-3-p1-o0",
+                      "label": {
+                        "en": "Tell a grown-up",
+                        "ur": "baray ko batao"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-4-3-p1-o1",
+                      "label": {
+                        "en": "Hide",
+                        "ur": "chhupna"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-4-3-p1-o2",
+                      "label": {
+                        "en": "Wait",
+                        "ur": "intezaar"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Your body belongs to you.",
+                    "ur": "Aap ka jism aap ka hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v14-lesson-4-4",
+              "title": {
+                "en": "Safe at Home",
+                "ur": "Ghar par mehfooz"
+              },
+              "classes": [
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v14-lesson-4-4-t1",
+                  "caption": {
+                    "en": "Knives, fire and medicine are for grown-ups.",
+                    "ur": "Chakoo, aag aur dawa baray ke kaam hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v14-lesson-4-4-p1",
+                  "prompt": {
+                    "en": "Tap what a child should not touch.",
+                    "ur": "Bacha kya nahi chhoo sakta?"
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v14-lesson-4-4-p1-o0",
+                      "label": {
+                        "en": "Knife",
+                        "ur": "chakoo"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-4-4-p1-o1",
+                      "label": {
+                        "en": "Ball",
+                        "ur": "gend"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-4-4-p1-o2",
+                      "label": {
+                        "en": "Crayon",
+                        "ur": "crayon"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Dangerous things need grown-ups.",
+                    "ur": "Khatreeli cheezon ka kaam baray ka hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v14-lesson-4-5",
+              "title": {
+                "en": "My Safety Plan",
+                "ur": "Meri suraksha plan"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v14-lesson-4-5-t1",
+                  "caption": {
+                    "en": "Know your name, your guardian, and your address.",
+                    "ur": "Apna naam, apna guardian aur pata yaad rakho."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v14-lesson-4-5-p1",
+                  "prompt": {
+                    "en": "Tap the safety helper.",
+                    "ur": "Suraksha helper chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v14-lesson-4-5-p1-o0",
+                      "label": {
+                        "en": "Guardian",
+                        "ur": "guardian"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-4-5-p1-o1",
+                      "label": {
+                        "en": "Cartoon",
+                        "ur": "cartoon"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-lesson-4-5-p1-o2",
+                      "label": {
+                        "en": "Game",
+                        "ur": "game"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "If lost, find a helper and tell your name.",
+                    "ur": "Kho jao to helper dhoondo aur naam batao."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v14-review-14",
+              "title": {
+                "en": "Review: Safe at Home",
+                "ur": "دہرائی: Ghar par mehfooz"
+              },
+              "classes": [
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v14-review-14-t1",
+                  "caption": {
+                    "en": "Review: Knives, fire and medicine are for grown-ups.",
+                    "ur": "دہرائی: Chakoo, aag aur dawa baray ke kaam hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v14-review-14-p1",
+                  "prompt": {
+                    "en": "Review: Tap what a child should not touch.",
+                    "ur": "دہرائی: Bacha kya nahi chhoo sakta?"
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v14-review-14-p1-o0",
+                      "label": {
+                        "en": "Knife",
+                        "ur": "chakoo"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-review-14-p1-o1",
+                      "label": {
+                        "en": "Ball",
+                        "ur": "gend"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-review-14-p1-o2",
+                      "label": {
+                        "en": "Crayon",
+                        "ur": "crayon"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Review again: Dangerous things need grown-ups.",
+                    "ur": "دہرائی پھر آزمائیں: Khatreeli cheezon ka kaam baray ka hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v14-review-29",
+              "title": {
+                "en": "Review: My Safety Plan",
+                "ur": "دہرائی: Meri suraksha plan"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v14-review-29-t1",
+                  "caption": {
+                    "en": "Review: Know your name, your guardian, and your address.",
+                    "ur": "دہرائی: Apna naam, apna guardian aur pata yaad rakho."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v14-review-29-p1",
+                  "prompt": {
+                    "en": "Review: Tap the safety helper.",
+                    "ur": "دہرائی: Suraksha helper chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v14-review-29-p1-o0",
+                      "label": {
+                        "en": "Guardian",
+                        "ur": "guardian"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-review-29-p1-o1",
+                      "label": {
+                        "en": "Cartoon",
+                        "ur": "cartoon"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-review-29-p1-o2",
+                      "label": {
+                        "en": "Game",
+                        "ur": "game"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Review again: If lost, find a helper and tell your name.",
+                    "ur": "دہرائی پھر آزمائیں: Kho jao to helper dhoondo aur naam batao."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v14-review-44",
+              "title": {
+                "en": "Review: Look Left, Right",
+                "ur": "دہرائی: Dekho baayein daayein"
+              },
+              "classes": [
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v14-review-44-t1",
+                  "caption": {
+                    "en": "Review: Stop, look left, look right, then cross.",
+                    "ur": "دہرائی: Ruko, baayein dekho, daayein dekho, phir par karo."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v14-review-44-p1",
+                  "prompt": {
+                    "en": "Review: Tap the crossing sign.",
+                    "ur": "دہرائی: Crossing ka nishan chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v14-review-44-p1-o0",
+                      "label": {
+                        "en": "Crossing",
+                        "ur": "crossing"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-review-44-p1-o1",
+                      "label": {
+                        "en": "Slide",
+                        "ur": "slide"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v14-review-44-p1-o2",
+                      "label": {
+                        "en": "Swing",
+                        "ur": "jhoolla"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Review again: Cross only when the road is clear.",
+                    "ur": "دہرائی پھر آزمائیں: Sadak khali ho tabhi par karein."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

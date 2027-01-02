@@ -1,0 +1,594 @@
+{
+  "schemaVersion": 1,
+  "packId": "core-en-ur-v5",
+  "subjects": [
+    {
+      "id": "subject-gk-p5",
+      "chapters": [
+        {
+          "id": "core-en-ur-v5-chapter-1",
+          "title": {
+            "en": "My Country Pakistan",
+            "ur": "میرا ملک پاکستان"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v5-lesson-1-1",
+              "title": {
+                "en": "Pakistan",
+                "ur": "پاکستان"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v5-lesson-1-1-t1",
+                  "caption": {
+                    "en": "Pakistan is our country.",
+                    "ur": "Pakistan hamara mulk hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v5-lesson-1-1-p1",
+                  "prompt": {
+                    "en": "Tap Pakistan.",
+                    "ur": "Pakistan par tap karein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v5-lesson-1-1-p1-o0",
+                      "label": {
+                        "en": "Pakistan",
+                        "ur": "پاکستان"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v5-lesson-1-1-p1-o1",
+                      "label": {
+                        "en": "India",
+                        "ur": "بھارت"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v5-lesson-1-1-p1-o2",
+                      "label": {
+                        "en": "Iran",
+                        "ur": "ایران"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "We live in Pakistan.",
+                    "ur": "Hum Pakistan mein rehte hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v5-lesson-1-2",
+              "title": {
+                "en": "Flag",
+                "ur": "جھنڈا"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v5-lesson-1-2-t1",
+                  "caption": {
+                    "en": "Our flag is green and white.",
+                    "ur": "Hamara jhanda sabz aur safed hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v5-lesson-1-2-p1",
+                  "prompt": {
+                    "en": "Tap the flag.",
+                    "ur": "Jhanda chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v5-lesson-1-2-p1-o0",
+                      "label": {
+                        "en": "Flag",
+                        "ur": "جھنڈا"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v5-lesson-1-2-p1-o1",
+                      "label": {
+                        "en": "Ball",
+                        "ur": "گند"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v5-lesson-1-2-p1-o2",
+                      "label": {
+                        "en": "Kite",
+                        "ur": "پتنگ"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "The flag waves in the wind.",
+                    "ur": "Jhanda hawa mein lahraata hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v5-lesson-1-3",
+              "title": {
+                "en": "Capital city",
+                "ur": "دارالحکومت"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v5-lesson-1-3-t1",
+                  "caption": {
+                    "en": "Islamabad is the capital.",
+                    "ur": "Islamabad dar-ul-hukumat hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v5-lesson-1-3-p1",
+                  "prompt": {
+                    "en": "Tap Islamabad.",
+                    "ur": "Islamabad chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v5-lesson-1-3-p1-o0",
+                      "label": {
+                        "en": "Islamabad",
+                        "ur": "اسلام آباد"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v5-lesson-1-3-p1-o1",
+                      "label": {
+                        "en": "Karachi",
+                        "ur": "کراچی"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v5-lesson-1-3-p1-o2",
+                      "label": {
+                        "en": "Lahore",
+                        "ur": "لاہور"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "The President lives in Islamabad.",
+                    "ur": "Sadar Islamabad mein rehte hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v5-lesson-1-4",
+              "title": {
+                "en": "National language",
+                "ur": "قومی زبان"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v5-lesson-1-4-t1",
+                  "caption": {
+                    "en": "Urdu is our national language.",
+                    "ur": "Urdu hamari qaumi zaban hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v5-lesson-1-4-p1",
+                  "prompt": {
+                    "en": "Tap Urdu.",
+                    "ur": "Urdu chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v5-lesson-1-4-p1-o0",
+                      "label": {
+                        "en": "Urdu",
+                        "ur": "اردو"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v5-lesson-1-4-p1-o1",
+                      "label": {
+                        "en": "English",
+                        "ur": "انگریزی"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v5-lesson-1-4-p1-o2",
+                      "label": {
+                        "en": "Arabic",
+                        "ur": "عربی"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "We speak Urdu at home.",
+                    "ur": "Hum ghar mein Urdu bolte hain."
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "core-en-ur-v5-chapter-2",
+          "title": {
+            "en": "Seasons and Weather",
+            "ur": "موسم اور موسمات"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v5-lesson-2-1",
+              "title": {
+                "en": "Summer",
+                "ur": "گرمیاں"
+              },
+              "classes": [
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v5-lesson-2-1-t1",
+                  "caption": {
+                    "en": "Summer is hot.",
+                    "ur": "Garmiyan garam hoti hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v5-lesson-2-1-p1",
+                  "prompt": {
+                    "en": "Tap the sun.",
+                    "ur": "Suraj chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v5-lesson-2-1-p1-o0",
+                      "label": {
+                        "en": "Sun",
+                        "ur": "سورج"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v5-lesson-2-1-p1-o1",
+                      "label": {
+                        "en": "Cloud",
+                        "ur": "بادل"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v5-lesson-2-1-p1-o2",
+                      "label": {
+                        "en": "Snow",
+                        "ur": "برف"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "The sun shines in summer.",
+                    "ur": "Garmiyon mein suraj chamakta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v5-lesson-2-2",
+              "title": {
+                "en": "Winter",
+                "ur": "سرمیاں"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v5-lesson-2-2-t1",
+                  "caption": {
+                    "en": "Winter is cold.",
+                    "ur": "Sardiyan sard hoti hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v5-lesson-2-2-p1",
+                  "prompt": {
+                    "en": "Tap the snow.",
+                    "ur": "Baraf chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v5-lesson-2-2-p1-o0",
+                      "label": {
+                        "en": "Snow",
+                        "ur": "برف"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v5-lesson-2-2-p1-o1",
+                      "label": {
+                        "en": "Sun",
+                        "ur": "سورج"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v5-lesson-2-2-p1-o2",
+                      "label": {
+                        "en": "Rain",
+                        "ur": "بارش"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Snow falls in winter.",
+                    "ur": "Sardiyon mein baraf girti hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v5-lesson-2-3",
+              "title": {
+                "en": "Rainy season",
+                "ur": "بارش کا موسم"
+              },
+              "classes": [
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v5-lesson-2-3-t1",
+                  "caption": {
+                    "en": "Rain falls in the monsoon.",
+                    "ur": "Barish monsoon mein girti hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v5-lesson-2-3-p1",
+                  "prompt": {
+                    "en": "Tap the umbrella.",
+                    "ur": "Chhatri chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v5-lesson-2-3-p1-o0",
+                      "label": {
+                        "en": "Umbrella",
+                        "ur": "چھتری"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v5-lesson-2-3-p1-o1",
+                      "label": {
+                        "en": "Hat",
+                        "ur": "ٹوپی"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v5-lesson-2-3-p1-o2",
+                      "label": {
+                        "en": "Bag",
+                        "ur": "بیگ"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "An umbrella keeps you dry.",
+                    "ur": "Chhatri aap ko khushk rakhti hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v5-review-5",
+              "title": {
+                "en": "Review: Winter",
+                "ur": "دہرائی: سرمیاں"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v5-review-5-t1",
+                  "caption": {
+                    "en": "Review: Winter is cold.",
+                    "ur": "دہرائی: Sardiyan sard hoti hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v5-review-5-p1",
+                  "prompt": {
+                    "en": "Review: Tap the snow.",
+                    "ur": "دہرائی: Baraf chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v5-review-5-p1-o0",
+                      "label": {
+                        "en": "Snow",
+                        "ur": "برف"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v5-review-5-p1-o1",
+                      "label": {
+                        "en": "Sun",
+                        "ur": "سورج"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v5-review-5-p1-o2",
+                      "label": {
+                        "en": "Rain",
+                        "ur": "بارش"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Review again: Snow falls in winter.",
+                    "ur": "دہرائی پھر آزمائیں: Sardiyon mein baraf girti hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v5-review-20",
+              "title": {
+                "en": "Review: Review: Winter",
+                "ur": "دہرائی: دہرائی: سرمیاں"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v5-review-20-t1",
+                  "caption": {
+                    "en": "Review: Review: Winter is cold.",
+                    "ur": "دہرائی: دہرائی: Sardiyan sard hoti hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v5-review-20-p1",
+                  "prompt": {
+                    "en": "Review: Review: Tap the snow.",
+                    "ur": "دہرائی: دہرائی: Baraf chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v5-review-20-p1-o0",
+                      "label": {
+                        "en": "Snow",
+                        "ur": "برف"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v5-review-20-p1-o1",
+                      "label": {
+                        "en": "Sun",
+                        "ur": "سورج"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v5-review-20-p1-o2",
+                      "label": {
+                        "en": "Rain",
+                        "ur": "بارش"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Review again: Review again: Snow falls in winter.",
+                    "ur": "دہرائی پھر آزمائیں: دہرائی پھر آزمائیں: Sardiyon mein baraf girti hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v5-review-35",
+              "title": {
+                "en": "Review: Review: Review: Winter",
+                "ur": "دہرائی: دہرائی: دہرائی: سرمیاں"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v5-review-35-t1",
+                  "caption": {
+                    "en": "Review: Review: Review: Winter is cold.",
+                    "ur": "دہرائی: دہرائی: دہرائی: Sardiyan sard hoti hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v5-review-35-p1",
+                  "prompt": {
+                    "en": "Review: Review: Review: Tap the snow.",
+                    "ur": "دہرائی: دہرائی: دہرائی: Baraf chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v5-review-35-p1-o0",
+                      "label": {
+                        "en": "Snow",
+                        "ur": "برف"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v5-review-35-p1-o1",
+                      "label": {
+                        "en": "Sun",
+                        "ur": "سورج"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v5-review-35-p1-o2",
+                      "label": {
+                        "en": "Rain",
+                        "ur": "بارش"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Review again: Review again: Review again: Snow falls in winter.",
+                    "ur": "دہرائی پھر آزمائیں: دہرائی پھر آزمائیں: دہرائی پھر آزمائیں: Sardiyon mein baraf girti hai."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

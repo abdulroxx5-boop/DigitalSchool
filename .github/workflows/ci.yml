@@ -1,0 +1,159 @@
+name: android-ci
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+# Schema-baseline auto-commit needs write access to the repository contents.
+permissions:
+  contents: write
+
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      # ubuntu-latest ships a preinstalled Android SDK with accepted licenses;
+      # AGP auto-installs any missing platform/build-tools components itself.
+      - name: Show Android SDK
+        run: echo "ANDROID_HOME=$ANDROID_HOME" && sdkmanager --version || true
+
+      - name: Set up Gradle (caching)
+        uses: gradle/actions/setup-gradle@v4
+
+      # Robolectric downloads android-all jars at test runtime into ~/.m2; that in-test fetch
+      # is flaky on CI, so we pre-populate its cache first: several short attempts across
+      # multiple Maven Central mirrors. If every mirror is down we continue anyway and let
+      # the test step surface the real result instead of stalling the job.
+      - name: Pre-fetch Robolectric jars
+        timeout-minutes: 8
+        continue-on-error: true
+        run: |
+          MIRRORS=(
+            https://repo1.maven.org/maven2
+            https://maven-central.storage-download.googleapis.com/maven2
+            https://maven.aliyun.com/repository/central
+          )
+          # Robolectric needs both the android-all-instrumented test fixture and the
+          # native-runtime compat jar at test runtime; pre-fetch both across mirrors so
+          # the test step never stalls on a missing dependency download.
+          JARS=(
+            "org/robolectric/android-all-instrumented/14-robolectric-10818077-i7/android-all-instrumented-14-robolectric-10818077-i7.jar"
+            "org/robolectric/nativeruntime-dist-compat/1.0.16/nativeruntime-dist-compat-1.0.16.jar"
+          )
+          for jar in "${JARS[@]}"; do
+            DEST=~/.m2/repository/$jar
+            mkdir -p "$(dirname "$DEST")"
+            got=0
+            for attempt in 1 2 3; do
+              for mirror in "${MIRRORS[@]}"; do
+                echo "Attempt $attempt from $mirror for $jar"
+                if curl -fsSL --max-time 60 --connect-timeout 10 "$mirror/$jar" -o "$DEST"; then
+                  got=1
+                  break 2
+                fi
+              fi
+              sleep 10
+            done
+            if [ "$got" -eq 0 ]; then
+              echo "::warning::Pre-fetch failed for $jar on all mirrors"
+            fi
+          done
+          ls -la ~/.m2/repository/org/robolectric/ 2>/dev/null || true
+          echo "::notice::Robolectric pre-fetch done (missing jars fall back to the test step's own download)"
+
+      - name: Validate curriculum content packs
+        run: node tools/content-gen/build-content.mjs --check
+
+      # Narration contract: every shipped pack caption has a bundled offline MP3 in the
+      # exact language, every registry asset exists and is a real MP3, no orphan clips,
+      # no stale entries and no runtime Android TTS left in the app source.
+      - name: Verify narration coverage, assets and MP3 headers
+        run: python3 tools/content-gen/verify_narration.py --report docs/NARRATION_COVERAGE.md
+
+      - name: Upload narration coverage report
+        uses: actions/upload-artifact@v4
+        with:
+          name: DigitalSchool-narration-coverage
+          path: docs/NARRATION_COVERAGE.md
+          if-no-files-found: error
+
+      - name: Unit tests, lint, debug + release APKs
+        run: set -o pipefail && ./gradlew --no-daemon --stacktrace testDebugUnitTest lintDebug assembleDebug assembleRelease 2>&1 | tee /tmp/gradle.log
+
+      - name: Surface compiler/lint/test errors as annotations
+        if: failure()
+        run: |
+          grep -E "^e: |error:|FAILURE: Build|Execution failed for task|Lint found|Caused by" /tmp/gradle.log | head -6 | while read -r line; do echo "::error::$line"; done
+          python3 - <<'PYEOF'
+          import glob
+          import xml.etree.ElementTree as ET
+          for f in glob.glob('app/build/test-results/testDebugUnitTest/*.xml'):
+              try:
+                  root = ET.parse(f).getroot()
+              except Exception:
+                  continue
+              for case in root.iter('testcase'):
+                  for fail in list(case.findall('failure')) + list(case.findall('error')):
+                      msg = (fail.get('message') or '')[:300].replace('\n', ' ')
+                      print(f"::error::TEST {case.get('classname')}.{case.get('name')}: {msg}")
+          for f in glob.glob('app/build/reports/lint-results*.xml'):
+              try:
+                  root = ET.parse(f).getroot()
+              except Exception:
+                  continue
+              for issue in root.iter('issue'):
+                  if (issue.get('severity') or '').lower() == 'error':
+                      msg = (issue.get('message') or '')[:200].replace('\n', ' ')
+                      loc = issue.find('location')
+                      where = f" ({loc.get('file')}:{loc.get('line')})" if loc is not None else ''
+                      print(f"::error::LINT {issue.get('id')}: {msg}{where}")
+          PYEOF
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: DigitalSchool-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+      - name: Upload release (alpha) APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: DigitalSchool-release-apk
+          path: app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+
+      - name: Upload Room schema export
+        uses: actions/upload-artifact@v4
+        with:
+          name: DigitalSchool-room-schemas
+          path: app/schemas
+          if-no-files-found: error
+
+      # Persist generated schema JSONs into the repo so future migration tests can use
+      # committed baselines (long-standing follow-up). Pushes with [skip ci] to avoid a loop.
+      - name: Commit Room schema baselines
+        if: success() && github.event_name == 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app/schemas
+          if git diff --cached --quiet; then
+            echo "Schema baselines unchanged — nothing to commit"
+            exit 0
+          fi
+          git commit -m "Record Room schema baseline from CI [skip ci]"
+          git push
