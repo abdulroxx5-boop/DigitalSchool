@@ -82,6 +82,43 @@ class RoomDaoTest {
         assertEquals(3, marks.first().pageIndex)
     }
 
+    // ---- S1: persisted per-child, per-day screen time (regression) ----
+
+    @Test
+    fun `screen time accumulates per child per day`() = runBlocking {
+        db.childDao().insert(child("a"))
+        db.childDao().insert(child("b"))
+        db.screenTimeDayDao().addMillis("a", 100L, 5_000L)
+        db.screenTimeDayDao().addMillis("a", 100L, 7_000L) // same day: accumulates
+        db.screenTimeDayDao().addMillis("a", 101L, 2_000L) // next day: separate row
+        db.screenTimeDayDao().addMillis("b", 100L, 9_000L) // other child: separate total
+        assertEquals(12_000L, db.screenTimeDayDao().millisForDay("a", 100L))
+        assertEquals(2_000L, db.screenTimeDayDao().millisForDay("a", 101L))
+        assertEquals(9_000L, db.screenTimeDayDao().millisForDay("b", 100L))
+        assertEquals(null, db.screenTimeDayDao().millisForDay("a", 999L))
+        assertEquals(null, db.screenTimeDayDao().millisForDay("nobody", 100L))
+    }
+
+    @Test
+    fun `screen time survives and is listed newest day first`() = runBlocking {
+        db.childDao().insert(child("a"))
+        db.screenTimeDayDao().addMillis("a", 100L, 1_000L)
+        db.screenTimeDayDao().addMillis("a", 103L, 3_000L)
+        db.screenTimeDayDao().addMillis("a", 102L, 2_000L)
+        val rows = db.screenTimeDayDao().observeForChild("a").first()
+        assertEquals(listOf(103L, 102L, 100L), rows.map { it.dayEpoch })
+        assertEquals(listOf(3_000L, 2_000L, 1_000L), rows.map { it.millis })
+    }
+
+    @Test
+    fun `deleting a child cascades screen time`() = runBlocking {
+        db.childDao().insert(child("a"))
+        db.screenTimeDayDao().addMillis("a", 100L, 5_000L)
+        assertEquals(5_000L, db.screenTimeDayDao().millisForDay("a", 100L))
+        db.childDao().delete("a")
+        assertEquals(null, db.screenTimeDayDao().millisForDay("a", 100L))
+    }
+
     @Test
     fun `events of one child never leak into another child query`() = runBlocking {
         db.childDao().insert(child("x"))

@@ -18,7 +18,11 @@ private val Context.parentSecurityDataStore by preferencesDataStore(name = "pare
  * Persisted parent PIN state: salted hashes only, persisted lockout so an app restart cannot
  * bypass it, and a one-time recovery code that can remove the PIN when forgotten.
  */
-class ParentSecurityStore(private val context: Context) {
+class ParentSecurityStore(
+    private val context: Context,
+    // Injectable clock so lockout expiry is testable without real-time waits; production uses wall time.
+    private val nowMillis: () -> Long = { System.currentTimeMillis() },
+) {
 
     data class PinSnapshot(
         val hasPin: Boolean,
@@ -80,7 +84,7 @@ class ParentSecurityStore(private val context: Context) {
 
     suspend fun unlock(pin: String): UnlockResult {
         val snap = currentSnapshot()
-        val now = System.currentTimeMillis()
+        val now = nowMillis()
         val locked = LockoutPolicy.isLocked(snap.lockoutUntilMillis, now)
         if (locked) {
             return UnlockResult.Locked(LockoutPolicy.secondsRemaining(snap.lockoutUntilMillis, now))
@@ -99,7 +103,10 @@ class ParentSecurityStore(private val context: Context) {
             }
             return UnlockResult.Success
         }
-        val newAttempts = LockoutPolicy.onFail(snap.failedAttempts, wasLocked = false)
+        // A lockout that has expired (we returned early above while still locked) restarts the
+        // count: the first failure after expiry counts as attempt 1, not as a continuation.
+        val wasLocked = snap.lockoutUntilMillis > 0L
+        val newAttempts = LockoutPolicy.onFail(snap.failedAttempts, wasLocked = wasLocked)
         val lockUntil = LockoutPolicy.lockoutUntilMillis(newAttempts, now)
         context.parentSecurityDataStore.edit { p ->
             p[Keys.FAILED_ATTEMPTS] = newAttempts

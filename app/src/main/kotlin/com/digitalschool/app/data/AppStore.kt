@@ -50,6 +50,12 @@ object AppStore {
     private var sessionStartMillis: Long? = null
 
     private var screenTimeStore: ScreenTimeStore? = null
+    private var childSessionStore: ChildSessionStore? = null
+
+    /** Persisted active-child id, loaded once at startup; restore runs after children load. */
+    @Volatile private var persistedChildId: String? = null
+    @Volatile private var persistedChildIdLoaded = false
+    private var restoreDone = false
 
     fun completionHistoryForChild(childId: String?): Map<String, List<com.digitalschool.app.engine.CompletionRecord>> {
         val records = childId?.let { completionHistory[it] } ?: emptyList()
@@ -59,6 +65,10 @@ object AppStore {
     fun init(context: android.content.Context) {
         val repo = Repository.init(context)
         screenTimeStore = ScreenTimeStore()
+        childSessionStore = ChildSessionStore(context)
+        restoreDone = false
+        persistedChildId = null
+        persistedChildIdLoaded = false
         kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO + kotlinx.coroutines.SupervisorJob()).launch {
             repo.loadCatalog()
         }
@@ -69,11 +79,46 @@ object AppStore {
         // Seed the exact-text narration registry (bundled MP3 clips, build-time synthetic).
         com.digitalschool.app.audio.NarrationRegistry.seedRegistry()
         }
+        kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO + kotlinx.coroutines.SupervisorJob()).launch {
+            val persisted = childSessionStore?.current()
+            withContext(Dispatchers.Main) {
+                persistedChildId = persisted
+                persistedChildIdLoaded = true
+                maybeRestoreChild()
+            }
+        }
     }
 
     fun replaceChildren(updated: List<Child>) {
         children.clear()
         children.addAll(updated)
+        maybeRestoreChild()
+    }
+
+    /**
+     * Restores the persisted active child once the children list has loaded. Runs at most
+     * once per process start, only when nothing is selected yet, and only when the persisted
+     * child still exists — a deleted or unknown id is ignored, never invented.
+     */
+    private fun maybeRestoreChild() {
+        if (restoreDone || !persistedChildIdLoaded || currentChildId != null) return
+        val target = restoredChildId(persistedChildId, children)
+        if (target != null) {
+            restoreDone = true
+            setCurrentChild(target)
+        } else if (persistedChildId == null || children.isNotEmpty()) {
+            // Nothing persisted, or children loaded and the persisted child is gone — done.
+            restoreDone = true
+        }
+        // Otherwise the children list has not loaded yet — replaceChildren will retry.
+    }
+
+    /** Persists the active-child selection so it survives process death and restarts. */
+    private fun persistChildId(id: String?) {
+        val store = childSessionStore ?: return
+        CoroutineScope(Dispatchers.IO + SupervisorJob()).launch {
+            store.setCurrentChildId(id)
+        }
     }
 
     fun replaceSessionLog(updated: List<SessionEvent>) {
@@ -121,7 +166,9 @@ object AppStore {
         )
         children.add(child)
         Repository.get()?.insertChild(child, System.currentTimeMillis())
-        currentChildId = child.id
+        // A new child becomes active through the exact same path as a switch: observers start,
+        // the screen-time session restarts and the selection is persisted.
+        setCurrentChild(child.id)
         return child
     }
 
@@ -129,11 +176,35 @@ object AppStore {
     fun setCurrentChild(id: String) {
         finalizeCurrentSession()
         currentChildId = id
+        persistChildId(id)
         Repository.get()?.setCurrentChild(id)
         sessionLog.clear()
         startSession()
-        // Load this child's accumulated screen time.
-        screenTimeMillis = screenTimeStore?.current(id) ?: 0L
+        // Load this child's persisted screen-time total for today.
+        loadScreenTime(id)
+    }
+
+    private fun todayEpochDay(): Long = java.time.LocalDate.now().toEpochDay()
+
+    /**
+     * Loads the child's persisted screen-time total for today into the cache. The persisted
+     * value is the source of truth; the cache can only be ahead of it by a delta whose write
+     * is still in flight, so the larger of the two is the honest total.
+     */
+    private fun loadScreenTime(childId: String) {
+        // Show the cached total immediately; the persisted value reconciles it below.
+        screenTimeMillis = screenTimeStore?.current(childId) ?: 0L
+        val repo = Repository.get() ?: return
+        CoroutineScope(Dispatchers.IO + SupervisorJob()).launch {
+            val persisted = repo.screenTimeForDay(childId, todayEpochDay())
+            withContext(Dispatchers.Main) {
+                if (currentChildId == childId) {
+                    val total = maxOf(persisted, screenTimeStore?.current(childId) ?: 0L)
+                    screenTimeStore?.set(childId, total)
+                    screenTimeMillis = total
+                }
+            }
+        }
     }
 
     /** Call when the app comes to the foreground — starts/stretches the current child's session. */
@@ -150,7 +221,10 @@ object AppStore {
         sessionStartMillis = System.currentTimeMillis()
     }
 
-    /** Adds the elapsed time since sessionStartMillis to the current child's accumulated screen time. */
+    /**
+     * Adds the elapsed time since sessionStartMillis to the current child's accumulated
+     * screen time and persists the delta to Room, so the total survives process death.
+     */
     private fun finalizeCurrentSession() {
         val childId = currentChildId ?: return
         val start = sessionStartMillis ?: return
@@ -159,6 +233,7 @@ object AppStore {
         if (elapsed > 0) {
             screenTimeStore?.add(childId, elapsed)
             screenTimeMillis = screenTimeStore?.current(childId) ?: 0L
+            Repository.get()?.addScreenTime(childId, todayEpochDay(), elapsed)
         }
         sessionStartMillis = null
     }
@@ -183,7 +258,10 @@ object AppStore {
     /** Called only after the parent's explicit confirmation. Room cascades the child's records. */
     fun deleteChild(childId: String, onDone: (Boolean) -> Unit) {
         children.removeAll { it.id == childId }
-        if (currentChildId == childId) currentChildId = null
+        if (currentChildId == childId) {
+            currentChildId = null
+            persistChildId(null)
+        }
         val repo = Repository.get()
         if (repo == null) {
             onDone(false)

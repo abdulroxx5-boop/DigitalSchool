@@ -25,37 +25,38 @@ class Repository private constructor(private val context: Context) {
         context.applicationContext,
         AppDatabase::class.java,
         AppDatabase.NAME,
-    ).addMigrations(AppDatabase.MIGRATION_1_2, AppDatabase.MIGRATION_2_3).build()
+    ).addMigrations(AppDatabase.MIGRATION_1_2, AppDatabase.MIGRATION_2_3, AppDatabase.MIGRATION_3_4).build()
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val appContext = context.applicationContext
 
-    private var observeJob: kotlinx.coroutines.Job? = null
+    /** Every collector started by [startObserving]; all are cancelled before a new set starts. */
+    private val observeJobs = mutableListOf<kotlinx.coroutines.Job>()
 
     private fun startObserving(childId: String) {
-        observeJob?.cancel()
-        observeJob = scope.launch {
+        stopObserving()
+        observeJobs += scope.launch {
             database.sessionEventDao().observeForChild(childId).collectLatest { events ->
                 withContext(Dispatchers.Main) {
                     AppStore.replaceSessionLog(events.map { AppStore.SessionEvent(AppStore.SessionEventType.valueOf(it.type), it.atMillis) })
                 }
             }
         }
-        scope.launch {
+        observeJobs += scope.launch {
             database.storyBookmarkDao().observeForChild(childId).collectLatest { marks ->
                 withContext(Dispatchers.Main) {
                     AppStore.replaceBookmarks(childId, marks.associate { it.storyId to it.pageIndex })
                 }
             }
         }
-        scope.launch {
+        observeJobs += scope.launch {
             database.attemptDao().observeCompletedLessonIds(childId).collectLatest { lessonIds ->
                 withContext(Dispatchers.Main) {
                     AppStore.replaceCompletedLessons(childId, lessonIds.toSet())
                 }
             }
         }
-        scope.launch {
+        observeJobs += scope.launch {
             database.completionDao().observeForChild(childId).collectLatest { rows ->
                 val zone = java.time.ZoneId.systemDefault()
                 val records = rows.map {
@@ -72,6 +73,12 @@ class Repository private constructor(private val context: Context) {
                 }
             }
         }
+    }
+
+    /** Cancels every collector from the previous child so stale flows can never overwrite state. */
+    private fun stopObserving() {
+        observeJobs.forEach { it.cancel() }
+        observeJobs.clear()
     }
 
     /** Loads and validates the curriculum pack; publishes it or sets the honest error state. */
@@ -128,8 +135,19 @@ class Repository private constructor(private val context: Context) {
     }
 
     fun setCurrentChild(childId: String?) {
-        if (childId != null) startObserving(childId)
+        if (childId != null) startObserving(childId) else stopObserving()
     }
+
+    /** Persists a finalized screen-time delta into the child's per-day total (fire-and-forget). */
+    fun addScreenTime(childId: String, dayEpoch: Long, millis: Long) {
+        scope.launch {
+            database.screenTimeDayDao().addMillis(childId, dayEpoch, millis)
+        }
+    }
+
+    /** The child's persisted screen-time total for one day (0 when nothing was tracked). */
+    suspend fun screenTimeForDay(childId: String, dayEpoch: Long): Long =
+        database.screenTimeDayDao().millisForDay(childId, dayEpoch) ?: 0L
 
     fun recordEvent(type: AppStore.SessionEventType, childId: String) {
         scope.launch {

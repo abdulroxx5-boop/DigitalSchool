@@ -27,11 +27,9 @@ import com.digitalschool.app.R
 import com.digitalschool.app.data.AppStore
 import com.digitalschool.app.model.ClassLevel
 import com.digitalschool.app.ui.components.AvatarGlyph
-import com.digitalschool.app.ui.components.BannerKind
 import com.digitalschool.app.ui.components.ChildActionButton
 import com.digitalschool.app.ui.components.DsChip
 import com.digitalschool.app.ui.components.SectionHeader
-import com.digitalschool.app.ui.components.StateBanner
 import com.digitalschool.app.ui.layout.DsLandscapeFrame
 import com.digitalschool.app.ui.theme.DsSpacing
 import com.digitalschool.app.ui.theme.DsTheme
@@ -103,7 +101,6 @@ fun ChildCreateScreen(onCreated: () -> Unit) {
                     onCreated()
                 },
             )
-            StateBanner(kind = BannerKind.INFO, text = stringResource(R.string.create_temp_note))
         }
     }
 }

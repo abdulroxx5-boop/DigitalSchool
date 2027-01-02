@@ -83,6 +83,14 @@ class NarrationPlayerTest {
     }
 
     @Test
+    fun `stopAll is safe with nothing playing`() {
+        // S1: the app stops all narration when backgrounded (MainActivity.onPause).
+        // With nothing playing it must be a harmless no-op, never a crash.
+        NarrationPlayer.stopAll()
+        assertEquals(false, NarrationPlayer.isSpeaking("never-played-key"))
+    }
+
+    @Test
     fun `narration off means nothing plays`() {
         NarrationRegistry.seedRegistry()
         NarrationPlayer.setEnabled(false)

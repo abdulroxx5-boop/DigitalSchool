@@ -86,6 +86,11 @@ object NarrationPlayer {
         hasFocus = false
     }
 
+    /** Releases audio focus as soon as nothing is playing, so other apps are never ducked. */
+    private fun abandonFocusIfIdle() {
+        if (players.isEmpty()) abandonFocus()
+    }
+
     private fun playerFor(key: String): MediaPlayer? = players[key]
 
     private fun putPlayer(key: String, player: MediaPlayer) {
@@ -140,9 +145,9 @@ object NarrationPlayer {
             )
             setDataSource(assetFd.fileDescriptor, assetFd.startOffset, assetFd.length)
             assetFd.close()
-            setOnCompletionListener { onMain { releasePlayer(key); onComplete?.invoke() } }
+            setOnCompletionListener { onMain { releasePlayer(key); abandonFocusIfIdle(); onComplete?.invoke() } }
             setOnErrorListener { _, _, _ ->
-                onMain { releasePlayer(key); onError?.invoke(); onComplete?.invoke() }
+                onMain { releasePlayer(key); abandonFocusIfIdle(); onError?.invoke(); onComplete?.invoke() }
                 false // handled
             }
             prepare()
@@ -154,13 +159,14 @@ object NarrationPlayer {
         return PlayResult(true, false, entry)
     }
 
-    /** Stops playback for a key and releases its player. */
+    /** Stops playback for a key and releases its player; abandons focus when nothing remains. */
     fun stop(key: String) {
         playerFor(key)?.let { p ->
             try { p.stop() } catch (_: Exception) {}
             p.release()
         }
         removePlayer(key)
+        abandonFocusIfIdle()
     }
 
     /** Stops and releases every player; abandons audio focus. */
