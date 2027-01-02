@@ -38,6 +38,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -52,15 +53,19 @@ import com.digitalschool.app.engine.FlowPhase
 import com.digitalschool.app.engine.FlowState
 import com.digitalschool.app.engine.initialFlowState
 import com.digitalschool.app.engine.reduceLessonFlow
+import com.digitalschool.app.model.BuddyPose
 import com.digitalschool.app.model.Lesson
-import com.digitalschool.app.model.Option
+import com.digitalschool.app.model.LessonCatalog
 import com.digitalschool.app.model.LessonText
+import com.digitalschool.app.model.LetterBuddies
+import com.digitalschool.app.model.Option
 import com.digitalschool.app.model.Step
 import com.digitalschool.app.ui.components.BannerKind
 import com.digitalschool.app.ui.components.CaptionBubble
 import com.digitalschool.app.ui.components.ChildActionButton
 import com.digitalschool.app.ui.components.ClayListCard
 import com.digitalschool.app.ui.components.CircleIconButton
+import com.digitalschool.app.ui.components.LetterBuddyFigure
 import com.digitalschool.app.ui.components.MomoFigure
 import com.digitalschool.app.ui.components.MomoPose
 import com.digitalschool.app.ui.components.ProgressDots
@@ -163,6 +168,38 @@ fun ClassroomScreen(
                     style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.weight(1f),
                 )
+            }
+
+            // Letter buddy at the lesson's plate (`docs/design/universe/05_CHARACTER_SYSTEM.md` §7):
+            // it exists only in the English and Qaida worlds, and only poses — captions and the
+            // bundled clip carry every line, so no character ever appears to speak.
+            val buddy = remember(lesson.id) {
+                LetterBuddies.buddyForLesson(
+                    subjectId = LessonCatalog.subjectOfLesson(lesson.id)?.id ?: "",
+                    lessonId = lesson.id,
+                    lessonTitleEn = lesson.title.en,
+                )
+            }
+            if (buddy != null) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(DsSpacing.m),
+                    modifier = Modifier.testTag("lesson-buddy"),
+                ) {
+                    LetterBuddyFigure(
+                        buddy = buddy,
+                        pose = buddyPoseFor(state.phase, state.hintVisible),
+                        size = 72.dp,
+                    )
+                    Column {
+                        Text(text = stringResource(buddy.nameRes), style = MaterialTheme.typography.titleSmall)
+                        Text(
+                            text = stringResource(buddy.roleRes),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
             }
 
             ProgressDots(
@@ -598,4 +635,21 @@ private fun ClassroomSummaryPreview() {
             AttemptRecord(lesson.steps[1].id, AttemptKind.RETRY),
     )
     DsTheme { ClassroomScreen(lesson = lesson, lessonLanguage = "en", onExit = {}, initialState = summary) }
+}
+
+/**
+ * Which pose the lesson's letter buddy shows for a flow state.
+ *
+ * A buddy has exactly the five poses of `docs/design/universe/05_CHARACTER_SYSTEM.md` §7 — there
+ * is no `talk` pose, because a buddy never speaks. A wrong answer keeps the buddy calm and idle:
+ * encouragement is the guides' job, and the spec forbids a wince or any negative reaction.
+ * A visible hint reads as a question moment, which is the `think` pose.
+ */
+internal fun buddyPoseFor(phase: FlowPhase, hintVisible: Boolean): BuddyPose = when {
+    phase == FlowPhase.WELCOME -> BuddyPose.WAVE
+    phase == FlowPhase.FEEDBACK_CORRECT || phase == FlowPhase.SUMMARY -> BuddyPose.CHEER
+    phase == FlowPhase.TEACHING || phase == FlowPhase.LISTEN -> BuddyPose.POINT
+    phase == FlowPhase.FEEDBACK_WRONG -> BuddyPose.IDLE
+    hintVisible || phase == FlowPhase.MATCH || phase == FlowPhase.AWAITING_ANSWER -> BuddyPose.THINK
+    else -> BuddyPose.IDLE
 }

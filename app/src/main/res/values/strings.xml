@@ -333,6 +333,12 @@
     <string name="momo3d_fallback_label">2D Momo &#8212; the same figure the child screens use.</string>
     <string name="landscape_turn_title">Turn your device</string>
     <string name="landscape_turn_body">Digital School is played in landscape. Turn your phone or tablet sideways to continue.</string>
+    <string name="buddy_cd">%1$s the letter buddy</string>
+    <string name="buddy_plates_note">The letter buddy stands at the plate. Momo&#8217;s voice reads the letters &#8212; a buddy poses, it never speaks.</string>
+    <string name="buddy_role_abc">Shows the new letters in the English lane.</string>
+    <string name="buddy_role_alif">Keeps the Alif plate in the Qaida hall.</string>
+    <string name="buddy_role_bey">Keeps the Ba plate in the Qaida hall.</string>
+    <string name="buddy_role_jeem">Keeps the Jeem plate in the Qaida hall.</string>
     <string name="about_build_title">Build info</string>
     <string name="about_build_info">Version %1$s · commit %2$s · built %3$s</string>
     <string name="about_build_signed_test">Signed with a test key &#8212; installable for QA, not a store build.</string>
