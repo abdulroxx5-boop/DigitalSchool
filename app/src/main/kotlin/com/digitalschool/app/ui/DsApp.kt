@@ -1,9 +1,16 @@
 package com.digitalschool.app.ui
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import kotlinx.coroutines.delay
 import com.digitalschool.app.data.AppStore
 import com.digitalschool.app.model.LessonCatalog
 import com.digitalschool.app.ui.screens.ChildCreateScreen
@@ -27,12 +34,66 @@ import com.digitalschool.app.ui.screens.RewardsScreen
 import com.digitalschool.app.ui.screens.StoriesShelfScreen
 import com.digitalschool.app.ui.screens.StoryReaderScreen
 import com.digitalschool.app.ui.screens.SubjectLessonsScreen
+import com.digitalschool.app.ui.screens.TimeUpScreen
 import com.digitalschool.app.ui.screens.WelcomeScreen
+
+/**
+ * Child-facing routes paused by the daily screen-time limit. Welcome, the profile
+ * picker/creator and every parent route (gate, dashboard, settings, 3D pilot) are
+ * deliberately NOT gated — the limit pauses the child's day, never the grown-ups'.
+ */
+private val gatedChildRoutes = setOf(
+    "home",
+    "lessons",
+    "subject/{subjectId}",
+    "classroom/{subjectId}/{lessonId}",
+    "stories",
+    "story/{storyId}",
+    "games",
+    "game/count-tap",
+    "draw",
+    "gallery",
+    "reading",
+    "writing",
+    "speak",
+    "rewards",
+)
+
+internal fun isChildRouteGated(route: String?): Boolean = route != null && route in gatedChildRoutes
 
 @Composable
 fun DsApp() {
     val navController = rememberNavController()
     val start = if (AppStore.currentChild != null) "home" else "welcome"
+
+    // Daily-limit gate: re-checked on a slow ticker (foreground session time only becomes
+    // "finalized" on pause, so the live total is recomputed against the wall clock).
+    var tick by remember { mutableIntStateOf(0) }
+    LaunchedEffect(AppStore.currentChildId) {
+        while (true) {
+            delay(15_000)
+            tick++
+        }
+    }
+    val currentRoute = navController.currentBackStackEntryAsState().value?.destination?.route
+    val limitForCurrent = AppStore.currentChildId?.let { AppStore.screenTimeLimits[it] }
+    val limitReached = remember(AppStore.currentChildId, tick, limitForCurrent) {
+        AppStore.isDailyLimitReached()
+    }
+
+    if (limitReached && isChildRouteGated(currentRoute)) {
+        TimeUpScreen(
+            onSwitchProfile = {
+                navController.navigate("picker") {
+                    popUpTo(navController.graph.id) { inclusive = true }
+                    launchSingleTop = true
+                }
+            },
+            onOpenParent = { navController.navigate("parent") },
+        )
+        return
+    }
+
     NavHost(navController = navController, startDestination = start) {
         composable("welcome") {
             WelcomeScreen(

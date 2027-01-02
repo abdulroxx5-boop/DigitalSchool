@@ -18,14 +18,48 @@ android {
         versionName = "0.8.0-stage8"
     }
 
+    // Release signing is read from CI secrets at build time — never committed (docs/RELEASE.md §3):
+    //   RELEASE_KEYSTORE_PATH     path to the decoded keystore (CI writes it to $RUNNER_TEMP)
+    //   RELEASE_KEYSTORE_PASSWORD store password
+    //   RELEASE_KEY_ALIAS         key alias
+    //   RELEASE_KEY_PASSWORD      key password
+    // When no keystore is configured (e.g. fork PRs without secrets), the alpha artifact
+    // falls back to the debug key so it still installs for QA — disclosed, never silent.
+    val releaseKeystorePath = System.getenv("RELEASE_KEYSTORE_PATH")?.takeIf { it.isNotBlank() }
+    val releaseKeystorePassword = System.getenv("RELEASE_KEYSTORE_PASSWORD")?.takeIf { it.isNotBlank() }
+    val releaseKeyAlias = System.getenv("RELEASE_KEY_ALIAS")?.takeIf { it.isNotBlank() }
+    val releaseKeyPassword = System.getenv("RELEASE_KEY_PASSWORD")?.takeIf { it.isNotBlank() }
+    if (releaseKeystorePath != null &&
+        (releaseKeystorePassword == null || releaseKeyAlias == null || releaseKeyPassword == null)
+    ) {
+        throw GradleException(
+            "RELEASE_KEYSTORE_PATH is set but RELEASE_KEYSTORE_PASSWORD / RELEASE_KEY_ALIAS / " +
+                "RELEASE_KEY_PASSWORD is missing — set all release-signing secrets (docs/RELEASE.md §3).",
+        )
+    }
+    signingConfigs {
+        create("releaseFromSecrets") {
+            if (releaseKeystorePath != null) {
+                storeFile = file(releaseKeystorePath)
+                storePassword = releaseKeystorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+            }
+        }
+    }
+
     buildTypes {
         release {
-            isMinifyEnabled = false
+            // R8 + resource shrinking on. Keep rules live in proguard-rules.pro and are
+            // verified in CI (mapping/configuration greps + apksigner) — see docs/RELEASE.md.
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            // Alpha releases are signed with the debug key so the CI artifact installs
-            // directly. Production signing uses the owner's keystore, provided at release
-            // time and NEVER committed (see docs/RELEASE.md).
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = if (releaseKeystorePath != null) {
+                signingConfigs.getByName("releaseFromSecrets")
+            } else {
+                signingConfigs.getByName("debug")
+            }
         }
     }
     compileOptions {

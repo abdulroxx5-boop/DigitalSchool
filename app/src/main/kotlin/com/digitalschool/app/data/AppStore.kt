@@ -59,6 +59,10 @@ object AppStore {
 
     private var screenTimeStore: ScreenTimeStore? = null
     private var childSessionStore: ChildSessionStore? = null
+    private var screenTimeLimitStore: ScreenTimeLimitStore? = null
+
+    /** Parent-set daily screen-time limits in minutes, keyed by childId (absent = no limit). */
+    val screenTimeLimits = mutableStateMapOf<String, Int>()
 
     /** Persisted active-child id, loaded once at startup; restore runs after children load. */
     @Volatile private var persistedChildId: String? = null
@@ -74,6 +78,14 @@ object AppStore {
         val repo = Repository.init(context)
         screenTimeStore = ScreenTimeStore()
         childSessionStore = ChildSessionStore(context)
+        screenTimeLimitStore = ScreenTimeLimitStore(context)
+        CoroutineScope(Dispatchers.IO + SupervisorJob()).launch {
+            val stored = screenTimeLimitStore?.all().orEmpty()
+            withContext(Dispatchers.Main) {
+                screenTimeLimits.clear()
+                screenTimeLimits.putAll(stored)
+            }
+        }
         restoreDone = false
         persistedChildId = null
         persistedChildIdLoaded = false
@@ -271,6 +283,45 @@ object AppStore {
     /** True total for a type, from the DB counts — not capped by the recent-activity window. */
     fun countOf(type: SessionEventType): Int = eventCounts[type] ?: 0
 
+    // ---- Daily screen-time limit (parent-set, per child) ----
+
+    /** The daily limit for a child in minutes (0 = no limit). */
+    fun dailyLimitMinutes(childId: String?): Int =
+        childId?.let { screenTimeLimits[it] } ?: 0
+
+    /** Sets, updates or clears (0 minutes) a child's daily limit and persists it. */
+    fun setDailyLimit(childId: String, minutes: Int) {
+        val clamped = ScreenTimeLimitPolicy.clampMinutes(minutes)
+        if (clamped <= 0) screenTimeLimits.remove(childId) else screenTimeLimits[childId] = clamped
+        val store = screenTimeLimitStore ?: return
+        CoroutineScope(Dispatchers.IO + SupervisorJob()).launch {
+            store.setMinutes(childId, clamped)
+        }
+    }
+
+    /** Drops a deleted child's limit from cache and storage. */
+    private fun removeDailyLimit(childId: String) {
+        screenTimeLimits.remove(childId)
+        val store = screenTimeLimitStore ?: return
+        CoroutineScope(Dispatchers.IO + SupervisorJob()).launch {
+            store.remove(childId)
+        }
+    }
+
+    /**
+     * Today's live screen time for the current child: finalized persisted total plus the
+     * current foreground session. Only meaningful while a child is active.
+     */
+    fun todayScreenTimeMillis(nowMillis: Long = System.currentTimeMillis()): Long =
+        ScreenTimeLimitPolicy.liveTodayMillis(screenTimeMillis, sessionStartMillis, nowMillis)
+
+    /** True when the current child has reached today's parent-set limit. */
+    fun isDailyLimitReached(nowMillis: Long = System.currentTimeMillis()): Boolean {
+        val childId = currentChildId ?: return false
+        if (dailyLimitMinutes(childId) <= 0) return false
+        return ScreenTimeLimitPolicy.isReached(dailyLimitMinutes(childId), todayScreenTimeMillis(nowMillis))
+    }
+
     fun bookmarkFor(childId: String?, storyId: String): Int =
         childId?.let { storyBookmarks["$it|$storyId"] } ?: 0
 
@@ -283,6 +334,7 @@ object AppStore {
     /** Called only after the parent's explicit confirmation. Room cascades the child's records. */
     fun deleteChild(childId: String, onDone: (Boolean) -> Unit) {
         children.removeAll { it.id == childId }
+        removeDailyLimit(childId)
         if (currentChildId == childId) {
             currentChildId = null
             persistChildId(null)

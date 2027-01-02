@@ -16,8 +16,9 @@ verification that has not happened.
 | Languages | English + Urdu interface (`values`, `values-ur`, localeConfig, RTL) |
 | Permissions | **`RECORD_AUDIO` only** — guardian-consented speaking practice; no `INTERNET` permission, the build literally cannot call out |
 | Backup rules | `allowBackup=false` — child data is excluded from platform cloud backup |
-| Signed with | Debug key (alpha convenience) — see §3 |
-| Artifacts | CI uploads `DigitalSchool-debug-apk` **and** `DigitalSchool-release-apk` |
+| Signed with | CI secrets keystore when configured; otherwise debug key, disclosed as ALPHA — see §3 |
+| R8 | Minify + resource shrinking **on** for release (`app/proguard-rules.pro`), verified in CI |
+| Artifacts | CI uploads `DigitalSchool-debug-apk`, `DigitalSchool-release-apk` **and** `DigitalSchool-release-aab` |
 | CI gate | 103 unit tests + lint (HardcodedText/MissingTranslation as errors) + both APK builds must pass |
 
 ## 2 · What the app contains (release notes draft, bilingual)
@@ -25,13 +26,19 @@ verification that has not happened.
 - Class-aware curriculum (bilingual pack, validated at build and runtime) with the classroom flow (teach → practice → summary), hints, skip, durable attempts.
 - Daily plan: due revisions first, bounded by per-class time budgets; mastery shown as a changing signal, never a label.
 - Studios: story reader with per-child bookmarks, reading word-match, writing trace with real geometric scoring, speaking practice (device-only recordings), drawing + gallery, count-and-tap game.
-- Parent area: PIN (PBKDF2, persisted lockout, one-time recovery code), dashboard with real session stats and weekly aggregates, learning-report PDF, milestone certificates PDF, backup/restore (restore-as-new only), content health, voice toggle with honest availability matrix, 3D pilot behind settings.
+- Parent area: PIN (PBKDF2, persisted lockout, one-time recovery code), dashboard with real session stats and weekly aggregates, per-child daily screen-time limits (parent-set; child areas pause at the limit, parent corner always open), learning-report PDF, milestone certificates PDF, backup/restore (restore-as-new only), content health, voice toggle with honest availability matrix, 3D pilot behind settings.
 - Captions are always visible regardless of voice availability; no ads, no tracking, no accounts, no web views, no chat.
 
-## 3 · Signing
+## 3 · Signing & R8
 
-- **Alpha (today):** release build type uses the debug keystore so CI artifacts install on any device for QA. Disclosed on the version table above — an alpha APK is not a store artifact.
-- **Production:** the owner generates a keystore (e.g. `keytool -genkeypair -v -keystore digitalschool-release.keystore -alias digitalschool -keyalg RSA -keysize 2048 -validity 10000`), keeps it **outside the repository**, and either builds locally or adds it to GitHub as a secret (`KS_FILE`, `KS_PASS`, `KS_ALIAS`, `KS_KEY_PASS`) wired into a release workflow. The keystore and passwords are never committed; losing the keystore loses the ability to update a published app.
+- **Production:** the owner generates a keystore once (e.g. `keytool -genkeypair -v -keystore digitalschool-release.keystore -alias digitalschool -keyalg RSA -keysize 2048 -validity 10000`), keeps it **outside the repository forever**, and adds it to GitHub Actions secrets:
+  - `ANDROID_RELEASE_KEYSTORE_BASE64` — the keystore file, base64-encoded (`base64 -w0 digitalschool-release.keystore`)
+  - `ANDROID_KEYSTORE_PASSWORD` — keystore password
+  - `ANDROID_KEY_ALIAS` — key alias
+  - `ANDROID_KEY_PASSWORD` — key password
+  CI decodes the keystore to `$RUNNER_TEMP` and `app/build.gradle.kts` reads `RELEASE_KEYSTORE_PATH` / `RELEASE_KEYSTORE_PASSWORD` / `RELEASE_KEY_ALIAS` / `RELEASE_KEY_PASSWORD` from the environment. **Key material and passwords are never committed** (`.gitignore` covers `*.keystore`, `*.jks`, `keystore.properties`). Losing the keystore loses the ability to update a published app.
+- **Alpha fallback:** when the secrets are absent (e.g. fork PRs), the release build type falls back to the debug key so the CI artifact still installs for QA. That fallback is disclosed in the CI log and this document — an alpha APK/AAB is not a store artifact, and Play requires the production key.
+- **R8:** release builds minify and shrink resources (`isMinifyEnabled`/`isShrinkResources` in `app/build.gradle.kts`). Keep rules in `app/proguard-rules.pro` preserve what the app finds by name: enum constants (storage keys in Room/backups/saved state), Room's generated `_Impl`, and kotlinx.serialization DTOs/serializers. CI verifies after `assembleRelease`/`bundleRelease`: `apksigner verify --print-certs`, mapping + configuration files present with the keeps recorded, and a well-formed AAB (`base/dex/`).
 
 ## 4 · Manual device verification checklist (the remaining QA gate)
 
