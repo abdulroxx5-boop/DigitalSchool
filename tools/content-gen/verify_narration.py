@@ -3,9 +3,10 @@
 
 Checks the bundled-MP3 narration contract end to end and prints an honest report:
 
-  CAP-1  every lesson/story caption in the curriculum packs has a registry entry
-         (exact text after whitespace-only normalisation, same language)
-  CAP-2  no registry entry points at text that no pack caption contains
+  CAP-1  every lesson caption in the curriculum packs and every bundled story page line
+         has a registry entry (exact text after whitespace-only normalisation, same language)
+  CAP-2  no registry entry points at text that no pack caption or story page contains
+  ST-1   every story page of every bundled story is narrated in BOTH languages
   REG-1  every registry asset exists on disk
   REG-2  the asset folder matches the entry language (en -> /en/, ur -> /ur/)
   REG-3  no duplicate asset path and no duplicate (text, language) pair
@@ -30,12 +31,18 @@ from collections import Counter, defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 REGISTRY = os.path.join(ROOT, "app/src/main/kotlin/com/digitalschool/app/audio/NarrationRegistry.kt")
+STORY_CATALOG = os.path.join(ROOT, "app/src/main/kotlin/com/digitalschool/app/model/StoryCatalog.kt")
 PACK_DIR = os.path.join(ROOT, "app/src/main/assets/packs")
 AUDIO_DIR = os.path.join(ROOT, "app/src/main/assets/audio/narration")
 MAIN_SRC = os.path.join(ROOT, "app/src/main")
 
 ENTRY_RE = re.compile(
     r"Entry\(\s*text = (?:\"((?:[^\"\\]|\\.)*)\"|\"\"\"(.*?)\"\"\"),\s*\n\s*language = \"(en|ur)\",\s*\n\s*asset = \"([^\"]+)\"",
+    re.S,
+)
+STORY_PAGE_RE = re.compile(
+    # Only page lines count: a story *title* is displayed, never read aloud by the reader.
+    r"StoryPage\(\s*LessonText\(\s*en = \"((?:[^\"\\]|\\.)*)\",\s*ur = \"((?:[^\"\\]|\\.)*)\",",
     re.S,
 )
 PREFIX_RE = re.compile(r"^(Review: |دہرائی: )")
@@ -106,6 +113,28 @@ def load_captions() -> tuple[dict, dict]:
     return captions, per_pack
 
 
+def load_story_pages() -> tuple[dict, list]:
+    """Bundled story pages from `StoryCatalog` — the story reader reads one page per screen.
+
+    Returns (captions per language, ordered page list of (number, en, ur)). These lines live
+    in Kotlin rather than in a content pack, so they are a second caption source the registry
+    has to cover: a page without a clip makes the reader show the honest "no clip yet" banner.
+    """
+    with open(STORY_CATALOG, encoding="utf-8") as handle:
+        source = handle.read()
+    captions: dict[str, set[str]] = {"en": set(), "ur": set()}
+    pages = []
+    for number, match in enumerate(STORY_PAGE_RE.finditer(source), start=1):
+        en = normalize(match.group(1))
+        ur = normalize(match.group(2))
+        if en:
+            captions["en"].add(en)
+        if ur:
+            captions["ur"].add(ur)
+        pages.append((number, en, ur))
+    return captions, pages
+
+
 def is_mp3(path: str) -> bool:
     with open(path, "rb") as handle:
         head = handle.read(3)
@@ -135,7 +164,11 @@ def main() -> int:
     args = parser.parse_args()
 
     entries = load_registry()
-    captions, per_pack = load_captions()
+    pack_captions, per_pack = load_captions()
+    story_captions, story_pages = load_story_pages()
+    # The caption universe the registry must cover: lesson captions from the packs plus the
+    # bundled story page lines, which live in Kotlin (StoryCatalog) instead of a pack.
+    captions = {lang: pack_captions[lang] | story_captions[lang] for lang in ("en", "ur")}
     failures: list[str] = []
     notes: list[str] = []
 
@@ -143,7 +176,7 @@ def main() -> int:
     by_language_ur = {e["text"] for e in entries if e["language"] == "ur"}
     registry_sets = {"en": by_language, "ur": by_language_ur}
 
-    # CAP-1 / CAP-2
+    # CAP-1 / CAP-2 — lesson captions plus bundled story page lines
     missing = {}
     extra = {}
     for language in ("en", "ur"):
@@ -151,13 +184,26 @@ def main() -> int:
         extra[language] = sorted(registry_sets[language] - captions[language])
         if missing[language]:
             failures.append(
-                "CAP-1 %s: %d pack captions without a registry entry (e.g. %r)"
+                "CAP-1 %s: %d pack captions or story lines without a registry entry (e.g. %r)"
                 % (language, len(missing[language]), missing[language][0])
             )
         if extra[language]:
             failures.append(
-                "CAP-2 %s: %d registry entries whose text matches no pack caption (e.g. %r)"
+                "CAP-2 %s: %d registry entries whose text matches no pack caption or story page (e.g. %r)"
                 % (language, len(extra[language]), extra[language][0])
+            )
+
+    # ST-1 — the story reader speaks one page per screen, so every page needs a clip in
+    # both languages. A page without a clip is not a silent failure: the reader shows the
+    # honest "no clip yet" banner, so it is reported as a defect here.
+    story_missing = {
+        language: sorted(story_captions[language] - registry_sets[language]) for language in ("en", "ur")
+    }
+    for language in ("en", "ur"):
+        if story_missing[language]:
+            failures.append(
+                "ST-1 %s: %d story page line(s) without a bundled clip (e.g. %r)"
+                % (language, len(story_missing[language]), story_missing[language][0])
             )
 
     # REG-1 / REG-2 / REG-3 / MP3-1
@@ -218,6 +264,16 @@ def main() -> int:
             "  %s captions: %d/%d covered (%d unique captions, %.1f%%)"
             % (language.upper(), covered, total, total, pct)
         )
+    print(
+        "  story pages: %d pages, lines covered en %d/%d, ur %d/%d"
+        % (
+            len(story_pages),
+            len(story_captions["en"]) - len(story_missing["en"]),
+            len(story_captions["en"]),
+            len(story_captions["ur"]) - len(story_missing["ur"]),
+            len(story_captions["ur"]),
+        )
+    )
     clip_en = len(glob.glob(os.path.join(AUDIO_DIR, "en", "*.mp3")))
     clip_ur = len(glob.glob(os.path.join(AUDIO_DIR, "ur", "*.mp3")))
     print("  bundled clips: en %d / ur %d" % (clip_en, clip_ur))
@@ -233,13 +289,17 @@ def main() -> int:
         print("\nALL CHECKS PASSED")
 
     if args.report:
-        write_report(args.report, entries, captions, per_pack, missing, en_count, ur_count, synthetic, lessons_total)
+        write_report(
+            args.report, entries, captions, per_pack, missing, en_count, ur_count, synthetic,
+            lessons_total, story_pages, story_captions, story_missing,
+        )
         print("  report written: %s" % args.report)
 
     return 1 if failures else 0
 
 
-def write_report(path, entries, captions, per_pack, missing, en_count, ur_count, synthetic, lessons_total):
+def write_report(path, entries, captions, per_pack, missing, en_count, ur_count, synthetic,
+                 lessons_total, story_pages, story_captions, story_missing):
     os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
     lines = []
     lines.append("# Narration coverage report\n")
@@ -257,6 +317,8 @@ def write_report(path, entries, captions, per_pack, missing, en_count, ur_count,
     lines.append("| Build-time synthetic clips | %d |" % synthetic)
     lines.append("| Unique EN captions covered | %d / %d |" % (len(captions["en"]) - len(missing["en"]), len(captions["en"])))
     lines.append("| Unique UR captions covered | %d / %d |" % (len(captions["ur"]) - len(missing["ur"]), len(captions["ur"])))
+    lines.append("| Story pages narrated (EN) | %d / %d |" % (len(story_captions["en"]) - len(story_missing["en"]), len(story_captions["en"])))
+    lines.append("| Story pages narrated (UR) | %d / %d |" % (len(story_captions["ur"]) - len(story_missing["ur"]), len(story_captions["ur"])))
     lines.append("| Runtime TTS fallback | none |")
     lines.append("")
     lines.append("## The narration contract\n")
@@ -268,7 +330,9 @@ def write_report(path, entries, captions, per_pack, missing, en_count, ur_count,
         "  with a valid MP3/ID3 container header.\n"
         "- One clip per caption: no asset path and no (text, language) pair is used twice.\n"
         "- No clip sits on disk that the registry does not reference, and no registry entry\n"
-        "  survives whose caption is no longer in the packs.\n"
+        "  survives whose caption is no longer in the packs or story pages.\n"
+        "- Every page of every bundled story (StoryCatalog) has its own clip in both languages\n"
+        "  (check ST-1), because the story reader speaks one page per screen.\n"
         "- Runtime Android `TextToSpeech` is gone from the app source: narration is played\n"
         "  only from bundled files, and nothing is synthesized at runtime.\n"
         "- Clips are build-time **synthetic** placeholders and are labelled as such; they are\n"

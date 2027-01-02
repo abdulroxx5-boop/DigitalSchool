@@ -135,6 +135,9 @@ object NarrationRegistry {
      * Next 10 entries (UR-12): Urdu teach captions, synthetic.
      * Next 10 entries (UR-11): Urdu teach captions, synthetic.
      */
+     * Story batch: the 8 bundled story pages (2 stories x 4 pages) in BOTH languages — 16 entries,
+     * one clip per page per language, so the story reader speaks every page it shows.
+     */
     fun seedRegistry() {
         entries.clear()
         index.clear()
@@ -4266,6 +4269,137 @@ object NarrationRegistry {
                 text = "۹ ko ۱ aur chahiye das ke liye. Pehle das banao!",
                 language = "ur",
                 asset = "audio/narration/ur/lesson_ur_maths_make_ten_9.mp3",
+                synthetic = true,
+            )
+        )
+
+        // Story pages: the story reader reads one page at a time, so every page of every
+        // bundled story needs its own clip in both languages (docs/REMAINING_WORK.md R3).
+        register(
+            Entry(
+                text = "Momo the bunny found a big orange carrot in the garden.",
+                language = "en",
+                asset = "audio/narration/en/story_momo_carrot_page_1.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "خرگوش مومو کو باغ میں ایک بڑی نارنجی گاجر ملی۔",
+                language = "ur",
+                asset = "audio/narration/ur/story_momo_carrot_page_1.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "The carrot was too heavy to carry alone.",
+                language = "en",
+                asset = "audio/narration/en/story_momo_carrot_page_2.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "گاجر اکیلے اٹھانے سے بھاری تھی۔",
+                language = "ur",
+                asset = "audio/narration/ur/story_momo_carrot_page_2.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Kiki the lion cub came to help. Together they pulled and pulled!",
+                language = "en",
+                asset = "audio/narration/en/story_momo_carrot_page_3.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "شیر کا بچہ کیکی مدد کو آیا۔ دونوں نے مل کر زور لگایا!",
+                language = "ur",
+                asset = "audio/narration/ur/story_momo_carrot_page_3.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "They shared the carrot and it tasted even better.",
+                language = "en",
+                asset = "audio/narration/en/story_momo_carrot_page_4.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "دونوں نے گاجر میں حصہ ڈالا — ذائقہ اور بھی میٹھا لگا۔",
+                language = "ur",
+                asset = "audio/narration/ur/story_momo_carrot_page_4.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "A little chick hatched from its egg. Cheep, cheep!",
+                language = "en",
+                asset = "audio/narration/en/story_little_chick_page_1.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "ایک ننھے چوزے نے انڈے سے باہر آ کر چیوں چیوں کی۔",
+                language = "ur",
+                asset = "audio/narration/ur/story_little_chick_page_1.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "The chick looked everywhere for its mother.",
+                language = "en",
+                asset = "audio/narration/en/story_little_chick_page_2.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "چوزہ اپنی امیں کو ہر طرف ڈھوننے لگا۔",
+                language = "ur",
+                asset = "audio/narration/ur/story_little_chick_page_2.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Mother hen was near the courtyard, calling softly.",
+                language = "en",
+                asset = "audio/narration/en/story_little_chick_page_3.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "مرغی امیں آنگن کے پاس تھی اور نرم آواز میں پکار رہی تھی۔",
+                language = "ur",
+                asset = "audio/narration/ur/story_little_chick_page_3.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "They cuddled under the warm sun. Home is best!",
+                language = "en",
+                asset = "audio/narration/en/story_little_chick_page_4.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "دونوں دھوپ میں لپٹ گئے۔ اپنا گھر سب سے اچھا!",
+                language = "ur",
+                asset = "audio/narration/ur/story_little_chick_page_4.mp3",
                 synthetic = true,
             )
         )

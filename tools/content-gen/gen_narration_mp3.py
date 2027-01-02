@@ -1,20 +1,42 @@
 #!/usr/bin/env python3
 """
-Generate minimal but valid MPEG-1 Layer III MP3 frames (silence) for narration placeholders.
+Build-time narration placeholder clips for Digital School.
 
-Each output file is a single-frame MP3 with an ID3v2 tag labelling it as a build-time
-synthetic placeholder. The audio frame decodes to silence; it is a *placeholder* pending
-real human recording, clearly flagged synthetic in NarrationRegistry.
+Every clip this tool writes is a **synthetic placeholder**, never a human recording:
+it is labelled as such inside the file (ID3v2 TIT2) and in `NarrationRegistry`
+(`synthetic = true`), and the ledger in `docs/REMAINING_WORK.md` keeps the real
+recording task open until a person records the lines.
 
-Usage:
-    python3 tools/content-gen/gen_narration_mp3.py <out_dir>
+Two modes:
+
+  # 1) fill every registry entry that has no clip yet (the normal mode)
+  python3 tools/content-gen/gen_narration_mp3.py --from-registry
+  python3 tools/content-gen/gen_narration_mp3.py --from-registry --dry-run
+
+  # 2) legacy demo: write ten hand-listed silent single-frame MP3s into a directory
+  python3 tools/content-gen/gen_narration_mp3.py <out_dir>
+
+Mode 1 reads `NarrationRegistry` through `verify_narration.load_registry()` (one source of
+truth for the caption ↔ asset contract), and only ever *creates missing* files — existing
+clips are never overwritten, so recorded audio is never clobbered.
+
+Clip profile matches what already ships: MPEG-1 Layer III, 56 kbps, mono, 44100 Hz, with a
+length that follows the caption (a syllable-toned placeholder per word). Encoding needs the
+optional `lameenc` wheel (`pip install lameenc`); without it the tool says so loudly and
+falls back to a silent single frame, which is a *valid but inaudible* clip.
+
+The synthesis is deterministic — seeded from the caption text and language — so re-running
+the tool reproduces byte-identical files.
 
 Structure of the emitted MPEG-1 Layer III frame (44100 Hz, stereo, 128 kbps):
   header (32 bits) + side_info (32 bytes, stereo) + scalefactors (silence) + main_data
 All multi-bit fields packed MSB-first.
 """
 
+import hashlib
+import math
 import os
+import random
 import struct
 import sys
 
@@ -112,13 +134,18 @@ def scalefactors_stereo():
 
 
 def id3_tag(title):
-    """ID3v2.3 tag labelling the clip as synthetic. Returns bytes."""
+    """ID3v2.4 tag labelling the clip as synthetic. Returns bytes.
+
+    Written as v2.4 on purpose: in v2.4 the *frame* size is synchsafe, which is what this
+    function writes (v2.3 requires a plain big-endian frame size, so a v2.3 header here made
+    mp3 parsers report "ID3v2 frame claims to be larger than the whole rest of the tag").
+    """
     text = title.encode("utf-8")
     # ID3 header
-    header = bytearray(b"ID3\x03\x00\x00\x00\x00\x00")  # ver3, rev0, no flags
+    header = bytearray(b"ID3\x04\x00\x00\x00\x00\x00")  # ver4, rev0, no flags
     # TIT2 frame: <frame id><size 4 bytes synchsafe><flags 2><encoding><text>
     frame_id = b"TIT2"
-    encoding = b"\x03"  # UTF-8
+    encoding = b"\x03"  # UTF-8 (valid in v2.4)
     body = encoding + text
     size = len(body)
     # synchsafe size (4 bytes, 7 bits each)
@@ -136,7 +163,164 @@ def make_mp3(title):
     return id3_tag(title) + data
 
 
+# ---------------------------------------------------------------------------
+# Placeholder clip synthesis (mode 1)
+# ---------------------------------------------------------------------------
+
+CLIP_SAMPLE_RATE = 44100
+CLIP_BITRATE = 56  # kbps, mono — the profile of every clip currently bundled
+MAX_CLIP_SECONDS = 8.0
+
+# Rough speaking pitch per language, Hz. Deliberately different so the English and
+# Urdu placeholder of the same page do not sound identical.
+VOICE_BASE_HZ = {"en": 236.0, "ur": 186.0}
+
+
+def _words(text):
+    """Split a caption into speakable word units for both scripts."""
+    import re
+
+    parts = re.split(r"[\s\u060c\u06d4\u061f\u06dd]+", text.strip())
+    return [p for p in parts if p.strip(" .!?,;:،۔!?—-")]
+
+
+def _syllables(word, language):
+    """Rough syllable count — enough to make the clip length follow the caption."""
+    letters = len([c for c in word if c.isalpha() or "\u0600" <= c <= "\u06ff"])
+    if language == "ur":
+        return max(1, round(letters / 2.6))
+    return max(1, round(letters / 3.0))
+
+
+def synth_pcm(text, language, sample_rate=CLIP_SAMPLE_RATE):
+    """Deterministic speech-like placeholder PCM (16-bit mono little-endian).
+
+    One short tone per syllable, pitch drifting down the sentence, with attack/release
+    envelopes so the clip has no clicks. This is *not* intelligible speech — it is the
+    labelled placeholder that stands in until a human records the line.
+    """
+    rng = random.Random(int(hashlib.sha256(f"{language}|{text}".encode("utf-8")).hexdigest()[:12], 16))
+    base = VOICE_BASE_HZ.get(language, 220.0)
+    words = _words(text) or [""]
+    syl_units = sum(_syllables(w, language) for w in words) or 1
+
+    syl_ms, gap_ms, word_ms = 118.0, 34.0, 96.0
+    total_ms = syl_units * syl_ms + max(0, syl_units - 1) * gap_ms + max(0, len(words) - 1) * word_ms + 320.0
+    scale = min(1.0, MAX_CLIP_SECONDS * 1000.0 / total_ms)
+    syl_ms *= scale
+    gap_ms *= scale
+    word_ms *= scale
+
+    def tone(freq, ms, amp, drift):
+        n = int(sample_rate * ms / 1000.0)
+        out = []
+        for i in range(n):
+            t = i / sample_rate
+            phase = 2 * math.pi * freq * t * (1.0 + drift * t)
+            v = math.sin(phase) + 0.34 * math.sin(2 * phase) + 0.12 * math.sin(3 * phase)
+            # attack / release envelope, no hard edges
+            a = min(1.0, (i / sample_rate) / 0.008)
+            r = min(1.0, ((n - i) / sample_rate) / 0.035)
+            out.append(v * a * r * amp)
+        return out
+
+    samples = []
+    syl_index = 0
+    for w_i, word in enumerate(words):
+        for _ in range(_syllables(word, language)):
+            pitch = base * rng.uniform(0.86, 1.22) * (1.0 - 0.012 * syl_index)
+            amp = rng.uniform(0.72, 1.0)
+            samples += tone(pitch, syl_ms, amp, rng.uniform(-0.004, 0.006))
+            samples += [0.0] * int(sample_rate * gap_ms / 1000.0)
+            syl_index += 1
+        samples += [0.0] * int(sample_rate * word_ms / 1000.0)
+    samples += [0.0] * int(sample_rate * 0.18)
+
+    if not samples:
+        samples = [0.0] * int(sample_rate * 0.2)
+    peak = max(abs(s) for s in samples) or 1.0
+    gain = 0.30 / peak
+    fade = int(sample_rate * 0.010)
+    pcm = bytearray()
+    for i, s in enumerate(samples):
+        v = s * gain
+        if i < fade:
+            v *= i / fade
+        elif i > len(samples) - fade:
+            v *= max(0.0, (len(samples) - i) / fade)
+        pcm += struct.pack("<h", max(-32767, min(32767, int(v * 32767))))
+    return bytes(pcm)
+
+
+def encode_mp3(pcm, sample_rate=CLIP_SAMPLE_RATE):
+    """Encode mono PCM to MP3, or return None when no encoder is installed."""
+    try:
+        import lameenc  # noqa: PLC0415 - optional dependency, imported on demand
+    except ImportError:
+        return None
+    enc = lameenc.Encoder()
+    enc.set_bit_rate(CLIP_BITRATE)
+    enc.set_in_sample_rate(sample_rate)
+    enc.set_channels(1)
+    enc.set_quality(2)
+    return bytes(enc.encode(pcm)) + bytes(enc.flush())
+
+
+def placeholder_clip(text, language, asset_name=""):
+    """Bytes of a labelled synthetic placeholder clip for one caption."""
+    label = (
+        "SYNTHETIC build-time placeholder (not a human recording) "
+        f"[{language}] {asset_name}: {text[:80]}"
+    )
+    body = encode_mp3(synth_pcm(text, language))
+    if body is None:
+        # Valid but inaudible — loud on purpose, see the module docstring.
+        print(
+            "  WARNING: lameenc is not installed — writing a SILENT single-frame clip for "
+            f"{asset_name}. Install `pip install lameenc` and re-run to get an audible "
+            "placeholder.",
+            file=sys.stderr,
+        )
+        return make_mp3(label)
+    return id3_tag(label) + body
+
+
+def from_registry(dry_run=False):
+    """Create every bundled clip the registry references but that is missing on disk."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import verify_narration  # noqa: PLC0415 - same directory, single source of truth
+
+    entries = verify_narration.load_registry()
+    created = []
+    silent = []
+    present = 0
+    for entry in entries:
+        path = os.path.join(verify_narration.ROOT, "app/src/main/assets", entry["asset"])
+        if os.path.isfile(path):
+            present += 1
+            continue
+        name = os.path.basename(entry["asset"])
+        data = placeholder_clip(entry["text"], entry["language"], name)
+        if not data.startswith(b"ID3"):  # pragma: no cover - defensive
+            silent.append(name)
+        created.append((entry["asset"], len(data)))
+        if not dry_run:
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path, "wb") as handle:
+                handle.write(data)
+    verb = "would create" if dry_run else "created"
+    print(f"registry entries: {len(entries)}   clips already present: {present}   {verb}: {len(created)}")
+    for asset, size in created:
+        print(f"  {verb} {asset} ({size} bytes)")
+    if silent:
+        print(f"  NOTE: {len(silent)} clip(s) written silent (no encoder available).")
+    return 0
+
+
 def main():
+    if "--from-registry" in sys.argv:
+        return from_registry(dry_run="--dry-run" in sys.argv)
+
     out_dir = sys.argv[1] if len(sys.argv) > 1 else "/tmp/narration-test"
     os.makedirs(out_dir, exist_ok=True)
 
