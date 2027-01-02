@@ -768,6 +768,300 @@
               ]
             }
           ]
+        },
+        {
+          "id": "core-en-ur-v11-chapter-4",
+          "title": {
+            "en": "Feeling Words",
+            "ur": "احساس کے الفاظ"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v11-lesson-4-1",
+              "title": {
+                "en": "Happy",
+                "ur": "خوش"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v11-lesson-4-1-t1",
+                  "caption": {
+                    "en": "We feel happy when we play with friends.",
+                    "ur": "Doston ke saath khelne par khushi milti hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v11-lesson-4-1-p1",
+                  "prompt": {
+                    "en": "Tap the happy face.",
+                    "ur": "Khush shakal chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v11-lesson-4-1-p1-o0",
+                      "label": {
+                        "en": "A smiling face",
+                        "ur": "Muskurati shakal"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v11-lesson-4-1-p1-o1",
+                      "label": {
+                        "en": "A crying face",
+                        "ur": "Roti shakal"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v11-lesson-4-1-p1-o2",
+                      "label": {
+                        "en": "A sleepy face",
+                        "ur": "Neend wali shakal"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Smiling often means happy.",
+                    "ur": "Muskurahat aksar khushi hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v11-lesson-4-2",
+              "title": {
+                "en": "Sad is okay",
+                "ur": "اداس"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v11-lesson-4-2-t1",
+                  "caption": {
+                    "en": "Feeling sad is okay; we can tell a grown-up.",
+                    "ur": "Udaas hona theek hai; hum bade ko bata sakte hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v11-lesson-4-2-p1",
+                  "prompt": {
+                    "en": "Tap the helpful thing when sad.",
+                    "ur": "Udaasi mein madadgar cheez chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v11-lesson-4-2-p1-o0",
+                      "label": {
+                        "en": "Hit a friend",
+                        "ur": "Dost ko maaro"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v11-lesson-4-2-p1-o1",
+                      "label": {
+                        "en": "Tell a grown-up",
+                        "ur": "Bade ko batao"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v11-lesson-4-2-p1-o2",
+                      "label": {
+                        "en": "Hide and cry alone",
+                        "ur": "Akele chhup kar royein"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "A grown-up can help us feel better.",
+                    "ur": "Bada behtar mehsoos karwa sakta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v11-lesson-4-3",
+              "title": {
+                "en": "Angry and calm",
+                "ur": "غصے اور سکون"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v11-lesson-4-3-t1",
+                  "caption": {
+                    "en": "When we are angry we can breathe slowly.",
+                    "ur": "Gusse mein hum ahista saans le sakte hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v11-lesson-4-3-p1",
+                  "prompt": {
+                    "en": "Tap the calm thing to do.",
+                    "ur": "Sukoon ka kaam chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v11-lesson-4-3-p1-o0",
+                      "label": {
+                        "en": "Throw the toy",
+                        "ur": "Khilonay phenko"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v11-lesson-4-3-p1-o1",
+                      "label": {
+                        "en": "Shout loudly",
+                        "ur": "Uncha chilao"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v11-lesson-4-3-p1-o2",
+                      "label": {
+                        "en": "Breathe slowly",
+                        "ur": "Ahista saans lo"
+                      }
+                    }
+                  ],
+                  "correctIndex": 2,
+                  "hint": {
+                    "en": "Slow breaths help the anger pass.",
+                    "ur": "Ahista saans gussa kam karti hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v11-lesson-4-4",
+              "title": {
+                "en": "Scared at night",
+                "ur": "رات کو ڈر"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v11-lesson-4-4-t1",
+                  "caption": {
+                    "en": "If we feel scared we can call for help.",
+                    "ur": "Dar lagay to madad ke liye bula sakte hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v11-lesson-4-4-p1",
+                  "prompt": {
+                    "en": "Tap what to do when scared.",
+                    "ur": "Dar mein karne wali cheez chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v11-lesson-4-4-p1-o0",
+                      "label": {
+                        "en": "Call a grown-up",
+                        "ur": "Bade ko bulao"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v11-lesson-4-4-p1-o1",
+                      "label": {
+                        "en": "Run outside",
+                        "ur": "Bahar bhaago"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v11-lesson-4-4-p1-o2",
+                      "label": {
+                        "en": "Stay silent",
+                        "ur": "Khamosh raho"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "It is good to ask for help.",
+                    "ur": "Madad maangna acha hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v11-lesson-4-5",
+              "title": {
+                "en": "Kind words help",
+                "ur": "نرم الفاظ"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v11-lesson-4-5-t1",
+                  "caption": {
+                    "en": "Kind words make friends feel safe.",
+                    "ur": "Narm alfaz doston ko mehfooz mehsoos karate hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v11-lesson-4-5-p1",
+                  "prompt": {
+                    "en": "Tap the kind sentence.",
+                    "ur": "Narm baat chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v11-lesson-4-5-p1-o0",
+                      "label": {
+                        "en": "You can play too",
+                        "ur": "Aap bhi khel sakte hain"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v11-lesson-4-5-p1-o1",
+                      "label": {
+                        "en": "Go away",
+                        "ur": "Yahan se jao"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v11-lesson-4-5-p1-o2",
+                      "label": {
+                        "en": "It is mine",
+                        "ur": "Yeh mera hai"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Kind words include others.",
+                    "ur": "Narm alfaz sabhi ko saath lete hain."
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     }

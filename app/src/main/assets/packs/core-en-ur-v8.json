@@ -708,6 +708,247 @@
               ]
             }
           ]
+        },
+        {
+          "id": "core-en-ur-v8-chapter-3",
+          "title": {
+            "en": "Patterns",
+            "ur": "نقوش"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v8-lesson-3-1",
+              "title": {
+                "en": "What a pattern is",
+                "ur": "نقش کیا ہے"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v8-lesson-3-1-t1",
+                  "caption": {
+                    "en": "A pattern repeats the same order again and again.",
+                    "ur": "Naqsh ek hi tarteeb baar baar dohrata hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v8-lesson-3-1-p1",
+                  "prompt": {
+                    "en": "Tap the pattern.",
+                    "ur": "Naqsh chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v8-lesson-3-1-p1-o0",
+                      "label": {
+                        "en": "Red, blue, red, blue",
+                        "ur": "Lal, neela, lal, neela"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v8-lesson-3-1-p1-o1",
+                      "label": {
+                        "en": "Red, red, green, blue",
+                        "ur": "Lal, lal, hara, neela"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v8-lesson-3-1-p1-o2",
+                      "label": {
+                        "en": "Blue, green, green, red",
+                        "ur": "Neela, hara, hara, lal"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "A pattern has a repeating part.",
+                    "ur": "Naqsh ka ek hissa dohrata hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v8-lesson-3-2",
+              "title": {
+                "en": "What comes next",
+                "ur": "اگلا کیا ہے"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v8-lesson-3-2-t1",
+                  "caption": {
+                    "en": "Circle, square, circle, square — what comes next?",
+                    "ur": "Gol, chaukor, gol, chaukor — agla kya hai?"
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v8-lesson-3-2-p1",
+                  "prompt": {
+                    "en": "Tap the shape that comes next.",
+                    "ur": "Agli shape chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v8-lesson-3-2-p1-o0",
+                      "label": {
+                        "en": "Square",
+                        "ur": "Chaukor"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v8-lesson-3-2-p1-o1",
+                      "label": {
+                        "en": "Circle",
+                        "ur": "Gol"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v8-lesson-3-2-p1-o2",
+                      "label": {
+                        "en": "Star",
+                        "ur": "Tara"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Keep the same order going.",
+                    "ur": "Wahi tarteeb aage barhao."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v8-lesson-3-3",
+              "title": {
+                "en": "Pattern with shapes",
+                "ur": "شکلوں کا نقش"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v8-lesson-3-3-t1",
+                  "caption": {
+                    "en": "Star, star, heart — then start again.",
+                    "ur": "Tara, tara, dil — phir se shuru."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v8-lesson-3-3-p1",
+                  "prompt": {
+                    "en": "Tap the group that repeats.",
+                    "ur": "Duhraane wala group chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v8-lesson-3-3-p1-o0",
+                      "label": {
+                        "en": "Heart, heart, star",
+                        "ur": "Dil, dil, tara"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v8-lesson-3-3-p1-o1",
+                      "label": {
+                        "en": "Star, star, heart",
+                        "ur": "Tara, tara, dil"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v8-lesson-3-3-p1-o2",
+                      "label": {
+                        "en": "Heart, star, star",
+                        "ur": "Dil, tara, tara"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "The group that repeats is the pattern.",
+                    "ur": "Jo group dohrata hai wahi naqsh hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v8-lesson-3-4",
+              "title": {
+                "en": "Patterns around us",
+                "ur": "ہمارے ارد گرد نقش"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v8-lesson-3-4-t1",
+                  "caption": {
+                    "en": "A rug, a fence and a brick wall all show patterns.",
+                    "ur": "Chatai, jaali aur eenton ki deewar par naqsh hote hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v8-lesson-3-4-p1",
+                  "prompt": {
+                    "en": "Tap the thing with a pattern.",
+                    "ur": "Naqsh wali cheez chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v8-lesson-3-4-p1-o0",
+                      "label": {
+                        "en": "A brick wall",
+                        "ur": "Eenton ki deewar"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v8-lesson-3-4-p1-o1",
+                      "label": {
+                        "en": "A plain stone",
+                        "ur": "Sada pathar"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v8-lesson-3-4-p1-o2",
+                      "label": {
+                        "en": "A puddle",
+                        "ur": "Paani ka gaddha"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Bricks repeat in rows.",
+                    "ur": "Eentein qataaron mein dohrati hain."
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     }

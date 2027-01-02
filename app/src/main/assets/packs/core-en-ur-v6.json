@@ -539,6 +539,305 @@
               ]
             }
           ]
+        },
+        {
+          "id": "core-en-ur-v6-chapter-3",
+          "title": {
+            "en": "The Five Pillars",
+            "ur": "اسلام کے پنج ارکان"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v6-lesson-3-1",
+              "title": {
+                "en": "Five pillars",
+                "ur": "پانچ ارکان"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v6-lesson-3-1-t1",
+                  "caption": {
+                    "en": "Islam has five pillars, and we can count them on one hand.",
+                    "ur": "Islam ke panj arkan hain, ek haath par gin sakte hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v6-lesson-3-1-p1",
+                  "prompt": {
+                    "en": "Tap how many pillars there are.",
+                    "ur": "Arkan ki tadaad chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v6-lesson-3-1-p1-o0",
+                      "label": {
+                        "en": "Five",
+                        "ur": "پانچ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v6-lesson-3-1-p1-o1",
+                      "label": {
+                        "en": "Three",
+                        "ur": "تین"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v6-lesson-3-1-p1-o2",
+                      "label": {
+                        "en": "Ten",
+                        "ur": "دس"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "We count them one to five.",
+                    "ur": "Ek se panch tak gin lein."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v6-lesson-3-2",
+              "title": {
+                "en": "Prayer five times",
+                "ur": "پانچ وقت کی نماز"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v6-lesson-3-2-t1",
+                  "caption": {
+                    "en": "Muslims pray five times every day.",
+                    "ur": "Musallmaan roz panch waqt namaz parhte hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v6-lesson-3-2-p1",
+                  "prompt": {
+                    "en": "Tap how often we pray.",
+                    "ur": "Namaz ki frequency chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v6-lesson-3-2-p1-o0",
+                      "label": {
+                        "en": "Once a week",
+                        "ur": "Hafte mein ek"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v6-lesson-3-2-p1-o1",
+                      "label": {
+                        "en": "Five times a day",
+                        "ur": "Roz panch waqt"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v6-lesson-3-2-p1-o2",
+                      "label": {
+                        "en": "Once a year",
+                        "ur": "Saal mein ek"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "Fajr is the first prayer of the day.",
+                    "ur": "Fajr din ki pehli namaz hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v6-lesson-3-3",
+              "title": {
+                "en": "Zakat gives to the needy",
+                "ur": "زکوٰۃ"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v6-lesson-3-3-t1",
+                  "caption": {
+                    "en": "Zakat means sharing wealth with those who need it.",
+                    "ur": "Zakat ka matlab zaroorat mandon ke saath maal baantna."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v6-lesson-3-3-p1",
+                  "prompt": {
+                    "en": "Tap what zakat does.",
+                    "ur": "Zakat ka kaam chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v6-lesson-3-3-p1-o0",
+                      "label": {
+                        "en": "Shares with the needy",
+                        "ur": "Zaroorat mandon ko deta hai"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v6-lesson-3-3-p1-o1",
+                      "label": {
+                        "en": "Saves for a toy",
+                        "ur": "Khilonay ke liye bachata hai"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v6-lesson-3-3-p1-o2",
+                      "label": {
+                        "en": "Counts stars",
+                        "ur": "Sitaron ko ginata hai"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Zakat helps poor people.",
+                    "ur": "Zakat gareebon ki madad karti hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v6-lesson-3-4",
+              "title": {
+                "en": "Fasting in Ramadan",
+                "ur": "رمضان کا روزہ"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v6-lesson-3-4-t1",
+                  "caption": {
+                    "en": "In Ramadan we fast during the day.",
+                    "ur": "Ramadan mein hum din mein roza rakhte hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v6-lesson-3-4-p1",
+                  "prompt": {
+                    "en": "Tap the month of fasting.",
+                    "ur": "Rozay ka mahina chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v6-lesson-3-4-p1-o0",
+                      "label": {
+                        "en": "Ramadan",
+                        "ur": "رمضان"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v6-lesson-3-4-p1-o1",
+                      "label": {
+                        "en": "Shawwal",
+                        "ur": "شوال"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v6-lesson-3-4-p1-o2",
+                      "label": {
+                        "en": "Muharram",
+                        "ur": "محرم"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "We break the fast at sunset.",
+                    "ur": "Suraj doobne par iftar karte hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v6-lesson-3-5",
+              "title": {
+                "en": "Hajj to Makkah",
+                "ur": "حج"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v6-lesson-3-5-t1",
+                  "caption": {
+                    "en": "Hajj is a journey to Makkah.",
+                    "ur": "Hajj Makkah ka safar hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v6-lesson-3-5-p1",
+                  "prompt": {
+                    "en": "Tap the city of Hajj.",
+                    "ur": "Hajj ka sheher chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v6-lesson-3-5-p1-o0",
+                      "label": {
+                        "en": "Madinah",
+                        "ur": "مدینہ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v6-lesson-3-5-p1-o1",
+                      "label": {
+                        "en": "Makkah",
+                        "ur": "مکہ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v6-lesson-3-5-p1-o2",
+                      "label": {
+                        "en": "Lahore",
+                        "ur": "لاہور"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "Hajj is a special journey for Muslims.",
+                    "ur": "Hajj musalmaan ka khaas safar hai."
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     }

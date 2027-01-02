@@ -712,6 +712,300 @@
               ]
             }
           ]
+        },
+        {
+          "id": "core-en-ur-v10-chapter-4",
+          "title": {
+            "en": "Plants Around Us",
+            "ur": "ہمارے ارد گرد پودے"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v10-lesson-4-1",
+              "title": {
+                "en": "Roots drink water",
+                "ur": "جڑیں پانی پیتی ہیں"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v10-lesson-4-1-t1",
+                  "caption": {
+                    "en": "Roots hold the plant and drink water.",
+                    "ur": "Jadein paudhe ko pakadti hain aur paani peeti hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v10-lesson-4-1-p1",
+                  "prompt": {
+                    "en": "Tap the part that drinks water.",
+                    "ur": "Paani peene wala hissa chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v10-lesson-4-1-p1-o0",
+                      "label": {
+                        "en": "Leaves",
+                        "ur": "Patte"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v10-lesson-4-1-p1-o1",
+                      "label": {
+                        "en": "Roots",
+                        "ur": "Jadein"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v10-lesson-4-1-p1-o2",
+                      "label": {
+                        "en": "Flower",
+                        "ur": "Phool"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "Roots grow down into the soil.",
+                    "ur": "Jadein neeche mitti mein jati hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v10-lesson-4-2",
+              "title": {
+                "en": "Leaves make food",
+                "ur": "پتے کھانا بناتے ہیں"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v10-lesson-4-2-t1",
+                  "caption": {
+                    "en": "Leaves use sunlight to make food for the plant.",
+                    "ur": "Pte dhoop se paudhe ka khana banate hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v10-lesson-4-2-p1",
+                  "prompt": {
+                    "en": "Tap the part that makes food.",
+                    "ur": "Khana banane wala hissa chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v10-lesson-4-2-p1-o0",
+                      "label": {
+                        "en": "Leaves",
+                        "ur": "Patte"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v10-lesson-4-2-p1-o1",
+                      "label": {
+                        "en": "Roots",
+                        "ur": "Jadein"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v10-lesson-4-2-p1-o2",
+                      "label": {
+                        "en": "Stone",
+                        "ur": "Pathar"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Green leaves need sunlight.",
+                    "ur": "Hare patton ko dhoop chahiye."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v10-lesson-4-3",
+              "title": {
+                "en": "The stem stands it up",
+                "ur": "تنے پودھا کھڑا رکھتا ہے"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v10-lesson-4-3-t1",
+                  "caption": {
+                    "en": "The stem carries water up to the leaves.",
+                    "ur": "Tana paani oonchion tak le jata hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v10-lesson-4-3-p1",
+                  "prompt": {
+                    "en": "Tap the part that carries water up.",
+                    "ur": "Paani oopar le jane wala hissa chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v10-lesson-4-3-p1-o0",
+                      "label": {
+                        "en": "Flower",
+                        "ur": "Phool"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v10-lesson-4-3-p1-o1",
+                      "label": {
+                        "en": "Root",
+                        "ur": "Jad"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v10-lesson-4-3-p1-o2",
+                      "label": {
+                        "en": "Stem",
+                        "ur": "Tana"
+                      }
+                    }
+                  ],
+                  "correctIndex": 2,
+                  "hint": {
+                    "en": "A strong stem holds leaves high.",
+                    "ur": "Mazboot tana patton ko ooncha rakhta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v10-lesson-4-4",
+              "title": {
+                "en": "Flowers make fruit",
+                "ur": "پھول سے پھل"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v10-lesson-4-4-t1",
+                  "caption": {
+                    "en": "A flower can become a fruit with seeds.",
+                    "ur": "Phool beej wala phal ban sakta hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v10-lesson-4-4-p1",
+                  "prompt": {
+                    "en": "Tap what a flower can become.",
+                    "ur": "Phool kya ban sakta hai chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v10-lesson-4-4-p1-o0",
+                      "label": {
+                        "en": "A fruit",
+                        "ur": "Phal"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v10-lesson-4-4-p1-o1",
+                      "label": {
+                        "en": "A stone",
+                        "ur": "Pathar"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v10-lesson-4-4-p1-o2",
+                      "label": {
+                        "en": "A pot",
+                        "ur": "Degh"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Fruits carry seeds.",
+                    "ur": "Phal mein beeje hoti hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v10-lesson-4-5",
+              "title": {
+                "en": "Shade from a tree",
+                "ur": "در کا سایہ"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v10-lesson-4-5-t1",
+                  "caption": {
+                    "en": "A big tree gives cool shade.",
+                    "ur": "Bara darakht thanda saya deta hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v10-lesson-4-5-p1",
+                  "prompt": {
+                    "en": "Tap what a tree gives on a hot day.",
+                    "ur": "Garm din mein darakht ki cheez chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v10-lesson-4-5-p1-o0",
+                      "label": {
+                        "en": "Shade",
+                        "ur": "Saya"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v10-lesson-4-5-p1-o1",
+                      "label": {
+                        "en": "Smoke",
+                        "ur": "Dhuaan"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v10-lesson-4-5-p1-o2",
+                      "label": {
+                        "en": "Noise",
+                        "ur": "Awaaz"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Shade keeps us cool.",
+                    "ur": "Saya thand rakhta hai."
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     }

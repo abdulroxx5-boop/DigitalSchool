@@ -715,6 +715,305 @@
               ]
             }
           ]
+        },
+        {
+          "id": "core-en-ur-v5-chapter-4",
+          "title": {
+            "en": "Cities and Places",
+            "ur": "شہر اور جگہیں"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v5-lesson-4-1",
+              "title": {
+                "en": "Lahore",
+                "ur": "لاہور"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v5-lesson-4-1-t1",
+                  "caption": {
+                    "en": "Lahore has the Badshahi Mosque and Minar-e-Pakistan.",
+                    "ur": "Lahore mein Badshahi Masjid aur Minar-e-Pakistan hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v5-lesson-4-1-p1",
+                  "prompt": {
+                    "en": "Tap the city with the Badshahi Mosque.",
+                    "ur": "Badshahi Masjid wala sheher chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v5-lesson-4-1-p1-o0",
+                      "label": {
+                        "en": "Lahore",
+                        "ur": "لاہور"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v5-lesson-4-1-p1-o1",
+                      "label": {
+                        "en": "Quetta",
+                        "ur": "کوئٹہ"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v5-lesson-4-1-p1-o2",
+                      "label": {
+                        "en": "Sukkur",
+                        "ur": "سکھر"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Lahore is in Punjab.",
+                    "ur": "Lahore Punjab mein hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v5-lesson-4-2",
+              "title": {
+                "en": "Karachi",
+                "ur": "کراچی"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v5-lesson-4-2-t1",
+                  "caption": {
+                    "en": "Karachi is a big city beside the sea.",
+                    "ur": "Karachi samandar ke paas bara sheher hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v5-lesson-4-2-p1",
+                  "prompt": {
+                    "en": "Tap the city beside the sea.",
+                    "ur": "Samandar ke paas wala sheher chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v5-lesson-4-2-p1-o0",
+                      "label": {
+                        "en": "Islamabad",
+                        "ur": "اسلام آباد"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v5-lesson-4-2-p1-o1",
+                      "label": {
+                        "en": "Karachi",
+                        "ur": "کراچی"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v5-lesson-4-2-p1-o2",
+                      "label": {
+                        "en": "Multan",
+                        "ur": "ملتان"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "Ships come to Karachi port.",
+                    "ur": "Karchi bandargah par jahaz aate hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v5-lesson-4-3",
+              "title": {
+                "en": "Islamabad",
+                "ur": "اسلام آباد"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v5-lesson-4-3-t1",
+                  "caption": {
+                    "en": "Islamabad is the capital of Pakistan.",
+                    "ur": "Islamabad Pakistan ka darulkukiyat hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v5-lesson-4-3-p1",
+                  "prompt": {
+                    "en": "Tap the capital city.",
+                    "ur": "Darulkukiyat sheher chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v5-lesson-4-3-p1-o0",
+                      "label": {
+                        "en": "Islamabad",
+                        "ur": "اسلام آباد"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v5-lesson-4-3-p1-o1",
+                      "label": {
+                        "en": "Peshawar",
+                        "ur": "پشاور"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v5-lesson-4-3-p1-o2",
+                      "label": {
+                        "en": "Gilgit",
+                        "ur": "گلگت"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "The capital is where the country is governed.",
+                    "ur": "Darulkukiyat mein mulk chalta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v5-lesson-4-4",
+              "title": {
+                "en": "The northern mountains",
+                "ur": "شمالی پہاڑ"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v5-lesson-4-4-t1",
+                  "caption": {
+                    "en": "High mountains are in the north of Pakistan.",
+                    "ur": "Pakistan ke shumal oonche pahar hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v5-lesson-4-4-p1",
+                  "prompt": {
+                    "en": "Tap what the north has.",
+                    "ur": "Shumal ki cheez chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v5-lesson-4-4-p1-o0",
+                      "label": {
+                        "en": "High mountains",
+                        "ur": "Oonche pahar"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v5-lesson-4-4-p1-o1",
+                      "label": {
+                        "en": "Wide sea",
+                        "ur": "Chora samandar"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v5-lesson-4-4-p1-o2",
+                      "label": {
+                        "en": "Flat desert",
+                        "ur": "Hamwar registan"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Snow falls on the high mountains.",
+                    "ur": "Oonche paharon par barf girti hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v5-lesson-4-5",
+              "title": {
+                "en": "The Thar desert",
+                "ur": "صحرائے تھر"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v5-lesson-4-5-t1",
+                  "caption": {
+                    "en": "The Thar is a desert with sand and little rain.",
+                    "ur": "Thar ret wali jagah hai, kam barish hoti hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v5-lesson-4-5-p1",
+                  "prompt": {
+                    "en": "Tap what a desert has mostly.",
+                    "ur": "Registan mein zyada kya hota hai."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v5-lesson-4-5-p1-o0",
+                      "label": {
+                        "en": "Sand",
+                        "ur": "Ret"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v5-lesson-4-5-p1-o1",
+                      "label": {
+                        "en": "Snow",
+                        "ur": "Barf"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v5-lesson-4-5-p1-o2",
+                      "label": {
+                        "en": "River water",
+                        "ur": "Darya ka paani"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Deserts get very little rain.",
+                    "ur": "Registan mein bohat kam barish hoti hai."
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     }

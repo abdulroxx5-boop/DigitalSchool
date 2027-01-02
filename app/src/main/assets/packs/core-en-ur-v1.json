@@ -3105,6 +3105,300 @@
               ]
             }
           ]
+        },
+        {
+          "id": "core-en-ur-v1-chapter-6",
+          "title": {
+            "en": "Describing Words",
+            "ur": "بتانے والے لفظ"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v1-lesson-6-1",
+              "title": {
+                "en": "Big and small",
+                "ur": "بڑا اور چھوٹا"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-6-1-t1",
+                  "caption": {
+                    "en": "A big word tells us about size.",
+                    "ur": "Bara lafz size batata hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-6-1-p1",
+                  "prompt": {
+                    "en": "Tap the describing word.",
+                    "ur": "Batane wala lafz chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-6-1-p1-o0",
+                      "label": {
+                        "en": "Small",
+                        "ur": "Small"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-6-1-p1-o1",
+                      "label": {
+                        "en": "Run",
+                        "ur": "Run"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-6-1-p1-o2",
+                      "label": {
+                        "en": "Jump",
+                        "ur": "Jump"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Big and small describe size.",
+                    "ur": "Bara aur chhota size batate hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-6-2",
+              "title": {
+                "en": "Tall and short",
+                "ur": "لمبا اور چھوٹا"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-6-2-t1",
+                  "caption": {
+                    "en": "A tree is tall. A bush is short.",
+                    "ur": "Darakht lamba hai. Jhari choti hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-6-2-p1",
+                  "prompt": {
+                    "en": "Tap the word for a tree.",
+                    "ur": "Darakht ke liye lafz chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-6-2-p1-o0",
+                      "label": {
+                        "en": "Short",
+                        "ur": "Chhota"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-6-2-p1-o1",
+                      "label": {
+                        "en": "Tall",
+                        "ur": "Lamba"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-6-2-p1-o2",
+                      "label": {
+                        "en": "Cold",
+                        "ur": "Thanda"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "Tall things reach up high.",
+                    "ur": "Lambi cheezein oonchi hoti hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-6-3",
+              "title": {
+                "en": "Soft and hard",
+                "ur": "نرم اور سخت"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-6-3-t1",
+                  "caption": {
+                    "en": "A pillow is soft. A stone is hard.",
+                    "ur": "Takiya naram hai. Pathar sakht hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-6-3-p1",
+                  "prompt": {
+                    "en": "Tap the soft thing.",
+                    "ur": "Naram cheez chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-6-3-p1-o0",
+                      "label": {
+                        "en": "Stone",
+                        "ur": "Pathar"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-6-3-p1-o1",
+                      "label": {
+                        "en": "Iron",
+                        "ur": "Lohe"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-6-3-p1-o2",
+                      "label": {
+                        "en": "Pillow",
+                        "ur": "Takiya"
+                      }
+                    }
+                  ],
+                  "correctIndex": 2,
+                  "hint": {
+                    "en": "Soft things change shape when we press.",
+                    "ur": "Naram cheez dabane se badal jati hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-6-4",
+              "title": {
+                "en": "Fast and slow",
+                "ur": "تیز اور سست"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-6-4-t1",
+                  "caption": {
+                    "en": "A plane is fast. A snail is slow.",
+                    "ur": "Jahaz tez hai. Ghongha sust hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-6-4-p1",
+                  "prompt": {
+                    "en": "Tap the slow animal.",
+                    "ur": "Sust janwar chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-6-4-p1-o0",
+                      "label": {
+                        "en": "Snail",
+                        "ur": "Ghonga"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-6-4-p1-o1",
+                      "label": {
+                        "en": "Plane",
+                        "ur": "Jahaz"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-6-4-p1-o2",
+                      "label": {
+                        "en": "Car",
+                        "ur": "Car"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Slow takes more time.",
+                    "ur": "Sust kaam mein zyada waqt lagta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-6-5",
+              "title": {
+                "en": "Happy and sad",
+                "ur": "خوش اور اداس"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-6-5-t1",
+                  "caption": {
+                    "en": "We feel happy when we play. We feel sad when we fall.",
+                    "ur": "Khelne par khushi milti hai. Girne par dukh hota hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-6-5-p1",
+                  "prompt": {
+                    "en": "Tap how a child feels after a fall.",
+                    "ur": "Girne ke baad kaisa lagta hai."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-6-5-p1-o0",
+                      "label": {
+                        "en": "Happy",
+                        "ur": "Khush"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-6-5-p1-o1",
+                      "label": {
+                        "en": "Sad",
+                        "ur": "Udaas"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-6-5-p1-o2",
+                      "label": {
+                        "en": "Hungry",
+                        "ur": "Bhooka"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "Feeling sad is okay; a grown-up can help.",
+                    "ur": "Udaas hona theek hai; bara madad karta hai."
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     }

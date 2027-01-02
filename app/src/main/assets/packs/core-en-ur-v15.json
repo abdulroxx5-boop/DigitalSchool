@@ -998,6 +998,243 @@
               ]
             }
           ]
+        },
+        {
+          "id": "core-en-ur-v15-chapter-5",
+          "title": {
+            "en": "Listening Well",
+            "ur": "اچھا سننا"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v15-lesson-5-1",
+              "title": {
+                "en": "Eyes and ears listen",
+                "ur": "آنکھیں اور کان سنتے ہیں"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v15-lesson-5-1-t1",
+                  "caption": {
+                    "en": "We listen with ears and look with eyes.",
+                    "ur": "Hum kaan se sunte aur aankh se dekhte hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v15-lesson-5-1-p1",
+                  "prompt": {
+                    "en": "Tap what we use to listen.",
+                    "ur": "Sunne ke liye kaam chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v15-lesson-5-1-p1-o0",
+                      "label": {
+                        "en": "Ears",
+                        "ur": "Kaan"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-5-1-p1-o1",
+                      "label": {
+                        "en": "Nose",
+                        "ur": "Naak"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-5-1-p1-o2",
+                      "label": {
+                        "en": "Hair",
+                        "ur": "Baal"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Looking at the speaker helps listening.",
+                    "ur": "Boltay hue ko dekhna sunne mein madad karta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v15-lesson-5-2",
+              "title": {
+                "en": "Wait for your turn",
+                "ur": "باری کا انتظار"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v15-lesson-5-2-t1",
+                  "caption": {
+                    "en": "We wait until the speaker stops, then we talk.",
+                    "ur": "Hum bolne wale ke rukne ka intezaar karte hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v15-lesson-5-2-p1",
+                  "prompt": {
+                    "en": "Tap the good listening habit.",
+                    "ur": "Achi aadat chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v15-lesson-5-2-p1-o0",
+                      "label": {
+                        "en": "Wait for your turn",
+                        "ur": "Baari ka intezaar"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-5-2-p1-o1",
+                      "label": {
+                        "en": "Talk over them",
+                        "ur": "Upar se bolein"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-5-2-p1-o2",
+                      "label": {
+                        "en": "Walk away",
+                        "ur": "Chale jayein"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "A turn makes everyone heard.",
+                    "ur": "Baari se sab ki baat suni jati hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v15-lesson-5-3",
+              "title": {
+                "en": "Show you are listening",
+                "ur": "سننا ظاہر کریں"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v15-lesson-5-3-t1",
+                  "caption": {
+                    "en": "Nodding shows we heard the story.",
+                    "ur": "Sir hilane se pata chalta hai ke humne suna."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v15-lesson-5-3-p1",
+                  "prompt": {
+                    "en": "Tap what shows we listened.",
+                    "ur": "Sunna zahir karne wali cheez chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v15-lesson-5-3-p1-o0",
+                      "label": {
+                        "en": "Close eyes",
+                        "ur": "Aankhein band karein"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-5-3-p1-o1",
+                      "label": {
+                        "en": "Nod and answer",
+                        "ur": "Sir hila kar jawab dein"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-5-3-p1-o2",
+                      "label": {
+                        "en": "Play with a toy",
+                        "ur": "Khelonay se khelein"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "Answering shows we were listening.",
+                    "ur": "Jawab dene se pata chalta hai hum sun rahe the."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v15-lesson-5-4",
+              "title": {
+                "en": "Repeat what you heard",
+                "ur": "سنا ہوا دہرائیں"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v15-lesson-5-4-t1",
+                  "caption": {
+                    "en": "We can say the instruction back in our own words.",
+                    "ur": "Hum kahi hui baat apne alfaazon mein keh sakte hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v15-lesson-5-4-p1",
+                  "prompt": {
+                    "en": "Tap how to check we heard right.",
+                    "ur": "Sahih sunne ki tafteeq chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v15-lesson-5-4-p1-o0",
+                      "label": {
+                        "en": "Say it back",
+                        "ur": "Wapas kahein"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-5-4-p1-o1",
+                      "label": {
+                        "en": "Guess and run",
+                        "ur": "Andaze se bhaago"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v15-lesson-5-4-p1-o2",
+                      "label": {
+                        "en": "Ignore it",
+                        "ur": "Tawajjo na dein"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Repeating shows real listening.",
+                    "ur": "Dohrane se asli sunai zahir hoti hai."
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     }

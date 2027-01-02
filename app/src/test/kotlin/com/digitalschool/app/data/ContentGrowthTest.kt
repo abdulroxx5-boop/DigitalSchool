@@ -40,6 +40,19 @@ class ContentGrowthTest {
         "Mouse and Keyboard",
         "Lines and Shapes",
         "Transport Around Us",
+        // batch 2
+        "Describing Words",
+        "Ginti: Ek se Das",
+        "Compare and Measure",
+        "Water and Air",
+        "Cities and Places",
+        "The Five Pillars",
+        "Sukoon",
+        "Patterns",
+        "Drawing on the Computer",
+        "Plants Around Us",
+        "Feeling Words",
+        "Listening Well",
     )
 
     private fun packs(): List<JsonObject> =
@@ -76,7 +89,7 @@ class ContentGrowthTest {
     @Test
     fun `the shipped floor of authored lessons holds`() {
         val total = packs().sumOf { lessons(it).size }
-        assertTrue("expected at least 313 authored lessons, found $total", total >= 313)
+        assertTrue("expected at least 369 authored lessons, found $total", total >= 369)
     }
 
     @Test

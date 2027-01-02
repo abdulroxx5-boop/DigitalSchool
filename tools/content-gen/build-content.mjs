@@ -15,7 +15,7 @@
  *   node tools/content-gen/build-content.mjs --check      # validate committed packs
  *
  * In --check mode it prints exactly:
- *   Content OK: 15 packs, 313 lessons, 0 errors
+ *   Content OK: 15 packs, 369 lessons, 0 errors
  *   when every pack passes the same conformance rules the Android PackValidator
  *   enforces at runtime (schemaVersion 1, unique ids, valid class levels,
  *   bilingual text on every step, valid pick steps).
@@ -24,14 +24,16 @@
 import fs from 'fs';
 import path from 'path';
 import { EXTRA_CHAPTERS } from './extra-content.mjs';
+import { EXTRA_CHAPTERS_BATCH_2 } from './extra-content-batch2.mjs';
 
 const ROOT = process.cwd();
 const OUT_DIR = path.join(ROOT, 'app/src/main/assets/packs');
 const EXPECTED_PACKS = 15;
-// 258 authored lessons (2027-01-02 and earlier) + 55 authored lessons of `extra-content.mjs`.
+// 258 authored lessons (earlier batches) + 55 of `extra-content.mjs` + 56 of
+// `extra-content-batch2.mjs` = 369, every one of them written by hand.
 // This number is a *floor of real content*, never a padding target any more: the review-padding
 // loop that used to invent "Review: …" lessons to reach it is gone (ledger R7).
-const EXPECTED_LESSONS = 313;
+const EXPECTED_LESSONS = 369;
 const SEED = 0xC0DE1AB1;
 
 const CLASSES = ['PLAYGROUP', 'NURSERY', 'KINDERGARTEN', 'ADVANCED', 'GRADE1'];
@@ -1233,13 +1235,18 @@ function validatePack(pack) {
 // ---------------------------------------------------------------------------
 
 /**
- * Appends the authored content-growth chapters of `extra-content.mjs` to their subject.
+ * Appends the authored content-growth chapters (`extra-content.mjs`, `extra-content-batch2.mjs`)
+ * to their subject.
  * Chapter ids are derived from the position (`<packId>-chapter-N`) exactly like every other
  * chapter, so an appended chapter needs no id bookkeeping here.
  */
 function applyExtraChapters() {
+  // Batch order is the chapter order in the pack: batch 1 first, then batch 2.
+  const batches = [EXTRA_CHAPTERS, EXTRA_CHAPTERS_BATCH_2];
   for (const subject of SUBJECTS) {
-    for (const chapter of EXTRA_CHAPTERS[subject.packId] || []) subject.chapters.push(chapter);
+    for (const batch of batches) {
+      for (const chapter of batch[subject.packId] || []) subject.chapters.push(chapter);
+    }
   }
 }
 
