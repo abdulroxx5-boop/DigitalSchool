@@ -18,7 +18,11 @@ private val Context.parentSecurityDataStore by preferencesDataStore(name = "pare
  * Persisted parent PIN state: salted hashes only, persisted lockout so an app restart cannot
  * bypass it, and a one-time recovery code that can remove the PIN when forgotten.
  */
-class ParentSecurityStore(private val context: Context) {
+class ParentSecurityStore(
+    private val context: Context,
+    // Injectable clock so lockout expiry is testable without real-time waits; production uses wall time.
+    private val nowMillis: () -> Long = { System.currentTimeMillis() },
+) {
 
     data class PinSnapshot(
         val hasPin: Boolean,
@@ -80,7 +84,7 @@ class ParentSecurityStore(private val context: Context) {
 
     suspend fun unlock(pin: String): UnlockResult {
         val snap = currentSnapshot()
-        val now = System.currentTimeMillis()
+        val now = nowMillis()
         val locked = LockoutPolicy.isLocked(snap.lockoutUntilMillis, now)
         if (locked) {
             return UnlockResult.Locked(LockoutPolicy.secondsRemaining(snap.lockoutUntilMillis, now))

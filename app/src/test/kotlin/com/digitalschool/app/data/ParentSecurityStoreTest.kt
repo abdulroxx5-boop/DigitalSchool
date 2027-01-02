@@ -2,7 +2,6 @@ package com.digitalschool.app.data
 
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
-import java.time.Duration
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -11,23 +10,27 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
-import org.robolectric.shadows.ShadowSystemClock
 
 /**
  * S1 regression: after a PIN lockout expires, the failed-attempt count restarts.
  * Previously the store always passed `wasLocked = false`, so the first wrong PIN after an
  * expired lockout was counted as attempt 6 and immediately re-locked the parent out.
- * The clock is advanced with Robolectric's shadow clock (no real 60-second wait).
+ * Time is controlled through the store's injectable clock (no real 60-second wait, and no
+ * dependence on Robolectric's shadow-clock semantics).
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 class ParentSecurityStoreTest {
 
     private val context: Context = ApplicationProvider.getApplicationContext()
-    private val store = ParentSecurityStore(context)
+
+    /** Mutable fake wall clock (epoch millis), starting at a fixed realistic instant. */
+    private var fakeNow = 1_700_000_000_000L
+    private val store = ParentSecurityStore(context) { fakeNow }
 
     @Before
     fun setUp() = runBlocking {
+        fakeNow = 1_700_000_000_000L
         // Fresh PIN each test: setupPin also zeroes the attempt count and any lockout.
         store.setupPin("1234")
         Unit
@@ -51,7 +54,7 @@ class ParentSecurityStoreTest {
         repeat(5) { store.unlock("9999") }
         assertTrue(store.unlock("9999") is ParentSecurityStore.UnlockResult.Locked)
 
-        ShadowSystemClock.advanceBy(Duration.ofSeconds(61))
+        fakeNow += 61_000L // one second past the 60-second lockout window
 
         val afterExpiry = store.unlock("9999")
         assertTrue(
