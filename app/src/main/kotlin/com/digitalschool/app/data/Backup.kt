@@ -1,5 +1,6 @@
 package com.digitalschool.app.data
 
+import com.digitalschool.app.engine.AttemptKind
 import com.digitalschool.app.model.ClassLevel
 import java.util.UUID
 import kotlinx.serialization.Serializable
@@ -75,6 +76,7 @@ object BackupValidator {
         val problems = mutableListOf<String>()
         if (payload.schemaVersion != BackupCodec.SCHEMA_VERSION) problems += "unsupported schemaVersion ${payload.schemaVersion}"
         if (payload.app != BackupCodec.APP_ID) problems += "not a Digital School backup (app=${payload.app})"
+        if (payload.exportedAtMillis <= 0) problems += "invalid exportedAtMillis"
         val ids = payload.children.map { it.id }.toSet()
         if (payload.children.isEmpty() && (
                 payload.events.isNotEmpty() || payload.bookmarks.isNotEmpty() ||
@@ -89,6 +91,24 @@ object BackupValidator {
             if (child.lessonLanguage !in listOf("en", "ur")) problems += "child ${child.id}: lessonLanguage must be en or ur"
             if (child.avatarIndex !in 0..MAX_AVATAR) problems += "child ${child.id}: avatarIndex out of range"
             if (child.createdAtMillis <= 0) problems += "child ${child.id}: invalid createdAtMillis"
+        }
+        // Event types and attempt kinds are enum names in the app: anything else would crash
+        // the import path (valueOf) or silently corrupt history, so it is rejected here.
+        val eventTypes = AppStore.SessionEventType.entries.map { it.name }.toSet()
+        payload.events.forEach { event ->
+            if (event.type !in eventTypes) problems += "event for child ${event.childId}: unknown type ${event.type}"
+            if (event.atMillis <= 0) problems += "event for child ${event.childId}: invalid atMillis"
+        }
+        val attemptKinds = AttemptKind.entries.map { it.name }.toSet()
+        payload.attempts.forEach { attempt ->
+            if (attempt.kind !in attemptKinds) problems += "attempt for child ${attempt.childId}: unknown kind ${attempt.kind}"
+            if (attempt.atMillis <= 0) problems += "attempt for child ${attempt.childId}: invalid atMillis"
+        }
+        payload.progress.forEach { row ->
+            if (row.completedAtMillis <= 0) problems += "progress for child ${row.childId}: invalid completedAtMillis"
+        }
+        payload.completions.forEach { row ->
+            if (row.completedAtMillis <= 0) problems += "completion for child ${row.childId}: invalid completedAtMillis"
         }
         (payload.events.map { it.childId } + payload.bookmarks.map { it.childId } + payload.attempts.map { it.childId } +
             payload.progress.map { it.childId } + payload.completions.map { it.childId })

@@ -31,6 +31,8 @@ class MainActivity : AppCompatActivity() {
 
     override fun onPause() {
         super.onPause()
+        // Nothing may keep playing (or hold audio focus) while the app is in the background.
+        com.digitalschool.app.audio.NarrationPlayer.stopAll()
         AppStore.pauseSession()
     }
 }

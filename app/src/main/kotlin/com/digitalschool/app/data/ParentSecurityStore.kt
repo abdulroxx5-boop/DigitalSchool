@@ -99,7 +99,10 @@ class ParentSecurityStore(private val context: Context) {
             }
             return UnlockResult.Success
         }
-        val newAttempts = LockoutPolicy.onFail(snap.failedAttempts, wasLocked = false)
+        // A lockout that has expired (we returned early above while still locked) restarts the
+        // count: the first failure after expiry counts as attempt 1, not as a continuation.
+        val wasLocked = snap.lockoutUntilMillis > 0L
+        val newAttempts = LockoutPolicy.onFail(snap.failedAttempts, wasLocked = wasLocked)
         val lockUntil = LockoutPolicy.lockoutUntilMillis(newAttempts, now)
         context.parentSecurityDataStore.edit { p ->
             p[Keys.FAILED_ATTEMPTS] = newAttempts

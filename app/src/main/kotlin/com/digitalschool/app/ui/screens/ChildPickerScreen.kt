@@ -20,12 +20,10 @@ import com.digitalschool.app.data.AppStore
 import com.digitalschool.app.model.Child
 import com.digitalschool.app.model.ClassLevel
 import com.digitalschool.app.ui.components.AvatarGlyph
-import com.digitalschool.app.ui.components.BannerKind
 import com.digitalschool.app.ui.components.ChildActionButton
 import com.digitalschool.app.ui.components.DsCard
 import com.digitalschool.app.ui.components.EmptyState
 import com.digitalschool.app.ui.components.SectionHeader
-import com.digitalschool.app.ui.components.StateBanner
 import com.digitalschool.app.ui.layout.DsLandscapeFrame
 import com.digitalschool.app.ui.theme.DsSpacing
 import com.digitalschool.app.ui.theme.DsTheme
@@ -53,7 +51,6 @@ fun ChildPickerScreen(children: List<Child>, onAddChild: () -> Unit, onEnterHome
                 }
             }
             ChildActionButton(text = stringResource(R.string.picker_add), onClick = onAddChild, modifier = Modifier.fillMaxWidth())
-            StateBanner(kind = BannerKind.INFO, text = stringResource(R.string.create_temp_note))
         }
     }
 }

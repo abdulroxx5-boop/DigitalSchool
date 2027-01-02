@@ -227,6 +227,50 @@ interface CompletionDao {
     suspend fun deleteForChild(childId: String)
 }
 
+/**
+ * Accumulated foreground screen time for one child on one calendar day (epoch day).
+ * Written when a session is finalized (pause / child switch) so the total survives process
+ * death; deleted with the child. Screen time is usage data, not learning evidence, so it is
+ * deliberately not part of the backup payload.
+ */
+@Entity(
+    tableName = "screen_time_daily",
+    primaryKeys = ["childId", "dayEpoch"],
+    indices = [Index(value = ["childId"])],
+    foreignKeys = [
+        ForeignKey(
+            entity = ChildEntity::class,
+            parentColumns = ["id"],
+            childColumns = ["childId"],
+            onDelete = ForeignKey.CASCADE,
+        ),
+    ],
+)
+data class ScreenTimeDayEntity(
+    val childId: String,
+    val dayEpoch: Long,
+    val millis: Long,
+)
+
+@Dao
+interface ScreenTimeDayDao {
+    @Query("SELECT millis FROM screen_time_daily WHERE childId = :childId AND dayEpoch = :dayEpoch")
+    suspend fun millisForDay(childId: String, dayEpoch: Long): Long?
+
+    /** Atomically adds [millis] to the child's total for the day, creating the row if needed. */
+    @Query(
+        "INSERT INTO screen_time_daily (childId, dayEpoch, millis) VALUES (:childId, :dayEpoch, :millis) " +
+            "ON CONFLICT(childId, dayEpoch) DO UPDATE SET millis = millis + excluded.millis",
+    )
+    suspend fun addMillis(childId: String, dayEpoch: Long, millis: Long)
+
+    @Query("SELECT * FROM screen_time_daily WHERE childId = :childId ORDER BY dayEpoch DESC")
+    fun observeForChild(childId: String): Flow<List<ScreenTimeDayEntity>>
+
+    @Query("SELECT * FROM screen_time_daily")
+    suspend fun selectAll(): List<ScreenTimeDayEntity>
+}
+
 @Dao
 interface StoryBookmarkDao {
     @Query("SELECT * FROM story_bookmarks WHERE childId = :childId")
@@ -246,8 +290,8 @@ interface StoryBookmarkDao {
 }
 
 /**
- * App database v2. Schema JSON is exported to app/schemas (KSP arg) so future migrations are
- * non-destructive and testable; v1→v2 is an additive hand-written migration.
+ * App database v4. Schema JSON is exported to app/schemas (KSP arg) so future migrations are
+ * non-destructive and testable; every migration below is additive and hand-written.
  */
 @Database(
     entities = [
@@ -257,8 +301,9 @@ interface StoryBookmarkDao {
         AttemptEntity::class,
         LessonProgressEntity::class,
         CompletionEntity::class,
+        ScreenTimeDayEntity::class,
     ],
-    version = 3,
+    version = 4,
     exportSchema = true,
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -267,9 +312,24 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun storyBookmarkDao(): StoryBookmarkDao
     abstract fun attemptDao(): AttemptDao
     abstract fun completionDao(): CompletionDao
+    abstract fun screenTimeDayDao(): ScreenTimeDayDao
 
     companion object {
         const val NAME = "digitalschool.db"
+
+        /** v3 → v4: add per-child per-day screen time. Existing rows are untouched. */
+        val MIGRATION_3_4 = object : androidx.room.migration.Migration(3, 4) {
+            override fun migrate(db: androidx.sqlite.db.SupportSQLiteDatabase) {
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `screen_time_daily` (" +
+                        "`childId` TEXT NOT NULL, `dayEpoch` INTEGER NOT NULL, `millis` INTEGER NOT NULL, " +
+                        "PRIMARY KEY(`childId`, `dayEpoch`), " +
+                        "FOREIGN KEY(`childId`) REFERENCES `children`(`id`) " +
+                        "ON UPDATE NO ACTION ON DELETE CASCADE)",
+                )
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_screen_time_daily_childId` ON `screen_time_daily` (`childId`)")
+            }
+        }
 
         /** v2 → v3: add append-only lesson_completions. Existing rows are untouched. */
         val MIGRATION_2_3 = object : androidx.room.migration.Migration(2, 3) {
