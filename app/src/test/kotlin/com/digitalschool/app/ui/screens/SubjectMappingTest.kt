@@ -1,5 +1,7 @@
 package com.digitalschool.app.ui.screens
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Science
 import com.digitalschool.app.R
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -66,8 +68,8 @@ class SubjectMappingTest {
     fun `icons follow the same normalization`() {
         // Only Science gets the Science icon; every other pack subject gets its own.
         packSubjects.filter { it.first != "subject-science-p4" }.forEach { (id, _) ->
-            assertTrue("$id must not use the Science icon", subjectIcon(id) != androidx.compose.material.icons.Icons.Filled.Science)
+            assertTrue("$id must not use the Science icon", subjectIcon(id) != Icons.Filled.Science)
         }
-        assertEquals(androidx.compose.material.icons.Icons.Filled.Science, subjectIcon("subject-science-p4"))
+        assertEquals(Icons.Filled.Science, subjectIcon("subject-science-p4"))
     }
 }
