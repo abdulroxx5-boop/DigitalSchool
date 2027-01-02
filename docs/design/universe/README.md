@@ -67,18 +67,27 @@ already ship, and the app keeps working with no network, ever.
 8. **Accessibility is a gate, not a phase.** TalkBack, RTL, 200 % font scale, reduced motion and
    colour safety are part of every screen's definition of done.
 
-## 5 · Approval checklist (owner)
+## 5 · Decision log (owner, 31 December 2026)
 
-Please confirm or amend before implementation starts:
+The blueprint was reviewed by the owner. **D1, D2 and D4 are approved**; the remaining decisions
+keep the recommendation in this package as their working default and can be amended before the
+phase that uses them.
 
-| # | Decision | Recommendation | Your call |
+| # | Decision | Outcome | State |
 | --- | --- | --- | --- |
-| D1 | 3D runtime: keep the in-house GLES2 renderer (no new dependency) or adopt Filament/SceneView | **Keep GLES2**, run a measured spike first — see `08_ROADMAP_AND_ACCEPTANCE.md` §6 | ☐ |
-| D2 | Character fidelity in 3D sets: full 3D models vs. the approved 2D clay art composited into 3D | **2D-in-3D for v1** (matches shipped art, ~40 % of the cost) | ☐ |
-| D3 | Campus navigation: walk into a wing vs. orbit the campus | **Walk-in** with a courtyard hub | ☐ |
-| D4 | Time-of-day arc across the session (morning → evening) | **Yes, subtle** — one light rig change per session, disabled under reduced motion | ☐ |
-| D5 | Subject set order for the first environment batch | **English, Urdu, Maths, Science, Qaida** | ☐ |
-| D6 | Landscape on tablets only for the parent area? | **Landscape everywhere**, including parent tools | ☐ |
+| D1 | 3D runtime: in-house GLES2 vs Filament/SceneView | **In-house GLES2**, with a 3-day measured spike published in the evidence ledger before P1 is locked (`08_ROADMAP_AND_ACCEPTANCE.md` §6) | ✅ approved |
+| D2 | Character fidelity in 3D sets | **2D clay art composited into the 3D stage for v1** (approved art reused, light-matched tint + contact shadow); a full-3D pilot stays limited to Momo until measured evidence justifies more | ✅ approved |
+| D3 | Campus navigation | **Walk-in** from a courtyard hub (the world never becomes a map) | default (amendable before P2) |
+| D4 | Time-of-day arc across the session | **Yes, subtle** — a 2.5 s light-rig cross-fade, disabled under reduced motion and on the low tier | ✅ approved |
+| D5 | Subject set order for the first environment batch | **English, Urdu, Maths, Science, Qaida** | default (amendable before P3) |
+| D6 | Landscape everywhere, including the parent area | **Yes** | default (amendable before P6) |
+| D7 | Guardian screens (children, reports, worksheets, privacy, backup, content health) designed now or deferred | **Designed now** — they are already reachable as text in parent settings | default (amendable before P6) |
+| D8 | Letter buddies (Abc/Alif/Bey/Jeem) get 3D treatment in v1 | **No — 2D billboards only** | default (amendable before P5) |
+
+**First implementation phase (P0) scope, as approved:** landscape foundation only — manifest
+orientation lock, the deck/stage layout primitives, and the re-flow of every existing screen onto
+the landscape deck. **No new 3D content, no deleted functionality, no changed data, narration or
+curriculum.**
 
 ## 6 · How the spec maps onto the code (no changes made yet)
 

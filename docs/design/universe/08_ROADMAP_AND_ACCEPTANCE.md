@@ -18,7 +18,7 @@ How the approved blueprint becomes working software without deleting anything th
 
 ## 2 · Phases
 
-### P0 · Landscape foundation *(no new visuals)*
+### P0 · Landscape foundation *(no new visuals)* — **approved as the first implementation phase**
 
 | Item | Detail |
 | --- | --- |
@@ -128,16 +128,19 @@ How the approved blueprint becomes working software without deleting anything th
 
 ## 5 · Open decisions (owner)
 
-| # | Question | Recommendation | Status |
+| # | Question | Outcome | State |
 | --- | --- | --- | --- |
-| D1 | 3D runtime: in-house GLES2 vs Filament | In-house GLES2, with a 1-week measured spike before committing | ☐ approve |
-| D2 | Character fidelity: 2D-in-3D vs full 3D | 2D-in-3D for v1; Momo full-3D as the pilot | ☐ approve |
-| D3 | Campus navigation model | Walk-in from a courtyard hub | ☐ approve |
-| D4 | Time-of-day arc | Yes, subtle, disabled under reduced motion | ☐ approve |
-| D5 | First five wings | English, Urdu, Maths, Science, Qaida | ☐ approve |
-| D6 | Landscape everywhere including the parent area | Yes | ☐ approve |
-| D7 | Guardian screens to be designed now (children/reports/worksheets/privacy/backup/content health) or deferred | Design now (they exist in settings as text today) | ☐ approve |
-| D8 | Do the letter buddies (Abc/Alif/Bey/Jeem) get 3D treatment in v1 | No — 2D billboards only | ☐ approve |
+| D1 | 3D runtime: in-house GLES2 vs Filament | In-house GLES2, with a 3-day measured spike published in the evidence ledger before P1 is locked | ✅ approved |
+| D2 | Character fidelity: 2D-in-3D vs full 3D | 2D-in-3D for v1; Momo full-3D stays the pilot | ✅ approved |
+| D3 | Campus navigation model | Walk-in from a courtyard hub | default |
+| D4 | Time-of-day arc | Yes, subtle, disabled under reduced motion | ✅ approved |
+| D5 | First five wings | English, Urdu, Maths, Science, Qaida | default |
+| D6 | Landscape everywhere including the parent area | Yes | default |
+| D7 | Guardian screens now or deferred | Designed now (they exist in settings as text today) | default |
+| D8 | Letter buddies in 3D for v1 | No — 2D billboards only | default |
+
+**Approved first implementation phase:** **P0 only** (landscape foundation). The engine, the
+campus and the environments stay unbuilt until P0 has been reviewed.
 
 ## 6 · Measured spike for D1 (before P1 is locked)
 
