@@ -150,7 +150,12 @@ fun LessonsHubScreen(onOpenSubject: (String) -> Unit, onBack: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(DsSpacing.l),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
-                CircleIconButton(icon = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.cd_back), onClick = onBack)
+                CircleIconButton(
+                    icon = Icons.AutoMirrored.Filled.ArrowBack,
+                    contentDescription = stringResource(R.string.cd_back),
+                    onClick = onBack,
+                    modifier = Modifier.testTag("screen-back"),
+                )
                 SectionHeader(text = stringResource(R.string.lessons_title))
             }
 
@@ -183,7 +188,10 @@ fun LessonsHubScreen(onOpenSubject: (String) -> Unit, onBack: () -> Unit) {
                         )
                     }
                     subjects.forEach { subject ->
-                        ClayListCard(onClick = { onOpenSubject(subject.id) }, modifier = Modifier.fillMaxWidth()) {
+                        ClayListCard(
+                            onClick = { onOpenSubject(subject.id) },
+                            modifier = Modifier.fillMaxWidth().testTag("subject-${subject.id}"),
+                        ) {
                             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
                                 Box(
                                     modifier = Modifier
@@ -233,7 +241,12 @@ fun SubjectLessonsScreen(subjectId: String, onOpenLesson: (String) -> Unit, onBa
             verticalArrangement = Arrangement.spacedBy(DsSpacing.l),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
-                CircleIconButton(icon = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.cd_back), onClick = onBack)
+                CircleIconButton(
+                    icon = Icons.AutoMirrored.Filled.ArrowBack,
+                    contentDescription = stringResource(R.string.cd_back),
+                    onClick = onBack,
+                    modifier = Modifier.testTag("screen-back"),
+                )
                 if (subject != null) {
                     SectionHeader(text = stringResource(subjectNameRes(subject.id)))
                 }
@@ -270,7 +283,10 @@ fun SubjectLessonsScreen(subjectId: String, onOpenLesson: (String) -> Unit, onBa
                 SectionHeader(text = chapter.title.forLanguage(lang), modifier = Modifier.padding(top = DsSpacing.s))
                 lessons.forEach { lesson ->
                     val isCompleted = lesson.id in completed
-                    ClayListCard(onClick = { onOpenLesson(lesson.id) }, modifier = Modifier.fillMaxWidth()) {
+                    ClayListCard(
+                        onClick = { onOpenLesson(lesson.id) },
+                        modifier = Modifier.fillMaxWidth().testTag("lesson-${lesson.id}"),
+                    ) {
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DsSpacing.m)) {
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(text = lesson.title.forLanguage(lang), style = MaterialTheme.typography.titleMedium)

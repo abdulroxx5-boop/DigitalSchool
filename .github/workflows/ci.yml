@@ -110,7 +110,7 @@ jobs:
           RELEASE_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           RELEASE_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           RELEASE_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-        run: set -o pipefail && ./gradlew --no-daemon --stacktrace testDebugUnitTest lintDebug assembleDebug assembleRelease bundleRelease 2>&1 | tee /tmp/gradle.log
+        run: set -o pipefail && ./gradlew --no-daemon --stacktrace testDebugUnitTest lintDebug assembleDebug assembleDebugAndroidTest assembleRelease bundleRelease 2>&1 | tee /tmp/gradle.log
 
       # R8 + signing verification: the release artifacts must be minified (mapping exists
       # and the keep rules are recorded), correctly signed, and the bundle well-formed.
@@ -212,3 +212,91 @@ jobs:
           fi
           git commit -m "Record Room schema baseline from CI [skip ci]"
           git push
+
+  # ---------------------------------------------------------------------------
+  # R8: the QA journey on a real device (docs/VERIFICATION.md §7). One landscape journey —
+  # first launch -> profile -> courtyard -> lesson -> the option the pack marks correct ->
+  # the earned badge — driven through the real navigation graph, the real curriculum pack and
+  # the real persistence. Nothing here is Robolectric: it is the promise that the screens agree
+  # with each other on hardware.
+  #
+  # Emulator jobs are slow (tens of minutes) and can be flaky on shared runners, so the gate is
+  # explicit rather than accidental:
+  #   * it needs build-test, so a branch that does not even compile never burns an emulator;
+  #   * on a pull_request it is ADVISORY (continue-on-error) — the merge gate stays the unit
+  #     suite plus JourneyTagContractTest, which guards the very tags this journey taps;
+  #   * on push and manual runs it is a hard gate.
+  # If the runner has no KVM the job fails loudly instead of reporting a journey it never ran.
+  instrumented-journey:
+    name: Instrumented journey (emulator)
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    needs: build-test
+    continue-on-error: ${{ github.event_name == 'pull_request' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle (caching)
+        uses: gradle/actions/setup-gradle@v4
+
+      # No /dev/kvm means software emulation, which never finishes a boot inside the timeout:
+      # say so as an error rather than pretending the journey passed.
+      - name: Check emulator acceleration
+        run: |
+          if [ -e /dev/kvm ]; then
+            echo "KVM available — the journey will run on a hardware-accelerated emulator."
+          else
+            echo "::error::/dev/kvm is missing on this runner: the instrumented journey cannot run (docs/VERIFICATION.md §7). Do not treat this run as a pass."
+            exit 1
+          fi
+
+      - name: Assemble app + instrumented APKs
+        run: set -o pipefail && ./gradlew --no-daemon --stacktrace assembleDebug assembleDebugAndroidTest 2>&1 | tee /tmp/instrumented-build.log
+
+      - name: Drive the journey on an emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_tablet
+          disable-animations: true
+          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: |
+            adb shell pm clear com.digitalschool.app || true
+            ./gradlew --no-daemon --stacktrace connectedDebugAndroidTest
+
+      - name: Upload the instrumented report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: DigitalSchool-instrumented-journey
+          path: |
+            app/build/reports/androidTests
+            app/build/outputs/androidTest-results
+          if-no-files-found: warn
+
+      - name: Surface instrumented failures as annotations
+        if: failure()
+        run: |
+          grep -E "^e: |FAILURE: Build|Execution failed for task|Test run failed|INSTRUMENTATION" /tmp/instrumented-build.log | head -6 | while read -r line; do echo "::error::$line"; done
+          python3 - <<'PYEOF'
+          import glob
+          import xml.etree.ElementTree as ET
+          for f in glob.glob('app/build/outputs/androidTest-results/**/*.xml', recursive=True):
+              try:
+                  root = ET.parse(f).getroot()
+              except Exception:
+                  continue
+              for case in root.iter('testcase'):
+                  for fail in list(case.findall('failure')) + list(case.findall('error')):
+                      msg = (fail.get('message') or '')[:400].replace('\n', ' ')
+                      print(f"::error::JOURNEY {case.get('classname')}.{case.get('name')}: {msg}")
+          PYEOF

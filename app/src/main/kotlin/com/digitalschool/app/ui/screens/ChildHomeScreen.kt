@@ -35,6 +35,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
@@ -223,7 +224,7 @@ fun ChildHomeScreen(
                     ),
                     colors = ClayTileColors(DsColor.ClayBlueTop, DsColor.ClayBlueBottom, Color.White, Color.White.copy(alpha = 0.8f)),
                     onClick = onOpenLessons,
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.weight(1f).testTag("home-lessons"),
                 )
                 ClayTile(
                     icon = Icons.Filled.AutoStories,
@@ -286,7 +287,7 @@ fun ChildHomeScreen(
                     subtitle = stringResource(R.string.rewards_first_hint),
                     colors = ClayTileColors(DsColor.ClayOrangeTop, DsColor.ClayOrangeBottom, Color.White, Color.White.copy(alpha = 0.85f)),
                     onClick = onOpenRewards,
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.weight(1f).testTag("home-rewards"),
                 )
             }
 

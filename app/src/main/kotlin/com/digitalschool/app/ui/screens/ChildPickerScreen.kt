@@ -13,6 +13,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.digitalschool.app.R
@@ -50,7 +51,11 @@ fun ChildPickerScreen(children: List<Child>, onAddChild: () -> Unit, onEnterHome
                     ChildRow(child = child, onEnterHome = onEnterHome)
                 }
             }
-            ChildActionButton(text = stringResource(R.string.picker_add), onClick = onAddChild, modifier = Modifier.fillMaxWidth())
+            ChildActionButton(
+                text = stringResource(R.string.picker_add),
+                onClick = onAddChild,
+                modifier = Modifier.fillMaxWidth().testTag("picker-add"),
+            )
         }
     }
 }
@@ -62,7 +67,7 @@ private fun ChildRow(child: Child, onEnterHome: () -> Unit) {
             AppStore.setCurrentChild(child.id)
             onEnterHome()
         },
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().testTag("picker-child-${child.id}"),
     ) {
         Row(
             modifier = Modifier.padding(DsSpacing.m),

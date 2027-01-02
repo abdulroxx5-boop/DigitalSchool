@@ -45,6 +45,9 @@ android {
         // The whole value, UTC suffix included, must sit inside the quotes — the field is
         // written into BuildConfig.java literally (CI run 53298551203 caught this).
         buildConfigField("String", "BUILD_TIME", "\"$buildStamp UTC\"")
+        // The instrumented journey of docs/VERIFICATION.md §7 runs on a real emulator in CI's
+        // `instrumented-journey` job; no custom runner rules are needed beyond the default one.
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     // Release signing is read from CI secrets at build time — never committed (docs/RELEASE.md §3):
@@ -148,6 +151,14 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
     ksp(libs.androidx.room.compiler)
     implementation(libs.androidx.datastore.preferences)
+    // Instrumented UI journey (docs/VERIFICATION.md §7): Compose semantics driven on a real
+    // emulator. The journey launches the real MainActivity, so `compose.ui.test.manifest` (already
+    // present for debug previews) is not reused as an androidTest dependency.
+    androidTestImplementation(platform(libs.compose.bom))
+    androidTestImplementation(libs.compose.ui.test.junit4)
+    androidTestImplementation(libs.androidx.test.junit)
+    androidTestImplementation(libs.androidx.test.core)
+    androidTestImplementation(libs.androidx.test.runner)
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)
     testImplementation(libs.androidx.test.core)
