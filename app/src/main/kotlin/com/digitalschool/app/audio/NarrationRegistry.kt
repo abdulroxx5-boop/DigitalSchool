@@ -74,7 +74,7 @@ object NarrationRegistry {
     fun totalCount(): Int = entries.size
 
     /**
-     * Seeds bundled narration clips (Batch B-AC + UR-1 to 22, deduplicated). Idempotent: safe to
+     * Seeds bundled narration clips (Batch B-AC + UR-1 to 23, deduplicated). Idempotent: safe to
      * call from [AppStore.init] once and from every test.
      *
      * First 10 entries (Batch B): counting + letter A, EN + UR.
@@ -126,6 +126,7 @@ object NarrationRegistry {
      * Next 10 entries (UR-20): adad 5-8, 45-50 — number captions COMPLETE, synthetic.
      * Next 10 entries (UR-21): adad 9 — UR numbers COMPLETE + bada harf capitals A-I, synthetic.
      * Next 10 entries (UR-22): bada harf capitals J-S, synthetic.
+     * Next 10 entries (UR-23): bada harf capitals T-Z COMPLETE + rang colors jamni/neela/peela, synthetic.
      * Next 10 entries (UR-12): Urdu teach captions, synthetic.
      * Next 10 entries (UR-11): Urdu teach captions, synthetic.
      */
@@ -4108,6 +4109,86 @@ object NarrationRegistry {
                 text = "Yeh bada harf S hai.",
                 language = "ur",
                 asset = "audio/narration/ur/lesson_ur_bada_harf_s.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Yeh bada harf T hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_bada_harf_t.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Yeh bada harf U hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_bada_harf_u.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Yeh bada harf V hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_bada_harf_v.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Yeh bada harf W hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_bada_harf_w.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Yeh bada harf X hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_bada_harf_x.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Yeh bada harf Y hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_bada_harf_y.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Yeh bada harf Z hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_bada_harf_z.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Yeh jamni rang hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_rang_jamni.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Yeh neela rang hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_rang_neela.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Yeh peela rang hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_rang_peela.mp3",
                 synthetic = true,
             )
         )
