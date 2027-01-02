@@ -235,171 +235,534 @@
                   }
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "id": "core-en-ur-v11-chapter-2",
+          "title": {
+            "en": "Helping at Home",
+            "ur": "گھر میں مدد"
+          },
+          "lessons": [
             {
-              "id": "core-en-ur-v11-review-11",
+              "id": "core-en-ur-v11-lesson-2-1",
               "title": {
-                "en": "Review: Please",
-                "ur": "دہرائی: براہ کرم"
+                "en": "Setting the table",
+                "ur": "میز لگانا"
               },
               "classes": [
-                "KINDERGARTEN"
+                "KINDERGARTEN",
+                "ADVANCED"
               ],
               "steps": [
                 {
                   "type": "teach",
-                  "id": "core-en-ur-v11-review-11-t1",
+                  "id": "core-en-ur-v11-lesson-2-1-t1",
                   "caption": {
-                    "en": "Review: Say please when you ask.",
-                    "ur": "دہرائی: Maangte waqt Barah-e-karam kehiyein."
+                    "en": "We set the plates before food.",
+                    "ur": "Khanay se pehle plates rakhte hain."
                   }
                 },
                 {
                   "type": "pick",
-                  "id": "core-en-ur-v11-review-11-p1",
+                  "id": "core-en-ur-v11-lesson-2-1-p1",
                   "prompt": {
-                    "en": "Review: Tap Please.",
-                    "ur": "دہرائی: Barah-e-karam chhuyein."
+                    "en": "Tap the thing we set for food.",
+                    "ur": "Khanay ki cheez chhuyein."
                   },
                   "options": [
                     {
-                      "id": "core-en-ur-v11-review-11-p1-o0",
+                      "id": "core-en-ur-v11-lesson-2-1-p1-o0",
                       "label": {
-                        "en": "Please",
-                        "ur": "براہ کرم"
+                        "en": "Plate",
+                        "ur": "Plate"
                       }
                     },
                     {
-                      "id": "core-en-ur-v11-review-11-p1-o1",
+                      "id": "core-en-ur-v11-lesson-2-1-p1-o1",
                       "label": {
-                        "en": "Sorry",
-                        "ur": "معاف کیجیے"
+                        "en": "Shoe",
+                        "ur": "Juta"
                       }
                     },
                     {
-                      "id": "core-en-ur-v11-review-11-p1-o2",
+                      "id": "core-en-ur-v11-lesson-2-1-p1-o2",
                       "label": {
-                        "en": "Thank you",
-                        "ur": "شکریہ"
+                        "en": "Bucket",
+                        "ur": "Baltee"
                       }
                     }
                   ],
                   "correctIndex": 0,
                   "hint": {
-                    "en": "Review again: Please makes requests polite.",
-                    "ur": "دہرائی پھر آزمائیں: Barah-e-karam maang ko narm banata hai."
+                    "en": "Plates hold the food.",
+                    "ur": "Plate par khana rakha jata hai."
                   }
                 }
               ]
             },
             {
-              "id": "core-en-ur-v11-review-26",
+              "id": "core-en-ur-v11-lesson-2-2",
               "title": {
-                "en": "Review: Thank you",
-                "ur": "دہرائی: شکریہ"
+                "en": "Folding clothes",
+                "ur": "کپڑے سمیٹنا"
               },
               "classes": [
-                "KINDERGARTEN"
+                "KINDERGARTEN",
+                "ADVANCED"
               ],
               "steps": [
                 {
                   "type": "teach",
-                  "id": "core-en-ur-v11-review-26-t1",
+                  "id": "core-en-ur-v11-lesson-2-2-t1",
                   "caption": {
-                    "en": "Review: Say thank you when someone helps.",
-                    "ur": "دہرائی: Jab koi madad kare to Shukriya kehiyein."
+                    "en": "Folded clothes stay tidy.",
+                    "ur": "Samete kapray tarteeb se rehte hain."
                   }
                 },
                 {
                   "type": "pick",
-                  "id": "core-en-ur-v11-review-26-p1",
+                  "id": "core-en-ur-v11-lesson-2-2-p1",
                   "prompt": {
-                    "en": "Review: Tap Thank you.",
-                    "ur": "دہرائی: Shukriya chhuyein."
+                    "en": "Tap what we do with clean clothes.",
+                    "ur": "Saaf kapron ka kaam chhuyein."
                   },
                   "options": [
                     {
-                      "id": "core-en-ur-v11-review-26-p1-o0",
+                      "id": "core-en-ur-v11-lesson-2-2-p1-o0",
                       "label": {
-                        "en": "Thank you",
-                        "ur": "شکریہ"
+                        "en": "Fold them",
+                        "ur": "Fold karo"
                       }
                     },
                     {
-                      "id": "core-en-ur-v11-review-26-p1-o1",
+                      "id": "core-en-ur-v11-lesson-2-2-p1-o1",
                       "label": {
-                        "en": "Sorry",
-                        "ur": "معاف کیجیے"
+                        "en": "Throw them",
+                        "ur": "Phenko"
                       }
                     },
                     {
-                      "id": "core-en-ur-v11-review-26-p1-o2",
+                      "id": "core-en-ur-v11-lesson-2-2-p1-o2",
                       "label": {
-                        "en": "Please",
-                        "ur": "براہ کرم"
+                        "en": "Wet them",
+                        "ur": "Bhego"
                       }
                     }
                   ],
                   "correctIndex": 0,
                   "hint": {
-                    "en": "Review again: Say thank you to be polite.",
-                    "ur": "دہرائی پھر آزمائیں: Nazdiki hone ke liye Shukriya kehiyein."
+                    "en": "Folding keeps clothes ready.",
+                    "ur": "Fold karne se kapray tayyar rehte hain."
                   }
                 }
               ]
             },
             {
-              "id": "core-en-ur-v11-review-41",
+              "id": "core-en-ur-v11-lesson-2-3",
               "title": {
-                "en": "Review: Review: Please",
-                "ur": "دہرائی: دہرائی: براہ کرم"
+                "en": "Watering the plants",
+                "ur": "پودوں کو پانی"
               },
               "classes": [
-                "KINDERGARTEN"
+                "KINDERGARTEN",
+                "ADVANCED"
               ],
               "steps": [
                 {
                   "type": "teach",
-                  "id": "core-en-ur-v11-review-41-t1",
+                  "id": "core-en-ur-v11-lesson-2-3-t1",
                   "caption": {
-                    "en": "Review: Review: Say please when you ask.",
-                    "ur": "دہرائی: دہرائی: Maangte waqt Barah-e-karam kehiyein."
+                    "en": "Plants need water to grow.",
+                    "ur": "Paudhon ko barhne ke liye paani chahiye."
                   }
                 },
                 {
                   "type": "pick",
-                  "id": "core-en-ur-v11-review-41-p1",
+                  "id": "core-en-ur-v11-lesson-2-3-p1",
                   "prompt": {
-                    "en": "Review: Review: Tap Please.",
-                    "ur": "دہرائی: دہرائی: Barah-e-karam chhuyein."
+                    "en": "Tap what helps a plant grow.",
+                    "ur": "Cheez chhuyein jo paudha barhata hai."
                   },
                   "options": [
                     {
-                      "id": "core-en-ur-v11-review-41-p1-o0",
+                      "id": "core-en-ur-v11-lesson-2-3-p1-o0",
                       "label": {
-                        "en": "Please",
-                        "ur": "براہ کرم"
+                        "en": "Water",
+                        "ur": "Paani"
                       }
                     },
                     {
-                      "id": "core-en-ur-v11-review-41-p1-o1",
+                      "id": "core-en-ur-v11-lesson-2-3-p1-o1",
                       "label": {
-                        "en": "Sorry",
-                        "ur": "معاف کیجیے"
+                        "en": "Stone",
+                        "ur": "Pathar"
                       }
                     },
                     {
-                      "id": "core-en-ur-v11-review-41-p1-o2",
+                      "id": "core-en-ur-v11-lesson-2-3-p1-o2",
                       "label": {
-                        "en": "Thank you",
-                        "ur": "شکریہ"
+                        "en": "Sugar",
+                        "ur": "Cheeni"
                       }
                     }
                   ],
                   "correctIndex": 0,
                   "hint": {
-                    "en": "Review again: Review again: Please makes requests polite.",
-                    "ur": "دہرائی پھر آزمائیں: دہرائی پھر آزمائیں: Barah-e-karam maang ko narm banata hai."
+                    "en": "Plants drink water through their roots.",
+                    "ur": "Paudhe jaron se paani peete hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v11-lesson-2-4",
+              "title": {
+                "en": "Tidying the toys",
+                "ur": "کھلونے ترتیب دینا"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v11-lesson-2-4-t1",
+                  "caption": {
+                    "en": "Toys go back in the box.",
+                    "ur": "Khlonay dabbe mein wapas jaate hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v11-lesson-2-4-p1",
+                  "prompt": {
+                    "en": "Tap where toys live.",
+                    "ur": "Jagah chhuyein jahan khlonay rehte hain."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v11-lesson-2-4-p1-o0",
+                      "label": {
+                        "en": "Toy box",
+                        "ur": "Khelonay ka dabba"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v11-lesson-2-4-p1-o1",
+                      "label": {
+                        "en": "The fridge",
+                        "ur": "Fridge"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v11-lesson-2-4-p1-o2",
+                      "label": {
+                        "en": "The stairs",
+                        "ur": "Seedhiyan"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "A box keeps the floor safe.",
+                    "ur": "Dabbe se farsh saaf aur mehfooz rehta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v11-lesson-2-5",
+              "title": {
+                "en": "Saying thank you",
+                "ur": "شکریہ کہنا"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v11-lesson-2-5-t1",
+                  "caption": {
+                    "en": "We thank the one who helps us.",
+                    "ur": "Hum madad karne wale ka shukriya adaa karte hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v11-lesson-2-5-p1",
+                  "prompt": {
+                    "en": "Tap the kind word for help.",
+                    "ur": "Madad par achha lafz chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v11-lesson-2-5-p1-o0",
+                      "label": {
+                        "en": "Thank you",
+                        "ur": "Shukriya"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v11-lesson-2-5-p1-o1",
+                      "label": {
+                        "en": "Go away",
+                        "ur": "Jao"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v11-lesson-2-5-p1-o2",
+                      "label": {
+                        "en": "Mine",
+                        "ur": "Mera"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Thank you shows good manners.",
+                    "ur": "Shukriya ache akhlaq ki nishani hai."
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "core-en-ur-v11-chapter-3",
+          "title": {
+            "en": "Road Safety",
+            "ur": "سڑک پر حفاظت"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v11-lesson-3-1",
+              "title": {
+                "en": "Hold an adult hand",
+                "ur": "بڑے کا ہاتھ پکڑیں"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v11-lesson-3-1-t1",
+                  "caption": {
+                    "en": "We hold a hand to cross the road.",
+                    "ur": "Sarak paar karte waqt haath pakadte hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v11-lesson-3-1-p1",
+                  "prompt": {
+                    "en": "Tap what to do before crossing.",
+                    "ur": "Paar karne se pehle ka kaam chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v11-lesson-3-1-p1-o0",
+                      "label": {
+                        "en": "Hold an adult hand",
+                        "ur": "Bade ka haath pakro"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v11-lesson-3-1-p1-o1",
+                      "label": {
+                        "en": "Run fast",
+                        "ur": "Tez bhago"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v11-lesson-3-1-p1-o2",
+                      "label": {
+                        "en": "Close eyes",
+                        "ur": "Aankhein band karo"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "A grown-up hand keeps us safe.",
+                    "ur": "Bade ka haath mehfooz rakhta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v11-lesson-3-2",
+              "title": {
+                "en": "Look left, look right",
+                "ur": "دائیں بائیں دیکھیں"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v11-lesson-3-2-t1",
+                  "caption": {
+                    "en": "Look both ways before crossing.",
+                    "ur": "Paar karne se pehle dono taraf dekhein."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v11-lesson-3-2-p1",
+                  "prompt": {
+                    "en": "Tap what eyes do first.",
+                    "ur": "Pehle aankhon ka kaam chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v11-lesson-3-2-p1-o0",
+                      "label": {
+                        "en": "Look both ways",
+                        "ur": "Dono taraf dekhein"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v11-lesson-3-2-p1-o1",
+                      "label": {
+                        "en": "Look at phone",
+                        "ur": "Phone dekhein"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v11-lesson-3-2-p1-o2",
+                      "label": {
+                        "en": "Skip looking",
+                        "ur": "Dekhna chhoro"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Eyes check the road first.",
+                    "ur": "Aankhein pehle sadak dekhti hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v11-lesson-3-3",
+              "title": {
+                "en": "The zebra crossing",
+                "ur": "زبری کراسنگ"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v11-lesson-3-3-t1",
+                  "caption": {
+                    "en": "We cross at the zebra crossing.",
+                    "ur": "Hum zebra crossing se paar karte hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v11-lesson-3-3-p1",
+                  "prompt": {
+                    "en": "Tap the safe place to cross.",
+                    "ur": "Mehfooz jagah chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v11-lesson-3-3-p1-o0",
+                      "label": {
+                        "en": "Zebra crossing",
+                        "ur": "Zebra crossing"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v11-lesson-3-3-p1-o1",
+                      "label": {
+                        "en": "Busy corner",
+                        "ur": "Bheed wala mod"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v11-lesson-3-3-p1-o2",
+                      "label": {
+                        "en": "Middle of road",
+                        "ur": "Sarak ke beech"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "The white lines show where to cross.",
+                    "ur": "Safed lines batati hain kahan paar karna hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v11-lesson-3-4",
+              "title": {
+                "en": "Seat belt in the car",
+                "ur": "کار میں سیٹ بیلٹ"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v11-lesson-3-4-t1",
+                  "caption": {
+                    "en": "We wear the seat belt in a car.",
+                    "ur": "Car mein seat belt pehante hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v11-lesson-3-4-p1",
+                  "prompt": {
+                    "en": "Tap what keeps us safe in a car.",
+                    "ur": "Car mein mehfooz rakhne wali cheez chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v11-lesson-3-4-p1-o0",
+                      "label": {
+                        "en": "Seat belt",
+                        "ur": "Seat belt"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v11-lesson-3-4-p1-o1",
+                      "label": {
+                        "en": "Open window",
+                        "ur": "Khilki"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v11-lesson-3-4-p1-o2",
+                      "label": {
+                        "en": "Loose bag",
+                        "ur": "Khila bag"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "A belt holds us in the seat.",
+                    "ur": "Belt hamein seat par pakad kar rakhti hai."
                   }
                 }
               ]

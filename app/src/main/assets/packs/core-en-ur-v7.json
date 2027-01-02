@@ -469,171 +469,244 @@
                   }
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "id": "core-en-ur-v7-chapter-3",
+          "title": {
+            "en": "Tanween Sounds",
+            "ur": "تنوین کی آوازیں"
+          },
+          "lessons": [
             {
-              "id": "core-en-ur-v7-review-7",
+              "id": "core-en-ur-v7-lesson-3-1",
               "title": {
-                "en": "Review: Ta with kasra",
-                "ur": "دہرائی: تاء مع کسرہ"
+                "en": "Tanween comes with two bars",
+                "ur": "تنوین دو لکیروں سے آتی ہے"
               },
               "classes": [
-                "GRADE1"
+                "NURSERY",
+                "KINDERGARTEN",
+                "ADVANCED"
               ],
               "steps": [
                 {
                   "type": "teach",
-                  "id": "core-en-ur-v7-review-7-t1",
+                  "id": "core-en-ur-v7-lesson-3-1-t1",
                   "caption": {
-                    "en": "Review: Ta with kasra sounds \"ti\".",
-                    "ur": "دہرائی: Tay ke saath zer \"ti\" bola."
+                    "en": "Tanween is the same harakat with a second small letter above or below.",
+                    "ur": "Tanween wohi harakat hai, doosri chhoti letter ke saath."
                   }
                 },
                 {
                   "type": "pick",
-                  "id": "core-en-ur-v7-review-7-p1",
+                  "id": "core-en-ur-v7-lesson-3-1-p1",
                   "prompt": {
-                    "en": "Review: Tap ti.",
-                    "ur": "دہرائی: Ti chhuyein."
+                    "en": "Tap the sign that shows tanween.",
+                    "ur": "Tanween ki nishani chhuyein."
                   },
                   "options": [
                     {
-                      "id": "core-en-ur-v7-review-7-p1-o0",
+                      "id": "core-en-ur-v7-lesson-3-1-p1-o0",
                       "label": {
-                        "en": "ti (تِ)",
-                        "ur": "تِ"
+                        "en": "Two small bars",
+                        "ur": "Do chhoti lakeerein"
                       }
                     },
                     {
-                      "id": "core-en-ur-v7-review-7-p1-o1",
+                      "id": "core-en-ur-v7-lesson-3-1-p1-o1",
                       "label": {
-                        "en": "ta (تَ)",
-                        "ur": "تَ"
+                        "en": "One dot",
+                        "ur": "Ek bindi"
                       }
                     },
                     {
-                      "id": "core-en-ur-v7-review-7-p1-o2",
+                      "id": "core-en-ur-v7-lesson-3-1-p1-o2",
                       "label": {
-                        "en": "tu (تُ)",
-                        "ur": "تُ"
+                        "en": "A circle",
+                        "ur": "Ek golai"
                       }
                     }
                   ],
                   "correctIndex": 0,
                   "hint": {
-                    "en": "Review again: Zer changes the sound to \"i\".",
-                    "ur": "دہرائی پھر آزمائیں: Zer awaz ko \"i\" bana deta hai."
+                    "en": "Tanween adds an n sound to the letter.",
+                    "ur": "Tanween se letter ke aakhir mein n ki awaaz aati hai."
                   }
                 }
               ]
             },
             {
-              "id": "core-en-ur-v7-review-22",
+              "id": "core-en-ur-v7-lesson-3-2",
               "title": {
-                "en": "Review: Ba with damma",
-                "ur": "دہرائی: بے مع ضمہ"
+                "en": "Fathatain: -an",
+                "ur": "فتحتین: ـَنَ"
               },
               "classes": [
-                "GRADE1"
+                "NURSERY",
+                "KINDERGARTEN",
+                "ADVANCED"
               ],
               "steps": [
                 {
                   "type": "teach",
-                  "id": "core-en-ur-v7-review-22-t1",
+                  "id": "core-en-ur-v7-lesson-3-2-t1",
                   "caption": {
-                    "en": "Review: Ba with damma sounds \"bu\".",
-                    "ur": "دہرائی: Bay ke saath pesh \"bu\" bola."
+                    "en": "Two bars above give the -an sound.",
+                    "ur": "Upar do lakeerein -an ki awaaz deti hain."
                   }
                 },
                 {
                   "type": "pick",
-                  "id": "core-en-ur-v7-review-22-p1",
+                  "id": "core-en-ur-v7-lesson-3-2-p1",
                   "prompt": {
-                    "en": "Review: Tap bu.",
-                    "ur": "دہرائی: Bu chhuyein."
+                    "en": "Tap the sound of two bars above.",
+                    "ur": "Upar do lakeerein ki awaaz chhuyein."
                   },
                   "options": [
                     {
-                      "id": "core-en-ur-v7-review-22-p1-o0",
+                      "id": "core-en-ur-v7-lesson-3-2-p1-o0",
                       "label": {
-                        "en": "bu (بُ)",
-                        "ur": "بُ"
+                        "en": "-an",
+                        "ur": "-an"
                       }
                     },
                     {
-                      "id": "core-en-ur-v7-review-22-p1-o1",
+                      "id": "core-en-ur-v7-lesson-3-2-p1-o1",
                       "label": {
-                        "en": "ba (بَ)",
-                        "ur": "بَ"
+                        "en": "-in",
+                        "ur": "-in"
                       }
                     },
                     {
-                      "id": "core-en-ur-v7-review-22-p1-o2",
+                      "id": "core-en-ur-v7-lesson-3-2-p1-o2",
                       "label": {
-                        "en": "bi (بِ)",
-                        "ur": "بِ"
+                        "en": "-un",
+                        "ur": "-un"
                       }
                     }
                   ],
                   "correctIndex": 0,
                   "hint": {
-                    "en": "Review again: Damma sits above and says \"u\".",
-                    "ur": "دہرائی پھر آزمائیں: Pesh upar hota hai aur \"u\" bolta hai."
+                    "en": "Fathatain opens the mouth to -an.",
+                    "ur": "Fathatain se -an ki awaaz banti hai."
                   }
                 }
               ]
             },
             {
-              "id": "core-en-ur-v7-review-37",
+              "id": "core-en-ur-v7-lesson-3-3",
               "title": {
-                "en": "Review: Ba with kasra",
-                "ur": "دہرائی: بے مع کسرہ"
+                "en": "Dhammatain: -un",
+                "ur": "ضمتین: ـُنُ"
               },
               "classes": [
-                "GRADE1"
+                "NURSERY",
+                "KINDERGARTEN",
+                "ADVANCED"
               ],
               "steps": [
                 {
                   "type": "teach",
-                  "id": "core-en-ur-v7-review-37-t1",
+                  "id": "core-en-ur-v7-lesson-3-3-t1",
                   "caption": {
-                    "en": "Review: Ba with kasra sounds \"bi\".",
-                    "ur": "دہرائی: Bay ke saath zer \"bi\" bola."
+                    "en": "Two bars below give the -un sound.",
+                    "ur": "Neeche do lakeerein -un ki awaaz deti hain."
                   }
                 },
                 {
                   "type": "pick",
-                  "id": "core-en-ur-v7-review-37-p1",
+                  "id": "core-en-ur-v7-lesson-3-3-p1",
                   "prompt": {
-                    "en": "Review: Tap bi.",
-                    "ur": "دہرائی: Bi chhuyein."
+                    "en": "Tap the sound of two bars below.",
+                    "ur": "Neeche do lakeerein ki awaaz chhuyein."
                   },
                   "options": [
                     {
-                      "id": "core-en-ur-v7-review-37-p1-o0",
+                      "id": "core-en-ur-v7-lesson-3-3-p1-o0",
                       "label": {
-                        "en": "bi (بِ)",
-                        "ur": "بِ"
+                        "en": "-un",
+                        "ur": "-un"
                       }
                     },
                     {
-                      "id": "core-en-ur-v7-review-37-p1-o1",
+                      "id": "core-en-ur-v7-lesson-3-3-p1-o1",
                       "label": {
-                        "en": "ba (بَ)",
-                        "ur": "بَ"
+                        "en": "-an",
+                        "ur": "-an"
                       }
                     },
                     {
-                      "id": "core-en-ur-v7-review-37-p1-o2",
+                      "id": "core-en-ur-v7-lesson-3-3-p1-o2",
                       "label": {
-                        "en": "bu (بُ)",
-                        "ur": "بُ"
+                        "en": "-at",
+                        "ur": "-at"
                       }
                     }
                   ],
                   "correctIndex": 0,
                   "hint": {
-                    "en": "Review again: Kasra sits below and says \"i\".",
-                    "ur": "دہرائی پھر آزمائیں: Zer neechay hota hai aur \"i\" bolta hai."
+                    "en": "Dhammatain rounds the lips to -un.",
+                    "ur": "Dhammatain se -un ki awaaz banti hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v7-lesson-3-4",
+              "title": {
+                "en": "Kasratain: -in",
+                "ur": "کسرتین: ـِنِ"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v7-lesson-3-4-t1",
+                  "caption": {
+                    "en": "Two bars below give the -in sound.",
+                    "ur": "Neeche do lakeerein -in ki awaaz deti hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v7-lesson-3-4-p1",
+                  "prompt": {
+                    "en": "Tap the sound -in.",
+                    "ur": "Awaaz -in chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v7-lesson-3-4-p1-o0",
+                      "label": {
+                        "en": "-in",
+                        "ur": "-in"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v7-lesson-3-4-p1-o1",
+                      "label": {
+                        "en": "-un",
+                        "ur": "-un"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v7-lesson-3-4-p1-o2",
+                      "label": {
+                        "en": "-an",
+                        "ur": "-an"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Kasratain is the thin -in sound.",
+                    "ur": "Kasratain patli -in awaaz hai."
                   }
                 }
               ]

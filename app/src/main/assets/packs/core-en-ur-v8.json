@@ -465,173 +465,244 @@
                   }
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "id": "core-en-ur-v8-chapter-2",
+          "title": {
+            "en": "Lines and Shapes",
+            "ur": "لکیریں اور شکلیں"
+          },
+          "lessons": [
             {
-              "id": "core-en-ur-v8-review-8",
+              "id": "core-en-ur-v8-lesson-2-1",
               "title": {
-                "en": "Review: White",
-                "ur": "دہرائی: سفید"
+                "en": "Straight lines",
+                "ur": "سیدھی لکیریں"
               },
               "classes": [
+                "PLAYGROUP",
                 "NURSERY",
                 "KINDERGARTEN"
               ],
               "steps": [
                 {
                   "type": "teach",
-                  "id": "core-en-ur-v8-review-8-t1",
+                  "id": "core-en-ur-v8-lesson-2-1-t1",
                   "caption": {
-                    "en": "Review: This is white.",
-                    "ur": "دہرائی: Yeh safed rang hai."
+                    "en": "A straight line goes without bending.",
+                    "ur": "Seedhi lakeer bina mude chalti hai."
                   }
                 },
                 {
                   "type": "pick",
-                  "id": "core-en-ur-v8-review-8-p1",
+                  "id": "core-en-ur-v8-lesson-2-1-p1",
                   "prompt": {
-                    "en": "Review: Tap the white one.",
-                    "ur": "دہرائی: Safed wala chhuyein."
+                    "en": "Tap the straight line.",
+                    "ur": "Seedhi lakeer chhuyein."
                   },
                   "options": [
                     {
-                      "id": "core-en-ur-v8-review-8-p1-o0",
+                      "id": "core-en-ur-v8-lesson-2-1-p1-o0",
                       "label": {
-                        "en": "White",
-                        "ur": "سفید"
+                        "en": "A ruler edge",
+                        "ur": "Paimanay ki kinara"
                       }
                     },
                     {
-                      "id": "core-en-ur-v8-review-8-p1-o1",
+                      "id": "core-en-ur-v8-lesson-2-1-p1-o1",
                       "label": {
-                        "en": "Black",
-                        "ur": "سیاہ"
+                        "en": "A snake curve",
+                        "ur": "Sap jaisi lakeer"
                       }
                     },
                     {
-                      "id": "core-en-ur-v8-review-8-p1-o2",
+                      "id": "core-en-ur-v8-lesson-2-1-p1-o2",
                       "label": {
-                        "en": "Blue",
-                        "ur": "نیلا"
+                        "en": "A wave",
+                        "ur": "Lehar"
                       }
                     }
                   ],
                   "correctIndex": 0,
                   "hint": {
-                    "en": "Review again: Milk is white.",
-                    "ur": "دہرائی پھر آزمائیں: Doodh safed hota hai."
+                    "en": "Rulers help us draw straight lines.",
+                    "ur": "Paimana seedhi lakeer mein madad karta hai."
                   }
                 }
               ]
             },
             {
-              "id": "core-en-ur-v8-review-23",
+              "id": "core-en-ur-v8-lesson-2-2",
               "title": {
-                "en": "Review: Orange",
-                "ur": "دہرائی: narangi... no نارنگی"
+                "en": "Curved lines",
+                "ur": "مڑی لکیریں"
               },
               "classes": [
-                "KINDERGARTEN"
-              ],
-              "steps": [
-                {
-                  "type": "teach",
-                  "id": "core-en-ur-v8-review-23-t1",
-                  "caption": {
-                    "en": "Review: This is orange.",
-                    "ur": "دہرائی: Yeh narangi rang hai."
-                  }
-                },
-                {
-                  "type": "pick",
-                  "id": "core-en-ur-v8-review-23-p1",
-                  "prompt": {
-                    "en": "Review: Tap the orange one.",
-                    "ur": "دہرائی: Narangi wala chhuyein."
-                  },
-                  "options": [
-                    {
-                      "id": "core-en-ur-v8-review-23-p1-o0",
-                      "label": {
-                        "en": "Orange",
-                        "ur": "narangi"
-                      }
-                    },
-                    {
-                      "id": "core-en-ur-v8-review-23-p1-o1",
-                      "label": {
-                        "en": "Red",
-                        "ur": "سرخ"
-                      }
-                    },
-                    {
-                      "id": "core-en-ur-v8-review-23-p1-o2",
-                      "label": {
-                        "en": "Yellow",
-                        "ur": "پیلا"
-                      }
-                    }
-                  ],
-                  "correctIndex": 0,
-                  "hint": {
-                    "en": "Review again: Oranges are orange.",
-                    "ur": "دہرائی پھر آزمائیں: Malta narangi hota hai."
-                  }
-                }
-              ]
-            },
-            {
-              "id": "core-en-ur-v8-review-38",
-              "title": {
-                "en": "Review: White",
-                "ur": "دہرائی: سفید"
-              },
-              "classes": [
+                "PLAYGROUP",
                 "NURSERY",
                 "KINDERGARTEN"
               ],
               "steps": [
                 {
                   "type": "teach",
-                  "id": "core-en-ur-v8-review-38-t1",
+                  "id": "core-en-ur-v8-lesson-2-2-t1",
                   "caption": {
-                    "en": "Review: This is white.",
-                    "ur": "دہرائی: Yeh safed rang hai."
+                    "en": "A curved line bends like a smile.",
+                    "ur": "Mudi hui lakeer muskurahat jaisi murti hai."
                   }
                 },
                 {
                   "type": "pick",
-                  "id": "core-en-ur-v8-review-38-p1",
+                  "id": "core-en-ur-v8-lesson-2-2-p1",
                   "prompt": {
-                    "en": "Review: Tap the white one.",
-                    "ur": "دہرائی: Safed wala chhuyein."
+                    "en": "Tap the curved line.",
+                    "ur": "Mudi hui lakeer chhuyein."
                   },
                   "options": [
                     {
-                      "id": "core-en-ur-v8-review-38-p1-o0",
+                      "id": "core-en-ur-v8-lesson-2-2-p1-o0",
                       "label": {
-                        "en": "White",
-                        "ur": "سفید"
+                        "en": "A smile",
+                        "ur": "Muskurahat"
                       }
                     },
                     {
-                      "id": "core-en-ur-v8-review-38-p1-o1",
+                      "id": "core-en-ur-v8-lesson-2-2-p1-o1",
                       "label": {
-                        "en": "Black",
-                        "ur": "سیاہ"
+                        "en": "A ruler edge",
+                        "ur": "Paimanay ka kinara"
                       }
                     },
                     {
-                      "id": "core-en-ur-v8-review-38-p1-o2",
+                      "id": "core-en-ur-v8-lesson-2-2-p1-o2",
                       "label": {
-                        "en": "Blue",
-                        "ur": "نیلا"
+                        "en": "A tile edge",
+                        "ur": "Tile ka kinara"
                       }
                     }
                   ],
                   "correctIndex": 0,
                   "hint": {
-                    "en": "Review again: Milk is white.",
-                    "ur": "دہرائی پھر آزمائیں: Doodh safed hota hai."
+                    "en": "Curves make round drawings.",
+                    "ur": "Curve se gol tasveerein banti hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v8-lesson-2-3",
+              "title": {
+                "en": "A circle and a ball",
+                "ur": "گول اور گیند"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v8-lesson-2-3-t1",
+                  "caption": {
+                    "en": "A circle is round like a ball.",
+                    "ur": "Gol gholai hai jaise ball."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v8-lesson-2-3-p1",
+                  "prompt": {
+                    "en": "Tap the round shape.",
+                    "ur": "Gol shape chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v8-lesson-2-3-p1-o0",
+                      "label": {
+                        "en": "Circle",
+                        "ur": "Gol"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v8-lesson-2-3-p1-o1",
+                      "label": {
+                        "en": "Square",
+                        "ur": "Chaukor"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v8-lesson-2-3-p1-o2",
+                      "label": {
+                        "en": "Triangle",
+                        "ur": "Tikon"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "A circle has no corners.",
+                    "ur": "Gol kone nahi rakhti."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v8-lesson-2-4",
+              "title": {
+                "en": "A triangle has three sides",
+                "ur": "تکونی کے تین رخ"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v8-lesson-2-4-t1",
+                  "caption": {
+                    "en": "A triangle has three sides.",
+                    "ur": "Tikon ke teen rukh hote hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v8-lesson-2-4-p1",
+                  "prompt": {
+                    "en": "Tap the shape with three sides.",
+                    "ur": "Teen rukh wali shape chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v8-lesson-2-4-p1-o0",
+                      "label": {
+                        "en": "Triangle",
+                        "ur": "Tikon"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v8-lesson-2-4-p1-o1",
+                      "label": {
+                        "en": "Circle",
+                        "ur": "Gol"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v8-lesson-2-4-p1-o2",
+                      "label": {
+                        "en": "Square",
+                        "ur": "Chaukor"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Count three sides on a triangle.",
+                    "ur": "Tikon par teen gin lein."
                   }
                 }
               ]

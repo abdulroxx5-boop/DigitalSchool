@@ -22,11 +22,13 @@ class PackLoaderTest {
         result as PackLoader.LoadResult.Success
         assertEquals(15, result.packIds.size)
         assertEquals(15, result.subjects.size)
-        // The pack is content that grows — assert a floor instead of an exact count.
+        // The pack is content that grows — assert a floor instead of an exact count. Since the
+        // R7 batch this floor is all-authored: the generated "Review:" padding is gone (see
+        // ContentGrowthTest), so a drop here means real lessons were removed.
         val totalLessons = LessonCatalogFacade.totalLessons(result.subjects)
         assertTrue(
-            "Pack should carry at least 303 lessons (found $totalLessons)",
-            totalLessons >= 303,
+            "Pack should carry at least 313 authored lessons (found $totalLessons)",
+            totalLessons >= 313,
         )
     }
 

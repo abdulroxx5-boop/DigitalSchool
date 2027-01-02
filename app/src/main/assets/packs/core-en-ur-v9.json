@@ -292,12 +292,21 @@
                   }
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "id": "core-en-ur-v9-chapter-2",
+          "title": {
+            "en": "Mouse and Keyboard",
+            "ur": "ماؤس اور کی بورڈ"
+          },
+          "lessons": [
             {
-              "id": "core-en-ur-v9-review-9",
+              "id": "core-en-ur-v9-lesson-2-1",
               "title": {
-                "en": "Review: CPU",
-                "ur": "دہرائی: سی پی یو"
+                "en": "The mouse moves the pointer",
+                "ur": "ماؤس پوائنٹر چلاتی ہے"
               },
               "classes": [
                 "ADVANCED",
@@ -306,55 +315,55 @@
               "steps": [
                 {
                   "type": "teach",
-                  "id": "core-en-ur-v9-review-9-t1",
+                  "id": "core-en-ur-v9-lesson-2-1-t1",
                   "caption": {
-                    "en": "Review: The CPU is the brain of the computer.",
-                    "ur": "دہرائی: CPU computer ka dimagh hai."
+                    "en": "The mouse moves the pointer on screen.",
+                    "ur": "Mouse screen par pointer chalata hai."
                   }
                 },
                 {
                   "type": "pick",
-                  "id": "core-en-ur-v9-review-9-p1",
+                  "id": "core-en-ur-v9-lesson-2-1-p1",
                   "prompt": {
-                    "en": "Review: Tap the CPU.",
-                    "ur": "دہرائی: CPU par tap karein."
+                    "en": "Tap what moves the pointer.",
+                    "ur": "Cheez chhuyein jo pointer chalati hai."
                   },
                   "options": [
                     {
-                      "id": "core-en-ur-v9-review-9-p1-o0",
+                      "id": "core-en-ur-v9-lesson-2-1-p1-o0",
                       "label": {
-                        "en": "CPU",
-                        "ur": "سی پی یو"
+                        "en": "Mouse",
+                        "ur": "Mouse"
                       }
                     },
                     {
-                      "id": "core-en-ur-v9-review-9-p1-o1",
+                      "id": "core-en-ur-v9-lesson-2-1-p1-o1",
                       "label": {
-                        "en": "Monitor",
-                        "ur": "مانیٹر"
+                        "en": "Printer",
+                        "ur": "Printer"
                       }
                     },
                     {
-                      "id": "core-en-ur-v9-review-9-p1-o2",
+                      "id": "core-en-ur-v9-lesson-2-1-p1-o2",
                       "label": {
-                        "en": "Keyboard",
-                        "ur": "کی بورڈ"
+                        "en": "Speaker",
+                        "ur": "Speaker"
                       }
                     }
                   ],
                   "correctIndex": 0,
                   "hint": {
-                    "en": "Review again: The CPU processes data.",
-                    "ur": "دہرائی پھر آزمائیں: CPU data process karta hai."
+                    "en": "We hold the mouse gently.",
+                    "ur": "Mouse halka haath se pakadte hain."
                   }
                 }
               ]
             },
             {
-              "id": "core-en-ur-v9-review-24",
+              "id": "core-en-ur-v9-lesson-2-2",
               "title": {
-                "en": "Review: Review: CPU",
-                "ur": "دہرائی: دہرائی: سی پی یو"
+                "en": "One click chooses",
+                "ur": "ایک کلک منتخب کرتا ہے"
               },
               "classes": [
                 "ADVANCED",
@@ -363,55 +372,55 @@
               "steps": [
                 {
                   "type": "teach",
-                  "id": "core-en-ur-v9-review-24-t1",
+                  "id": "core-en-ur-v9-lesson-2-2-t1",
                   "caption": {
-                    "en": "Review: Review: The CPU is the brain of the computer.",
-                    "ur": "دہرائی: دہرائی: CPU computer ka dimagh hai."
+                    "en": "A click chooses the picture on screen.",
+                    "ur": "Ek click screen ki tasveer select karta hai."
                   }
                 },
                 {
                   "type": "pick",
-                  "id": "core-en-ur-v9-review-24-p1",
+                  "id": "core-en-ur-v9-lesson-2-2-p1",
                   "prompt": {
-                    "en": "Review: Review: Tap the CPU.",
-                    "ur": "دہرائی: دہرائی: CPU par tap karein."
+                    "en": "Tap what chooses with one press.",
+                    "ur": "Cheez chhuyein jo ek dabaav se select kare."
                   },
                   "options": [
                     {
-                      "id": "core-en-ur-v9-review-24-p1-o0",
+                      "id": "core-en-ur-v9-lesson-2-2-p1-o0",
                       "label": {
-                        "en": "CPU",
-                        "ur": "سی پی یو"
+                        "en": "Click",
+                        "ur": "Click"
                       }
                     },
                     {
-                      "id": "core-en-ur-v9-review-24-p1-o1",
+                      "id": "core-en-ur-v9-lesson-2-2-p1-o1",
                       "label": {
-                        "en": "Monitor",
-                        "ur": "مانیٹر"
+                        "en": "Unplug",
+                        "ur": "Unplug"
                       }
                     },
                     {
-                      "id": "core-en-ur-v9-review-24-p1-o2",
+                      "id": "core-en-ur-v9-lesson-2-2-p1-o2",
                       "label": {
-                        "en": "Keyboard",
-                        "ur": "کی بورڈ"
+                        "en": "Shake",
+                        "ur": "Hilana"
                       }
                     }
                   ],
                   "correctIndex": 0,
                   "hint": {
-                    "en": "Review again: Review again: The CPU processes data.",
-                    "ur": "دہرائی پھر آزمائیں: دہرائی پھر آزمائیں: CPU data process karta hai."
+                    "en": "Click once to choose.",
+                    "ur": "Select karne ke liye ek click."
                   }
                 }
               ]
             },
             {
-              "id": "core-en-ur-v9-review-39",
+              "id": "core-en-ur-v9-lesson-2-3",
               "title": {
-                "en": "Review: CPU",
-                "ur": "دہرائی: سی پی یو"
+                "en": "Letters live on the keyboard",
+                "ur": "حروف کی بورڈ پر"
               },
               "classes": [
                 "ADVANCED",
@@ -420,46 +429,160 @@
               "steps": [
                 {
                   "type": "teach",
-                  "id": "core-en-ur-v9-review-39-t1",
+                  "id": "core-en-ur-v9-lesson-2-3-t1",
                   "caption": {
-                    "en": "Review: The CPU is the brain of the computer.",
-                    "ur": "دہرائی: CPU computer ka dimagh hai."
+                    "en": "We type letters on the keyboard.",
+                    "ur": "Hum keyboard par harf likhte hain."
                   }
                 },
                 {
                   "type": "pick",
-                  "id": "core-en-ur-v9-review-39-p1",
+                  "id": "core-en-ur-v9-lesson-2-3-p1",
                   "prompt": {
-                    "en": "Review: Tap the CPU.",
-                    "ur": "دہرائی: CPU par tap karein."
+                    "en": "Tap what we type on.",
+                    "ur": "Cheez chhuyein jis par likha jaye."
                   },
                   "options": [
                     {
-                      "id": "core-en-ur-v9-review-39-p1-o0",
-                      "label": {
-                        "en": "CPU",
-                        "ur": "سی پی یو"
-                      }
-                    },
-                    {
-                      "id": "core-en-ur-v9-review-39-p1-o1",
-                      "label": {
-                        "en": "Monitor",
-                        "ur": "مانیٹر"
-                      }
-                    },
-                    {
-                      "id": "core-en-ur-v9-review-39-p1-o2",
+                      "id": "core-en-ur-v9-lesson-2-3-p1-o0",
                       "label": {
                         "en": "Keyboard",
-                        "ur": "کی بورڈ"
+                        "ur": "Keyboard"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v9-lesson-2-3-p1-o1",
+                      "label": {
+                        "en": "Mouse",
+                        "ur": "Mouse"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v9-lesson-2-3-p1-o2",
+                      "label": {
+                        "en": "Screen",
+                        "ur": "Screen"
                       }
                     }
                   ],
                   "correctIndex": 0,
                   "hint": {
-                    "en": "Review again: The CPU processes data.",
-                    "ur": "دہرائی پھر آزمائیں: CPU data process karta hai."
+                    "en": "The keyboard has letters and numbers.",
+                    "ur": "Keyboard par harf aur number hote hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v9-lesson-2-4",
+              "title": {
+                "en": "The space bar makes room",
+                "ur": "اسپیس بار جگہ بناتا ہے"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v9-lesson-2-4-t1",
+                  "caption": {
+                    "en": "The space bar makes a gap between words.",
+                    "ur": "Space bar lafzon ke beech jagah banata hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v9-lesson-2-4-p1",
+                  "prompt": {
+                    "en": "Tap what makes a gap.",
+                    "ur": "Cheez chhuyein jo jagah banaye."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v9-lesson-2-4-p1-o0",
+                      "label": {
+                        "en": "Space bar",
+                        "ur": "Space bar"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v9-lesson-2-4-p1-o1",
+                      "label": {
+                        "en": "Enter",
+                        "ur": "Enter"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v9-lesson-2-4-p1-o2",
+                      "label": {
+                        "en": "Escape",
+                        "ur": "Escape"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Words need a space between them.",
+                    "ur": "Lafzon ke beech space chahiye."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v9-lesson-2-5",
+              "title": {
+                "en": "Care with the screen",
+                "ur": "اسکرین کا خیال"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v9-lesson-2-5-t1",
+                  "caption": {
+                    "en": "We sit straight and rest our eyes.",
+                    "ur": "Hum seedhe baithte hain aur aankhon ko aaram dete hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v9-lesson-2-5-p1",
+                  "prompt": {
+                    "en": "Tap the healthy way to use a computer.",
+                    "ur": "Computer ke healthy tareeqay chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v9-lesson-2-5-p1-o0",
+                      "label": {
+                        "en": "Sit straight and rest eyes",
+                        "ur": "Seedhe baitho, aankhon ko aaram"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v9-lesson-2-5-p1-o1",
+                      "label": {
+                        "en": "Press with nails",
+                        "ur": "Nakhun se dabao"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v9-lesson-2-5-p1-o2",
+                      "label": {
+                        "en": "Eat crumbs on keys",
+                        "ur": "Keys par crumbs"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Rest keeps eyes and back happy.",
+                    "ur": "Aaram se aankhein aur peeth theek rehti hain."
                   }
                 }
               ]

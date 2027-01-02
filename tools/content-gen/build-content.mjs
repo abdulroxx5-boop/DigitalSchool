@@ -15,7 +15,7 @@
  *   node tools/content-gen/build-content.mjs --check      # validate committed packs
  *
  * In --check mode it prints exactly:
- *   Content OK: 15 packs, 303 lessons, 0 errors
+ *   Content OK: 15 packs, 313 lessons, 0 errors
  *   when every pack passes the same conformance rules the Android PackValidator
  *   enforces at runtime (schemaVersion 1, unique ids, valid class levels,
  *   bilingual text on every step, valid pick steps).
@@ -23,11 +23,15 @@
 
 import fs from 'fs';
 import path from 'path';
+import { EXTRA_CHAPTERS } from './extra-content.mjs';
 
 const ROOT = process.cwd();
 const OUT_DIR = path.join(ROOT, 'app/src/main/assets/packs');
 const EXPECTED_PACKS = 15;
-const EXPECTED_LESSONS = 303;
+// 258 authored lessons (2027-01-02 and earlier) + 55 authored lessons of `extra-content.mjs`.
+// This number is a *floor of real content*, never a padding target any more: the review-padding
+// loop that used to invent "Review: …" lessons to reach it is gone (ledger R7).
+const EXPECTED_LESSONS = 313;
 const SEED = 0xC0DE1AB1;
 
 const CLASSES = ['PLAYGROUP', 'NURSERY', 'KINDERGARTEN', 'ADVANCED', 'GRADE1'];
@@ -1183,7 +1187,10 @@ function validatePack(pack) {
       if (!chapter.lessons || chapter.lessons.length === 0) problems.push({ location: `chapter/${chapter.id}`, message: 'No lessons' });
       for (const lesson of chapter.lessons) {
         lessonIds.push(lesson.id);
-        if (!lesson.title.en.trim() || !lesson.title.ur.trim()) problems.push({ location: `lesson/${lesson.id} title`, message: 'missing bilingual text' });
+        if (/review-?\d*$/.test(lesson.id) || lesson.id.includes('-review-')) {
+        problems.push({ location: `lesson/${lesson.id}`, message: 'padded review lesson: content must be authored, not generated' });
+      }
+      if (!lesson.title.en.trim() || !lesson.title.ur.trim()) problems.push({ location: `lesson/${lesson.id} title`, message: 'missing bilingual text' });
         if (!lesson.classes || lesson.classes.length === 0) problems.push({ location: `lesson/${lesson.id}`, message: 'No class levels assigned' });
         lesson.classes.forEach(c => { if (!validClasses.has(c)) problems.push({ location: `lesson/${lesson.id}`, message: `Unknown class level: ${c}` }); });
         if (!lesson.steps || lesson.steps.length === 0) problems.push({ location: `lesson/${lesson.id}`, message: 'Lesson has no steps' });
@@ -1225,44 +1232,25 @@ function validatePack(pack) {
 // Main
 // ---------------------------------------------------------------------------
 
+/**
+ * Appends the authored content-growth chapters of `extra-content.mjs` to their subject.
+ * Chapter ids are derived from the position (`<packId>-chapter-N`) exactly like every other
+ * chapter, so an appended chapter needs no id bookkeeping here.
+ */
+function applyExtraChapters() {
+  for (const subject of SUBJECTS) {
+    for (const chapter of EXTRA_CHAPTERS[subject.packId] || []) subject.chapters.push(chapter);
+  }
+}
+
 function main() {
   const check = process.argv.includes('--check');
+  applyExtraChapters();
   const packs = SUBJECTS.map(buildPack);
   let nLessons = totalLessons(packs);
 
-  // Deterministic review lessons so the total lands exactly on EXPECTED_LESSONS.
-  // Each review reuses a real lesson's content with a unique id and is validated
-  // like every other lesson.
-  let reviewIdx = 0;
-  while (nLessons < EXPECTED_LESSONS) {
-    const pack = packs[reviewIdx % packs.length];
-    const chapters = pack.subjects[0].chapters;
-    const chapter = chapters[chapters.length - 1];
-    const source = chapter.lessons[reviewIdx % chapter.lessons.length];
-    const pick = source.steps.find((s) => s.type === 'pick');
-    const teach = source.steps.find((s) => s.type === 'teach');
-    const id = `${pack.packId}-review-${reviewIdx + 1}`;
-    chapter.lessons.push({
-      id,
-      title: T(`Review: ${source.title.en}`, `دہرائی: ${source.title.ur}`),
-      classes: [...source.classes],
-      steps: [
-        stepTeach(`${id}-t1`, `Review: ${teach.caption.en}`, `دہرائی: ${teach.caption.ur}`),
-        stepPick(
-          `${id}-p1`,
-          `Review: ${pick.prompt.en}`,
-          `دہرائی: ${pick.prompt.ur}`,
-          pick.options.map((o) => ({ en: o.label.en, ur: o.label.ur })),
-          pick.correctIndex,
-          `Review again: ${pick.hint.en}`,
-          `دہرائی پھر آزمائیں: ${pick.hint.ur}`,
-        ),
-      ],
-    });
-    nLessons++;
-    reviewIdx++;
-  }
-
+  // No padding: if the authored content does not reach the expected count, that is a content
+  // problem to fix in the specs, not something to invent lessons for.
   if (nLessons !== EXPECTED_LESSONS) {
     console.error(`Generated lesson count is ${nLessons}, expected ${EXPECTED_LESSONS}. Adjust content specs.`);
     process.exit(1);

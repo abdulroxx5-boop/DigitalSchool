@@ -238,173 +238,302 @@
                   }
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "id": "core-en-ur-v6-chapter-2",
+          "title": {
+            "en": "Everyday Duas",
+            "ur": "روز کی دعائیں"
+          },
+          "lessons": [
             {
-              "id": "core-en-ur-v6-review-6",
+              "id": "core-en-ur-v6-lesson-2-1",
               "title": {
-                "en": "Review: Bismillah",
-                "ur": "دہرائی: بسم اللہ"
+                "en": "Before we eat",
+                "ur": "کھانے سے پہلے"
               },
               "classes": [
+                "KINDERGARTEN",
+                "ADVANCED",
                 "GRADE1"
               ],
               "steps": [
                 {
                   "type": "teach",
-                  "id": "core-en-ur-v6-review-6-t1",
+                  "id": "core-en-ur-v6-lesson-2-1-t1",
                   "caption": {
-                    "en": "Review: Say Bismillah before eating.",
-                    "ur": "دہرائی: Khane se pehle Bismillah kehiyein."
+                    "en": "We say Bismillah before food.",
+                    "ur": "Khanay se pehle Bismillah kehte hain."
                   }
                 },
                 {
                   "type": "pick",
-                  "id": "core-en-ur-v6-review-6-p1",
+                  "id": "core-en-ur-v6-lesson-2-1-p1",
                   "prompt": {
-                    "en": "Review: Tap Bismillah.",
-                    "ur": "دہرائی: Bismillah chhuyein."
+                    "en": "Tap what we say before food.",
+                    "ur": "Khanay se pehle ka lafz chhuyein."
                   },
                   "options": [
                     {
-                      "id": "core-en-ur-v6-review-6-p1-o0",
+                      "id": "core-en-ur-v6-lesson-2-1-p1-o0",
                       "label": {
                         "en": "Bismillah",
                         "ur": "بسم اللہ"
                       }
                     },
                     {
-                      "id": "core-en-ur-v6-review-6-p1-o1",
+                      "id": "core-en-ur-v6-lesson-2-1-p1-o1",
                       "label": {
-                        "en": "Alhamdulillah",
-                        "ur": "الhamdulillah"
+                        "en": "Goodbye",
+                        "ur": "Khuda hafiz"
                       }
                     },
                     {
-                      "id": "core-en-ur-v6-review-6-p1-o2",
+                      "id": "core-en-ur-v6-lesson-2-1-p1-o2",
                       "label": {
-                        "en": "SubhanAllah",
-                        "ur": "سبحان اللہ"
+                        "en": "Sorry",
+                        "ur": "Maaf karo"
                       }
                     }
                   ],
                   "correctIndex": 0,
                   "hint": {
-                    "en": "Review again: We say Bismillah before eating food.",
-                    "ur": "دہرائی پھر آزمائیں: Hum khana khane se pehle Bismillah kehte hain."
+                    "en": "Bismillah starts our meal.",
+                    "ur": "Bismillah se khana shuru hota hai."
                   }
                 }
               ]
             },
             {
-              "id": "core-en-ur-v6-review-21",
+              "id": "core-en-ur-v6-lesson-2-2",
               "title": {
-                "en": "Review: Kalima Tayyaba",
-                "ur": "دہرائی: کلمہ طیّبة"
+                "en": "After we eat",
+                "ur": "کھانے کے بعد"
               },
               "classes": [
+                "KINDERGARTEN",
                 "ADVANCED",
                 "GRADE1"
               ],
               "steps": [
                 {
                   "type": "teach",
-                  "id": "core-en-ur-v6-review-21-t1",
+                  "id": "core-en-ur-v6-lesson-2-2-t1",
                   "caption": {
-                    "en": "Review: La ilaha illallah.",
-                    "ur": "دہرائی: La ilaha illallah."
+                    "en": "We thank Allah after food.",
+                    "ur": "Khanay ke baad Allah ka shukr karte hain."
                   }
                 },
                 {
                   "type": "pick",
-                  "id": "core-en-ur-v6-review-21-p1",
+                  "id": "core-en-ur-v6-lesson-2-2-p1",
                   "prompt": {
-                    "en": "Review: Tap Kalima Tayyaba.",
-                    "ur": "دہرائی: Kalima Tayyaba chhuyein."
+                    "en": "Tap what we do after food.",
+                    "ur": "Khanay ke baad ka kaam chhuyein."
                   },
                   "options": [
                     {
-                      "id": "core-en-ur-v6-review-21-p1-o0",
+                      "id": "core-en-ur-v6-lesson-2-2-p1-o0",
                       "label": {
-                        "en": "Kalima Tayyaba",
-                        "ur": "کلمہ طیّبة"
+                        "en": "Say alhamdulillah",
+                        "ur": "Alhamdulillah kahein"
                       }
                     },
                     {
-                      "id": "core-en-ur-v6-review-21-p1-o1",
+                      "id": "core-en-ur-v6-lesson-2-2-p1-o1",
                       "label": {
-                        "en": "Kalima Shahadat",
-                        "ur": "کلمہ شهادت"
+                        "en": "Shout",
+                        "ur": "Chillana"
                       }
                     },
                     {
-                      "id": "core-en-ur-v6-review-21-p1-o2",
+                      "id": "core-en-ur-v6-lesson-2-2-p1-o2",
                       "label": {
-                        "en": "Kalima Tamjeed",
-                        "ur": "کلمہ تمجید"
+                        "en": "Sleep",
+                        "ur": "Sona"
                       }
                     }
                   ],
                   "correctIndex": 0,
                   "hint": {
-                    "en": "Review again: Kalima Tayyaba is the first Kalima.",
-                    "ur": "دہرائی پھر آزمائیں: Kalima Tayyaba pehla kalima hai."
+                    "en": "Alhamdulillah means all praise is for Allah.",
+                    "ur": "Alhamdulillah ka matlab hai: tamam tareef Allah ke liye."
                   }
                 }
               ]
             },
             {
-              "id": "core-en-ur-v6-review-36",
+              "id": "core-en-ur-v6-lesson-2-3",
               "title": {
-                "en": "Review: Review: Kalima Tayyaba",
-                "ur": "دہرائی: دہرائی: کلمہ طیّبة"
+                "en": "When we wake up",
+                "ur": "جاگنے پر"
               },
               "classes": [
+                "KINDERGARTEN",
                 "ADVANCED",
                 "GRADE1"
               ],
               "steps": [
                 {
                   "type": "teach",
-                  "id": "core-en-ur-v6-review-36-t1",
+                  "id": "core-en-ur-v6-lesson-2-3-t1",
                   "caption": {
-                    "en": "Review: Review: La ilaha illallah.",
-                    "ur": "دہرائی: دہرائی: La ilaha illallah."
+                    "en": "We thank Allah for a new day.",
+                    "ur": "Naye din ke liye Allah ka shukr karte hain."
                   }
                 },
                 {
                   "type": "pick",
-                  "id": "core-en-ur-v6-review-36-p1",
+                  "id": "core-en-ur-v6-lesson-2-3-p1",
                   "prompt": {
-                    "en": "Review: Review: Tap Kalima Tayyaba.",
-                    "ur": "دہرائی: دہرائی: Kalima Tayyaba chhuyein."
+                    "en": "Tap what we do on waking.",
+                    "ur": "Jaagne par kaam chhuyein."
                   },
                   "options": [
                     {
-                      "id": "core-en-ur-v6-review-36-p1-o0",
+                      "id": "core-en-ur-v6-lesson-2-3-p1-o0",
                       "label": {
-                        "en": "Kalima Tayyaba",
-                        "ur": "کلمہ طیّبة"
+                        "en": "Thank Allah",
+                        "ur": "Allah ka shukr"
                       }
                     },
                     {
-                      "id": "core-en-ur-v6-review-36-p1-o1",
+                      "id": "core-en-ur-v6-lesson-2-3-p1-o1",
                       "label": {
-                        "en": "Kalima Shahadat",
-                        "ur": "کلمہ شهادت"
+                        "en": "Run out",
+                        "ur": "Bhaag jao"
                       }
                     },
                     {
-                      "id": "core-en-ur-v6-review-36-p1-o2",
+                      "id": "core-en-ur-v6-lesson-2-3-p1-o2",
                       "label": {
-                        "en": "Kalima Tamjeed",
-                        "ur": "کلمہ تمجید"
+                        "en": "Ignore",
+                        "ur": "Tawajjo na do"
                       }
                     }
                   ],
                   "correctIndex": 0,
                   "hint": {
-                    "en": "Review again: Review again: Kalima Tayyaba is the first Kalima.",
-                    "ur": "دہرائی پھر آزمائیں: دہرائی پھر آزمائیں: Kalima Tayyaba pehla kalima hai."
+                    "en": "Waking up is a gift from Allah.",
+                    "ur": "Jaagna Allah ki naimat hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v6-lesson-2-4",
+              "title": {
+                "en": "Before we leave home",
+                "ur": "گھر سے نکلنے سے پہلے"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v6-lesson-2-4-t1",
+                  "caption": {
+                    "en": "We ask Allah to keep us safe.",
+                    "ur": "Hum Allah se mehfoozi maangte hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v6-lesson-2-4-p1",
+                  "prompt": {
+                    "en": "Tap what we do before leaving.",
+                    "ur": "Nikalne se pehle ka kaam chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v6-lesson-2-4-p1-o0",
+                      "label": {
+                        "en": "Pray for safety",
+                        "ur": "Mehfoozi ki dua"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v6-lesson-2-4-p1-o1",
+                      "label": {
+                        "en": "Forget",
+                        "ur": "Bhool jao"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v6-lesson-2-4-p1-o2",
+                      "label": {
+                        "en": "Rush out",
+                        "ur": "Jaldi karo"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "A dua starts the journey well.",
+                    "ur": "Dua safar acha banati hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v6-lesson-2-5",
+              "title": {
+                "en": "When we enter home",
+                "ur": "گھر میں داخل ہونے پر"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v6-lesson-2-5-t1",
+                  "caption": {
+                    "en": "We greet our family with salaam.",
+                    "ur": "Hum ahel khana ko salaam kehte hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v6-lesson-2-5-p1",
+                  "prompt": {
+                    "en": "Tap the greeting for home.",
+                    "ur": "Ghar ka salaam chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v6-lesson-2-5-p1-o0",
+                      "label": {
+                        "en": "Assalamu alaikum",
+                        "ur": "السلام علیکم"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v6-lesson-2-5-p1-o1",
+                      "label": {
+                        "en": "Good night",
+                        "ur": "Shab bekhaair"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v6-lesson-2-5-p1-o2",
+                      "label": {
+                        "en": "Nothing",
+                        "ur": "Kuch nahi"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Salaam brings peace to the home.",
+                    "ur": "Salaam ghar mein sukoon laata hai."
                   }
                 }
               ]
