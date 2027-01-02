@@ -1,5 +1,11 @@
 # Digital School — Design Tokens v1 (Stage 1a output)
 
+
+> **Phase 5 extension (31 December 2026):** this v1 token set is the base of the premium 3D
+> School Universe and stays valid. The world palettes, deck/stage surface tokens, 3D material and
+> light-rig tokens, camera presets and motion tokens are defined in
+> `docs/design/universe/06_TOKENS_AND_MATERIALS.md`.
+
 **Status:** Direction adopted for Stage 1b frames; becomes Compose theme + resources in Stage 1c.
 **Decisions locked by owner (2026-12-31):** display name **Digital School**; fresh start; no parity claims to any unreferenced app.
 
