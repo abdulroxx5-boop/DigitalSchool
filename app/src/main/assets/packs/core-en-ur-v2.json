@@ -2196,6 +2196,300 @@
               ]
             }
           ]
+        },
+        {
+          "id": "core-en-ur-v2-chapter-4",
+          "title": {
+            "en": "Ginti: Ek se Das",
+            "ur": "گنتی: ایک سے دس"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v2-lesson-4-1",
+              "title": {
+                "en": "Ek and do",
+                "ur": "یک اور دو"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-4-1-t1",
+                  "caption": {
+                    "en": "Ek, do — two numbers in order.",
+                    "ur": "Ek, do — do number tarteeb se."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-4-1-p1",
+                  "prompt": {
+                    "en": "Tap the number that comes after ek.",
+                    "ur": "Ek ke baad ka number chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-4-1-p1-o0",
+                      "label": {
+                        "en": "۱",
+                        "ur": "۱"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-4-1-p1-o1",
+                      "label": {
+                        "en": "۲",
+                        "ur": "۲"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-4-1-p1-o2",
+                      "label": {
+                        "en": "۵",
+                        "ur": "۵"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "Do comes after ek.",
+                    "ur": "Do, ek ke baad aata hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v2-lesson-4-2",
+              "title": {
+                "en": "Teen and chaar",
+                "ur": "تین اور چار"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-4-2-t1",
+                  "caption": {
+                    "en": "Teen, chaar — we count one more each time.",
+                    "ur": "Teen, chaar — har baar ek zyada."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-4-2-p1",
+                  "prompt": {
+                    "en": "Tap the number that comes after teen.",
+                    "ur": "Teen ke baad ka number chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-4-2-p1-o0",
+                      "label": {
+                        "en": "۴",
+                        "ur": "۴"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-4-2-p1-o1",
+                      "label": {
+                        "en": "۲",
+                        "ur": "۲"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-4-2-p1-o2",
+                      "label": {
+                        "en": "۹",
+                        "ur": "۹"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Chaar comes after teen.",
+                    "ur": "Chaar, teen ke baad aata hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v2-lesson-4-3",
+              "title": {
+                "en": "Paanch on five fingers",
+                "ur": "پانچ انگلیوں پر"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-4-3-t1",
+                  "caption": {
+                    "en": "One hand has paanch fingers.",
+                    "ur": "Ek haath mein paanch ungliyan hoti hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-4-3-p1",
+                  "prompt": {
+                    "en": "Tap the number of fingers on one hand.",
+                    "ur": "Ek haath ki ungliyon ka number chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-4-3-p1-o0",
+                      "label": {
+                        "en": "۳",
+                        "ur": "۳"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-4-3-p1-o1",
+                      "label": {
+                        "en": "۸",
+                        "ur": "۸"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-4-3-p1-o2",
+                      "label": {
+                        "en": "۵",
+                        "ur": "۵"
+                      }
+                    }
+                  ],
+                  "correctIndex": 2,
+                  "hint": {
+                    "en": "Count your fingers: one to five.",
+                    "ur": "Ungliyan ginein: ek se paanch."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v2-lesson-4-4",
+              "title": {
+                "en": "Cheh and saat",
+                "ur": "چھ اور سات"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-4-4-t1",
+                  "caption": {
+                    "en": "Cheh, saat — after paanch comes cheh.",
+                    "ur": "Cheh, saat — paanch ke baad cheh aata hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-4-4-p1",
+                  "prompt": {
+                    "en": "Tap the number after cheh.",
+                    "ur": "Cheh ke baad ka number chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-4-4-p1-o0",
+                      "label": {
+                        "en": "۷",
+                        "ur": "۷"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-4-4-p1-o1",
+                      "label": {
+                        "en": "۶",
+                        "ur": "۶"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-4-4-p1-o2",
+                      "label": {
+                        "en": "۱",
+                        "ur": "۱"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Saat comes next.",
+                    "ur": "Saat agla number hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v2-lesson-4-5",
+              "title": {
+                "en": "Das means ten",
+                "ur": "دس کا مطلب دس"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-4-5-t1",
+                  "caption": {
+                    "en": "Das is ten — both hands of fingers.",
+                    "ur": "Das ka matlab das — dono haathon ki ungliyan."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-4-5-p1",
+                  "prompt": {
+                    "en": "Tap the number for both hands of fingers.",
+                    "ur": "Dono haathon ki ungliyon ka number chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-4-5-p1-o0",
+                      "label": {
+                        "en": "۱۰",
+                        "ur": "۱۰"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-4-5-p1-o1",
+                      "label": {
+                        "en": "۵",
+                        "ur": "۵"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-4-5-p1-o2",
+                      "label": {
+                        "en": "۹",
+                        "ur": "۹"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Five and five make das.",
+                    "ur": "Paanch aur paanch mil kar das bante hain."
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     }

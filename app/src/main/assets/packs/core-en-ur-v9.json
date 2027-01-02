@@ -588,6 +588,243 @@
               ]
             }
           ]
+        },
+        {
+          "id": "core-en-ur-v9-chapter-3",
+          "title": {
+            "en": "Drawing on the Computer",
+            "ur": "کمپیوٹر پر بنانا"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v9-lesson-3-1",
+              "title": {
+                "en": "The brush draws",
+                "ur": "برش سے بناتے ہیں"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v9-lesson-3-1-t1",
+                  "caption": {
+                    "en": "The brush tool makes a line where we move it.",
+                    "ur": "Brush jahan le jate hain wahan lakeer banata hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v9-lesson-3-1-p1",
+                  "prompt": {
+                    "en": "Tap the tool that draws a line.",
+                    "ur": "Lakeer banane wala tool chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v9-lesson-3-1-p1-o0",
+                      "label": {
+                        "en": "Brush",
+                        "ur": "Brush"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v9-lesson-3-1-p1-o1",
+                      "label": {
+                        "en": "Clock",
+                        "ur": "Clock"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v9-lesson-3-1-p1-o2",
+                      "label": {
+                        "en": "Folder",
+                        "ur": "Folder"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Choose a thin brush for small lines.",
+                    "ur": "Bariki lakeer ke liye barika brush."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v9-lesson-3-2",
+              "title": {
+                "en": "Choose a colour",
+                "ur": "رنگ چنے"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v9-lesson-3-2-t1",
+                  "caption": {
+                    "en": "We pick a colour before we draw.",
+                    "ur": "Banane se pehle rang chunte hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v9-lesson-3-2-p1",
+                  "prompt": {
+                    "en": "Tap where we choose a colour.",
+                    "ur": "Rang chunne ki jagah chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v9-lesson-3-2-p1-o0",
+                      "label": {
+                        "en": "Colour box",
+                        "ur": "Rang ka dabba"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v9-lesson-3-2-p1-o1",
+                      "label": {
+                        "en": "Volume",
+                        "ur": "Volume"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v9-lesson-3-2-p1-o2",
+                      "label": {
+                        "en": "Battery",
+                        "ur": "Battery"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "The colour box shows our colours.",
+                    "ur": "Rang ka dabba rang dikhata hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v9-lesson-3-3",
+              "title": {
+                "en": "Undo fixes a mistake",
+                "ur": "undo غلطی ٹھیک کرتا ہے"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v9-lesson-3-3-t1",
+                  "caption": {
+                    "en": "Undo takes back the last thing we drew.",
+                    "ur": "Undo pichla banaya hua kaam wapas le leta hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v9-lesson-3-3-p1",
+                  "prompt": {
+                    "en": "Tap what fixes the last stroke.",
+                    "ur": "Aakhri stroke theek karne wala chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v9-lesson-3-3-p1-o0",
+                      "label": {
+                        "en": "Undo",
+                        "ur": "Undo"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v9-lesson-3-3-p1-o1",
+                      "label": {
+                        "en": "Delete all",
+                        "ur": "Sab mitao"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v9-lesson-3-3-p1-o2",
+                      "label": {
+                        "en": "Close",
+                        "ur": "Band karo"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Undo keeps our drawing safe.",
+                    "ur": "Undo se drawing mehfooz rehti hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v9-lesson-3-4",
+              "title": {
+                "en": "Save and see it later",
+                "ur": "محفوظ کر کے دیکھیں"
+              },
+              "classes": [
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v9-lesson-3-4-t1",
+                  "caption": {
+                    "en": "When we save, the picture stays in the gallery.",
+                    "ur": "Save karne par tasveer gallery mein rehti hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v9-lesson-3-4-p1",
+                  "prompt": {
+                    "en": "Tap where saved pictures live.",
+                    "ur": "Save shuda tasveer ki jagah chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v9-lesson-3-4-p1-o0",
+                      "label": {
+                        "en": "Gallery",
+                        "ur": "Gallery"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v9-lesson-3-4-p1-o1",
+                      "label": {
+                        "en": "Settings",
+                        "ur": "Settings"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v9-lesson-3-4-p1-o2",
+                      "label": {
+                        "en": "Clock",
+                        "ur": "Clock"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Our drawings stay in the app.",
+                    "ur": "Hamari drawings app mein rehti hain."
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     }

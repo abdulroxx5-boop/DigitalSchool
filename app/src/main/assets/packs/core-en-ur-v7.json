@@ -712,6 +712,247 @@
               ]
             }
           ]
+        },
+        {
+          "id": "core-en-ur-v7-chapter-4",
+          "title": {
+            "en": "Sukoon",
+            "ur": "سکون"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v7-lesson-4-1",
+              "title": {
+                "en": "Sukoon stops the sound",
+                "ur": "سکون آواز روکتا ہے"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v7-lesson-4-1-t1",
+                  "caption": {
+                    "en": "Sukoon is a small circle above a letter; it stops the vowel.",
+                    "ur": "Sukoon letter ke upar chhota gol hai; harakat rok deta hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v7-lesson-4-1-p1",
+                  "prompt": {
+                    "en": "Tap the sign of sukoon.",
+                    "ur": "Sukoon ki nishani chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v7-lesson-4-1-p1-o0",
+                      "label": {
+                        "en": "A small circle above",
+                        "ur": "Upar chhota gol"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v7-lesson-4-1-p1-o1",
+                      "label": {
+                        "en": "Two bars below",
+                        "ur": "Neeche do lakeerein"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v7-lesson-4-1-p1-o2",
+                      "label": {
+                        "en": "A dot inside",
+                        "ur": "Andar ek bindi"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "With sukoon the letter just stops.",
+                    "ur": "Sukoon se letter ruk kar padha jata hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v7-lesson-4-2",
+              "title": {
+                "en": "Min, not ma-neema",
+                "ur": "مِنْ"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v7-lesson-4-2-t1",
+                  "caption": {
+                    "en": "Meem with sukoon reads min.",
+                    "ur": "Meem ke saath sukoon se min padhte hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v7-lesson-4-2-p1",
+                  "prompt": {
+                    "en": "Tap how meem with sukoon reads.",
+                    "ur": "Meem aur sukoon ki awaaz chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v7-lesson-4-2-p1-o0",
+                      "label": {
+                        "en": "ma",
+                        "ur": "ma"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v7-lesson-4-2-p1-o1",
+                      "label": {
+                        "en": "mu",
+                        "ur": "mu"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v7-lesson-4-2-p1-o2",
+                      "label": {
+                        "en": "min",
+                        "ur": "min"
+                      }
+                    }
+                  ],
+                  "correctIndex": 2,
+                  "hint": {
+                    "en": "No vowel comes after the sukoon letter.",
+                    "ur": "Sukoon ke baad harakat nahi aati."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v7-lesson-4-3",
+              "title": {
+                "en": "Sukoon ends a word",
+                "ur": "الۡ"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v7-lesson-4-3-t1",
+                  "caption": {
+                    "en": "A letter with sukoon at the end closes the word.",
+                    "ur": "Aakhir mein sukoon wala letter lafz band karta hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v7-lesson-4-3-p1",
+                  "prompt": {
+                    "en": "Tap where sukoon often closes a word.",
+                    "ur": "Lafz ke aakhir ki jagah chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v7-lesson-4-3-p1-o0",
+                      "label": {
+                        "en": "At the end",
+                        "ur": "Aakhir mein"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v7-lesson-4-3-p1-o1",
+                      "label": {
+                        "en": "At the start",
+                        "ur": "Shuru mein"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v7-lesson-4-3-p1-o2",
+                      "label": {
+                        "en": "Nowhere",
+                        "ur": "Kahin nahi"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "We stop our voice on that letter.",
+                    "ur": "Us letter par awaain rok lete hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v7-lesson-4-4",
+              "title": {
+                "en": "Harakat or sukoon",
+                "ur": "حرکت یا سکون"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v7-lesson-4-4-t1",
+                  "caption": {
+                    "en": "A letter has either a harakat or a sukoon, not both at once.",
+                    "ur": "Letter ya to harakat rakhta hai ya sukoon, dono saath nahi."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v7-lesson-4-4-p1",
+                  "prompt": {
+                    "en": "Tap the true statement.",
+                    "ur": "Sahi baat chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v7-lesson-4-4-p1-o0",
+                      "label": {
+                        "en": "One at a time",
+                        "ur": "Ek waqt ek"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v7-lesson-4-4-p1-o1",
+                      "label": {
+                        "en": "Both always",
+                        "ur": "Hamesha dono"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v7-lesson-4-4-p1-o2",
+                      "label": {
+                        "en": "Neither ever",
+                        "ur": "Kabhi koi nahi"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Sukoon and harakat are different states.",
+                    "ur": "Sukoon aur harakat alag haalat hain."
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     }

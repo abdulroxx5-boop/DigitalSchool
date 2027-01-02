@@ -766,6 +766,300 @@
               ]
             }
           ]
+        },
+        {
+          "id": "core-en-ur-v4-chapter-4",
+          "title": {
+            "en": "Water and Air",
+            "ur": "پانی اور ہوا"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v4-lesson-4-1",
+              "title": {
+                "en": "Ice is frozen water",
+                "ur": "برف جما پانی ہے"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v4-lesson-4-1-t1",
+                  "caption": {
+                    "en": "Ice is water that has become hard and cold.",
+                    "ur": "Barf wahi paani hai jo sakht aur thanda ho gaya."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v4-lesson-4-1-p1",
+                  "prompt": {
+                    "en": "Tap what ice becomes when it warms.",
+                    "ur": "Garam karne par barf kya banti hai."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v4-lesson-4-1-p1-o0",
+                      "label": {
+                        "en": "Water",
+                        "ur": "Paani"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-lesson-4-1-p1-o1",
+                      "label": {
+                        "en": "Stone",
+                        "ur": "Pathar"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-lesson-4-1-p1-o2",
+                      "label": {
+                        "en": "Salt",
+                        "ur": "Namak"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Warmth turns ice back into water.",
+                    "ur": "Garmahat barf ko wapas paani karti hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v4-lesson-4-2",
+              "title": {
+                "en": "Air is all around",
+                "ur": "ہوا ہر طرف ہے"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v4-lesson-4-2-t1",
+                  "caption": {
+                    "en": "Air is around us even when we cannot see it.",
+                    "ur": "Hawa hamare chaaron taraf hai, bhale dikhti nahi."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v4-lesson-4-2-p1",
+                  "prompt": {
+                    "en": "Tap what fills a balloon.",
+                    "ur": "Balloon bharne wali cheez chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v4-lesson-4-2-p1-o0",
+                      "label": {
+                        "en": "Air",
+                        "ur": "Hawa"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-lesson-4-2-p1-o1",
+                      "label": {
+                        "en": "Sand",
+                        "ur": "Ret"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-lesson-4-2-p1-o2",
+                      "label": {
+                        "en": "Milk",
+                        "ur": "Doodh"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "A balloon fills with air.",
+                    "ur": "Balloon hawa se bharta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v4-lesson-4-3",
+              "title": {
+                "en": "We need air to breathe",
+                "ur": "سانس کے لیے ہوا"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v4-lesson-4-3-t1",
+                  "caption": {
+                    "en": "Every living thing breathes air.",
+                    "ur": "Har zinda cheez hawa leti hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v4-lesson-4-3-p1",
+                  "prompt": {
+                    "en": "Tap what we breathe.",
+                    "ur": "Cheez chhuyein jo hum saans lete hain."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v4-lesson-4-3-p1-o0",
+                      "label": {
+                        "en": "Juice",
+                        "ur": "Juice"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-lesson-4-3-p1-o1",
+                      "label": {
+                        "en": "Air",
+                        "ur": "Hawa"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-lesson-4-3-p1-o2",
+                      "label": {
+                        "en": "Smoke",
+                        "ur": "Dhuaan"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "Clean air keeps us healthy.",
+                    "ur": "Saaf hawa sehat deti hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v4-lesson-4-4",
+              "title": {
+                "en": "Wind moves things",
+                "ur": "ہوا چیزیں ہلاتی ہے"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v4-lesson-4-4-t1",
+                  "caption": {
+                    "en": "Moving air is called wind.",
+                    "ur": "Chalti hawa ko aand kehte hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v4-lesson-4-4-p1",
+                  "prompt": {
+                    "en": "Tap what the wind can move.",
+                    "ur": "Cheez chhuyein jo aand hila sakti hai."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v4-lesson-4-4-p1-o0",
+                      "label": {
+                        "en": "A kite",
+                        "ur": "Patang"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-lesson-4-4-p1-o1",
+                      "label": {
+                        "en": "A stone wall",
+                        "ur": "Pathar ki deewar"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-lesson-4-4-p1-o2",
+                      "label": {
+                        "en": "A iron gate",
+                        "ur": "Lohay ka darwaza"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Wind pushes light things.",
+                    "ur": "Aand halki cheezein hilaati hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v4-lesson-4-5",
+              "title": {
+                "en": "Water is useful",
+                "ur": "پانی کے فائدے"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v4-lesson-4-5-t1",
+                  "caption": {
+                    "en": "We use water to drink, wash and grow food.",
+                    "ur": "Paani peene, dhonay aur khana ugane ke liye hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v4-lesson-4-5-p1",
+                  "prompt": {
+                    "en": "Tap what plants need.",
+                    "ur": "Paudhon ko kya chahiye."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v4-lesson-4-5-p1-o0",
+                      "label": {
+                        "en": "Paint",
+                        "ur": "Paint"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-lesson-4-5-p1-o1",
+                      "label": {
+                        "en": "Sugar",
+                        "ur": "Cheeni"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-lesson-4-5-p1-o2",
+                      "label": {
+                        "en": "Water",
+                        "ur": "Paani"
+                      }
+                    }
+                  ],
+                  "correctIndex": 2,
+                  "hint": {
+                    "en": "Plants drink water to live.",
+                    "ur": "Paudhe zinda rehne ke liye paani peete hain."
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     }

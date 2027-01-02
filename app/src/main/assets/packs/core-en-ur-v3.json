@@ -4024,6 +4024,300 @@
               ]
             }
           ]
+        },
+        {
+          "id": "core-en-ur-v3-chapter-6",
+          "title": {
+            "en": "Compare and Measure",
+            "ur": "موازنہ اور ناپ"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v3-lesson-6-1",
+              "title": {
+                "en": "Longer and shorter",
+                "ur": "لمبی اور چھوٹی"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-6-1-t1",
+                  "caption": {
+                    "en": "We compare two things to see which is longer.",
+                    "ur": "Do cheezon ko muqabla karte hain kaun lambi hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-6-1-p1",
+                  "prompt": {
+                    "en": "Tap the shorter rope.",
+                    "ur": "Choti rassi chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-6-1-p1-o0",
+                      "label": {
+                        "en": "A skipping rope",
+                        "ur": "Jump ki rassi"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-6-1-p1-o1",
+                      "label": {
+                        "en": "A shoelace",
+                        "ur": "Natay ki dori"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-6-1-p1-o2",
+                      "label": {
+                        "en": "A kite string",
+                        "ur": "Patang ka dora"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "A shoelace is shorter than a skipping rope.",
+                    "ur": "Nata jump ki rassi se chota hota hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-6-2",
+              "title": {
+                "en": "Heavier and lighter",
+                "ur": "بھاری اور ہلکا"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-6-2-t1",
+                  "caption": {
+                    "en": "A heavy thing is hard to lift.",
+                    "ur": "Bhaari cheez uthane mein mushkil hoti hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-6-2-p1",
+                  "prompt": {
+                    "en": "Tap the heavier thing.",
+                    "ur": "Bhaari cheez chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-6-2-p1-o0",
+                      "label": {
+                        "en": "A balloon",
+                        "ur": "Gubbara"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-6-2-p1-o1",
+                      "label": {
+                        "en": "A feather",
+                        "ur": "Par"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-6-2-p1-o2",
+                      "label": {
+                        "en": "A water bottle",
+                        "ur": "Paani ki bottle"
+                      }
+                    }
+                  ],
+                  "correctIndex": 2,
+                  "hint": {
+                    "en": "Water is heavier than air in a balloon.",
+                    "ur": "Paani gubbare ki hawa se bhaari hota hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-6-3",
+              "title": {
+                "en": "More and fewer",
+                "ur": "زیادہ اور کم"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-6-3-t1",
+                  "caption": {
+                    "en": "We count groups to find which has more.",
+                    "ur": "Group gin kar zyada pata karte hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-6-3-p1",
+                  "prompt": {
+                    "en": "Tap the group with more.",
+                    "ur": "Zyada wala group chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-6-3-p1-o0",
+                      "label": {
+                        "en": "4 stones",
+                        "ur": "Char pathar"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-6-3-p1-o1",
+                      "label": {
+                        "en": "7 stones",
+                        "ur": "Saat pathar"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-6-3-p1-o2",
+                      "label": {
+                        "en": "2 stones",
+                        "ur": "Do pathar"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "Seven is more than four and two.",
+                    "ur": "Saat, chaar aur do se zyada hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-6-4",
+              "title": {
+                "en": "Full and empty",
+                "ur": "بھرے اور خالی"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-6-4-t1",
+                  "caption": {
+                    "en": "A full glass has no room for more water.",
+                    "ur": "Bhare glass mein aur paani jagah nahi."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-6-4-p1",
+                  "prompt": {
+                    "en": "Tap the glass with no water.",
+                    "ur": "Paani ke bagair glass chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-6-4-p1-o0",
+                      "label": {
+                        "en": "A full glass",
+                        "ur": "Bhara glass"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-6-4-p1-o1",
+                      "label": {
+                        "en": "An empty glass",
+                        "ur": "Khaali glass"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-6-4-p1-o2",
+                      "label": {
+                        "en": "A half glass",
+                        "ur": "Aadha glass"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "Empty means nothing is inside.",
+                    "ur": "Khaali ka matlab andar kuch nahi."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-6-5",
+              "title": {
+                "en": "Near and far",
+                "ur": "قریب اور دور"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-6-5-t1",
+                  "caption": {
+                    "en": "A near thing is easy to reach.",
+                    "ur": "Qareeb ki cheez aasani se mil jati hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-6-5-p1",
+                  "prompt": {
+                    "en": "Tap the thing that is far.",
+                    "ur": "Door wali cheez chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-6-5-p1-o0",
+                      "label": {
+                        "en": "The ball at my feet",
+                        "ur": "Pairon ke paas ball"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-6-5-p1-o1",
+                      "label": {
+                        "en": "The ball across the ground",
+                        "ur": "Ground ke us paar ball"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-6-5-p1-o2",
+                      "label": {
+                        "en": "The ball in my hand",
+                        "ur": "Haath mein ball"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "Across the ground is farther than at your feet.",
+                    "ur": "Ground ke us paar pairon se door hai."
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     }
