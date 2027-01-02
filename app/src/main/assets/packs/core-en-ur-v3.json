@@ -4612,6 +4612,480 @@
               ]
             }
           ]
+        },
+        {
+          "id": "core-en-ur-v3-chapter-8",
+          "title": {
+            "en": "Numbers 11 to 20",
+            "ur": "گیارہ سے بیس"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v3-lesson-8-1",
+              "title": {
+                "en": "Eleven",
+                "ur": "گیارہ"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-8-1-t1",
+                  "caption": {
+                    "en": "Ten and one more is eleven: 11.",
+                    "ur": "Das aur ek barh kar gyaarah hota hai: 11."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-8-1-p1",
+                  "prompt": {
+                    "en": "Tap eleven.",
+                    "ur": "Gyaarah chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-8-1-p1-o0",
+                      "label": {
+                        "en": "11",
+                        "ur": "11"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-8-1-p1-o1",
+                      "label": {
+                        "en": "1",
+                        "ur": "1"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-8-1-p1-o2",
+                      "label": {
+                        "en": "10",
+                        "ur": "10"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Eleven is a one and another one.",
+                    "ur": "Gyaarah mein do ones hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-8-2",
+              "title": {
+                "en": "Twelve",
+                "ur": "بارہ"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-8-2-t1",
+                  "caption": {
+                    "en": "Twelve is ten and two: 12. A dozen eggs is twelve.",
+                    "ur": "Barah das aur do hota hai: 12. Ek dozen anday barah hote hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-8-2-p1",
+                  "prompt": {
+                    "en": "Tap twelve.",
+                    "ur": "Barah chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-8-2-p1-o0",
+                      "label": {
+                        "en": "20",
+                        "ur": "20"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-8-2-p1-o1",
+                      "label": {
+                        "en": "12",
+                        "ur": "12"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-8-2-p1-o2",
+                      "label": {
+                        "en": "2",
+                        "ur": "2"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "Count on from ten: eleven, twelve.",
+                    "ur": "Das se barho: gyaarah, barah."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-8-3",
+              "title": {
+                "en": "Fifteen",
+                "ur": "پندرہ"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-8-3-t1",
+                  "caption": {
+                    "en": "Fifteen is ten and five: 15.",
+                    "ur": "Pandrah das aur paanch hota hai: 15."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-8-3-p1",
+                  "prompt": {
+                    "en": "Tap fifteen.",
+                    "ur": "Pandrah chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-8-3-p1-o0",
+                      "label": {
+                        "en": "15",
+                        "ur": "15"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-8-3-p1-o1",
+                      "label": {
+                        "en": "50",
+                        "ur": "50"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-8-3-p1-o2",
+                      "label": {
+                        "en": "5",
+                        "ur": "5"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "One ten and five ones.",
+                    "ur": "Ek das aur paanch ones."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-8-4",
+              "title": {
+                "en": "Eighteen",
+                "ur": "اٹھارہ"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-8-4-t1",
+                  "caption": {
+                    "en": "Eighteen is ten and eight: 18.",
+                    "ur": "Atharah das aur aath hota hai: 18."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-8-4-p1",
+                  "prompt": {
+                    "en": "Which number is eighteen?",
+                    "ur": "Atharah kaun sa number hai?"
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-8-4-p1-o0",
+                      "label": {
+                        "en": "80",
+                        "ur": "80"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-8-4-p1-o1",
+                      "label": {
+                        "en": "8",
+                        "ur": "8"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-8-4-p1-o2",
+                      "label": {
+                        "en": "18",
+                        "ur": "18"
+                      }
+                    }
+                  ],
+                  "correctIndex": 2,
+                  "hint": {
+                    "en": "The 1 comes first, then the 8.",
+                    "ur": "Pehle 1 aata hai, phir 8."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-8-5",
+              "title": {
+                "en": "Twenty",
+                "ur": "بیس"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-8-5-t1",
+                  "caption": {
+                    "en": "Twenty is two tens: 20.",
+                    "ur": "Bais do das hain: 20."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-8-5-p1",
+                  "prompt": {
+                    "en": "Tap twenty.",
+                    "ur": "Bais chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-8-5-p1-o0",
+                      "label": {
+                        "en": "20",
+                        "ur": "20"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-8-5-p1-o1",
+                      "label": {
+                        "en": "12",
+                        "ur": "12"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-8-5-p1-o2",
+                      "label": {
+                        "en": "2",
+                        "ur": "2"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Count both hands twice.",
+                    "ur": "Dono haath do bar gin lijiye."
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "core-en-ur-v3-chapter-9",
+          "title": {
+            "en": "Sorting and Groups",
+            "ur": "گروپ بنانا"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v3-lesson-9-1",
+              "title": {
+                "en": "Same kind together",
+                "ur": "Ek jaisi cheezein saath"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-9-1-t1",
+                  "caption": {
+                    "en": "Sorting means putting like things in one group.",
+                    "ur": "Sorting ka matlab ek jaisi cheezon ko saath rakhna hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-9-1-p1",
+                  "prompt": {
+                    "en": "Which group is all fruit?",
+                    "ur": "Kaun sa groop poora phal hai?"
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-9-1-p1-o0",
+                      "label": {
+                        "en": "Apple, banana, mango",
+                        "ur": "Seb, kela, aam"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-9-1-p1-o1",
+                      "label": {
+                        "en": "Apple, chair, mango",
+                        "ur": "Seb, mez, aam"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-9-1-p1-o2",
+                      "label": {
+                        "en": "Chair, table, spoon",
+                        "ur": "Kursi, mez, chamcha"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Fruit can be eaten, furniture cannot.",
+                    "ur": "Phal khaye jate hain, furniture nahi."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-9-2",
+              "title": {
+                "en": "Count the group",
+                "ur": "Groop gino"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-9-2-t1",
+                  "caption": {
+                    "en": "Sort first, then count each group.",
+                    "ur": "Pehle alag kijiye, phir har group giniye."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-9-2-p1",
+                  "prompt": {
+                    "en": "3 red and 2 blue. How many red?",
+                    "ur": "3 laal aur 2 neele. Laal kitne?"
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-9-2-p1-o0",
+                      "label": {
+                        "en": "2",
+                        "ur": "2"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-9-2-p1-o1",
+                      "label": {
+                        "en": "3",
+                        "ur": "3"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-9-2-p1-o2",
+                      "label": {
+                        "en": "5",
+                        "ur": "5"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "Count only the red ones.",
+                    "ur": "Sirf lal giniye."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v3-lesson-9-3",
+              "title": {
+                "en": "One that does not belong",
+                "ur": "Jo groy mein nahi"
+              },
+              "classes": [
+                "NURSERY",
+                "KINDERGARTEN"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v3-lesson-9-3-t1",
+                  "caption": {
+                    "en": "One thing can break the pattern of a group.",
+                    "ur": "Ek cheez group ka pattern tor deti hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v3-lesson-9-3-p1",
+                  "prompt": {
+                    "en": "Which one does not belong with pen, book, bag?",
+                    "ur": "Pen, book, bag mein se kaun sa nahi?"
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v3-lesson-9-3-p1-o0",
+                      "label": {
+                        "en": "Notebook",
+                        "ur": "Copy"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-9-3-p1-o1",
+                      "label": {
+                        "en": "Pencil",
+                        "ur": "Pencil"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v3-lesson-9-3-p1-o2",
+                      "label": {
+                        "en": "Spoon",
+                        "ur": "Chamcha"
+                      }
+                    }
+                  ],
+                  "correctIndex": 2,
+                  "hint": {
+                    "en": "The spoon is from the kitchen.",
+                    "ur": "Chamcha kitchen ka hai."
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     }

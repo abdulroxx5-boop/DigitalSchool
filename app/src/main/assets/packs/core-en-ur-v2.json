@@ -2727,6 +2727,423 @@
               ]
             }
           ]
+        },
+        {
+          "id": "core-en-ur-v2-chapter-6",
+          "title": {
+            "en": "Urdu Letter Names",
+            "ur": "حروف کے نام"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v2-lesson-6-1",
+              "title": {
+                "en": "Alif",
+                "ur": "الف"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-6-1-t1",
+                  "caption": {
+                    "en": "The first Urdu letter is alif: ا.",
+                    "ur": "Urdu ka pehla harf alif hai: ا."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-6-1-p1",
+                  "prompt": {
+                    "en": "Tap the letter alif.",
+                    "ur": "Alif chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-6-1-p1-o0",
+                      "label": {
+                        "en": "Bay",
+                        "ur": "بے"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-6-1-p1-o1",
+                      "label": {
+                        "en": "Alif",
+                        "ur": "الف"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-6-1-p1-o2",
+                      "label": {
+                        "en": "Pay",
+                        "ur": "پے"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "Alif stands tall like a stick.",
+                    "ur": "Alif lakhri ki tarah seedha khara hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v2-lesson-6-2",
+              "title": {
+                "en": "Bay",
+                "ur": "بے"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-6-2-t1",
+                  "caption": {
+                    "en": "Bay is ب. Boot, baadal, and bachcha start with it.",
+                    "ur": "Bay ب hai. Boot, baadal aur bachcha is se shuru hote hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-6-2-p1",
+                  "prompt": {
+                    "en": "Tap the letter bay.",
+                    "ur": "Bay chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-6-2-p1-o0",
+                      "label": {
+                        "en": "Tay",
+                        "ur": "ٹے"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-6-2-p1-o1",
+                      "label": {
+                        "en": "Say",
+                        "ur": "ثے"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-6-2-p1-o2",
+                      "label": {
+                        "en": "Bay",
+                        "ur": "بے"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Bay has one boat-shaped bowl below.",
+                    "ur": "Bay ke neeche ek naao jaisi ghuti hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v2-lesson-6-3",
+              "title": {
+                "en": "Pay",
+                "ur": "پے"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-6-3-t1",
+                  "caption": {
+                    "en": "Pay is پ. It is bay with three dots on top.",
+                    "ur": "Pay پ hai. Yeh bay ke upar teen bindiyon ke saath hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-6-3-p1",
+                  "prompt": {
+                    "en": "Tap the letter pay.",
+                    "ur": "Pay chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-6-3-p1-o0",
+                      "label": {
+                        "en": "Pay",
+                        "ur": "پے"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-6-3-p1-o1",
+                      "label": {
+                        "en": "Bay",
+                        "ur": "بے"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-6-3-p1-o2",
+                      "label": {
+                        "en": "Hay",
+                        "ur": "ہے"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Teen bindiyan = pay.",
+                    "ur": "Teen bindiyan pay hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v2-lesson-6-4",
+              "title": {
+                "en": "Tay",
+                "ur": "ٹے"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-6-4-t1",
+                  "caption": {
+                    "en": "Tay is ٹ. Taang, topi, and tamatar start with it.",
+                    "ur": "Tay ٹ hai. Taang, topi aur tamatar is se shuru hote hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-6-4-p1",
+                  "prompt": {
+                    "en": "Tap the letter tay.",
+                    "ur": "Tay chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-6-4-p1-o0",
+                      "label": {
+                        "en": "Dal",
+                        "ur": "دال"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-6-4-p1-o1",
+                      "label": {
+                        "en": "Tay",
+                        "ur": "ٹے"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-6-4-p1-o2",
+                      "label": {
+                        "en": "Nun",
+                        "ur": "نون"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "Tay is the heavy T of Urdu.",
+                    "ur": "Tay Urdu ka bhaari T hai."
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "core-en-ur-v2-chapter-7",
+          "title": {
+            "en": "Ghar Ke Lafz",
+            "ur": "گھر کے لفظ"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v2-lesson-7-1",
+              "title": {
+                "en": "Ammi and Abba",
+                "ur": "امی اور ابّے"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-7-1-t1",
+                  "caption": {
+                    "en": "Ammi is mother, abba is father.",
+                    "ur": "Ammi ka matlab mother, abba ka matlab father."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-7-1-p1",
+                  "prompt": {
+                    "en": "Tap the word for mother.",
+                    "ur": "Ammi ka English lafz chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-7-1-p1-o0",
+                      "label": {
+                        "en": "Sister",
+                        "ur": "Behen"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-7-1-p1-o1",
+                      "label": {
+                        "en": "Mother",
+                        "ur": "Ammi"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-7-1-p1-o2",
+                      "label": {
+                        "en": "Aunt",
+                        "ur": "Phupi"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "Ammi makes the roti.",
+                    "ur": "Ammi roti banati hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v2-lesson-7-2",
+              "title": {
+                "en": "Bhai and Behen",
+                "ur": "بھائی اور بہن"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-7-2-t1",
+                  "caption": {
+                    "en": "Bhai is brother, behen is sister.",
+                    "ur": "Bhai ka matlab brother, behen ka matlab sister."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-7-2-p1",
+                  "prompt": {
+                    "en": "Tap the word for sister.",
+                    "ur": "Behen ka English lafz chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-7-2-p1-o0",
+                      "label": {
+                        "en": "Brother",
+                        "ur": "Bhai"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-7-2-p1-o1",
+                      "label": {
+                        "en": "Cousin",
+                        "ur": "Cousin"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-7-2-p1-o2",
+                      "label": {
+                        "en": "Sister",
+                        "ur": "Behen"
+                      }
+                    }
+                  ],
+                  "correctIndex": 2,
+                  "hint": {
+                    "en": "Behen plays with you.",
+                    "ur": "Behen aap ke saath khelti hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v2-lesson-7-3",
+              "title": {
+                "en": "Nana, Nani, Dada, Dadi",
+                "ur": "نانا، نانی، دادا، دادی"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v2-lesson-7-3-t1",
+                  "caption": {
+                    "en": "Nana and nani are ammi’s parents. Dada and dadi are abba’s parents.",
+                    "ur": "Nana nani ammi ke waldain hain. Dada dadi abba ke waldain hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v2-lesson-7-3-p1",
+                  "prompt": {
+                    "en": "Tap the word for abba’s mother.",
+                    "ur": "Abba ki ammi ka lafz chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v2-lesson-7-3-p1-o0",
+                      "label": {
+                        "en": "Dadi",
+                        "ur": "Dadi"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-7-3-p1-o1",
+                      "label": {
+                        "en": "Nani",
+                        "ur": "Nani"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v2-lesson-7-3-p1-o2",
+                      "label": {
+                        "en": "Behen",
+                        "ur": "Behen"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Dadi is abba’s mother.",
+                    "ur": "Dadi abba ki ammi hain."
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     }

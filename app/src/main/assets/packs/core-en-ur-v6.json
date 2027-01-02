@@ -1137,6 +1137,189 @@
               ]
             }
           ]
+        },
+        {
+          "id": "core-en-ur-v6-chapter-5",
+          "title": {
+            "en": "Kindness to Parents",
+            "ur": "والدین سے نیکی"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v6-lesson-5-1",
+              "title": {
+                "en": "Speak softly",
+                "ur": "نرمی سے بولو"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v6-lesson-5-1-t1",
+                  "caption": {
+                    "en": "We speak softly to ammi and abba.",
+                    "ur": "Hum ammi abba se narm baat karte hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v6-lesson-5-1-p1",
+                  "prompt": {
+                    "en": "How do we speak to parents?",
+                    "ur": "Waldain se kaise baat karte hain?"
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v6-lesson-5-1-p1-o0",
+                      "label": {
+                        "en": "Softly and kindly",
+                        "ur": "Narm aur pyar se"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v6-lesson-5-1-p1-o1",
+                      "label": {
+                        "en": "Shouting",
+                        "ur": "Cheekh kar"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v6-lesson-5-1-p1-o2",
+                      "label": {
+                        "en": "Ignoring them",
+                        "ur": "Ignore karna"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "A soft voice is respect.",
+                    "ur": "Narm awaaz izzat hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v6-lesson-5-2",
+              "title": {
+                "en": "Help without being asked",
+                "ur": "Bina kahe madad"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v6-lesson-5-2-t1",
+                  "caption": {
+                    "en": "Bringing a glass of water without being asked is kind.",
+                    "ur": "Bina mange paani ka glass lana acha kaam hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v6-lesson-5-2-p1",
+                  "prompt": {
+                    "en": "Which is help at home?",
+                    "ur": "Ghar mein madad kaun si hai?"
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v6-lesson-5-2-p1-o0",
+                      "label": {
+                        "en": "Throwing toys around",
+                        "ur": "Khilonay idhar udhar phenkna"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v6-lesson-5-2-p1-o1",
+                      "label": {
+                        "en": "Making a mess",
+                        "ur": "Bikhra karna"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v6-lesson-5-2-p1-o2",
+                      "label": {
+                        "en": "Carrying light things",
+                        "ur": "Halki cheezain uthana"
+                      }
+                    }
+                  ],
+                  "correctIndex": 2,
+                  "hint": {
+                    "en": "Small help is still help.",
+                    "ur": "Chhoti madad bhi madad hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v6-lesson-5-3",
+              "title": {
+                "en": "Say thank you",
+                "ur": "شکریہ کہو"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED",
+                "GRADE1"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v6-lesson-5-3-t1",
+                  "caption": {
+                    "en": "We thank ammi and abba for their care.",
+                    "ur": "Hum ammi abba ka shukriya ada karte hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v6-lesson-5-3-p1",
+                  "prompt": {
+                    "en": "When do we say jazakallah?",
+                    "ur": "Jazakallah kab kehte hain?"
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v6-lesson-5-3-p1-o0",
+                      "label": {
+                        "en": "When someone helps us",
+                        "ur": "Jab koi madad kare"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v6-lesson-5-3-p1-o1",
+                      "label": {
+                        "en": "When we are angry",
+                        "ur": "Jab gussa ho"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v6-lesson-5-3-p1-o2",
+                      "label": {
+                        "en": "Before sleeping only",
+                        "ur": "Sirf sone se pehle"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Gratitude is said to people, not only in duas.",
+                    "ur": "Shukar logon se bhi kaha jata hai."
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     }

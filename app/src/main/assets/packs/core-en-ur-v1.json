@@ -3693,6 +3693,537 @@
               ]
             }
           ]
+        },
+        {
+          "id": "core-en-ur-v1-chapter-8",
+          "title": {
+            "en": "Sound Starters",
+            "ur": "Pehli Awaaz"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v1-lesson-8-1",
+              "title": {
+                "en": "The sound of M",
+                "ur": "M ki awaaz"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-8-1-t1",
+                  "caption": {
+                    "en": "Moon, mouse, and mother all start with the sound mmm.",
+                    "ur": "Moon, mouse aur mother sab mmm se shuru hote hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-8-1-p1",
+                  "prompt": {
+                    "en": "Tap the word that starts with mmm.",
+                    "ur": "Mmm se shuru hone wala lafz chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-8-1-p1-o0",
+                      "label": {
+                        "en": "Sun",
+                        "ur": "Sun"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-8-1-p1-o1",
+                      "label": {
+                        "en": "Mouse",
+                        "ur": "Mouse"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-8-1-p1-o2",
+                      "label": {
+                        "en": "Bus",
+                        "ur": "Bus"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "Say it slowly: mmm-ouse.",
+                    "ur": "Dheere boliye: mmm-ouse."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-8-2",
+              "title": {
+                "en": "The sound of B",
+                "ur": "B ki awaaz"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-8-2-t1",
+                  "caption": {
+                    "en": "Ball, bat, and book start with b.",
+                    "ur": "Ball, bat aur book b se shuru hote hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-8-2-p1",
+                  "prompt": {
+                    "en": "Tap the word that starts with b.",
+                    "ur": "B se shuru hone wala lafz chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-8-2-p1-o0",
+                      "label": {
+                        "en": "Book",
+                        "ur": "Book"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-8-2-p1-o1",
+                      "label": {
+                        "en": "Fan",
+                        "ur": "Fan"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-8-2-p1-o2",
+                      "label": {
+                        "en": "Rat",
+                        "ur": "Rat"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "b is the first sound of book.",
+                    "ur": "Book pehla b ki awaaz se aata hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-8-3",
+              "title": {
+                "en": "The sound of S",
+                "ur": "S ki awaaz"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-8-3-t1",
+                  "caption": {
+                    "en": "Sun, sock, and six start with sss.",
+                    "ur": "Sun, sock aur six sab sss se shuru hote hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-8-3-p1",
+                  "prompt": {
+                    "en": "Tap the word that starts with sss.",
+                    "ur": "Sss se shuru hone wala lafz chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-8-3-p1-o0",
+                      "label": {
+                        "en": "Cat",
+                        "ur": "Cat"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-8-3-p1-o1",
+                      "label": {
+                        "en": "Net",
+                        "ur": "Net"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-8-3-p1-o2",
+                      "label": {
+                        "en": "Sun",
+                        "ur": "Sun"
+                      }
+                    }
+                  ],
+                  "correctIndex": 2,
+                  "hint": {
+                    "en": "sss hisses like a snake.",
+                    "ur": "Sss saanp jaisi awaaz hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-8-4",
+              "title": {
+                "en": "Same first sound",
+                "ur": "Ek hi pehli awaaz"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-8-4-t1",
+                  "caption": {
+                    "en": "Fish and frog start with the same sound: f.",
+                    "ur": "Fish aur frog dono f se shuru hote hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-8-4-p1",
+                  "prompt": {
+                    "en": "Which two words start the same?",
+                    "ur": "Kaun se do lafz ek jaise shuru hote hain?"
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-8-4-p1-o0",
+                      "label": {
+                        "en": "Fish and frog",
+                        "ur": "Fish aur frog"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-8-4-p1-o1",
+                      "label": {
+                        "en": "Fish and tree",
+                        "ur": "Fish aur tree"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-8-4-p1-o2",
+                      "label": {
+                        "en": "Frog and cup",
+                        "ur": "Frog aur cup"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Say both out loud and listen to the start.",
+                    "ur": "Dono ko bol kar pehli awaaz suniye."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-8-5",
+              "title": {
+                "en": "Different first sound",
+                "ur": "Mukhtalif pehli awaaz"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-8-5-t1",
+                  "caption": {
+                    "en": "Van and cat start with different sounds.",
+                    "ur": "Van aur cat ki pehli awaaz mukhtalif hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-8-5-p1",
+                  "prompt": {
+                    "en": "Which word starts with v?",
+                    "ur": "Kaun sa lafz v se shuru hota hai?"
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-8-5-p1-o0",
+                      "label": {
+                        "en": "Cat",
+                        "ur": "Cat"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-8-5-p1-o1",
+                      "label": {
+                        "en": "Van",
+                        "ur": "Van"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-8-5-p1-o2",
+                      "label": {
+                        "en": "Bag",
+                        "ur": "Bag"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "v buzzes on the bottom lip.",
+                    "ur": "V hont ko chhoo kar bajti hai."
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "core-en-ur-v1-chapter-9",
+          "title": {
+            "en": "Opposite Words",
+            "ur": "Ulta Lafz"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v1-lesson-9-1",
+              "title": {
+                "en": "Big and small",
+                "ur": "Bara aur chhota"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-9-1-t1",
+                  "caption": {
+                    "en": "Big and small are opposites.",
+                    "ur": "Big aur chhota ek doosre ke ulte hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-9-1-p1",
+                  "prompt": {
+                    "en": "What is the opposite of big?",
+                    "ur": "Big ka ulta kya hai?"
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-9-1-p1-o0",
+                      "label": {
+                        "en": "Large",
+                        "ur": "Large"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-9-1-p1-o1",
+                      "label": {
+                        "en": "Heavy",
+                        "ur": "Heavy"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-9-1-p1-o2",
+                      "label": {
+                        "en": "Small",
+                        "ur": "Small"
+                      }
+                    }
+                  ],
+                  "correctIndex": 2,
+                  "hint": {
+                    "en": "An opposite flips the meaning.",
+                    "ur": "Ulta matlab palat deta hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-9-2",
+              "title": {
+                "en": "Hot and cold",
+                "ur": "Garam aur thanda"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-9-2-t1",
+                  "caption": {
+                    "en": "Tea is hot, ice is cold. Hot and cold are opposites.",
+                    "ur": "Chai garam hai, barf thandi. Yeh ulte hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-9-2-p1",
+                  "prompt": {
+                    "en": "What is the opposite of cold?",
+                    "ur": "Thanda ka ulta kya hai?"
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-9-2-p1-o0",
+                      "label": {
+                        "en": "Hot",
+                        "ur": "Garam"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-9-2-p1-o1",
+                      "label": {
+                        "en": "Wet",
+                        "ur": "Geela"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-9-2-p1-o2",
+                      "label": {
+                        "en": "Fast",
+                        "ur": "Tez"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Think of the weather in June.",
+                    "ur": "June ke mausam ke baray mein sochiye."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-9-3",
+              "title": {
+                "en": "Up and down",
+                "ur": "Ooncha aur neecha"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-9-3-t1",
+                  "caption": {
+                    "en": "The kite goes up, the stone goes down.",
+                    "ur": "Patang oonchi jati hai, pathar neecha girta hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-9-3-p1",
+                  "prompt": {
+                    "en": "Tap the opposite of up.",
+                    "ur": "Up ka ulta chhuyein."
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-9-3-p1-o0",
+                      "label": {
+                        "en": "Over",
+                        "ur": "Upar se"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-9-3-p1-o1",
+                      "label": {
+                        "en": "Down",
+                        "ur": "Neeche"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-9-3-p1-o2",
+                      "label": {
+                        "en": "Near",
+                        "ur": "Qareeb"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "Down is the way a slide takes you.",
+                    "ur": "Slide hamesha neecha le jata hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v1-lesson-9-4",
+              "title": {
+                "en": "Fast and slow",
+                "ur": "Tez aur sust"
+              },
+              "classes": [
+                "PLAYGROUP",
+                "NURSERY"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v1-lesson-9-4-t1",
+                  "caption": {
+                    "en": "A rabbit is fast, a tortoise is slow.",
+                    "ur": "Khargosh tez hai, kachhua sust."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v1-lesson-9-4-p1",
+                  "prompt": {
+                    "en": "What is the opposite of fast?",
+                    "ur": "Tez ka ulta kya hai?"
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v1-lesson-9-4-p1-o0",
+                      "label": {
+                        "en": "Slow",
+                        "ur": "Sust"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-9-4-p1-o1",
+                      "label": {
+                        "en": "Loud",
+                        "ur": "Ooncha"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v1-lesson-9-4-p1-o2",
+                      "label": {
+                        "en": "Soft",
+                        "ur": "Narm"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "The tortoise never hurries.",
+                    "ur": "Kachhua jaldi nahi karta."
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     }

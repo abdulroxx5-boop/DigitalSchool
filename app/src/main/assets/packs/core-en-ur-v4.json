@@ -1354,6 +1354,300 @@
               ]
             }
           ]
+        },
+        {
+          "id": "core-en-ur-v4-chapter-6",
+          "title": {
+            "en": "Weather and Seasons",
+            "ur": "موسم اور فصلیں"
+          },
+          "lessons": [
+            {
+              "id": "core-en-ur-v4-lesson-6-1",
+              "title": {
+                "en": "Sunny day",
+                "ur": "دھوپ والا دن"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v4-lesson-6-1-t1",
+                  "caption": {
+                    "en": "On a sunny day we wear a cap and drink water.",
+                    "ur": "Dhoop wale din topi pehante hain aur paani peete hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v4-lesson-6-1-p1",
+                  "prompt": {
+                    "en": "What should you take on a sunny day?",
+                    "ur": "Dhoop wale din kya lena chahiye?"
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v4-lesson-6-1-p1-o0",
+                      "label": {
+                        "en": "An umbrella for rain",
+                        "ur": "Chhatri barish ke liye"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-lesson-6-1-p1-o1",
+                      "label": {
+                        "en": "A cap and water",
+                        "ur": "Topi aur paani"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-lesson-6-1-p1-o2",
+                      "label": {
+                        "en": "A blanket",
+                        "ur": "Kambal"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "The sun is high and hot.",
+                    "ur": "Suraj ooncha aur garam hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v4-lesson-6-2",
+              "title": {
+                "en": "Rainy day",
+                "ur": "برساوا دن"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v4-lesson-6-2-t1",
+                  "caption": {
+                    "en": "Rain makes the ground wet, so we wear boots and a raincoat.",
+                    "ur": "Barish zameen geeli karti hai, is liye boot aur raincoat pehante hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v4-lesson-6-2-p1",
+                  "prompt": {
+                    "en": "What do you wear when it rains?",
+                    "ur": "Barish mein kya pehante hain?"
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v4-lesson-6-2-p1-o0",
+                      "label": {
+                        "en": "Raincoat and boots",
+                        "ur": "Raincoat aur boot"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-lesson-6-2-p1-o1",
+                      "label": {
+                        "en": "Swim goggles",
+                        "ur": "Swim goggles"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-lesson-6-2-p1-o2",
+                      "label": {
+                        "en": "Sunglasses",
+                        "ur": "Sunglasses"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Geeli zameen, sohel pair.",
+                    "ur": "Zameen geeli hai, paon mehfooz."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v4-lesson-6-3",
+              "title": {
+                "en": "Cold winter",
+                "ur": "سردی"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v4-lesson-6-3-t1",
+                  "caption": {
+                    "en": "In winter the air is cold and we wear warm clothes.",
+                    "ur": "Sardi mein hawa thandi hoti hai aur garm kapre pehante hain."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v4-lesson-6-3-p1",
+                  "prompt": {
+                    "en": "What keeps you warm in winter?",
+                    "ur": "Sardi mein garmi kaun deta hai?"
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v4-lesson-6-3-p1-o0",
+                      "label": {
+                        "en": "T-shirt",
+                        "ur": "T-shirt"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-lesson-6-3-p1-o1",
+                      "label": {
+                        "en": "Shorts",
+                        "ur": "Shorts"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-lesson-6-3-p1-o2",
+                      "label": {
+                        "en": "Shawl and socks",
+                        "ur": "Shawl aur mojey"
+                      }
+                    }
+                  ],
+                  "correctIndex": 2,
+                  "hint": {
+                    "en": "Layers of clothes keep the warmth in.",
+                    "ur": "Kapdon ki tehen garmi andar rakhti hain."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v4-lesson-6-4",
+              "title": {
+                "en": "Day and night",
+                "ur": "دن اور رات"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v4-lesson-6-4-t1",
+                  "caption": {
+                    "en": "The sun shines in the day, the moon and stars at night.",
+                    "ur": "Din suraj chamakta hai, raat chaand aur taraare."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v4-lesson-6-4-p1",
+                  "prompt": {
+                    "en": "What do you see at night?",
+                    "ur": "Raat ko kya dikhta hai?"
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v4-lesson-6-4-p1-o0",
+                      "label": {
+                        "en": "Moon and stars",
+                        "ur": "Chaand aur taraare"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-lesson-6-4-p1-o1",
+                      "label": {
+                        "en": "Sun",
+                        "ur": "Suraj"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-lesson-6-4-p1-o2",
+                      "label": {
+                        "en": "Rainbow",
+                        "ur": "Qaws e qazah"
+                      }
+                    }
+                  ],
+                  "correctIndex": 0,
+                  "hint": {
+                    "en": "Night is dark, so lights shine.",
+                    "ur": "Raat andheri hai, is liye roshni dikhti hai."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "core-en-ur-v4-lesson-6-5",
+              "title": {
+                "en": "Wind moves things",
+                "ur": "ہوا چیزوں کو ہلاتی ہے"
+              },
+              "classes": [
+                "KINDERGARTEN",
+                "ADVANCED"
+              ],
+              "steps": [
+                {
+                  "type": "teach",
+                  "id": "core-en-ur-v4-lesson-6-5-t1",
+                  "caption": {
+                    "en": "Moving air is wind. It moves leaves and kites.",
+                    "ur": "Chalti hawa ka naam wind hai. Yeh pattay aur patang chalati hai."
+                  }
+                },
+                {
+                  "type": "pick",
+                  "id": "core-en-ur-v4-lesson-6-5-p1",
+                  "prompt": {
+                    "en": "What does wind move?",
+                    "ur": "Hawa kya chalati hai?"
+                  },
+                  "options": [
+                    {
+                      "id": "core-en-ur-v4-lesson-6-5-p1-o0",
+                      "label": {
+                        "en": "A stone under a table",
+                        "ur": "Mez ke neeche pathar"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-lesson-6-5-p1-o1",
+                      "label": {
+                        "en": "A kite in the sky",
+                        "ur": "Aasman mein patang"
+                      }
+                    },
+                    {
+                      "id": "core-en-ur-v4-lesson-6-5-p1-o2",
+                      "label": {
+                        "en": "A fish in a bowl",
+                        "ur": "Katora mein machhli"
+                      }
+                    }
+                  ],
+                  "correctIndex": 1,
+                  "hint": {
+                    "en": "A kite needs wind to stay up.",
+                    "ur": "Hawa ke baghair patang gir jati hai."
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     }

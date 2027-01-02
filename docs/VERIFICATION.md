@@ -12,7 +12,7 @@ checklist in `docs/RELEASE.md` §4 remains the acceptance gate and is still open
 
 | # | Check | Command | Result |
 | --- | --- | --- | --- |
-| V1 | Curriculum packs validate | `node tools/content-gen/build-content.mjs --check` | `Content OK: 15 packs, 425 lessons, 0 errors` (was 303, of which 45 were generated padding — see §8) |
+| V1 | Curriculum packs validate | `node tools/content-gen/build-content.mjs --check` | `Content OK: 15 packs, 484 lessons, 0 errors` (was 303, of which 45 were generated padding — see §8) |
 | V2 | Unit tests + lint + APKs | `./gradlew testDebugUnitTest lintDebug assembleDebug assembleRelease` (CI) | green — runs 53273843479 (push) and 53273839431 (PR); 125 JVM/Robolectric test methods across 18 test classes |
 | V3 | Narration contract | `python3 tools/content-gen/verify_narration.py` | `ALL CHECKS PASSED`, fallback status **none** |
 | V4 | Registry ↔ pack captions | same script (check CAP-1/CAP-2) | 258/258 EN and 258/258 UR captions covered, 0 stale entries |
@@ -181,9 +181,23 @@ rhymes, drawing a face, computer care and safety, voice and volume, wuzu step by
 | V34 | Packs validate at the batch-3 size | `node tools/content-gen/build-content.mjs --check` | `Content OK: 15 packs, 425 lessons, 0 errors`, still zero padding lessons |
 | V35 | Batch-3 chapters ship, are paired teach+pick, and are narrated | `./gradlew testDebugUnitTest` + `python3 tools/content-gen/verify_narration.py` | `registry entries: 865 (en 432 / ur 433)`, 100 % both languages, fallback **none**, `ALL CHECKS PASSED` |
 
-**What changed in the numbers, without spin:** lessons 303 → 425 while **removing 45 generated
-padding lessons** and adding 167 authored ones; registry 532 → 865 entries; bundled clips 532 → 865,
-all still labelled synthetic (R4 stays open). `tools/content-gen/sync_narration_registry.py` is what
+Batch 4 (same day) added 14 chapters / 59 more lessons — sound starters, opposites, Urdu letter
+names, family words, numbers 11–20, sorting, weather and seasons, kindness to parents, cut-and-paste
+craft, first words on the keyboard, my country Pakistan, counting rhymes, food groups, please/sorry/
+thank you — and put the install-size question on record:
+
+| # | Check | Command | Result |
+| --- | --- | --- | --- |
+| V36 | Packs validate at the batch-4 size | `node tools/content-gen/build-content.mjs --check` | `Content OK: 15 packs, 484 lessons, 0 errors`, still zero padding lessons |
+| V37 | Batch-4 captions registered and on disk | `python3 tools/content-gen/verify_narration.py` | `registry entries: 981 (en 489 / ur 492)`, 100 % both languages, fallback **none**, `ALL CHECKS PASSED` |
+| V38 | Bundled assets stay inside a declared budget | `./gradlew testDebugUnitTest` → `AssetBudgetTest` | narration 17.0 MiB + packs 0.9 MiB under the 26 MiB budget; every referenced clip exists and is > 512 B; CI shipped **17.55 MB** release APK / **20.36 MB** AAB at this head vs 15.88 / 18.65 MB at batch-3 head (run 53321243222) — ≈ **+1.7 MB per content batch** |
+
+**What changed in the numbers, without spin:** lessons 303 → 484 while **removing 45 generated
+padding lessons** and adding 226 authored ones; registry 532 → 981 entries; bundled clips 532 → 981,
+all still labelled synthetic (R4 stays open). Bundled audio is the dominant share of the shipped
+artifacts, so further growth is an install-size decision, not a free win: batch 4 measured
+**+1.67 MB** on the release APK artifact (15.88 → 17.55 MB) and **+1.71 MB** on the AAB
+(18.65 → 20.36 MB) for 59 lessons and 116 clips. `tools/content-gen/sync_narration_registry.py` is what
 keeps caption ↔ entry ↔ file in agreement for future growth instead of hand-counted entries.
 
 **Not claimed:** the new lessons are unreviewed by a teacher — they follow the existing packs'
