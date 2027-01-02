@@ -2,7 +2,6 @@ package com.digitalschool.app.ui
 
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
-import androidx.compose.ui.test.onAllNodes
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -30,9 +29,10 @@ import org.junit.runner.RunWith
  * actually finish a lesson and see the reward they earned.
  *
  * Notes on how it is written:
- *  - `automaticallyAdvanceTime = false`. The welcome and courtyard screens run endless bounce
- *    animations, so an "wait until idle" strategy would never settle; the test pumps frames
- *    itself and waits in wall-clock time for real work (Room, DataStore, MediaPlayer).
+ *  - the test clock does not auto-advance. `DsApp` re-checks the daily limit on an endless 15 s
+ *    loop (and screens animate on entry), so any "wait until idle" strategy never settles here.
+ *    The test pumps frames itself via `settle()` and waits in wall-clock time for real work
+ *    (Room, DataStore, MediaPlayer).
  *  - Every assertion is a testTag of the contract that JourneyTagContractTest (JVM side)
  *    guards — never a localized label, so the journey passes identically in English and Urdu.
  *  - The lesson is chosen from the *loaded curriculum*, not hardcoded: only lessons made of
@@ -43,7 +43,15 @@ import org.junit.runner.RunWith
 class JourneyInstrumentedTest {
 
     @get:Rule
-    val compose = createAndroidComposeRule(MainActivity::class.java, automaticallyAdvanceTime = false)
+    val compose = createAndroidComposeRule(MainActivity::class.java)
+
+    init {
+        // The clock must not auto-advance for this app: the daily-limit ticker in DsApp schedules
+        // work forever, so a "wait until idle" strategy never settles and would time out the run.
+        // The test pumps frames itself (see settle()) and waits in wall-clock time for real work.
+        // This is set at construction time, before the rule launches the activity.
+        compose.mainClock.autoAdvance = false
+    }
 
     @Test
     fun childJourney_firstLaunch_toEarnedBadge() {
