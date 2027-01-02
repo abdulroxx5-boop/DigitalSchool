@@ -74,3 +74,23 @@ is uploaded as the `DigitalSchool-narration-coverage` artifact. The generated re
 
 These are the rows of `docs/RELEASE.md` §4 and they need a real device or a device farm;
 nothing in this repository can substitute for them.
+
+## 5 · Update — QA batch, 2 January 2027
+
+Rows V1–V9 above stay as the Phase 4 record. This batch changed narration coverage and added
+the QA build identity, so the current numbers are:
+
+| # | Check | Command | Result |
+| --- | --- | --- | --- |
+| V10 | Story pages are narrated (new verifier check **ST-1**) | `python3 tools/content-gen/verify_narration.py` | `story pages: 8 pages, lines covered en 8/8, ur 8/8` — `ALL CHECKS PASSED` |
+| V11 | Registry ↔ captions ↔ assets after the story batch | same script | `registry entries: 532 (en 266 / ur 266)`, `bundled clips: en 266 / ur 266`, fallback status **none** |
+| V12 | Story contract also guarded in the test suite | `./gradlew testDebugUnitTest` → `StoryNarrationTest` | 5 tests: page↔clip mapping, per-language asset folder, one clip per page, real MP3 container on disk, no double registration |
+| V13 | Build identity is stamped into every build | `./gradlew testDebugUnitTest` → `BuildIdentityTest` | debug build reports `-test`, commit matches a SHA shape, build time carries UTC, debug never claims production signing |
+| V14 | Strings parity | resource review (both locales) | 330 strings in `values/` and `values-ur/` |
+
+Reproducing the story clips: `pip install lameenc` (optional encoder) then
+`python3 tools/content-gen/gen_narration_mp3.py --from-registry`. The generator only ever
+creates **missing** clips, never overwrites one, and is deterministic (seeded from the caption
+text + language). The clips it writes are labelled `SYNTHETIC build-time placeholder …` inside
+the file (ID3v2.4 TIT2) and `synthetic = true` in the registry — they are not recordings, and
+`docs/REMAINING_WORK.md` R4 keeps that open.

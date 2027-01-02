@@ -8,28 +8,40 @@ verification that has not happened.
 
 ## 1 · What ships today (alpha)
 
+**QA decision (2 January 2027, owner):** day-to-day testing runs on the **debug test build** from
+CI. Production signing is deliberately the **last** step and the owner performs it personally in
+the final release PR — nothing before it is a store artifact, and nothing waits on the keystore.
+
 | Item | Value |
 |---|---|
-| Version | `0.8.0-stage8` (versionCode 8) |
+| Version | `0.8.0-stage8` (versionCode 8); debug QA builds report `0.8.0-stage8-test` |
+| Build identity | parent settings → **Build info** states version · commit · build time · which signing key was used, so a device report can always be matched to a build |
 | Application ID | `com.digitalschool.app` |
 | Min / target SDK | 26 (Android 8.0) / 35 |
 | Languages | English + Urdu interface (`values`, `values-ur`, localeConfig, RTL) |
 | Permissions | **`RECORD_AUDIO` only** — guardian-consented speaking practice; no `INTERNET` permission, the build literally cannot call out |
 | Backup rules | `allowBackup=false` — child data is excluded from platform cloud backup |
-| Signed with | CI secrets keystore when configured; otherwise debug key, disclosed as ALPHA — see §3 |
+| Signed with | debug key while signing is deferred (disclosed in-app and in the CI log); the CI-secrets keystore path is wired and takes over the moment the owner adds it — see §3 |
 | R8 | Minify + resource shrinking **on** for release (`app/proguard-rules.pro`), verified in CI |
-| Artifacts | CI uploads `DigitalSchool-debug-apk`, `DigitalSchool-release-apk` **and** `DigitalSchool-release-aab` |
-| CI gate | 103 unit tests + lint (HardcodedText/MissingTranslation as errors) + both APK builds must pass |
+| Artifacts | `DigitalSchool-debug-apk` (**the QA build**, filed as `DigitalSchool-<version>-test-<commit>.apk`), plus `DigitalSchool-release-apk` and `DigitalSchool-release-aab` kept building so R8 + signing verification never rot |
+| QA loop | download the debug artifact → install → parent settings → Build info must show the commit of the run you downloaded |
+| CI gate | 228 JVM/Robolectric test methods + narration verifier (CAP/REG/MP3/ST/TTS) + lint (HardcodedText/MissingTranslation as errors) + debug APK, release APK and AAB must all build |
 
 ## 2 · What the app contains (release notes draft, bilingual)
 
 - Class-aware curriculum (bilingual pack, validated at build and runtime) with the classroom flow (teach → practice → summary), hints, skip, durable attempts.
 - Daily plan: due revisions first, bounded by per-class time budgets; mastery shown as a changing signal, never a label.
-- Studios: story reader with per-child bookmarks, reading word-match, writing trace with real geometric scoring, speaking practice (device-only recordings), drawing + gallery, count-and-tap game.
+- Studios: story reader with per-child bookmarks and a bundled clip for **every** page in both
+  languages, reading word-match, writing trace with real geometric scoring, speaking practice (device-only recordings), drawing + gallery, count-and-tap game.
 - Parent area: PIN (PBKDF2, persisted lockout, one-time recovery code), dashboard with real session stats and weekly aggregates, per-child daily screen-time limits (parent-set; child areas pause at the limit, parent corner always open), learning-report PDF, milestone certificates PDF, backup/restore (restore-as-new only), content health, voice toggle with honest availability matrix, 3D pilot behind settings.
 - Captions are always visible regardless of voice availability; no ads, no tracking, no accounts, no web views, no chat.
 
 ## 3 · Signing & R8
+
+**When:** signing is scheduled as the final release step and is performed by the owner (decision
+2027-01-02). Until the keystore exists every artifact — debug and release — is signed with the
+debug key, the CI log says so, and parent settings → Build info says "Signed with a test key".
+The wiring below is complete already: adding the keystore changes nothing in the code.
 
 - **Production:** the owner generates a keystore once (e.g. `keytool -genkeypair -v -keystore digitalschool-release.keystore -alias digitalschool -keyalg RSA -keysize 2048 -validity 10000`), keeps it **outside the repository forever**, and adds it to GitHub Actions secrets:
   - `ANDROID_RELEASE_KEYSTORE_BASE64` — the keystore file, base64-encoded (`base64 -w0 digitalschool-release.keystore`)
