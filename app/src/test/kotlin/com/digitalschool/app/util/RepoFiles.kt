@@ -27,4 +27,11 @@ object RepoFiles {
         val root = find(relativeDirectory)
         return root.walkTopDown().filter { it.isFile && it.name.endsWith(suffix) }.toList()
     }
+
+    /** The repository root, found through a file only the root has. */
+    fun root(): File = find("settings.gradle.kts").absoluteFile.parentFile
+
+    /** A file's path relative to the repository root, always with forward slashes. */
+    fun relativeOf(file: File): String =
+        root().toPath().relativize(file.absoluteFile.toPath()).toString().replace('\\', '/')
 }

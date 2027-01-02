@@ -40,6 +40,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -47,10 +48,12 @@ import com.digitalschool.app.R
 import com.digitalschool.app.data.AppStore
 import com.digitalschool.app.model.ClassLevel
 import com.digitalschool.app.model.LessonCatalog
+import com.digitalschool.app.model.LetterBuddies
 import com.digitalschool.app.model.Subject
 import com.digitalschool.app.ui.components.BannerKind
 import com.digitalschool.app.ui.components.ChildActionButton
 import com.digitalschool.app.ui.components.CircleIconButton
+import com.digitalschool.app.ui.components.LetterBuddyPlates
 import com.digitalschool.app.ui.components.ClayListCard
 import com.digitalschool.app.ui.components.ClayTileColors
 import com.digitalschool.app.ui.components.clayGradient
@@ -241,6 +244,25 @@ fun SubjectLessonsScreen(subjectId: String, onOpenLesson: (String) -> Unit, onBa
                     body = stringResource(R.string.lesson_missing_body),
                 )
                 return@Column
+            }
+            // Letter buddies live in the English chamber and the Qaida hall only
+            // (docs/design/universe/05_CHARACTER_SYSTEM.md §7). They stand at their letter
+            // plates and pose — the captions and the bundled clips carry every line.
+            val buddies = LetterBuddies.buddiesForSubject(subjectId)
+            if (buddies.isNotEmpty()) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(DsSpacing.l),
+                    modifier = Modifier.testTag("subject-buddies"),
+                ) {
+                    LetterBuddyPlates(buddies = buddies, size = if (buddies.size > 1) 72.dp else 96.dp)
+                    Text(
+                        text = stringResource(R.string.buddy_plates_note),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.weight(1f),
+                    )
+                }
             }
             subject.chapters.forEach { chapter ->
                 val lessons = chapter.lessons.filter { classLevel == null || classLevel in it.classes }
