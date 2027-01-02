@@ -230,7 +230,7 @@ jobs:
   instrumented-journey:
     name: Instrumented journey (emulator)
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 90
     needs: build-test
     continue-on-error: ${{ github.event_name == 'pull_request' }}
     steps:
@@ -264,11 +264,15 @@ jobs:
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
-          target: google_apis
+          # The AOSP image, not google_apis: this app has no Play services and no network code at
+          # all, and the first CI attempt timed out booting the heavier GMS image (run 53305433810).
+          target: default
           arch: x86_64
           profile: pixel_tablet
           disable-animations: true
-          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          # A shared runner is busy; the default 600 s boot budget was not enough once.
+          boot-timeout: 1800
+          emulator-options: -no-snapshot-save -no-window -no-snapshot-load -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: |
             adb shell pm clear com.digitalschool.app || true
             ./gradlew --no-daemon --stacktrace connectedDebugAndroidTest
