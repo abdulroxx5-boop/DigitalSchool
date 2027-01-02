@@ -74,7 +74,7 @@ object NarrationRegistry {
     fun totalCount(): Int = entries.size
 
     /**
-     * Seeds bundled narration clips (Batch B-U + UR-1 to 14, deduplicated). Idempotent: safe to
+     * Seeds bundled narration clips (Batch B-V + UR-1 to 14, deduplicated). Idempotent: safe to
      * call from [AppStore.init] once and from every test.
      *
      * First 10 entries (Batch B): counting + letter A, EN + UR.
@@ -109,6 +109,8 @@ object NarrationRegistry {
      * Next 10 entries (Batch T): counting numbers 42-50 complete + sorting, synthetic.
      * Next 10 entries (UR-14): Urdu teach captions, synthetic.
      * Next 10 entries (Batch U): numbers 3-9 complete + senses, synthetic.
+     * Next 9 entries (Batch V): senses taste/touch, colors, national language, synthetic.
+     * UR fix: "Hum school mein seekhte hain." now has its own clip (was sharing school_learn asset).
      * Next 10 entries (UR-12): Urdu teach captions, synthetic.
      * Next 10 entries (UR-11): Urdu teach captions, synthetic.
      */
@@ -754,7 +756,7 @@ object NarrationRegistry {
             Entry(
                 text = "Hum school mein seekhte hain.",
                 language = "ur",
-                asset = "audio/narration/ur/lesson_ur_school_learn.mp3",
+                asset = "audio/narration/ur/lesson_ur_school_seekhte.mp3",
                 synthetic = true,
             )
         )
@@ -2819,6 +2821,78 @@ object NarrationRegistry {
                 text = "We smell with our nose.",
                 language = "en",
                 asset = "audio/narration/en/lesson_we_smell_nose_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "We taste with our tongue.",
+                language = "en",
+                asset = "audio/narration/en/lesson_we_taste_tongue_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "We touch with our skin.",
+                language = "en",
+                asset = "audio/narration/en/lesson_we_touch_skin_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "This is red.",
+                language = "en",
+                asset = "audio/narration/en/lesson_this_color_red_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "This is blue.",
+                language = "en",
+                asset = "audio/narration/en/lesson_this_color_blue_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "This is green.",
+                language = "en",
+                asset = "audio/narration/en/lesson_this_color_green_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "This is yellow.",
+                language = "en",
+                asset = "audio/narration/en/lesson_this_color_yellow_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "This is purple.",
+                language = "en",
+                asset = "audio/narration/en/lesson_this_color_purple_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "This is black.",
+                language = "en",
+                asset = "audio/narration/en/lesson_this_color_black_teach.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Urdu is our national language.",
+                language = "en",
+                asset = "audio/narration/en/lesson_urdu_national_language_teach.mp3",
                 synthetic = true,
             )
         )
