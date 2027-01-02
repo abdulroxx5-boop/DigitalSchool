@@ -643,13 +643,17 @@ private fun ClassroomSummaryPreview() {
  * A buddy has exactly the five poses of `docs/design/universe/05_CHARACTER_SYSTEM.md` §7 — there
  * is no `talk` pose, because a buddy never speaks. A wrong answer keeps the buddy calm and idle:
  * encouragement is the guides' job, and the spec forbids a wince or any negative reaction.
- * A visible hint reads as a question moment, which is the `think` pose.
+ * The precedence is deliberate: celebration and calm first, then a visible hint (being stuck is a
+ * question moment, whichever step it happens on), then teaching (point at what is shown), then an
+ * open question (think). The test suite caught the opposite order in the first cut — teaching plus
+ * a hint returned POINT and hid the hint state.
  */
 internal fun buddyPoseFor(phase: FlowPhase, hintVisible: Boolean): BuddyPose = when {
     phase == FlowPhase.WELCOME -> BuddyPose.WAVE
     phase == FlowPhase.FEEDBACK_CORRECT || phase == FlowPhase.SUMMARY -> BuddyPose.CHEER
-    phase == FlowPhase.TEACHING || phase == FlowPhase.LISTEN -> BuddyPose.POINT
     phase == FlowPhase.FEEDBACK_WRONG -> BuddyPose.IDLE
-    hintVisible || phase == FlowPhase.MATCH || phase == FlowPhase.AWAITING_ANSWER -> BuddyPose.THINK
+    hintVisible -> BuddyPose.THINK
+    phase == FlowPhase.TEACHING || phase == FlowPhase.LISTEN -> BuddyPose.POINT
+    phase == FlowPhase.MATCH || phase == FlowPhase.AWAITING_ANSWER -> BuddyPose.THINK
     else -> BuddyPose.IDLE
 }
