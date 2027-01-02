@@ -74,7 +74,7 @@ object NarrationRegistry {
     fun totalCount(): Int = entries.size
 
     /**
-     * Seeds bundled narration clips (Batch B-AC + UR-1 to 19, deduplicated). Idempotent: safe to
+     * Seeds bundled narration clips (Batch B-AC + UR-1 to 20, deduplicated). Idempotent: safe to
      * call from [AppStore.init] once and from every test.
      *
      * First 10 entries (Batch B): counting + letter A, EN + UR.
@@ -123,6 +123,7 @@ object NarrationRegistry {
      * Next 10 entries (UR-17): adad 2, 18-26, synthetic.
      * Next 10 entries (UR-18): adad 3, 27-35, synthetic.
      * Next 10 entries (UR-19): adad 4, 36-44, synthetic.
+     * Next 10 entries (UR-20): adad 5-8, 45-50 — number captions COMPLETE, synthetic.
      * Next 10 entries (UR-12): Urdu teach captions, synthetic.
      * Next 10 entries (UR-11): Urdu teach captions, synthetic.
      */
@@ -3865,6 +3866,86 @@ object NarrationRegistry {
                 text = "Yeh adad 44 hai.",
                 language = "ur",
                 asset = "audio/narration/ur/lesson_ur_adad_44.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Yeh adad 45 hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_adad_45.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Yeh adad 46 hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_adad_46.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Yeh adad 47 hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_adad_47.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Yeh adad 48 hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_adad_48.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Yeh adad 49 hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_adad_49.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Yeh adad 5 hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_adad_5.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Yeh adad 50 hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_adad_50.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Yeh adad 6 hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_adad_6.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Yeh adad 7 hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_adad_7.mp3",
+                synthetic = true,
+            )
+        )
+        register(
+            Entry(
+                text = "Yeh adad 8 hai.",
+                language = "ur",
+                asset = "audio/narration/ur/lesson_ur_adad_8.mp3",
                 synthetic = true,
             )
         )
